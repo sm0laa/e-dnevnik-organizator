@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="e-Dnevnik">
+    <meta name="theme-color" content="#000000" id="meta-theme-color">
+    <title>e-Dnevnik</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- PDF.js for coordinate-aware CARNET PDF parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #F2F2F7;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #E5E5EA;
+            --bg-glass: rgba(249, 249, 249, 0.82);
+            --text-primary: #000000;
+            --text-secondary: #3C3C43;
+            --text-tertiary: #8E8E93;
+            --separator: rgba(60, 60, 67, 0.14);
+            --accent: #007AFF;
+            --accent-soft: rgba(0, 122, 255, 0.12);
+            --accent-fg: #FFFFFF;
+            --green: #34C759;
+            --orange: #FF9500;
+            --red: #FF3B30;
+            --yellow: #FFCC00;
+            --teal: #30B0C7;
+        }
+
+        html.dark {
+            --bg-primary: #000000;
+            --bg-secondary: #1C1C1E;
+            --bg-tertiary: #2C2C2E;
+            --bg-glass: rgba(22, 22, 24, 0.82);
+            --text-primary: #FFFFFF;
+            --text-secondary: #EBEBF5;
+            --text-tertiary: #8E8E93;
+            --separator: rgba(84, 84, 88, 0.42);
+            --green: #30D158;
+            --orange: #FF9F0A;
+            --red: #FF453A;
+            --yellow: #FFD60A;
+            --teal: #40C8E0;
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            overscroll-behavior-y: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ios-card {
+            background-color: var(--bg-secondary);
+            border-radius: 14px;
+            border: 0.5px solid var(--separator);
+        }
+
+        .ios-glass-header {
+            background-color: var(--bg-glass);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 0.5px solid var(--separator);
+        }
+
+        .ios-glass-tabbar {
+            background-color: var(--bg-glass);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-top: 0.5px solid var(--separator);
+        }
+
+        .ios-separator {
+            border-color: var(--separator);
+        }
+
+        .safe-top {
+            padding-top: max(env(safe-area-inset-top, 12px), 12px);
+        }
+
+        .safe-bottom {
+            padding-bottom: max(env(safe-area-inset-bottom, 10px), 10px);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .accent-text { color: var(--accent); }
+        .accent-bg { background-color: var(--accent); color: var(--accent-fg); }
+        .accent-soft-bg { background-color: var(--accent-soft); color: var(--accent); }
+
+        /* Smooth iOS sheet transition */
+        .sheet-backdrop {
+            transition: opacity 0.25s ease;
+        }
+        .sheet-panel {
+            transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar (iOS style) -->
+    <header class="sticky top-0 z-30 ios-glass-header safe-top">
+        <div class="max-w-xl mx-auto px-4 h-11 flex items-center justify-between">
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="top-bar-student" class="text-[13px] font-medium truncate" style="color: var(--text-tertiary);">e-Dnevnik</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <label for="quick-pdf-input" class="cursor-pointer text-[13px] font-semibold px-3 py-1.5 rounded-full accent-soft-bg active:opacity-70 transition">
+                    Učitaj PDF
+                </label>
+                <input id="quick-pdf-input" type="file" accept="application/pdf" class="hidden" onchange="handlePdfFileSelect(event)">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="flex-1 max-w-xl mx-auto w-full px-4 pt-2 pb-28">
+
+        <!-- =========================================================
+             1. PREGLED (OVERVIEW)
+             ========================================================= -->
+        <section id="view-pregled" class="space-y-5">
+            <div class="pt-1 flex items-end justify-between">
+                <div>
+                    <p id="overview-subtitle" class="text-[13px] font-medium" style="color: var(--text-tertiary);">Školska godina</p>
+                    <h1 class="text-[32px] font-bold tracking-tight leading-tight">Pregled</h1>
+                </div>
+                <span id="overview-print-date" class="text-[12px] pb-1" style="color: var(--text-tertiary);"></span>
+            </div>
+
+            <!-- Empty State Banner (if no PDF loaded yet) -->
+            <div id="empty-state-card" class="ios-card p-5 space-y-4">
+                <div class="space-y-1">
+                    <h2 class="text-[17px] font-semibold">Učitaj ispis ocjena iz e-Dnevnika</h2>
+                    <p class="text-[14px] leading-relaxed" style="color: var(--text-tertiary);">
+                        Odaberi službeni PDF dokument iz CARNET e-Dnevnika. Aplikacija će točno očitati sve predmete, ocjene po rubrikama, bilješke, opomene i najavljene ispravke.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <label for="empty-pdf-input" class="flex-1 cursor-pointer accent-bg text-center font-semibold text-[15px] py-3 px-4 rounded-xl active:opacity-80 transition">
+                        Odaberi PDF dokument
+                    </label>
+                    <input id="empty-pdf-input" type="file" accept="application/pdf" class="hidden" onchange="handlePdfFileSelect(event)">
+                    <button onclick="loadDemoGimnazijaData()" class="flex-1 font-semibold text-[15px] py-3 px-4 rounded-xl active:opacity-70 transition" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                        Prikaži primjer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div id="overview-content" class="hidden space-y-5">
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="ios-card p-3.5">
+                        <p class="text-[11px] font-medium uppercase tracking-wide" style="color: var(--text-tertiary);">Opći prosjek</p>
+                        <p id="stat-gpa" class="text-[26px] font-bold tabular-nums mt-0.5">0.00</p>
+                        <p id="stat-gpa-desc" class="text-[11px] font-medium mt-0.5" style="color: var(--text-tertiary);">—</p>
+                    </div>
+                    <div class="ios-card p-3.5">
+                        <p class="text-[11px] font-medium uppercase tracking-wide" style="color: var(--text-tertiary);">Jedinice (1)</p>
+                        <p id="stat-ones-subjects" class="text-[26px] font-bold tabular-nums mt-0.5" style="color: var(--red);">0</p>
+                        <p id="stat-ones-total" class="text-[11px] font-medium mt-0.5" style="color: var(--text-tertiary);">predmeta</p>
+                    </div>
+                    <div class="ios-card p-3.5">
+                        <p class="text-[11px] font-medium uppercase tracking-wide" style="color: var(--text-tertiary);">Cilj prosjeka</p>
+                        <p id="stat-target-gpa" class="text-[26px] font-bold tabular-nums mt-0.5 accent-text">3.50</p>
+                        <p id="stat-target-diff" class="text-[11px] font-medium mt-0.5" style="color: var(--text-tertiary);">—</p>
+                    </div>
+                </div>
+
+                <!-- Critical Subjects / What Needs Fixing -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <h2 class="text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Potrebno ispraviti i granični predmeti</h2>
+                    </div>
+                    <div id="overview-critical-list" class="ios-card divide-y ios-separator overflow-hidden"></div>
+                </div>
+
+                <!-- Upcoming Exams & Retakes Extracted from Notes / Manual -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <h2 class="text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Najavljeni ispiti i ispravci</h2>
+                        <button onclick="switchView('vremenik')" class="text-[13px] font-medium accent-text">Svi termini</button>
+                    </div>
+                    <div id="overview-exams-list" class="ios-card divide-y ios-separator overflow-hidden"></div>
+                </div>
+
+                <!-- Ranked Study Priority Plan -->
+                <div class="space-y-2">
+                    <div class="px-1">
+                        <h2 class="text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Preporučeni redoslijed učenja</h2>
+                    </div>
+                    <div id="overview-study-plan" class="ios-card divide-y ios-separator overflow-hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. PREDMETI (SUBJECTS & GRADE SIMULATOR)
+             ========================================================= -->
+        <section id="view-predmeti" class="hidden space-y-4">
+            <div class="pt-1 flex items-end justify-between">
+                <h1 class="text-[32px] font-bold tracking-tight leading-tight">Predmeti</h1>
+                <button onclick="openAddSubjectSheet()" class="text-[15px] font-semibold accent-text pb-1">+ Dodaj</button>
+            </div>
+
+            <!-- iOS Search Field -->
+            <div class="relative">
+                <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--text-tertiary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input id="subject-search" type="search" oninput="renderSubjectsView()" placeholder="Pretraži predmete..." class="w-full pl-9 pr-4 py-2.5 rounded-xl text-[15px] focus:outline-none" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+            </div>
+
+            <!-- iOS Segmented Filter Control -->
+            <div class="grid grid-cols-4 p-1 rounded-xl text-[12px] font-semibold" style="background-color: var(--bg-tertiary);">
+                <button onclick="setSubjectFilter('all')" data-filter="all" class="filter-seg py-1.5 rounded-lg transition">Svi</button>
+                <button onclick="setSubjectFilter('ones')" data-filter="ones" class="filter-seg py-1.5 rounded-lg transition">Jedinice</button>
+                <button onclick="setSubjectFilter('borderline')" data-filter="borderline" class="filter-seg py-1.5 rounded-lg transition">Granični</button>
+                <button onclick="setSubjectFilter('excellent')" data-filter="excellent" class="filter-seg py-1.5 rounded-lg transition">Odlični</button>
+            </div>
+
+            <!-- Subjects Grouped List -->
+            <div id="subjects-grouped-list" class="ios-card divide-y ios-separator overflow-hidden"></div>
+        </section>
+
+        <!-- =========================================================
+             3. VREMENIK (EXAMS & RETAKES SCHEDULE)
+             ========================================================= -->
+        <section id="view-vremenik" class="hidden space-y-5">
+            <div class="pt-1 flex items-end justify-between">
+                <h1 class="text-[32px] font-bold tracking-tight leading-tight">Vremenik</h1>
+                <button onclick="openAddExamSheet()" class="text-[15px] font-semibold accent-text pb-1">+ Novi ispit</button>
+            </div>
+
+            <!-- Upcoming / Active Scheduled Exams & Retakes -->
+            <div class="space-y-2">
+                <h2 class="px-1 text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Nadolazeći ispiti i dogovoreni ispravci</h2>
+                <div id="vremenik-upcoming-list" class="ios-card divide-y ios-separator overflow-hidden"></div>
+            </div>
+
+            <!-- Past Written Exams Extracted from PDF Notes -->
+            <div class="space-y-2">
+                <h2 class="px-1 text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Arhiva pisanih provjera iz bilješki</h2>
+                <div id="vremenik-past-list" class="ios-card divide-y ios-separator overflow-hidden"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. ALATI (POMODORO, GPA PLANNER, ABSENCES/NOTES, TASKS)
+             ========================================================= -->
+        <section id="view-alati" class="hidden space-y-5">
+            <div class="pt-1">
+                <h1 class="text-[32px] font-bold tracking-tight leading-tight">Alati</h1>
+            </div>
+
+            <!-- Tool 1: Focus Study Timer (Pomodoro) -->
+            <div class="ios-card p-4 space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-[16px] font-semibold">Fokus tajmer za učenje</h2>
+                        <p class="text-[12px]" style="color: var(--text-tertiary);">Odaberi predmet i kreni s koncentriranim učenjem</p>
+                    </div>
+                    <span id="pomodoro-sessions-badge" class="text-[12px] font-semibold px-2.5 py-1 rounded-full accent-soft-bg tabular-nums">0 sesija</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <select id="pomodoro-subject-select" class="flex-1 text-[14px] font-medium px-3 py-2.5 rounded-xl focus:outline-none" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                        <option value="Opće učenje">Opće učenje</option>
+                    </select>
+                    <select id="pomodoro-duration-select" onchange="resetPomodoro()" class="text-[14px] font-medium px-3 py-2.5 rounded-xl focus:outline-none tabular-nums" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                        <option value="25">25 min</option>
+                        <option value="45">45 min</option>
+                        <option value="15">15 min</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                    <span id="pomodoro-display" class="text-[40px] font-bold tracking-tight tabular-nums">25:00</span>
+                    <div class="flex items-center gap-2">
+                        <button id="pomodoro-toggle-btn" onclick="togglePomodoro()" class="accent-bg font-semibold text-[15px] px-5 py-2.5 rounded-xl active:opacity-80 transition">
+                            Pokreni
+                        </button>
+                        <button onclick="resetPomodoro()" class="font-semibold text-[15px] px-3.5 py-2.5 rounded-xl active:opacity-70 transition" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool 2: End-of-Year Final GPA Simulator -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <h2 class="text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Planer zaključno općeg uspjeha</h2>
+                    <button onclick="resetFinalPlanner()" class="text-[12px] font-medium accent-text">Vrati stvarne</button>
+                </div>
+                <div class="ios-card p-4 space-y-3">
+                    <div class="flex items-center justify-between pb-2 border-b ios-separator">
+                        <span class="text-[14px] font-medium" style="color: var(--text-secondary);">Projicirani opći prosjek:</span>
+                        <div class="text-right">
+                            <span id="planner-gpa-val" class="text-[22px] font-bold tabular-nums accent-text">0.00</span>
+                            <span id="planner-gpa-label" class="block text-[11px]" style="color: var(--text-tertiary);">—</span>
+                        </div>
+                    </div>
+                    <div id="planner-subjects-list" class="divide-y ios-separator max-h-64 overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <!-- Tool 3: Pedagogical Measures & Absence Tracker -->
+            <div class="space-y-2">
+                <h2 class="px-1 text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Izostanci i pedagoške mjere</h2>
+                <div class="ios-card p-4 space-y-3.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 rounded-xl" style="background-color: var(--bg-primary);">
+                            <span class="text-[12px] font-medium" style="color: var(--text-tertiary);">Opravdani sati</span>
+                            <div class="flex items-center justify-between mt-1.5">
+                                <span id="abs-justified" class="text-[22px] font-bold tabular-nums">0</span>
+                                <div class="flex gap-1.5">
+                                    <button onclick="updateAbsences('justified', -1)" class="w-8 h-8 rounded-lg font-bold text-[16px]" style="background-color: var(--bg-tertiary);">−</button>
+                                    <button onclick="updateAbsences('justified', 1)" class="w-8 h-8 rounded-lg font-bold text-[16px] accent-soft-bg">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-xl" style="background-color: var(--bg-primary);">
+                            <span class="text-[12px] font-medium" style="color: var(--text-tertiary);">Neopravdani sati</span>
+                            <div class="flex items-center justify-between mt-1.5">
+                                <span id="abs-unjustified" class="text-[22px] font-bold tabular-nums" style="color: var(--red);">0</span>
+                                <div class="flex gap-1.5">
+                                    <button onclick="updateAbsences('unjustified', -1)" class="w-8 h-8 rounded-lg font-bold text-[16px]" style="background-color: var(--bg-tertiary);">−</button>
+                                    <button onclick="updateAbsences('unjustified', 1)" class="w-8 h-8 rounded-lg font-bold text-[16px] accent-soft-bg">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="pedagogical-measures-list" class="space-y-2 pt-1"></div>
+                </div>
+            </div>
+
+            <!-- Tool 4: Study Checklist / Tasks -->
+            <div class="space-y-2">
+                <h2 class="px-1 text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Zadaci i podsjetnici za školu</h2>
+                <div class="ios-card p-4 space-y-3">
+                    <form onsubmit="addTaskItem(event)" class="flex gap-2">
+                        <input id="new-task-input" type="text" placeholder="Npr. Ponoviti kvadratne jednadžbe..." class="flex-1 text-[14px] px-3.5 py-2.5 rounded-xl focus:outline-none" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                        <button type="submit" class="accent-bg font-semibold text-[14px] px-4 py-2.5 rounded-xl">Dodaj</button>
+                    </form>
+                    <div id="tasks-list" class="divide-y ios-separator"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. POSTAVKE (SETTINGS, APPEARANCE & 12 THEMES)
+             ========================================================= -->
+        <section id="view-postavke" class="hidden space-y-5">
+            <div class="pt-1">
+                <h1 class="text-[32px] font-bold tracking-tight leading-tight">Postavke</h1>
+            </div>
+
+            <!-- Student Profile Card (if PDF parsed) -->
+            <div id="settings-student-card" class="ios-card p-4 flex items-center gap-3.5">
+                <div id="settings-avatar" class="w-12 h-12 rounded-full accent-bg flex items-center justify-center text-[18px] font-bold shrink-0">
+                    UČ
+                </div>
+                <div class="min-w-0 flex-1">
+                    <h2 id="settings-student-name" class="text-[17px] font-semibold truncate">Učenik</h2>
+                    <p id="settings-student-school" class="text-[13px] truncate" style="color: var(--text-tertiary);">Učitaj PDF za prikaz podataka škole</p>
+                </div>
+            </div>
+
+            <!-- Appearance Mode (Clean White / Pure OLED Black / Auto) -->
+            <div class="space-y-2">
+                <h2 class="px-1 text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Način prikaza</h2>
+                <div class="ios-card p-2">
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="setAppearanceMode('light')" data-mode="light" class="mode-btn py-2.5 px-2 rounded-xl text-[13px] font-semibold flex flex-col items-center gap-1 transition">
+                            <span class="w-5 h-5 rounded-full border border-neutral-300 bg-white block"></span>
+                            <span>Bijeli mod</span>
+                        </button>
+                        <button onclick="setAppearanceMode('dark')" data-mode="dark" class="mode-btn py-2.5 px-2 rounded-xl text-[13px] font-semibold flex flex-col items-center gap-1 transition">
+                            <span class="w-5 h-5 rounded-full border border-neutral-700 bg-black block"></span>
+                            <span>Crni OLED</span>
+                        </button>
+                        <button onclick="setAppearanceMode('system')" data-mode="system" class="mode-btn py-2.5 px-2 rounded-xl text-[13px] font-semibold flex flex-col items-center gap-1 transition">
+                            <span class="w-5 h-5 rounded-full border border-neutral-500 overflow-hidden flex">
+                                <span class="w-1/2 h-full bg-white"></span>
+                                <span class="w-1/2 h-full bg-black"></span>
+                            </span>
+                            <span>Sustav</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12 App Color Themes -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <h2 class="text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Tema aplikacije (12 tema)</h2>
+                    <span id="active-theme-name" class="text-[12px] font-medium accent-text">iOS Plava</span>
+                </div>
+                <div id="themes-grid" class="ios-card p-3.5 grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <!-- Target GPA Goal -->
+            <div class="space-y-2">
+                <h2 class="px-1 text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Ciljani opći prosjek</h2>
+                <div class="ios-card p-2">
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="setTargetGpa(3.50)" data-target="3.50" class="target-btn py-2 rounded-xl text-[13px] font-semibold tabular-nums transition">3.50 (4)</button>
+                        <button onclick="setTargetGpa(4.00)" data-target="4.00" class="target-btn py-2 rounded-xl text-[13px] font-semibold tabular-nums transition">4.00 (4)</button>
+                        <button onclick="setTargetGpa(4.50)" data-target="4.50" class="target-btn py-2 rounded-xl text-[13px] font-semibold tabular-nums transition">4.50 (5)</button>
+                        <button onclick="setTargetGpa(4.80)" data-target="4.80" class="target-btn py-2 rounded-xl text-[13px] font-semibold tabular-nums transition">4.80 (5)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data & PDF Management -->
+            <div class="space-y-2">
+                <h2 class="px-1 text-[13px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Podaci i PDF dokument</h2>
+                <div class="ios-card divide-y ios-separator overflow-hidden">
+                    <label for="settings-pdf-input" class="cursor-pointer w-full px-4 py-3.5 flex items-center justify-between active:opacity-60">
+                        <span class="text-[15px] font-medium accent-text">Učitaj novi e-Dnevnik PDF</span>
+                        <span class="text-[13px]" style="color: var(--text-tertiary);">PDF</span>
+                    </label>
+                    <input id="settings-pdf-input" type="file" accept="application/pdf" class="hidden" onchange="handlePdfFileSelect(event)">
+
+                    <button onclick="exportBackupJson()" class="w-full px-4 py-3.5 flex items-center justify-between text-left active:opacity-60">
+                        <span class="text-[15px] font-medium">Izvezi sigurnosnu kopiju (JSON)</span>
+                        <span class="text-[13px]" style="color: var(--text-tertiary);">Spremi</span>
+                    </button>
+
+                    <button onclick="openResetConfirmSheet()" class="w-full px-4 py-3.5 flex items-center justify-between text-left active:opacity-60">
+                        <span class="text-[15px] font-medium" style="color: var(--red);">Obriši sve spremljene podatke</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         iOS FROSTED BOTTOM TAB BAR (5 TABS)
+         ========================================================= -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 ios-glass-tabbar safe-bottom">
+        <div class="max-w-xl mx-auto grid grid-cols-5 pt-1.5 pb-0.5">
+            <button onclick="switchView('pregled')" data-tab="pregled" class="tab-item flex flex-col items-center justify-center py-1 transition">
+                <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+                <span class="text-[10px] font-medium">Pregled</span>
+            </button>
+            <button onclick="switchView('predmeti')" data-tab="predmeti" class="tab-item flex flex-col items-center justify-center py-1 transition">
+                <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                </svg>
+                <span class="text-[10px] font-medium">Predmeti</span>
+            </button>
+            <button onclick="switchView('vremenik')" data-tab="vremenik" class="tab-item flex flex-col items-center justify-center py-1 transition relative">
+                <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>
+                </svg>
+                <span class="text-[10px] font-medium">Vremenik</span>
+                <span id="tab-badge-vremenik" class="hidden absolute top-1 right-5 w-2 h-2 rounded-full" style="background-color: var(--red);"></span>
+            </button>
+            <button onclick="switchView('alati')" data-tab="alati" class="tab-item flex flex-col items-center justify-center py-1 transition">
+                <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path>
+                </svg>
+                <span class="text-[10px] font-medium">Alati</span>
+            </button>
+            <button onclick="switchView('postavke')" data-tab="postavke" class="tab-item flex flex-col items-center justify-center py-1 transition">
+                <svg class="w-6 h-6 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span class="text-[10px] font-medium">Postavke</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         iOS SHEET 1: SUBJECT DETAIL & GRADE SIMULATOR
+         ========================================================= -->
+    <div id="subject-detail-sheet" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs">
+        <div class="w-full max-w-xl rounded-t-2xl sm:rounded-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl" style="background-color: var(--bg-primary);">
+            <!-- Grabber & Header -->
+            <div class="pt-2.5 pb-3 px-4 border-b ios-separator flex items-center justify-between" style="background-color: var(--bg-secondary);">
+                <div class="min-w-0 pr-3">
+                    <h3 id="sheet-sub-title" class="text-[19px] font-bold truncate">Predmet</h3>
+                    <p id="sheet-sub-advice" class="text-[12px] font-medium accent-text truncate">Izračun prosjeka</p>
+                </div>
+                <button onclick="closeSubjectDetailSheet()" class="w-8 h-8 rounded-full flex items-center justify-center text-[15px] font-bold shrink-0" style="background-color: var(--bg-tertiary); color: var(--text-secondary);">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="p-4 space-y-4 overflow-y-auto">
+                <!-- Current vs Simulated Summary -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="ios-card p-3.5">
+                        <span class="text-[11px] font-semibold uppercase" style="color: var(--text-tertiary);">Trenutni prosjek</span>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="sheet-curr-avg" class="text-[26px] font-bold tabular-nums">0.00</span>
+                            <span id="sheet-curr-final" class="text-[14px] font-bold px-2 py-0.5 rounded-md">—</span>
+                        </div>
+                    </div>
+                    <div class="ios-card p-3.5">
+                        <span class="text-[11px] font-semibold uppercase accent-text">Simulacija</span>
+                        <div class="flex items-baseline gap-2 mt-1">
+                            <span id="sheet-sim-avg" class="text-[26px] font-bold tabular-nums accent-text">0.00</span>
+                            <span id="sheet-sim-final" class="text-[14px] font-bold px-2 py-0.5 rounded-md accent-soft-bg">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Simulator ("Što ako dobijem...") -->
+                <div class="ios-card p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[13px] font-semibold">Što ako dobijem novu ocjenu?</span>
+                        <button id="sheet-sim-reset" onclick="resetSheetSimulation()" class="hidden text-[12px] font-semibold accent-text">Poništi probu</button>
+                    </div>
+                    <div class="grid grid-cols-5 gap-2">
+                        <button onclick="addSheetSimGrade(1)" class="py-2.5 rounded-xl font-bold text-[15px] tabular-nums active:scale-95 transition" style="background-color: rgba(255,59,48,0.14); color: var(--red);">+1</button>
+                        <button onclick="addSheetSimGrade(2)" class="py-2.5 rounded-xl font-bold text-[15px] tabular-nums active:scale-95 transition" style="background-color: rgba(255,149,0,0.14); color: var(--orange);">+2</button>
+                        <button onclick="addSheetSimGrade(3)" class="py-2.5 rounded-xl font-bold text-[15px] tabular-nums active:scale-95 transition" style="background-color: rgba(255,204,0,0.18); color: #B28900;">+3</button>
+                        <button onclick="addSheetSimGrade(4)" class="py-2.5 rounded-xl font-bold text-[15px] tabular-nums active:scale-95 transition" style="background-color: rgba(0,122,255,0.14); color: #007AFF;">+4</button>
+                        <button onclick="addSheetSimGrade(5)" class="py-2.5 rounded-xl font-bold text-[15px] tabular-nums active:scale-95 transition" style="background-color: rgba(52,199,89,0.15); color: var(--green);">+5</button>
+                    </div>
+                    <div id="sheet-sim-pills" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Real Grades & Elements Breakdown -->
+                <div class="ios-card p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[13px] font-semibold">Upisane ocjene (dodirni za uklanjanje)</span>
+                    </div>
+                    <div id="sheet-real-grades" class="flex flex-wrap gap-2"></div>
+
+                    <!-- Permanent Add -->
+                    <div class="pt-2 border-t ios-separator flex items-center justify-between">
+                        <span class="text-[12px]" style="color: var(--text-tertiary);">Trajno upiši novu ocjenu:</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="permanentlyAddGradeToSheet(1)" class="w-8 h-8 rounded-lg text-[13px] font-bold" style="background-color: var(--bg-tertiary);">1</button>
+                            <button onclick="permanentlyAddGradeToSheet(2)" class="w-8 h-8 rounded-lg text-[13px] font-bold" style="background-color: var(--bg-tertiary);">2</button>
+                            <button onclick="permanentlyAddGradeToSheet(3)" class="w-8 h-8 rounded-lg text-[13px] font-bold" style="background-color: var(--bg-tertiary);">3</button>
+                            <button onclick="permanentlyAddGradeToSheet(4)" class="w-8 h-8 rounded-lg text-[13px] font-bold" style="background-color: var(--bg-tertiary);">4</button>
+                            <button onclick="permanentlyAddGradeToSheet(5)" class="w-8 h-8 rounded-lg text-[13px] font-bold" style="background-color: var(--bg-tertiary);">5</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chronological Notes Table from PDF -->
+                <div class="space-y-1.5">
+                    <h4 class="px-1 text-[12px] font-semibold uppercase tracking-wide" style="color: var(--text-tertiary);">Bilješke i elementi vrednovanja iz e-Dnevnika</h4>
+                    <div id="sheet-notes-list" class="ios-card divide-y ios-separator overflow-hidden"></div>
+                </div>
+
+                <div class="pt-1 pb-2 flex justify-between items-center">
+                    <button onclick="deleteActiveSubject()" class="text-[14px] font-medium" style="color: var(--red);">Ukloni predmet</button>
+                    <button onclick="closeSubjectDetailSheet()" class="accent-bg text-[14px] font-semibold px-5 py-2 rounded-xl">Gotovo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         iOS SHEET 2: ADD SUBJECT MANUALLY
+         ========================================================= -->
+    <div id="add-subject-sheet" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60">
+        <div class="w-full max-w-xl rounded-t-2xl sm:rounded-2xl p-4 space-y-4" style="background-color: var(--bg-secondary);">
+            <div class="flex items-center justify-between">
+                <h3 class="text-[17px] font-bold">Dodaj predmet</h3>
+                <button onclick="closeAddSubjectSheet()" class="w-7 h-7 rounded-full text-[13px] font-bold" style="background-color: var(--bg-tertiary);">✕</button>
+            </div>
+            <form onsubmit="submitManualSubject(event)" class="space-y-3">
+                <input id="manual-sub-name" type="text" required placeholder="Naziv predmeta (npr. Informatika)" class="w-full px-3.5 py-3 rounded-xl text-[15px] focus:outline-none" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                <input id="manual-sub-grades" type="text" placeholder="Ocjene odvojene zarezom (npr. 4, 5, 4)" class="w-full px-3.5 py-3 rounded-xl text-[15px] focus:outline-none" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                <button type="submit" class="w-full accent-bg font-semibold text-[15px] py-3 rounded-xl">Spremi predmet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         iOS SHEET 3: ADD EXAM MANUALLY
+         ========================================================= -->
+    <div id="add-exam-sheet" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60">
+        <div class="w-full max-w-xl rounded-t-2xl sm:rounded-2xl p-4 space-y-4" style="background-color: var(--bg-secondary);">
+            <div class="flex items-center justify-between">
+                <h3 class="text-[17px] font-bold">Dodaj ispit ili ispravak</h3>
+                <button onclick="closeAddExamSheet()" class="w-7 h-7 rounded-full text-[13px] font-bold" style="background-color: var(--bg-tertiary);">✕</button>
+            </div>
+            <form onsubmit="submitManualExam(event)" class="space-y-3">
+                <input id="manual-exam-subject" type="text" required placeholder="Predmet (npr. Matematika)" class="w-full px-3.5 py-3 rounded-xl text-[15px] focus:outline-none" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <input id="manual-exam-date" type="date" required class="w-full px-3.5 py-3 rounded-xl text-[15px] focus:outline-none" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                    <select id="manual-exam-type" class="w-full px-3.5 py-3 rounded-xl text-[15px] focus:outline-none" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                        <option value="Pisana provjera">Pisana provjera</option>
+                        <option value="Ispravak provjere">Ispravak provjere</option>
+                        <option value="Usmeno ispitivanje">Usmeno ispitivanje</option>
+                        <option value="Lektira / Esej">Lektira / Esej</option>
+                    </select>
+                </div>
+                <input id="manual-exam-topic" type="text" placeholder="Gradivo / napomena" class="w-full px-3.5 py-3 rounded-xl text-[15px] focus:outline-none" style="background-color: var(--bg-tertiary); color: var(--text-primary);">
+                <button type="submit" class="w-full accent-bg font-semibold text-[15px] py-3 rounded-xl">Dodaj u vremenik</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         iOS ALERT / CONFIRMATION MODAL (No browser alert/confirm)
+         ========================================================= -->
+    <div id="ios-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-6">
+        <div class="w-full max-w-xs rounded-2xl overflow-hidden text-center shadow-2xl" style="background-color: var(--bg-secondary);">
+            <div class="p-5 space-y-1.5">
+                <h3 class="text-[17px] font-bold">Obrisati sve podatke?</h3>
+                <p class="text-[13px]" style="color: var(--text-tertiary);">Uklonit će se svi učitani predmeti, ocjene, bilješke i termini ispita s ovog uređaja.</p>
+            </div>
+            <div class="grid grid-cols-2 border-t ios-separator">
+                <button onclick="closeResetConfirmSheet()" class="py-3 text-[16px] font-medium border-r ios-separator accent-text">Odustani</button>
+                <button onclick="confirmWipeAllData()" class="py-3 text-[16px] font-semibold" style="color: var(--red);">Obriši</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Floating iOS Pill Notification -->
+    <div id="ios-toast" class="fixed top-14 inset-x-0 z-50 flex justify-center pointer-events-none px-4 opacity-0 -translate-y-2 transition-all duration-250">
+        <div id="ios-toast-text" class="px-4 py-2 rounded-full text-[13px] font-semibold shadow-lg" style="background-color: var(--bg-secondary); color: var(--text-primary); border: 0.5px solid var(--separator);"></div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT ENGINE (COORDINATE CARNET PDF PARSER + iOS UI)
+         ========================================================= -->
+    <script>
+        // ==========================================
+        // 1. 12 iOS THEMES & APPEARANCE CONFIGURATION
+        // ==========================================
+        const APP_THEMES = [
+            { id: 'ios-blue',    name: 'iOS Plava',      light: '#007AFF', dark: '#0A84FF', fgLight: '#FFFFFF', fgDark: '#FFFFFF' },
+            { id: 'monochrome',  name: 'Čista Crna',     light: '#000000', dark: '#FFFFFF', fgLight: '#FFFFFF', fgDark: '#000000' },
+            { id: 'emerald',     name: 'Smaragdna',      light: '#28CD41', dark: '#30D158', fgLight: '#FFFFFF', fgDark: '#000000' },
+            { id: 'tangerine',   name: 'Narančasta',     light: '#FF9500', dark: '#FF9F0A', fgLight: '#FFFFFF', fgDark: '#000000' },
+            { id: 'crimson',     name: 'Grimizna',       light: '#FF3B30', dark: '#FF453A', fgLight: '#FFFFFF', fgDark: '#FFFFFF' },
+            { id: 'indigo',      name: 'Indigo',         light: '#5856D6', dark: '#5E5CE6', fgLight: '#FFFFFF', fgDark: '#FFFFFF' },
+            { id: 'teal',        name: 'Tirkizna',       light: '#30B0C7', dark: '#40C8E0', fgLight: '#FFFFFF', fgDark: '#000000' },
+            { id: 'rose',        name: 'Ružičasta',      light: '#FF2D55', dark: '#FF375F', fgLight: '#FFFFFF', fgDark: '#FFFFFF' },
+            { id: 'gold',        name: 'Zlatna',         light: '#C69214', dark: '#FFD60A', fgLight: '#FFFFFF', fgDark: '#000000' },
+            { id: 'midnight',    name: 'Ponoćno Plava',  light: '#1E3A8A', dark: '#60A5FA', fgLight: '#FFFFFF', fgDark: '#000000' },
+            { id: 'forest',      name: 'Šumska Zelena',  light: '#15803D', dark: '#4ADE80', fgLight: '#FFFFFF', fgDark: '#000000' },
+            { id: 'lavender',    name: 'Lavanda',        light: '#AF52DE', dark: '#BF5AF2', fgLight: '#FFFFFF', fgDark: '#FFFFFF' }
+        ];
+
+        const STORAGE_KEY = 'ednevnik_apple_ios_v1';
+
+        let state = {
+            student: {
+                ime: '',
+                razred: '',
+                skola: '',
+                skolskaGodina: '',
+                datumIspisa: ''
+            },
+            predmeti: [], // { id, naziv, ocjene: [number], zapisi: [{ datum, biljeska, element, ocjena }] }
+            ispiti: [],   // { id, predmet, datum: 'YYYY-MM-DD', datumLabel, vrsta, gradivo, status: 'upcoming'|'past', izvor: 'pdf'|'manual' }
+            mjere: [],    // { predmet, datum, tekst }
+            izostanci: { opravdani: 0, neopravdani: 0 },
+            zadaci: [],   // { id, tekst, gotovo }
+            plannerOverrides: {}, // { [subjectId]: number }
+            pomodoroSessions: 0,
+            settings: {
+                appearance: 'dark', // 'light' | 'dark' | 'system'
+                themeId: 'ios-blue',
+                targetGpa: 3.50
+            }
+        };
+
+        let activeTab = 'pregled';
+        let subjectFilter = 'all';
+        let activeDetailSubjectId = null;
+        let sheetSimGrades = [];
+
+        // ==========================================
+        // 2. PERSISTENCE & THEME ENGINE
+        // ==========================================
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = {
+                        ...state,
+                        ...parsed,
+                        student: { ...state.student, ...(parsed.student || {}) },
+                        izostanci: { ...state.izostanci, ...(parsed.izostanci || {}) },
+                        settings: { ...state.settings, ...(parsed.settings || {}) }
+                    };
+                }
+            } catch (err) {
+                console.error('Greška pri čitanju stanja:', err);
+            }
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                console.error('Greška pri spremanju stanja:', err);
+            }
+        }
+
+        function applyAppearanceAndTheme() {
+            const mode = state.settings.appearance || 'dark';
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+
+            const htmlEl = document.documentElement;
+            if (isDark) htmlEl.classList.add('dark');
+            else htmlEl.classList.remove('dark');
+
+            const metaTheme = document.getElementById('meta-theme-color');
+            if (metaTheme) metaTheme.setAttribute('content', isDark ? '#000000' : '#F2F2F7');
+
+            const theme = APP_THEMES.find(t => t.id === state.settings.themeId) || APP_THEMES[0];
+            const accentHex = isDark ? theme.dark : theme.light;
+            const fgHex = isDark ? theme.fgDark : theme.fgLight;
+
+            htmlEl.style.setProperty('--accent', accentHex);
+            htmlEl.style.setProperty('--accent-fg', fgHex);
+            htmlEl.style.setProperty('--accent-soft', hexToRgba(accentHex, isDark ? 0.20 : 0.12));
+
+            // Update Settings UI active states
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                const active = btn.dataset.mode === mode;
+                btn.style.backgroundColor = active ? 'var(--bg-tertiary)' : 'transparent';
+                btn.style.color = active ? 'var(--text-primary)' : 'var(--text-tertiary)';
+            });
+
+            document.querySelectorAll('.target-btn').forEach(btn => {
+                const active = Number(btn.dataset.target) === Number(state.settings.targetGpa);
+                btn.style.backgroundColor = active ? 'var(--accent)' : 'var(--bg-tertiary)';
+                btn.style.color = active ? 'var(--accent-fg)' : 'var(--text-primary)';
+            });
+
+            const themeNameEl = document.getElementById('active-theme-name');
+            if (themeNameEl) themeNameEl.textContent = theme.name;
+
+            renderThemesGrid(isDark);
+            updateTabBarHighlight();
+        }
+
+        function hexToRgba(hex, alpha) {
+            const clean = hex.replace('#', '');
+            const r = parseInt(clean.substring(0, 2), 16);
+            const g = parseInt(clean.substring(2, 4), 16);
+            const b = parseInt(clean.substring(4, 6), 16);
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
+        function setAppearanceMode(mode) {
+            state.settings.appearance = mode;
+            saveAppState();
+            applyAppearanceAndTheme();
+        }
+
+        function setThemeId(themeId) {
+            state.settings.themeId = themeId;
+            saveAppState();
+            applyAppearanceAndTheme();
+        }
+
+        function setTargetGpa(val) {
+            state.settings.targetGpa = val;
+            saveAppState();
+            applyAppearanceAndTheme();
+            renderAllViews();
+        }
+
+        function renderThemesGrid(isDark) {
+            const grid = document.getElementById('themes-grid');
+            if (!grid) return;
+            grid.innerHTML = APP_THEMES.map(t => {
+                const swatch = isDark ? t.dark : t.light;
+                const selected = t.id === state.settings.themeId;
+                return `
+                    <button onclick="setThemeId('${t.id}')" class="p-2.5 rounded-xl flex flex-col items-center gap-1.5 transition active:scale-95" style="background-color: ${selected ? 'var(--bg-tertiary)' : 'transparent'}; border: ${selected ? '1.5px solid var(--accent)' : '1px solid transparent'};">
+                        <span class="w-7 h-7 rounded-full shadow-xs block" style="background-color: ${swatch}; border: 1px solid rgba(128,128,128,0.25);"></span>
+                        <span class="text-[11px] font-medium text-center leading-tight">${t.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function showIosToast(msg) {
+            const container = document.getElementById('ios-toast');
+            const textEl = document.getElementById('ios-toast-text');
+            textEl.textContent = msg;
+            container.classList.remove('opacity-0', '-translate-y-2');
+            container.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                container.classList.add('opacity-0', '-translate-y-2');
+                container.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function uid() {
+            return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        }
+
+        // ==========================================
+        // 3. COORDINATE-AWARE CARNET E-DNEVNIK PDF PARSER
+        // ==========================================
+        const KNOWN_CARNET_SUBJECTS = [
+            'Hrvatski jezik', 'Engleski jezik I', 'Engleski jezik II', 'Engleski jezik',
+            'Njemački jezik I', 'Njemački jezik II', 'Njemački jezik',
+            'Talijanski jezik I', 'Talijanski jezik II', 'Talijanski jezik',
+            'Francuski jezik I', 'Francuski jezik II', 'Francuski jezik',
+            'Španjolski jezik I', 'Španjolski jezik II', 'Španjolski jezik',
+            'Latinski jezik', 'Grčki jezik', 'Matematika', 'Fizika', 'Kemija', 'Biologija',
+            'Priroda i društvo', 'Priroda', 'Povijest', 'Geografija', 'Zemljopis',
+            'Informatika', 'Tehnička kultura', 'Likovna kultura', 'Likovna umjetnost',
+            'Glazbena kultura', 'Glazbena umjetnost', 'Tjelesna i zdravstvena kultura',
+            'Vjeronauk', 'Etika', 'Politika i gospodarstvo', 'Filozofija', 'Logika',
+            'Psihologija', 'Sociologija', 'Sat razrednika', 'Sportovi po izboru (izborni)', 'Sportovi po izboru'
+        ];
+
+        async function handlePdfFileSelect(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            showIosToast(`Obrađujem: ${file.name}...`);
+            try {
+                const buffer = await file.arrayBuffer();
+                const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+                const parsedResult = await parseOfficialCarnetPdf(pdf);
+
+                if (parsedResult.predmeti.length === 0) {
+                    showIosToast('Nisam pronašao predmete u PDF-u.');
+                    return;
+                }
+
+                state.student = parsedResult.student;
+                state.predmeti = parsedResult.predmeti;
+                // Keep manual exams, replace PDF-extracted exams
+                const manualExams = state.ispiti.filter(e => e.izvor === 'manual');
+                state.ispiti = [...parsedResult.ispiti, ...manualExams];
+                state.mjere = parsedResult.mjere;
+                state.plannerOverrides = {};
+
+                saveAppState();
+                renderAllViews();
+                switchView('pregled');
+                showIosToast(`Učitano ${parsedResult.predmeti.length} predmeta iz e-Dnevnika`);
+            } catch (err) {
+                console.error('Greška pri parsiranju PDF-a:', err);
+                showIosToast('Greška pri čitanju PDF datoteke.');
+            } finally {
+                event.target.value = '';
+            }
+        }
+
+        async function parseOfficialCarnetPdf(pdf) {
+            let currentSubjectName = 'Nepoznati predmet';
+            const subjectsMap = new Map();
+            const extractedExams = [];
+            const extractedMeasures = [];
+            let studentMeta = {
+                ime: '',
+                razred: '',
+                skola: '',
+                skolskaGodina: '',
+                datumIspisa: ''
+            };
+
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                const page = await pdf.getPage(pageNum);
+                const textContent = await page.getTextContent();
+
+                // Group text items into visual lines by Y coordinate (PDF Y goes bottom-to-top)
+                const rawItems = textContent.items
+                    .filter(it => it.str && it.str.trim().length > 0)
+                    .map(it => ({
+                        str: it.str.trim(),
+                        x: it.transform[4],
+                        y: it.transform[5],
+                        w: it.width || 0
+                    }));
+
+                // Extract footer metadata from bottom of page (low Y values)
+                const bottomItems = rawItems.filter(it => it.y < 130).sort((a, b) => b.y - a.y || a.x - b.x);
+                const footerText = bottomItems.map(it => it.str).join(' ');
+
+                const printDateMatch = footerText.match(/Datum ispisa:\s*(\d{1,2}\.\d{1,2}\.\d{4}\.?)/i);
+                if (printDateMatch && !studentMeta.datumIspisa) {
+                    studentMeta.datumIspisa = printDateMatch[1];
+                }
+                const schoolYearMatch = footerText.match(/Školska godina:\s*([\d\s\/\-]+)/i);
+                if (schoolYearMatch && !studentMeta.skolskaGodina) {
+                    studentMeta.skolskaGodina = schoolYearMatch[1].trim();
+                }
+                // Match "Ime Prezime, 2.D"
+                const studentClassMatch = footerText.match(/([A-ZČĆŽŠĐ][a-zčćžšđ]+\s+[A-ZČĆŽŠĐ][a-zčćžšđ]+),\s*([1-8]\.[A-Za-z0-9]+)/);
+                if (studentClassMatch && !studentMeta.ime) {
+                    studentMeta.ime = studentClassMatch[1].trim();
+                    studentMeta.razred = studentClassMatch[2].trim();
+                }
+                const schoolMatch = footerText.match(/(Gimnazija[^0-9]*|Osnovna škola[^0-9]*|Srednja škola[^0-9]*|Tehnička škola[^0-9]*|Ekonomska škola[^0-9]*)/i);
+                if (schoolMatch && !studentMeta.skola) {
+                    studentMeta.skola = schoolMatch[1].replace(/Školska godina.*/i, '').trim();
+                }
+
+                // Find the table header row containing "Datum", "Bilješka", "Ocjena"
+                const datumHeader = rawItems.find(it => /^Datum$/i.test(it.str) && it.y > 150);
+                const biljeskaHeader = rawItems.find(it => /^Bilješka$/i.test(it.str) && it.y > 150);
+                const elementHeader = rawItems.find(it => /^Element/i.test(it.str) && it.y > 150);
+                const ocjenaHeader = rawItems.find(it => /^Ocjena$/i.test(it.str) && it.y > 150);
+
+                if (!biljeskaHeader || !ocjenaHeader) continue;
+
+                const headerY = biljeskaHeader.y;
+
+                // Check for Subject Name ABOVE the table header (y > headerY + 6)
+                const aboveItems = rawItems
+                    .filter(it => it.y > headerY + 6)
+                    .sort((a, b) => b.y - a.y || a.x - b.x);
+
+                if (aboveItems.length > 0) {
+                    const candidateTitle = aboveItems.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+                    const knownMatch = KNOWN_CARNET_SUBJECTS.find(s =>
+                        candidateTitle.toLowerCase() === s.toLowerCase() ||
+                        candidateTitle.toLowerCase().includes(s.toLowerCase())
+                    );
+                    if (knownMatch) {
+                        currentSubjectName = knownMatch;
+                    } else if (candidateTitle.length >= 4 && candidateTitle.length <= 55 && !/^\d/.test(candidateTitle)) {
+                        currentSubjectName = candidateTitle;
+                    }
+                }
+
+                if (!subjectsMap.has(currentSubjectName)) {
+                    subjectsMap.set(currentSubjectName, {
+                        id: uid(),
+                        naziv: currentSubjectName,
+                        ocjene: [],
+                        zapisi: []
+                    });
+                }
+                const subjectObj = subjectsMap.get(currentSubjectName);
+
+                // Determine dynamic column X boundaries for this page
+                const datumX = datumHeader ? datumHeader.x : 40;
+                const biljeskaX = biljeskaHeader.x;
+                const elementX = elementHeader ? elementHeader.x : (ocjenaHeader.x - 140);
+                const ocjenaX = ocjenaHeader.x;
+
+                // Boundary thresholds between columns
+                const datumEndBoundary = datumX < biljeskaX ? (datumX + biljeskaX) / 2 : 0;
+                const biljeskaEndBoundary = (biljeskaX + elementX) / 2;
+                const elementEndBoundary = (elementX + ocjenaX) / 2;
+
+                // Extract horizontal table separator lines via getOperatorList() to segment rows cleanly
+                const rowSeparatorYs = await extractHorizontalLinesY(page, headerY, 135);
+
+                // Filter body items between headerY and footer
+                const bodyItems = rawItems.filter(it => it.y < headerY - 5 && it.y > 135);
+
+                // Group body items into table rows using horizontal lines or Y-gaps
+                const tableRows = segmentBodyItemsIntoRows(bodyItems, rowSeparatorYs, datumEndBoundary, biljeskaEndBoundary, elementEndBoundary, datumX < biljeskaX);
+
+                tableRows.forEach(row => {
+                    // Extract ONLY valid grades (1-5) strictly from the Ocjena column!
+                    const gradesInOcjenaCol = [];
+                    row.ocjenaTokens.forEach(tok => {
+                        const matches = tok.match(/\b[1-5]\b/g);
+                        if (matches) {
+                            matches.forEach(m => gradesInOcjenaCol.push(Number(m)));
+                        }
+                    });
+
+                    const biljeskaText = row.biljeskaTokens.join(' ').replace(/\s+/g, ' ').trim();
+                    const elementText = row.elementTokens.join(' ').replace(/\s+/g, ' ').trim();
+                    const datumText = row.datumTokens.join(' ').replace(/\s+/g, ' ').trim();
+
+                    if (gradesInOcjenaCol.length > 0) {
+                        subjectObj.ocjene.push(...gradesInOcjenaCol);
+                    }
+
+                    if (biljeskaText || gradesInOcjenaCol.length > 0) {
+                        subjectObj.zapisi.push({
+                            datum: datumText,
+                            biljeska: biljeskaText,
+                            element: elementText,
+                            ocjene: gradesInOcjenaCol
+                        });
+                    }
+
+                    // Extract Pedagogical Measures (e.g., "pedagoška mjera: usmena opomena...")
+                    if (/pedagoška mjera|usmena opomena|ukor|opomena razrednika/i.test(biljeskaText)) {
+                        extractedMeasures.push({
+                            predmet: currentSubjectName,
+                            datum: datumText,
+                            tekst: biljeskaText
+                        });
+                    }
+
+                    // Extract Exams & Scheduled Retakes accurately from notes
+                    if (biljeskaText) {
+                        parseNoteForSchedulesAndExams(
+                            currentSubjectName,
+                            datumText,
+                            biljeskaText,
+                            gradesInOcjenaCol,
+                            studentMeta.datumIspisa,
+                            extractedExams
+                        );
+                    }
+                });
+            }
+
+            return {
+                student: studentMeta,
+                predmeti: Array.from(subjectsMap.values()),
+                ispiti: deduplicateExams(extractedExams),
+                mjere: extractedMeasures
+            };
+        }
+
+        async function extractHorizontalLinesY(page, maxY, minY) {
+            try {
+                const ops = await page.getOperatorList();
+                const ys = [];
+                let currX = 0, currY = 0;
+
+                for (let i = 0; i < ops.fnArray.length; i++) {
+                    const fn = ops.fnArray[i];
+                    const args = ops.argsArray[i];
+                    // OPS.moveTo = 13, OPS.lineTo = 14, OPS.rectangle = 19 in pdf.js
+                    if (fn === 13 && args && args.length >= 2) {
+                        currX = args[0];
+                        currY = args[1];
+                    } else if (fn === 14 && args && args.length >= 2) {
+                        const nextX = args[0];
+                        const nextY = args[1];
+                        if (Math.abs(nextY - currY) < 1.5 && Math.abs(nextX - currX) > 250) {
+                            if (nextY < maxY && nextY > minY) ys.push(nextY);
+                        }
+                        currX = nextX;
+                        currY = nextY;
+                    } else if (fn === 19 && args && args.length >= 4) {
+                        const [rx, ry, rw, rh] = args;
+                        if (rw > 250 && Math.abs(rh) < 3) {
+                            if (ry < maxY && ry > minY) ys.push(ry);
+                        }
+                    }
+                }
+
+                // Sort descending and deduplicate close Y lines
+                ys.sort((a, b) => b - a);
+                const uniqueYs = [];
+                ys.forEach(y => {
+                    if (uniqueYs.length === 0 || Math.abs(uniqueYs[uniqueYs.length - 1] - y) > 6) {
+                        uniqueYs.push(y);
+                    }
+                });
+                return uniqueYs;
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function segmentBodyItemsIntoRows(bodyItems, separatorYs, datumEndBoundary, biljeskaEndBoundary, elementEndBoundary, hasLeftDatumCol) {
+            if (bodyItems.length === 0) return [];
+
+            // Sort top-to-bottom, left-to-right
+            const sorted = [...bodyItems].sort((a, b) => b.y - a.y || a.x - b.x);
+            const rows = [];
+
+            if (separatorYs.length >= 2) {
+                // Bucket items between horizontal table grid lines
+                const bounds = [9999, ...separatorYs, 0];
+                for (let b = 0; b < bounds.length - 1; b++) {
+                    const topY = bounds[b];
+                    const botY = bounds[b + 1];
+                    const bucket = sorted.filter(it => it.y <= topY && it.y > botY);
+                    if (bucket.length > 0) {
+                        rows.push(classifyRowItems(bucket, datumEndBoundary, biljeskaEndBoundary, elementEndBoundary, hasLeftDatumCol));
+                    }
+                }
+            } else {
+                // Fallback: start new row whenever a date appears in the Datum column
+                let currentBucket = [];
+                sorted.forEach(it => {
+                    const isInDatumCol = hasLeftDatumCol && it.x < datumEndBoundary;
+                    const looksLikeDate = /^\.?\s*\d{1,2}\.\d{1,2}\.?$/.test(it.str);
+                    if (isInDatumCol && looksLikeDate && currentBucket.length > 0) {
+                        // Check if currentBucket already has biljeska text (meaning this is a new row, not a multi-date cell)
+                        const hasText = currentBucket.some(x => x.x >= datumEndBoundary);
+                        if (hasText) {
+                            rows.push(classifyRowItems(currentBucket, datumEndBoundary, biljeskaEndBoundary, elementEndBoundary, hasLeftDatumCol));
+                            currentBucket = [];
+                        }
+                    }
+                    currentBucket.push(it);
+                });
+                if (currentBucket.length > 0) {
+                    rows.push(classifyRowItems(currentBucket, datumEndBoundary, biljeskaEndBoundary, elementEndBoundary, hasLeftDatumCol));
+                }
+            }
+
+            return rows;
+        }
+
+        function classifyRowItems(items, datumEndBoundary, biljeskaEndBoundary, elementEndBoundary, hasLeftDatumCol) {
+            // Sort items within the row top-to-bottom (4pt line tolerance), then left-to-right
+            const ordered = [...items].sort((a, b) => {
+                if (Math.abs(b.y - a.y) > 4) return b.y - a.y;
+                return a.x - b.x;
+            });
+
+            const datumTokens = [];
+            const biljeskaTokens = [];
+            const elementTokens = [];
+            const ocjenaTokens = [];
+
+            ordered.forEach(it => {
+                if (hasLeftDatumCol && it.x < datumEndBoundary) {
+                    datumTokens.push(it.str);
+                } else if (it.x < biljeskaEndBoundary) {
+                    biljeskaTokens.push(it.str);
+                } else if (it.x < elementEndBoundary) {
+                    elementTokens.push(it.str);
+                } else {
+                    ocjenaTokens.push(it.str);
+                }
+            });
+
+            return { datumTokens, biljeskaTokens, elementTokens, ocjenaTokens };
+        }
+
+        function parseNoteForSchedulesAndExams(subjectName, rowDatum, biljeskaText, gradesInRow, printDateStr, extractedExams) {
+            // Determine reference year from printDateStr (e.g. "15.12.2026.")
+            let refYear = new Date().getFullYear();
+            let refDateObj = new Date();
+            if (printDateStr) {
+                const pm = printDateStr.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+                if (pm) {
+                    refYear = parseInt(pm[3], 10);
+                    refDateObj = new Date(refYear, parseInt(pm[2], 10) - 1, parseInt(pm[1], 10));
+                }
+            }
+
+            // 1. Check for explicit scheduled future retakes / exams inside note text
+            // Patterns in CARNET PDF:
+            // - "piše u utorak 15.12.2026."
+            // - "dogovorio odgovaranje 18.12."
+            // - "novi datum ispravka: 11.12."
+            // - "dogovoren za početak drugog obrazovnog razdoblja"
+            const schedulePatterns = [
+                { regex: /piše u [a-zčćžšđ]+\s+(\d{1,2})\.(\d{1,2})\.(\d{4})?/i, type: 'Pisana provjera' },
+                { regex: /dogovorio odgovaranje\s+(\d{1,2})\.(\d{1,2})\.(\d{4})?/i, type: 'Usmeno odgovaranje' },
+                { regex: /novi datum ispravka:\s*(\d{1,2})\.(\d{1,2})\.(\d{4})?/i, type: 'Ispravak provjere' },
+                { regex: /održati će se u [a-zčćžšđ]+\s+(\d{1,2})\.(\d{1,2})\.(\d{4})?/i, type: 'Ispravak provjere' },
+                { regex: /pripremiti izlaganje/i, type: 'Izlaganje / Prezentacija' }
+            ];
+
+            let matchedSchedule = false;
+            for (const pat of schedulePatterns) {
+                const m = biljeskaText.match(pat.regex);
+                if (m) {
+                    matchedSchedule = true;
+                    let isoDate = '';
+                    let datumLabel = '';
+                    if (m[1] && m[2]) {
+                        const d = m[1].padStart(2, '0');
+                        const mo = m[2].padStart(2, '0');
+                        const yr = m[3] ? m[3] : String(refYear);
+                        isoDate = `${yr}-${mo}-${d}`;
+                        datumLabel = `${d}.${mo}.${yr}.`;
+                    } else {
+                        const dm = rowDatum.match(/(\d{1,2})\.(\d{1,2})/);
+                        if (dm) {
+                            isoDate = `${refYear}-${dm[2].padStart(2, '0')}-${dm[1].padStart(2, '0')}`;
+                            datumLabel = `${dm[1]}.${dm[2]}.${refYear}.`;
+                        }
+                    }
+
+                    const examDateObj = isoDate ? new Date(isoDate + 'T00:00:00') : null;
+                    const isUpcoming = examDateObj && examDateObj >= new Date(refDateObj.getFullYear(), refDateObj.getMonth(), refDateObj.getDate());
+
+                    extractedExams.push({
+                        id: uid(),
+                        predmet: subjectName,
+                        datum: isoDate,
+                        datumLabel,
+                        vrsta: pat.type,
+                        gradivo: biljeskaText.length > 130 ? biljeskaText.slice(0, 127) + '...' : biljeskaText,
+                        status: isUpcoming ? 'upcoming' : 'past',
+                        izvor: 'pdf'
+                    });
+                    break;
+                }
+            }
+
+            // Check "početak drugog obrazovnog razdoblja" (e.g. Engleski jezik essay retake)
+            if (!matchedSchedule && /drugo[g]?\s+obrazovno[g]?\s+razdoblja/i.test(biljeskaText)) {
+                const nextYear = refYear + 1;
+                extractedExams.push({
+                    id: uid(),
+                    predmet: subjectName,
+                    datum: `${nextYear}-01-12`,
+                    datumLabel: `Početak 2. polugodišta (${nextYear}.)`,
+                    vrsta: 'Dogovoreni ispravak',
+                    gradivo: biljeskaText.length > 130 ? biljeskaText.slice(0, 127) + '...' : biljeskaText,
+                    status: 'upcoming',
+                    izvor: 'pdf'
+                });
+                return;
+            }
+
+            // 2. Archive past written tests (for Vremenik history section, NOT upcoming exams!)
+            if (!matchedSchedule && /pisana provjera|pismena provjera|kratka pismena/i.test(biljeskaText)) {
+                const dm = rowDatum.match(/(\d{1,2})\.(\d{1,2})/);
+                const isoDate = dm ? `${refYear}-${dm[2].padStart(2, '0')}-${dm[1].padStart(2, '0')}` : '';
+                extractedExams.push({
+                    id: uid(),
+                    predmet: subjectName,
+                    datum: isoDate,
+                    datumLabel: rowDatum || 'Održano',
+                    vrsta: gradesInRow.length > 0 ? `Ocijenjeno (${gradesInRow.join(', ')})` : 'Pisana provjera',
+                    gradivo: biljeskaText.length > 130 ? biljeskaText.slice(0, 127) + '...' : biljeskaText,
+                    status: 'past',
+                    izvor: 'pdf'
+                });
+            }
+        }
+
+        function deduplicateExams(list) {
+            const seen = new Set();
+            return list.filter(ex => {
+                const key = `${ex.predmet}|${ex.datum}|${ex.vrsta}|${ex.gradivo.slice(0, 35)}`;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        }
+
+        // ==========================================
+        // 4. EXACT CROATIAN GRADE & PRIORITY MATH
+        // ==========================================
+        function analyzeSubjectGrades(ocjene) {
+            if (!ocjene || ocjene.length === 0) {
+                return {
+                    avg: 0,
+                    avgStr: '—',
+                    finalGrade: null,
+                    hasOne: false,
+                    onesCount: 0,
+                    isBorderlineUp: false,
+                    isBorderlineDown: false,
+                    actionText: 'Nema upisanih ocjena'
+                };
+            }
+
+            const sum = ocjene.reduce((a, b) => a + b, 0);
+            const count = ocjene.length;
+            const avg = sum / count;
+            const onesCount = ocjene.filter(g => g === 1).length;
+            const hasOne = onesCount > 0;
+            const finalGrade = hasOne ? 1 : Math.round(avg);
+            const dec = avg - Math.floor(avg);
+
+            const isBorderlineUp = !hasOne && dec >= 0.35 && dec < 0.50 && Math.floor(avg) < 5;
+            const isBorderlineDown = !hasOne && dec >= 0.50 && dec <= 0.56 && Math.floor(avg) >= 2;
+
+            let actionText = '';
+            if (hasOne) {
+                // Calculate what is needed to pass (>= 1.50 after fixing 1s)
+                let needed5s = 0;
+                while ((sum + 5 * needed5s) / (count + needed5s) < 1.50 && needed5s < 20) needed5s++;
+                let needed4s = 0;
+                while ((sum + 4 * needed4s) / (count + needed4s) < 1.50 && needed4s < 20) needed4s++;
+
+                if (needed4s <= 2) {
+                    actionText = `Ispravi ${onesCount > 1 ? onesCount + ' jedinice' : 'jedinicu'} — za prolaz (≥1.50) treba ${needed4s}× četvorka`;
+                } else {
+                    actionText = `Ispravi ${onesCount > 1 ? onesCount + ' jedinice' : 'jedinicu'} — za prosjek ≥1.50 treba ${needed5s}× petica`;
+                }
+            } else if (finalGrade >= 5) {
+                actionText = 'Odličan uspjeh (5)';
+            } else {
+                const target = finalGrade + 1;
+                const threshold = target - 0.50;
+                let needed5s = 0;
+                while ((sum + 5 * needed5s) / (count + needed5s) < threshold && needed5s < 20) needed5s++;
+                const withOne4 = (sum + 4) / (count + 1);
+
+                if (withOne4 >= threshold && target <= 4) {
+                    actionText = `Za zaključnu ${target} dovoljna je jedna 4 (prosjek ${withOne4.toFixed(2)})`;
+                } else if (needed5s === 1) {
+                    actionText = `Za zaključnu ${target} dovoljna je jedna 5 (prosjek ${((sum + 5) / (count + 1)).toFixed(2)})`;
+                } else if (needed5s <= 5) {
+                    actionText = `Za zaključnu ${target} potrebno ${needed5s}× petica zaredom`;
+                } else {
+                    actionText = `Do zaključne ${target} nedostaje ${(threshold - avg).toFixed(2)} prosjeka`;
+                }
+            }
+
+            return {
+                avg,
+                avgStr: avg.toFixed(2),
+                finalGrade,
+                hasOne,
+                onesCount,
+                isBorderlineUp,
+                isBorderlineDown,
+                actionText
+            };
+        }
+
+        function computeOverallStats() {
+            const graded = state.predmeti.filter(p => p.ocjene && p.ocjene.length > 0);
+            if (graded.length === 0) {
+                return { gpa: 0, gpaStr: '0.00', label: 'Bez ocjena', subjectsWithOne: 0, totalOnes: 0, gradedCount: 0 };
+            }
+
+            let sumFinal = 0;
+            let subjectsWithOne = 0;
+            let totalOnes = 0;
+
+            graded.forEach(p => {
+                const st = analyzeSubjectGrades(p.ocjene);
+                sumFinal += st.finalGrade;
+                if (st.hasOne) {
+                    subjectsWithOne++;
+                    totalOnes += st.onesCount;
+                }
+            });
+
+            const gpa = sumFinal / graded.length;
+            let label = 'Dobar (3)';
+            if (subjectsWithOne > 0) label = 'Nedovoljan (ima 1)';
+            else if (gpa >= 4.5) label = 'Odličan (5)';
+            else if (gpa >= 3.5) label = 'Vrlo dobar (4)';
+            else if (gpa >= 2.5) label = 'Dobar (3)';
+            else label = 'Dovoljan (2)';
+
+            return {
+                gpa,
+                gpaStr: gpa.toFixed(2),
+                label,
+                subjectsWithOne,
+                totalOnes,
+                gradedCount: graded.length
+            };
+        }
+
+        function getReferenceDateObj() {
+            if (state.student && state.student.datumIspisa) {
+                const m = state.student.datumIspisa.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+                if (m) return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+            }
+            const now = new Date();
+            return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        }
+
+        function getRelativeDaysLabel(isoDate) {
+            if (!isoDate) return '';
+            const ref = getReferenceDateObj();
+            const target = new Date(isoDate + 'T00:00:00');
+            if (isNaN(target.getTime())) return '';
+            const diff = Math.round((target - ref) / (1000 * 60 * 60 * 24));
+            if (diff < 0) return `Prije ${Math.abs(diff)} d.`;
+            if (diff === 0) return 'Danas';
+            if (diff === 1) return 'Sutra';
+            return `Za ${diff} d.`;
+        }
+
+        function gradePillStyle(g) {
+            switch (Number(g)) {
+                case 5: return 'background-color: rgba(52, 199, 89, 0.16); color: var(--green);';
+                case 4: return 'background-color: rgba(0, 122, 255, 0.15); color: #007AFF;';
+                case 3: return 'background-color: rgba(255, 204, 0, 0.18); color: #C29200;';
+                case 2: return 'background-color: rgba(255, 149, 0, 0.16); color: var(--orange);';
+                case 1: return 'background-color: rgba(255, 59, 48, 0.18); color: var(--red);';
+                default: return 'background-color: var(--bg-tertiary); color: var(--text-primary);';
+            }
+        }
+
+        // ==========================================
+        // 5. NAVIGATION & RENDERING VIEWS
+        // ==========================================
+        function switchView(tabId) {
+            activeTab = tabId;
+            ['pregled', 'predmeti', 'vremenik', 'alati', 'postavke'].forEach(id => {
+                const el = document.getElementById(`view-${id}`);
+                if (id === tabId) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+            updateTabBarHighlight();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateTabBarHighlight() {
+            document.querySelectorAll('.tab-item').forEach(btn => {
+                const isSelected = btn.dataset.tab === activeTab;
+                btn.style.color = isSelected ? 'var(--accent)' : 'var(--text-tertiary)';
+            });
+        }
+
+        function renderAllViews() {
+            renderStudentHeaderInfo();
+            renderOverviewView();
+            renderSubjectsView();
+            renderVremenikView();
+            renderToolsView();
+        }
+
+        function renderStudentHeaderInfo() {
+            const topBar = document.getElementById('top-bar-student');
+            const subEl = document.getElementById('overview-subtitle');
+            const printEl = document.getElementById('overview-print-date');
+
+            if (state.student && state.student.ime) {
+                topBar.textContent = `${state.student.ime} • ${state.student.razred}`;
+                subEl.textContent = `${state.student.skola || 'Škola'} (${state.student.skolskaGodina || ''})`;
+                printEl.textContent = state.student.datumIspisa ? `Ispis: ${state.student.datumIspisa}` : '';
+
+                document.getElementById('settings-student-name').textContent = `${state.student.ime}, ${state.student.razred}`;
+                document.getElementById('settings-student-school').textContent = `${state.student.skola} • ${state.student.skolskaGodina}`;
+                const initials = state.student.ime.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+                document.getElementById('settings-avatar').textContent = initials || 'UČ';
+            } else {
+                topBar.textContent = 'e-Dnevnik';
+                subEl.textContent = 'Školska godina';
+                printEl.textContent = '';
+            }
+        }
+
+        function renderOverviewView() {
+            const emptyCard = document.getElementById('empty-state-card');
+            const contentDiv = document.getElementById('overview-content');
+
+            if (state.predmeti.length === 0) {
+                emptyCard.classList.remove('hidden');
+                contentDiv.classList.add('hidden');
+                return;
+            }
+
+            emptyCard.classList.add('hidden');
+            contentDiv.classList.remove('hidden');
+
+            const overall = computeOverallStats();
+            document.getElementById('stat-gpa').textContent = overall.gpaStr;
+            document.getElementById('stat-gpa-desc').textContent = overall.label;
+            document.getElementById('stat-ones-subjects').textContent = overall.subjectsWithOne;
+            document.getElementById('stat-ones-total').textContent = `${overall.totalOnes} ${overall.totalOnes === 1 ? 'jedinica' : 'jedinica'}`;
+
+            const target = Number(state.settings.targetGpa || 3.50);
+            document.getElementById('stat-target-gpa').textContent = target.toFixed(2);
+            const diff = overall.gpa - target;
+            const diffEl = document.getElementById('stat-target-diff');
+            if (overall.subjectsWithOne > 0) {
+                diffEl.textContent = 'Prvo ispravi 1';
+                diffEl.style.color = 'var(--red)';
+            } else if (diff >= 0) {
+                diffEl.textContent = `+${diff.toFixed(2)} iznad cilja`;
+                diffEl.style.color = 'var(--green)';
+            } else {
+                diffEl.textContent = `${diff.toFixed(2)} do cilja`;
+                diffEl.style.color = 'var(--orange)';
+            }
+
+            // 1. Critical & Borderline Subjects
+            const criticalSubjects = state.predmeti
+                .map(p => ({ p, st: analyzeSubjectGrades(p.ocjene) }))
+                .filter(x => x.st.hasOne || x.st.isBorderlineUp || (x.st.avg > 0 && x.st.avg < 2.2))
+                .sort((a, b) => {
+                    if (a.st.hasOne !== b.st.hasOne) return a.st.hasOne ? -1 : 1;
+                    if (a.st.onesCount !== b.st.onesCount) return b.st.onesCount - a.st.onesCount;
+                    return a.st.avg - b.st.avg;
+                });
+
+            const criticalListEl = document.getElementById('overview-critical-list');
+            if (criticalSubjects.length === 0) {
+                criticalListEl.innerHTML = `<div class="p-4 text-[14px]" style="color: var(--text-tertiary);">Nema jedinica ni graničnih predmeta.</div>`;
+            } else {
+                criticalListEl.innerHTML = criticalSubjects.map(({ p, st }) => `
+                    <div onclick="openSubjectDetailSheet('${p.id}')" class="p-3.5 flex items-center justify-between gap-3 cursor-pointer active:opacity-70">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[15px] font-semibold truncate">${escapeHtml(p.naziv)}</span>
+                                ${st.hasOne ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background-color: rgba(255,59,48,0.16); color: var(--red);">${st.onesCount}× 1</span>` : ''}
+                            </div>
+                            <p class="text-[12px] mt-0.5 truncate" style="color: var(--text-tertiary);">${escapeHtml(st.actionText)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-[15px] font-bold tabular-nums">${st.avgStr}</span>
+                            <span class="text-[13px]" style="color: var(--text-tertiary);">›</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 2. Upcoming Exams & Retakes
+            const upcomingExams = state.ispiti
+                .filter(ex => ex.status === 'upcoming')
+                .sort((a, b) => (a.datum || '9999').localeCompare(b.datum || '9999'));
+
+            const badgeVremenik = document.getElementById('tab-badge-vremenik');
+            if (upcomingExams.length > 0) badgeVremenik.classList.remove('hidden');
+            else badgeVremenik.classList.add('hidden');
+
+            const examsOverviewEl = document.getElementById('overview-exams-list');
+            if (upcomingExams.length === 0) {
+                examsOverviewEl.innerHTML = `<div class="p-4 text-[14px]" style="color: var(--text-tertiary);">Nema najavljenih ispita u bilješkama. Dodaj ih u kartici Vremenik.</div>`;
+            } else {
+                examsOverviewEl.innerHTML = upcomingExams.slice(0, 4).map(ex => {
+                    const rel = getRelativeDaysLabel(ex.datum);
+                    return `
+                        <div class="p-3.5 flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[15px] font-semibold">${escapeHtml(ex.predmet)}</span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md accent-soft-bg">${escapeHtml(ex.vrsta)}</span>
+                                </div>
+                                <p class="text-[12px] mt-1 line-clamp-2" style="color: var(--text-tertiary);">${escapeHtml(ex.gradivo)}</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="text-[12px] font-bold block" style="color: var(--orange);">${escapeHtml(rel || ex.datumLabel)}</span>
+                                <span class="text-[11px] tabular-nums" style="color: var(--text-tertiary);">${escapeHtml(ex.datumLabel)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 3. Ranked Study Plan (Priority Ranking)
+            const priorityItems = state.predmeti
+                .map(p => {
+                    const st = analyzeSubjectGrades(p.ocjene);
+                    const hasUpcoming = upcomingExams.some(ex => ex.predmet.toLowerCase() === p.naziv.toLowerCase());
+                    let score = 0;
+                    const reasons = [];
+
+                    if (hasUpcoming) {
+                        score += 120;
+                        reasons.push('dogovoren ispit/ispravak uskoro');
+                    }
+                    if (st.hasOne) {
+                        score += 80 + (st.onesCount * 15);
+                        reasons.push(`${st.onesCount} ${st.onesCount === 1 ? 'jedinica' : 'jedinice'} (prosjek ${st.avgStr})`);
+                    } else if (st.avg > 0 && st.avg < 2.2) {
+                        score += 55;
+                        reasons.push(`nizak prosjek (${st.avgStr})`);
+                    } else if (st.isBorderlineUp) {
+                        score += 40;
+                        reasons.push(`blizu zaključne ${st.finalGrade + 1} (${st.avgStr})`);
+                    }
+
+                    return { p, score, reasons };
+                })
+                .filter(x => x.score > 0)
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 5);
+
+            const studyPlanEl = document.getElementById('overview-study-plan');
+            if (priorityItems.length === 0) {
+                studyPlanEl.innerHTML = `<div class="p-4 text-[14px]" style="color: var(--text-tertiary);">Svi predmeti su stabilni.</div>`;
+            } else {
+                studyPlanEl.innerHTML = priorityItems.map((item, idx) => `
+                    <div onclick="openSubjectDetailSheet('${item.p.id}')" class="p-3.5 flex items-center gap-3 cursor-pointer active:opacity-70">
+                        <span class="w-6 h-6 rounded-full accent-soft-bg text-[12px] font-bold flex items-center justify-center shrink-0 tabular-nums">${idx + 1}</span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[15px] font-semibold truncate">${escapeHtml(item.p.naziv)}</p>
+                            <p class="text-[12px] truncate" style="color: var(--text-tertiary);">${escapeHtml(item.reasons.join(' • '))}</p>
+                        </div>
+                        <span class="text-[13px]" style="color: var(--text-tertiary);">›</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function setSubjectFilter(filter) {
+            subjectFilter = filter;
+            renderSubjectsView();
+        }
+
+        function renderSubjectsView() {
+            document.querySelectorAll('.filter-seg').forEach(btn => {
+                const active = btn.dataset.filter === subjectFilter;
+                btn.style.backgroundColor = active ? 'var(--bg-secondary)' : 'transparent';
+                btn.style.color = active ? 'var(--text-primary)' : 'var(--text-tertiary)';
+            });
+
+            const query = (document.getElementById('subject-search')?.value || '').toLowerCase().trim();
+            const listEl = document.getElementById('subjects-grouped-list');
+
+            const filtered = state.predmeti.filter(p => {
+                if (query && !p.naziv.toLowerCase().includes(query)) return false;
+                const st = analyzeSubjectGrades(p.ocjene);
+                if (subjectFilter === 'ones') return st.hasOne;
+                if (subjectFilter === 'borderline') return st.isBorderlineUp || st.isBorderlineDown;
+                if (subjectFilter === 'excellent') return st.finalGrade === 5;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="p-5 text-center text-[14px]" style="color: var(--text-tertiary);">Nema predmeta za odabrani filtar.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(p => {
+                const st = analyzeSubjectGrades(p.ocjene);
+                const badges = (p.ocjene && p.ocjene.length > 0)
+                    ? p.ocjene.map(g => `<span class="w-6 h-6 rounded-md text-[12px] font-bold tabular-nums inline-flex items-center justify-center" style="${gradePillStyle(g)}">${g}</span>`).join('')
+                    : `<span class="text-[12px]" style="color: var(--text-tertiary);">Bez ocjena</span>`;
+
+                return `
+                    <div onclick="openSubjectDetailSheet('${p.id}')" class="p-3.5 space-y-2 cursor-pointer active:opacity-70">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[16px] font-semibold truncate">${escapeHtml(p.naziv)}</span>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="text-[14px] font-semibold tabular-nums" style="color: var(--text-secondary);">${st.avgStr}</span>
+                                ${st.finalGrade ? `<span class="w-6 h-6 rounded-md text-[12px] font-bold tabular-nums inline-flex items-center justify-center" style="${gradePillStyle(st.finalGrade)}">${st.finalGrade}</span>` : ''}
+                                <span class="text-[14px]" style="color: var(--text-tertiary);">›</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">${badges}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderVremenikView() {
+            const upcomingEl = document.getElementById('vremenik-upcoming-list');
+            const pastEl = document.getElementById('vremenik-past-list');
+
+            const upcoming = state.ispiti
+                .filter(e => e.status === 'upcoming')
+                .sort((a, b) => (a.datum || '9999').localeCompare(b.datum || '9999'));
+
+            const past = state.ispiti
+                .filter(e => e.status !== 'upcoming')
+                .sort((a, b) => (b.datum || '').localeCompare(a.datum || ''));
+
+            if (upcoming.length === 0) {
+                upcomingEl.innerHTML = `<div class="p-4 text-[14px]" style="color: var(--text-tertiary);">Nema najavljenih ispita. Klikni "+ Novi ispit" za ručni unos iz e-Dnevnik Vremenika.</div>`;
+            } else {
+                upcomingEl.innerHTML = upcoming.map(ex => {
+                    const rel = getRelativeDaysLabel(ex.datum);
+                    return `
+                        <div class="p-3.5 flex items-start justify-between gap-3">
+                            <div class="min-w-0 space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-[15px] font-semibold">${escapeHtml(ex.predmet)}</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md accent-soft-bg">${escapeHtml(ex.vrsta)}</span>
+                                </div>
+                                <p class="text-[13px] leading-snug" style="color: var(--text-secondary);">${escapeHtml(ex.gradivo)}</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1.5 shrink-0">
+                                <span class="text-[12px] font-bold px-2 py-0.5 rounded-md" style="background-color: rgba(255,149,0,0.15); color: var(--orange);">${escapeHtml(rel || ex.datumLabel)}</span>
+                                <span class="text-[11px] tabular-nums" style="color: var(--text-tertiary);">${escapeHtml(ex.datumLabel)}</span>
+                                <button onclick="deleteExamItem('${ex.id}')" class="text-[11px]" style="color: var(--red);">Ukloni</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (past.length === 0) {
+                pastEl.innerHTML = `<div class="p-4 text-[14px]" style="color: var(--text-tertiary);">Arhiva pisanih provjera pojavit će se nakon učitavanja PDF-a.</div>`;
+            } else {
+                pastEl.innerHTML = past.map(ex => `
+                    <div class="p-3.5 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[14px] font-semibold">${escapeHtml(ex.predmet)}</span>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md" style="background-color: var(--bg-tertiary); color: var(--text-secondary);">${escapeHtml(ex.vrsta)}</span>
+                                <span class="text-[11px] tabular-nums" style="color: var(--text-tertiary);">${escapeHtml(ex.datumLabel)}</span>
+                            </div>
+                        </div>
+                        <p class="text-[12px] leading-snug" style="color: var(--text-tertiary);">${escapeHtml(ex.gradivo)}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ==========================================
+        // 6. SUBJECT DETAIL & SIMULATOR SHEET
+        // ==========================================
+        function openSubjectDetailSheet(subjectId) {
+            const sub = state.predmeti.find(p => p.id === subjectId);
+            if (!sub) return;
+            activeDetailSubjectId = subjectId;
+            sheetSimGrades = [];
+
+            document.getElementById('sheet-sub-title').textContent = sub.naziv;
+            updateSubjectDetailSheetUI();
+
+            const sheet = document.getElementById('subject-detail-sheet');
+            sheet.classList.remove('hidden');
+            sheet.classList.add('flex');
+        }
+
+        function closeSubjectDetailSheet() {
+            const sheet = document.getElementById('subject-detail-sheet');
+            sheet.classList.add('hidden');
+            sheet.classList.remove('flex');
+            activeDetailSubjectId = null;
+            sheetSimGrades = [];
+        }
+
+        function updateSubjectDetailSheetUI() {
+            const sub = state.predmeti.find(p => p.id === activeDetailSubjectId);
+            if (!sub) return;
+
+            const realSt = analyzeSubjectGrades(sub.ocjene);
+            const simSt = analyzeSubjectGrades([...(sub.ocjene || []), ...sheetSimGrades]);
+
+            document.getElementById('sheet-sub-advice').textContent = realSt.actionText;
+            document.getElementById('sheet-curr-avg').textContent = realSt.avgStr;
+            const currFinalEl = document.getElementById('sheet-curr-final');
+            currFinalEl.textContent = realSt.finalGrade ? `${realSt.finalGrade}` : '—';
+            currFinalEl.setAttribute('style', realSt.finalGrade ? gradePillStyle(realSt.finalGrade) : '');
+
+            document.getElementById('sheet-sim-avg').textContent = simSt.avgStr;
+            document.getElementById('sheet-sim-final').textContent = simSt.finalGrade ? `${simSt.finalGrade}` : '—';
+
+            const resetBtn = document.getElementById('sheet-sim-reset');
+            const pillsEl = document.getElementById('sheet-sim-pills');
+            if (sheetSimGrades.length > 0) {
+                resetBtn.classList.remove('hidden');
+                pillsEl.innerHTML = sheetSimGrades.map((g, i) => `
+                    <button onclick="removeSheetSimGrade(${i})" class="px-2.5 py-1 rounded-lg text-[12px] font-bold tabular-nums" style="${gradePillStyle(g)}">
+                        +${g} ✕
+                    </button>
+                `).join('');
+            } else {
+                resetBtn.classList.add('hidden');
+                pillsEl.innerHTML = '';
+            }
+
+            const realGradesEl = document.getElementById('sheet-real-grades');
+            if (sub.ocjene && sub.ocjene.length > 0) {
+                realGradesEl.innerHTML = sub.ocjene.map((g, i) => `
+                    <button onclick="removeRealGradeFromSheet(${i})" class="w-9 h-9 rounded-xl text-[14px] font-bold tabular-nums" style="${gradePillStyle(g)}" title="Dodirni za uklanjanje">
+                        ${g}
+                    </button>
+                `).join('');
+            } else {
+                realGradesEl.innerHTML = `<span class="text-[13px]" style="color: var(--text-tertiary);">Nema upisanih ocjena</span>`;
+            }
+
+            const notesEl = document.getElementById('sheet-notes-list');
+            if (sub.zapisi && sub.zapisi.length > 0) {
+                notesEl.innerHTML = sub.zapisi.map(z => `
+                    <div class="p-3 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[12px] font-semibold tabular-nums" style="color: var(--text-tertiary);">${escapeHtml(z.datum || '')} ${z.element ? '• ' + escapeHtml(z.element) : ''}</span>
+                            ${z.ocjene && z.ocjene.length > 0 ? `<div class="flex gap-1">${z.ocjene.map(g => `<span class="px-1.5 py-0.5 rounded text-[11px] font-bold" style="${gradePillStyle(g)}">${g}</span>`).join('')}</div>` : ''}
+                        </div>
+                        <p class="text-[13px] leading-snug" style="color: var(--text-primary);">${escapeHtml(z.biljeska || 'Ocjena bez bilješke')}</p>
+                    </div>
+                `).join('');
+            } else {
+                notesEl.innerHTML = `<div class="p-3.5 text-[13px]" style="color: var(--text-tertiary);">Nema zapisanih bilješki iz PDF-a.</div>`;
+            }
+        }
+
+        function addSheetSimGrade(g) {
+            sheetSimGrades.push(g);
+            updateSubjectDetailSheetUI();
+        }
+
+        function removeSheetSimGrade(idx) {
+            sheetSimGrades.splice(idx, 1);
+            updateSubjectDetailSheetUI();
+        }
+
+        function resetSheetSimulation() {
+            sheetSimGrades = [];
+            updateSubjectDetailSheetUI();
+        }
+
+        function permanentlyAddGradeToSheet(g) {
+            const sub = state.predmeti.find(p => p.id === activeDetailSubjectId);
+            if (!sub) return;
+            if (!sub.ocjene) sub.ocjene = [];
+            sub.ocjene.push(g);
+            saveAppState();
+            updateSubjectDetailSheetUI();
+            renderAllViews();
+            showIosToast(`Dodana ocjena ${g}`);
+        }
+
+        function removeRealGradeFromSheet(idx) {
+            const sub = state.predmeti.find(p => p.id === activeDetailSubjectId);
+            if (!sub || !sub.ocjene) return;
+            sub.ocjene.splice(idx, 1);
+            saveAppState();
+            updateSubjectDetailSheetUI();
+            renderAllViews();
+        }
+
+        function deleteActiveSubject() {
+            state.predmeti = state.predmeti.filter(p => p.id !== activeDetailSubjectId);
+            saveAppState();
+            closeSubjectDetailSheet();
+            renderAllViews();
+            showIosToast('Predmet uklonjen');
+        }
+
+        // ==========================================
+        // 7. TOOLS VIEW (POMODORO, GPA PLANNER, MEASURES, TASKS)
+        // ==========================================
+        let pomodoroInterval = null;
+        let pomodoroSecondsLeft = 25 * 60;
+        let pomodoroRunning = false;
+
+        function renderToolsView() {
+            // 1. Update Pomodoro Subject Dropdown
+            const selectEl = document.getElementById('pomodoro-subject-select');
+            const currentVal = selectEl.value;
+            const opts = ['<option value="Opće učenje">Opće učenje</option>'];
+            state.predmeti.forEach(p => {
+                opts.push(`<option value="${escapeHtml(p.naziv)}">${escapeHtml(p.naziv)}</option>`);
+            });
+            selectEl.innerHTML = opts.join('');
+            if ([...selectEl.options].some(o => o.value === currentVal)) selectEl.value = currentVal;
+            document.getElementById('pomodoro-sessions-badge').textContent = `${state.pomodoroSessions} sesija`;
+
+            // 2. Render Final Year GPA Planner
+            renderFinalGpaPlanner();
+
+            // 3. Render Absences & Pedagogical Measures
+            document.getElementById('abs-justified').textContent = state.izostanci.opravdani || 0;
+            document.getElementById('abs-unjustified').textContent = state.izostanci.neopravdani || 0;
+
+            const measuresEl = document.getElementById('pedagogical-measures-list');
+            if (state.mjere && state.mjere.length > 0) {
+                measuresEl.innerHTML = state.mjere.map(m => `
+                    <div class="p-3 rounded-xl text-[12px] leading-snug" style="background-color: rgba(255,59,48,0.12); color: var(--red);">
+                        <strong>${escapeHtml(m.predmet)} (${escapeHtml(m.datum)}):</strong> ${escapeHtml(m.tekst)}
+                    </div>
+                `).join('');
+            } else {
+                measuresEl.innerHTML = `<p class="text-[12px]" style="color: var(--text-tertiary);">Nema evidentiranih pedagoških mjera u PDF-u.</p>`;
+            }
+
+            // 4. Render Tasks List
+            renderTasksList();
+        }
+
+        function togglePomodoro() {
+            const btn = document.getElementById('pomodoro-toggle-btn');
+            if (pomodoroRunning) {
+                clearInterval(pomodoroInterval);
+                pomodoroRunning = false;
+                btn.textContent = 'Nastavi';
+            } else {
+                pomodoroRunning = true;
+                btn.textContent = 'Pauza';
+                pomodoroInterval = setInterval(() => {
+                    if (pomodoroSecondsLeft > 0) {
+                        pomodoroSecondsLeft--;
+                        updatePomodoroDisplay();
+                    } else {
+                        clearInterval(pomodoroInterval);
+                        pomodoroRunning = false;
+                        btn.textContent = 'Pokreni';
+                        state.pomodoroSessions = (state.pomodoroSessions || 0) + 1;
+                        saveAppState();
+                        document.getElementById('pomodoro-sessions-badge').textContent = `${state.pomodoroSessions} sesija`;
+                        showIosToast('Sesija učenja je završena!');
+                        resetPomodoro();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetPomodoro() {
+            clearInterval(pomodoroInterval);
+            pomodoroRunning = false;
+            const mins = parseInt(document.getElementById('pomodoro-duration-select').value, 10) || 25;
+            pomodoroSecondsLeft = mins * 60;
+            document.getElementById('pomodoro-toggle-btn').textContent = 'Pokreni';
+            updatePomodoroDisplay();
+        }
+
+        function updatePomodoroDisplay() {
+            const m = Math.floor(pomodoroSecondsLeft / 60).toString().padStart(2, '0');
+            const s = (pomodoroSecondsLeft % 60).toString().padStart(2, '0');
+            document.getElementById('pomodoro-display').textContent = `${m}:${s}`;
+        }
+
+        function renderFinalGpaPlanner() {
+            const listEl = document.getElementById('planner-subjects-list');
+            const graded = state.predmeti.filter(p => p.ocjene && p.ocjene.length > 0);
+            if (graded.length === 0) {
+                listEl.innerHTML = `<p class="py-3 text-[13px]" style="color: var(--text-tertiary);">Učitaj predmete za planiranje zaključno općeg uspjeha.</p>`;
+                document.getElementById('planner-gpa-val').textContent = '0.00';
+                document.getElementById('planner-gpa-label').textContent = '—';
+                return;
+            }
+
+            let sum = 0;
+            let hasOne = false;
+
+            listEl.innerHTML = graded.map(p => {
+                const st = analyzeSubjectGrades(p.ocjene);
+                const val = state.plannerOverrides[p.id] !== undefined ? state.plannerOverrides[p.id] : st.finalGrade;
+                sum += val;
+                if (val === 1) hasOne = true;
+
+                return `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                        <span class="text-[14px] font-medium truncate">${escapeHtml(p.naziv)}</span>
+                        <div class="flex gap-1 shrink-0">
+                            ${[1, 2, 3, 4, 5].map(g => `
+                                <button onclick="setPlannerGrade('${p.id}', ${g})" class="w-7 h-7 rounded-lg text-[12px] font-bold tabular-nums transition" style="${val === g ? gradePillStyle(g) : 'background-color: var(--bg-tertiary); color: var(--text-tertiary);'}">
+                                    ${g}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const gpa = sum / graded.length;
+            document.getElementById('planner-gpa-val').textContent = gpa.toFixed(2);
+            let lbl = 'Dobar (3)';
+            if (hasOne) lbl = 'Nedovoljan (ima 1)';
+            else if (gpa >= 4.5) lbl = 'Odličan (5)';
+            else if (gpa >= 3.5) lbl = 'Vrlo dobar (4)';
+            else if (gpa >= 2.5) lbl = 'Dobar (3)';
+            else lbl = 'Dovoljan (2)';
+            document.getElementById('planner-gpa-label').textContent = lbl;
+        }
+
+        function setPlannerGrade(subId, g) {
+            state.plannerOverrides[subId] = g;
+            saveAppState();
+            renderFinalGpaPlanner();
+        }
+
+        function resetFinalPlanner() {
+            state.plannerOverrides = {};
+            saveAppState();
+            renderFinalGpaPlanner();
+        }
+
+        function updateAbsences(type, delta) {
+            if (type === 'justified') {
+                state.izostanci.opravdani = Math.max(0, (state.izostanci.opravdani || 0) + delta);
+            } else {
+                state.izostanci.neopravdani = Math.max(0, (state.izostanci.neopravdani || 0) + delta);
+            }
+            saveAppState();
+            renderToolsView();
+        }
+
+        function addTaskItem(e) {
+            e.preventDefault();
+            const inp = document.getElementById('new-task-input');
+            const text = inp.value.trim();
+            if (!text) return;
+            state.zadaci.unshift({ id: uid(), tekst: text, gotovo: false });
+            inp.value = '';
+            saveAppState();
+            renderTasksList();
+        }
+
+        function toggleTaskItem(id) {
+            const t = state.zadaci.find(x => x.id === id);
+            if (t) t.gotovo = !t.gotovo;
+            saveAppState();
+            renderTasksList();
+        }
+
+        function deleteTaskItem(id) {
+            state.zadaci = state.zadaci.filter(x => x.id !== id);
+            saveAppState();
+            renderTasksList();
+        }
+
+        function renderTasksList() {
+            const el = document.getElementById('tasks-list');
+            if (!state.zadaci || state.zadaci.length === 0) {
+                el.innerHTML = `<p class="pt-2 text-[13px]" style="color: var(--text-tertiary);">Nema aktivnih zadataka.</p>`;
+                return;
+            }
+            el.innerHTML = state.zadaci.map(t => `
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                    <button onclick="toggleTaskItem('${t.id}')" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+                        <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[11px] shrink-0" style="${t.gotovo ? 'background-color: var(--accent); border-color: var(--accent); color: var(--accent-fg);' : 'border-color: var(--text-tertiary);'}">
+                            ${t.gotovo ? '✓' : ''}
+                        </span>
+                        <span class="text-[14px] truncate ${t.gotovo ? 'line-through opacity-50' : ''}">${escapeHtml(t.tekst)}</span>
+                    </button>
+                    <button onclick="deleteTaskItem('${t.id}')" class="text-[12px] px-1.5" style="color: var(--text-tertiary);">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 8. MANUAL ADD SHEETS, BACKUP & DEMO DATA
+        // ==========================================
+        function openAddSubjectSheet() {
+            document.getElementById('add-subject-sheet').classList.remove('hidden');
+            document.getElementById('add-subject-sheet').classList.add('flex');
+        }
+        function closeAddSubjectSheet() {
+            document.getElementById('add-subject-sheet').classList.add('hidden');
+            document.getElementById('add-subject-sheet').classList.remove('flex');
+        }
+        function submitManualSubject(e) {
+            e.preventDefault();
+            const naziv = document.getElementById('manual-sub-name').value.trim();
+            const ocjene = document.getElementById('manual-sub-grades').value
+                .split(/[\s,;]+/)
+                .map(n => parseInt(n, 10))
+                .filter(n => n >= 1 && n <= 5);
+            if (!naziv) return;
+
+            state.predmeti.push({ id: uid(), naziv, ocjene, zapisi: [] });
+            saveAppState();
+            document.getElementById('manual-sub-name').value = '';
+            document.getElementById('manual-sub-grades').value = '';
+            closeAddSubjectSheet();
+            renderAllViews();
+            showIosToast(`Dodan predmet: ${naziv}`);
+        }
+
+        function openAddExamSheet() {
+            document.getElementById('add-exam-sheet').classList.remove('hidden');
+            document.getElementById('add-exam-sheet').classList.add('flex');
+        }
+        function closeAddExamSheet() {
+            document.getElementById('add-exam-sheet').classList.add('hidden');
+            document.getElementById('add-exam-sheet').classList.remove('flex');
+        }
+        function submitManualExam(e) {
+            e.preventDefault();
+            const predmet = document.getElementById('manual-exam-subject').value.trim();
+            const datum = document.getElementById('manual-exam-date').value;
+            const vrsta = document.getElementById('manual-exam-type').value;
+            const gradivo = document.getElementById('manual-exam-topic').value.trim();
+            if (!predmet || !datum) return;
+
+            const parts = datum.split('-');
+            const datumLabel = `${parts[2]}.${parts[1]}.${parts[0]}.`;
+
+            state.ispiti.push({
+                id: uid(),
+                predmet,
+                datum,
+                datumLabel,
+                vrsta,
+                gradivo: gradivo || vrsta,
+                status: 'upcoming',
+                izvor: 'manual'
+            });
+            saveAppState();
+            document.getElementById('manual-exam-subject').value = '';
+            document.getElementById('manual-exam-topic').value = '';
+            closeAddExamSheet();
+            renderAllViews();
+            showIosToast('Ispit dodan u vremenik');
+        }
+
+        function deleteExamItem(id) {
+            state.ispiti = state.ispiti.filter(e => e.id !== id);
+            saveAppState();
+            renderAllViews();
+        }
+
+        function exportBackupJson() {
+            const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+            const a = document.createElement('a');
+            a.setAttribute('href', dataStr);
+            a.setAttribute('download', `e-dnevnik-backup-${new Date().toISOString().slice(0, 10)}.json`);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showIosToast('Sigurnosna kopija preuzeta');
+        }
+
+        function openResetConfirmSheet() {
+            document.getElementById('ios-confirm-modal').classList.remove('hidden');
+            document.getElementById('ios-confirm-modal').classList.add('flex');
+        }
+        function closeResetConfirmSheet() {
+            document.getElementById('ios-confirm-modal').classList.add('hidden');
+            document.getElementById('ios-confirm-modal').classList.remove('flex');
+        }
+        function confirmWipeAllData() {
+            localStorage.removeItem(STORAGE_KEY);
+            state.student = { ime: '', razred: '', skola: '', skolskaGodina: '', datumIspisa: '' };
+            state.predmeti = [];
+            state.ispiti = [];
+            state.mjere = [];
+            state.izostanci = { opravdani: 0, neopravdani: 0 };
+            state.zadaci = [];
+            state.plannerOverrides = {};
+            closeResetConfirmSheet();
+            renderAllViews();
+            switchView('pregled');
+            showIosToast('Svi podaci su obrisani');
+        }
+
+        function loadDemoGimnazijaData() {
+            state.student = {
+                ime: 'Gabriel Smolčić',
+                razred: '2.D',
+                skola: 'Gimnazija Sisak',
+                skolskaGodina: '2026 / 2027',
+                datumIspisa: '15.12.2026.'
+            };
+            state.predmeti = [
+                {
+                    id: uid(),
+                    naziv: 'Hrvatski jezik',
+                    ocjene: [1, 1, 5, 1, 1, 1, 1],
+                    zapisi: [
+                        { datum: '11.12.', element: 'hrvatski jezik i komunikacija', ocjene: [1], biljeska: 'DRUGI ISPRAVAK: Prva pisana provjera znanja - Privatna i javna komunikacija; Raslojenost leksika - 8/23, 35%' },
+                        { datum: '11.12.', element: 'književnost i stvaralaštvo', ocjene: [1], biljeska: 'DRUGI ISPRAVAK: Prva pisana provjera znanja - Mediji; Novela - 2/39, 5%' },
+                        { datum: '1.12.', element: 'kultura i mediji', ocjene: [5], biljeska: 'Posjet kazališnoj predstavi "Romeo i Julija".' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Engleski jezik I',
+                    ocjene: [1, 3, 2, 5],
+                    zapisi: [
+                        { datum: '15.12.', element: 'pisanje', ocjene: [1], biljeska: 'for/against essay 20/0. Ispravak je dogovoren za početak drugog obrazovnog razdoblja.' },
+                        { datum: '30.11.', element: 'čitanje s razumijevanjem', ocjene: [3], biljeska: 'čitanje s razumijevanjem 20/15' },
+                        { datum: '26.10.', element: 'slušanje s razumijevanjem', ocjene: [5], biljeska: 'slušanje s razumijevanjem 25/24' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Njemački jezik II',
+                    ocjene: [4, 2, 1, 2],
+                    zapisi: [
+                        { datum: '4.12.', element: 'razumijevanje slušanje', ocjene: [4], biljeska: '17/14, 82%' },
+                        { datum: '4.12.', element: 'razumijevanje čitanje', ocjene: [2], biljeska: '15/7' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Latinski jezik',
+                    ocjene: [1, 5, 1, 1, 1, 1],
+                    zapisi: [
+                        { datum: '10.12.', element: '02. Iskustvo teksta i komunikacije', ocjene: [1], biljeska: 'Analiza i prijevod rečenice teksta M.T.Cicero: Laelius sive de amicitia' },
+                        { datum: '20.11.', element: '03. Civilizacija i baština', ocjene: [5], biljeska: 'Ispravak Gaudeamus' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Glazbena umjetnost',
+                    ocjene: [5, 5, 2],
+                    zapisi: [
+                        { datum: '4.12.', element: 'Osnove glazbene umjetnosti', ocjene: [5], biljeska: 'Usmeno izlaganje uz PPT - G.F. Handel' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Likovna umjetnost',
+                    ocjene: [2],
+                    zapisi: [
+                        { datum: '19.11.', element: 'umjetnost u kontekstu', ocjene: [2], biljeska: 'Uvod u arhitekturu, vrste arhitekture' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Psihologija',
+                    ocjene: [2],
+                    zapisi: [
+                        { datum: '4.12.', element: 'usvojenost nastavnih sadržaja', ocjene: [2], biljeska: 'Predmet i metode psihologije' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Povijest',
+                    ocjene: [5, 5, 5, 4],
+                    zapisi: [
+                        { datum: '26.11.', element: 'proceduralno znanje', ocjene: [5], biljeska: 'Analiza dokumentarne emisije "Kralj Tomislav" 30/30' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Geografija',
+                    ocjene: [2, 1, 4],
+                    zapisi: [
+                        { datum: '14.12.', element: 'geografska znanja', ocjene: [2], biljeska: 'Gustoća naseljenosti, teorija demografske tranzicije' },
+                        { datum: '19.11.', element: 'geografsko istraživanje i vještine', ocjene: [1], biljeska: '1. pisana provjera znanja - stanovništvo na Zemlji 3/12' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Matematika',
+                    ocjene: [1, 1],
+                    zapisi: [
+                        { datum: '8.12.', element: '', ocjene: [], biljeska: '2. pisana provjera - Kvadratna funkcija - nije u školi na dan pisanja provjere, piše u utorak 15.12.2026.' },
+                        { datum: '27.10.', element: 'rješavanje problema', ocjene: [1], biljeska: '1. pisana provjera - Korijeni i kvadratne jednadžbe (RP) 0/12' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Fizika',
+                    ocjene: [1, 2],
+                    zapisi: [
+                        { datum: '15.10.', element: 'konceptualni i numerički zadaci', ocjene: [1], biljeska: 'Mehanika fluida 1. pisana provjera znanja (1,5/13)' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Kemija',
+                    ocjene: [1],
+                    zapisi: [
+                        { datum: '2.12.', element: '', ocjene: [], biljeska: 'učenik ne želi odgovarati, dogovorio odgovaranje 18.12.' },
+                        { datum: '23.10.', element: '01 usvojenost kemijskih koncepata', ocjene: [1], biljeska: 'prva pisana provjera znanja 19/0' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Biologija',
+                    ocjene: [1],
+                    zapisi: [
+                        { datum: '12.11.', element: 'usvojenost bioloških koncepata', ocjene: [1], biljeska: '1. pisana provjera znanja (Postanak života na Zemlji) 4/16' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Tjelesna i zdravstvena kultura',
+                    ocjene: [4, 3],
+                    zapisi: [
+                        { datum: '5.11.', element: 'motorička znanja', ocjene: [4], biljeska: 'Podlaktično odbijanje' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Vjeronauk',
+                    ocjene: [5, 5, 5, 5],
+                    zapisi: [
+                        { datum: '2.12.', element: 'stvaralačko izražavanje', ocjene: [5], biljeska: 'Crkva - zajednica pozvanih i poslanih' }
+                    ]
+                },
+                {
+                    id: uid(),
+                    naziv: 'Sportovi po izboru (izborni)',
+                    ocjene: [4],
+                    zapisi: [
+                        { datum: '28.10.', element: 'aktivnost učenika i odgojni učinci', ocjene: [4], biljeska: 'aktivnost učenika' }
+                    ]
+                }
+            ];
+            state.ispiti = [
+                {
+                    id: uid(),
+                    predmet: 'Matematika',
+                    datum: '2026-12-15',
+                    datumLabel: '15.12.2026.',
+                    vrsta: 'Pisana provjera',
+                    gradivo: '2. pisana provjera - Kvadratna funkcija (piše u utorak 15.12.2026.)',
+                    status: 'upcoming',
+                    izvor: 'pdf'
+                },
+                {
+                    id: uid(),
+                    predmet: 'Kemija',
+                    datum: '2026-12-18',
+                    datumLabel: '18.12.2026.',
+                    vrsta: 'Usmeno odgovaranje',
+                    gradivo: 'Dogovoreno odgovaranje 18.12.',
+                    status: 'upcoming',
+                    izvor: 'pdf'
+                },
+                {
+                    id: uid(),
+                    predmet: 'Engleski jezik I',
+                    datum: '2027-01-12',
+                    datumLabel: 'Početak 2. polugodišta',
+                    vrsta: 'Dogovoreni ispravak',
+                    gradivo: 'Ispravak for/against essay dogovoren za početak drugog obrazovnog razdoblja.',
+                    status: 'upcoming',
+                    izvor: 'pdf'
+                }
+            ];
+            state.mjere = [
+                {
+                    predmet: 'Sat razrednika',
+                    datum: '28.10.',
+                    tekst: 'Dana 27.10. učeniku je izrečena pedagoška mjera: usmena opomena razrednika zbog korištenja mobitela.'
+                }
+            ];
+            saveAppState();
+            renderAllViews();
+            showIosToast('Primjer podataka je učitan');
+        }
+
+        // ==========================================
+        // 9. INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAppState();
+            applyAppearanceAndTheme();
+            renderAllViews();
+
+            if (window.matchMedia) {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                    if (state.settings.appearance === 'system') applyAppearanceAndTheme();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
