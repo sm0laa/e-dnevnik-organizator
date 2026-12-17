@@ -2,6 +2,10 @@
 <html lang="hr">
 <head>
 <meta charset="UTF-8">
+<!-- Opcionalni Supabase Auth. Samo oznaka projekta i javni sb_publishable_ ključ. -->
+<meta name="md-project" content="">
+<meta name="md-public" content="">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f6fa">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1713,6 +1717,215 @@ dialog #toast {
   height: auto;
   opacity: 1;
 }
+
+.logo {
+  overflow: hidden;
+  background: none;
+}
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.accountMark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-weight: 680;
+  line-height: 1;
+  background: var(--tint);
+  color: var(--a);
+}
+.profileEntry {
+  width: 100%;
+  gap: 13px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-align: left;
+  padding: var(--pad);
+}
+.profileEntry strong {
+  font-size: 17px;
+}
+.accountDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.accountDivider:before,
+.accountDivider:after {
+  content: '';
+  flex: 1;
+  background: var(--line);
+  height: 1px;
+}
+.providers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.oauth {
+  min-height: 48px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  gap: 10px;
+}
+.oauth:disabled {
+  opacity: 0.6;
+}
+.btn[href] {
+  text-decoration: none;
+}
+.desktopInfo {
+  padding: var(--pad);
+}
+.desktopInfo .sub {
+  display: block;
+}
+.identity .accountMark {
+  width: 37px;
+  height: 37px;
+}
+.identity {
+  position: relative;
+}
+.heading .link,
+.identity > svg,
+.menuline > .chev,
+.profileEntry > svg,
+.btn svg {
+  align-self: center;
+  flex-shrink: 0;
+}
+.menuline > .avatar,
+.menuline > .badge,
+.menuline > .datebox {
+  align-self: center;
+}
+.grade-row > .badge {
+  align-self: flex-start;
+  margin-top: 3px;
+}
+.avatar svg,
+.icon svg,
+.tab svg,
+.badge svg,
+.accountMark svg {
+  display: block;
+  margin: auto;
+}
+.tab svg {
+  margin: 0 auto;
+}
+.icon,
+.avatar,
+.badge,
+.accountMark,
+.datebox {
+  line-height: 1.12;
+}
+.tab {
+  padding: 2px 0;
+}
+.sidefoot {
+  gap: 7px;
+}
+.sidefoot .nav {
+  font-size: 15px;
+}
+.sidefoot .identity {
+  margin-top: 7px;
+}
+.icon.myProfile {
+  color: var(--a);
+  font-weight: 620;
+  font-size: 17px;
+}
+.mobileBrand {
+  width: 34px;
+  height: 34px;
+  display: none;
+}
+@media (max-width: 999px) {
+  .mobileBrand {
+    display: flex;
+    width: 33px;
+    height: 33px;
+    border-radius: 10px;
+    margin-right: 1px;
+  }
+  .topbar h1 {
+    gap: 8px;
+  }
+  .topbar .action {
+    align-self: flex-start;
+    padding-top: 1px;
+  }
+  .topbar .meta {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 365px) {
+  .topbar .mobileBrand {
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+  }
+  .topbar .action {
+    gap: 5px;
+  }
+  .topbar h1 {
+    font-size: 27px;
+  }
+  .topbar .icon {
+    width: 35px;
+    height: 35px;
+  }
+  .topbar .icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .topbar .meta {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 330px) {
+  .topbar h1 {
+    font-size: 25px;
+  }
+  .topbar .action {
+    gap: 4px;
+  }
+  .topbar .mobileBrand {
+    width: 26px;
+    height: 26px;
+  }
+  .topbar .icon {
+    width: 34px;
+    height: 34px;
+  }
+  .stat {
+    gap: 3px;
+    font-size: 11.8px;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1140px) {
+  .sidefoot .nav {
+    font-size: 14px;
+    padding-right: 2px;
+  }
+}
+body[data-platform='win'] .appHelp {
+  display: none;
+}
 </style>
 </head>
 <body>
@@ -1730,6 +1943,25 @@ dialog #toast {
 const $ = (s) => document.querySelector(s),
   $$ = (s) => Array.from(document.querySelectorAll(s));
 const icons = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1a6 6 0 016-6h3a6 6 0 016 6v1"/>',
+  users:
+    '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a6 6 0 016-6h2a6 6 0 016 6m0-15a3.5 3.5 0 010 7m2 3a5 5 0 014 5"/>',
+  brain:
+    '<path d="M12 5a3 3 0 00-6 .4A4 4 0 003.5 11a4.2 4.2 0 001 6.7A4 4 0 0012 19zM12 5a3 3 0 016 .4 4 4 0 012.5 5.6 4.2 4.2 0 01-1 6.7A4 4 0 0112 19zM6 5.4A3 3 0 007.5 8M18 5.4A3 3 0 0116.5 8M4.5 17.7A4 4 0 018 14m11.5 3.7A4 4 0 0016 14m-4-4a3 3 0 01-2.8 2m2.8-2a3 3 0 002.8 2"/>',
+  scroll:
+    'M5 8H2V6a3 3 0 013-3h12a3 3 0 013 3v10M5 3a3 3 0 013 3v12a3 3 0 01-6 0v-2h6m-3 5h14a3 3 0 003-3v-2H8m3-8h5m-5 4h4',
+  palette:
+    '<path d="M12 2a10 10 0 100 20c2.6 0 3-2.2 2-3.5-1.6-2.2-.5-3.5 2-3.5h2a4 4 0 004-4c0-5-5-9-10-9Z"/><g stroke="none" fill="currentColor"><circle cx="7" cy="10" r="1.45"/><circle cx="12" cy="7" r="1.45"/><circle cx="17" cy="10" r="1.45"/><circle cx="7.5" cy="15.5" r="1.45"/></g>',
+  balance:
+    'M12 3v18m-5 0h10M4 7l16-2M5 7l-3.5 8h7L5 7zm14-2-3.5 8h7L19 5zM2 15a3.5 3.5 0 006 0m8-2a3.5 3.5 0 006 0',
+  windows: '<path stroke="none" fill="currentColor" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/>',
+  signout: 'M11 4H5a2 2 0 00-2 2v12a2 2 0 002 2h6m-2-8h12m-5-5 5 5-5 5',
+  shield: 'M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Zm-4 10 3 3 5-6',
+  google:
+    '<g stroke="none"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76a6.6 6.6 0 0 1-3.72 1.06c-2.86 0-5.29-1.93-6.16-4.53H2.16v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.16a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.58 10.58 0 0 0 12 1a11 11 0 0 0-9.84 6.05l3.68 2.84C6.71 7.29 9.14 5.36 12 5.36Z"/></g>',
+  apple:
+    '<path stroke="none" fill="currentColor" d="M17.08 1c.12 1.36-.4 2.74-1.21 3.69-.87 1.01-2.25 1.78-3.56 1.68-.14-1.33.46-2.69 1.22-3.57C14.36 1.84 15.94 1.08 17.08 1zM20.69 8.52c-.16.1-3 1.71-2.97 5 .04 3.89 3.41 5.18 3.46 5.2-.04.09-.53 1.75-1.73 3.41-1.11 1.44-2.25 2.89-4.02 2.92-1.74.04-2.31-1.04-4.3-1.04-1.98 0-2.62 1.01-4.28 1.07-1.72.05-3.04-1.61-4.16-3.06C.42 18.88-1.28 12.78 1.09 8.9c1.17-1.91 3.25-3.13 5.53-3.16 1.73-.02 3.36 1.13 4.4 1.13 1.06 0 3.04-1.39 5.11-1.19 1 .04 3.2.38 4.56 2.84z" transform="translate(2 0) scale(.9)"/>',
+
   home: '<g class="fill"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></g>',
   book: 'M12 5Q7 2 2 4v15q5-2 10 1 5-3 10-1V4q-5-2-10 1v15',
   calendar:
@@ -1737,7 +1969,7 @@ const icons = {
   tools:
     '<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M2 12q10 3 20 0m-10 1v3"/>',
   settings:
-    '<path d="M10 2h4l.6 2.4 2 .9 2.2-1.2 2.7 3-1.3 2.1.7 1.8 2.1.8-.4 3.5-2.6.5-1 1.7.7 2.3-3.4 2-1.8-1.8h-4.8l-1.9 1.7-3.3-2.1.7-2.3-1.1-1.7-2.6-.6-.3-3.7 2.4-.7.8-1.9L3.1 6.6l3-2.6 2.2 1.1 1.3-.8Z" transform="translate(1 1) scale(.91)"/><circle cx="12" cy="12" r="3.5"/>',
+    '<path d="M10 2h4l.7 2.8 1.65.95 2.8-.8 2 3.5-2.05 2v3.1l2.05 2-2 3.5-2.8-.8-1.65.95L14 22h-4l-.7-2.8-1.65-.95-2.8.8-2-3.5 2.05-2v-3.1l-2.05-2 2-3.5 2.8.8 1.65-.95z"/><circle cx="12" cy="12" r="3.3"/>',
   cloud: 'M7 18H6a5 5 0 01-.4-10A7 7 0 0119 10a4 4 0 01-1 8h-1m-5 3V11m-4 4 4-4 4 4',
   search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
   plus: 'M12 4v16M4 12h16',
@@ -1782,8 +2014,8 @@ function I(k, size = 21, cl = '') {
   let d = icons[k] || icons.book;
   return `<svg aria-hidden="true" class="${cl}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${d[0] === '<' ? d : `<path d="${d}"/>`}</svg>`;
 }
-const logo =
-  '<svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#087bfa"/><g fill="#fff"><rect x="13" y="33" width="9.5" height="16" rx="4"/><rect x="27" y="23" width="9.5" height="26" rx="4"/><rect x="41" y="13" width="9.5" height="36" rx="4"/></g></svg>';
+const iconFile = document.querySelector('link[rel=apple-touch-icon]')?.href || '';
+const logo = `<img width="42" height="42" src="${iconFile}" alt="">`;
 function linkTag(rel, href) {
   let e = document.createElement('link');
   e.rel = rel;
@@ -1791,36 +2023,28 @@ function linkTag(rel, href) {
   document.head.append(e);
 }
 function installIcons() {
-  const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(logo);
-  linkTag('icon', src);
-  const im = new Image();
-  im.onload = () => {
-    const c = document.createElement('canvas');
-    c.width = c.height = 512;
-    let x = c.getContext('2d');
-    x.fillStyle = '#087bfa';
-    x.fillRect(0, 0, 512, 512);
-    x.drawImage(im, 0, 0, 512, 512);
-    let png = c.toDataURL();
-    linkTag('apple-touch-icon', png);
-    linkTag(
-      'manifest',
-      'data:application/manifest+json;charset=utf-8,' +
-        encodeURIComponent(
-          JSON.stringify({
-            name: 'MojDnevnik',
-            short_name: 'MojDnevnik',
-            lang: 'hr',
-            start_url: location.href.split('#')[0],
-            display: 'standalone',
-            background_color: '#f4f5f9',
-            theme_color: '#087bfa',
-            icons: [{ src: png, sizes: '512x512', type: 'image/png' }],
-          })
-        )
-    );
-  };
-  im.src = src;
+  linkTag('icon', iconFile);
+  if (desktop) {
+    document.body.dataset.platform = 'win';
+    return;
+  }
+  if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  linkTag(
+    'manifest',
+    'data:application/manifest+json;charset=utf-8,' +
+      encodeURIComponent(
+        JSON.stringify({
+          name: 'MojDnevnik',
+          short_name: 'MojDnevnik',
+          lang: 'hr',
+          start_url: location.origin + location.pathname,
+          display: 'standalone',
+          background_color: '#f4f5f9',
+          theme_color: '#087bfa',
+          icons: [{ src: iconFile, sizes: '512x512', type: 'image/png' }],
+        })
+      )
+  );
 }
 const esc = (s) =>
   String(s ?? '').replace(
@@ -1927,7 +2151,558 @@ function appearance() {
     r.style.setProperty('--' + k, v);
   $('meta[name=theme-color]').content = dark ? '#000000' : '#f4f5f9';
 }
+// Nazive i elemente sređujemo odvojeno od izvornog teksta bilješke.
+const schoolNames = [
+  'Hrvatski jezik',
+  'Engleski jezik',
+  'Njemački jezik',
+  'Francuski jezik',
+  'Talijanski jezik',
+  'Latinski jezik',
+  'Grčki jezik',
+  'Španjolski jezik',
+  'Ruski jezik',
+  'Matematika',
+  'Fizika',
+  'Kemija',
+  'Biologija',
+  'Povijest',
+  'Geografija',
+  'Informatika',
+  'Psihologija',
+  'Etika',
+  'Logika',
+  'Filozofija',
+  'Sociologija',
+  'Likovna umjetnost',
+  'Likovna kultura',
+  'Glazbena umjetnost',
+  'Glazbena kultura',
+  'Tjelesna i zdravstvena kultura',
+  'Priroda i društvo',
+  'Priroda',
+  'Tehnička kultura',
+  'Katolički vjeronauk',
+  'Vjeronauk',
+  'Politika i gospodarstvo',
+  'Građanski odgoj i obrazovanje',
+  'Sat razrednika',
+  'Zdravstveni odgoj',
+  'Računalstvo',
+  'Poduzetništvo',
+  'Ekonomija',
+  'Anatomija i fiziologija',
+  'Astronomija',
+  'Povijest umjetnosti',
+];
+const schoolLabels = new Map(schoolNames.map((s) => [norm(s), s]));
+function labelCase(s) {
+  return clean(s).replace(/\p{L}/u, (c) => c.toLocaleUpperCase('hr'));
+}
+function elementText(s) {
+  let label = clean(s).replace(/^0\d\.\s+(?=\p{L})/u, '');
+  return labelCase(label);
+}
+function subjectText(s) {
+  let text = clean(s)
+    .replace(/^(?:nastavni\s+)?predmet\s*[:–-]?\s+/i, '')
+    .replace(/\s+\((?:obvezni|obvezan|izborni|fakultativni)[^)]*\)\.?$/i, '')
+    .replace(/\s*[.:;]+\s*$/, '');
+  let m = text.match(
+    /(?:^|\s)(?:(?:iz|za)\s+(?:nastavnog\s+)?predmeta|iz\s+predmeta\s+pod\s+nazivom|nastavni\s+predmet)\s*[:–-]?\s+([^.!?;:]{2,75})$/iu
+  );
+  if (
+    m &&
+    (schoolLabels.has(norm(m[1])) || /ocjenjivanj|vrednovanj|iz predmeta|nastavni predmet/i.test(text))
+  )
+    text = clean(m[1]);
+  return schoolLabels.get(norm(text)) || labelCase(text);
+}
+function standardize(store) {
+  const seen = new Map(),
+    alias = new Map(),
+    keep = [];
+  for (const item of store.subjects) {
+    item.name = subjectText(item.name) || item.name;
+    const key = norm(item.name),
+      existing = seen.get(key);
+    if (existing && (!existing.final || !item.final || existing.final === item.final)) {
+      existing.final = existing.final || item.final;
+      alias.set(item.id, existing.id);
+    } else {
+      keep.push(item);
+      seen.set(key, item);
+    }
+  }
+  store.subjects = keep;
+  for (const r of [...store.rows, ...store.exams, ...store.focus, store.timer]) {
+    if (alias.has(r.sid)) r.sid = alias.get(r.sid);
+  }
+  for (const r of store.rows) r.el = elementText(r.el);
+  for (const e of store.exams) e.title = labelCase(e.title);
+  return store;
+}
+function prepareRows(data) {
+  for (const r of data.rows) {
+    r.name = subjectText(r.name) || 'Nepoznat predmet';
+    r.el = elementText(r.el);
+  }
+  return data;
+}
+const styles = [
+  [/psihol/, 'brain', '#9861d9'],
+  [/latinsk|grcki jezik/, 'history', '#bd801c'],
+  [/povijest umjet|likovn/, 'palette', '#ba58a1'],
+  [/povij/, 'scroll', '#b76d34'],
+  [/tjeles|sport/, 'ball', '#df5265'],
+  [/hrvats/, 'book', '#dc762a'],
+  [/engles/, 'language', '#4277dd'],
+  [/matemat/, 'math', '#2975ed'],
+  [/informat|racunal|programir/, 'monitor', '#5162d9'],
+  [/fizik/, 'atom', '#8855cc'],
+  [/kemij/, 'flask', '#079c86'],
+  [/biolog|prirod|ekolog/, 'leaf', '#25964c'],
+  [/geograf|zemljopis/, 'globe', '#058ba7'],
+  [/glazb/, 'music', '#cb5184'],
+  [/etika|politika|pravo|gradansk/, 'balance', '#34837a'],
+  [/filozof|logika/, 'idea', '#ae770f'],
+  [/sociol|razrednik/, 'users', '#3d80c6'],
+  [/vjeronauk/, 'book', '#bc7b21'],
+  [/ekonom|poduzetni/, 'chart', '#288860'],
+  [/tehnick/, 'tools', '#587490'],
+  [/jezik/, 'language', '#147c72'],
+];
+
 const KEY = 'mojdnevnik.v1';
+// Gost zadržava stari ključ, uključujući ocjene iz prethodne verzije.
+const desktop = globalThis.location?.hostname === 'mojdnevnik.invalid' && !!globalThis.chrome?.webview;
+const published = 'https://sm0laa.github.io/e-dnevnik-organizator/';
+const localPrefix = 'mojdnevnik.local.v2.',
+  pendingName = 'mojdnevnik.oauth.v2';
+let account = null,
+  writeQueue = Promise.resolve(),
+  saving = 0,
+  loginId = 0,
+  desktopJob = null,
+  accountEpoch = 0;
+const bytes = (s) => new TextEncoder().encode(s);
+function to64(a) {
+  let b = new Uint8Array(a),
+    r = '';
+  for (let i = 0; i < b.length; i += 8192) r += String.fromCharCode(...b.subarray(i, i + 8192));
+  return btoa(r);
+}
+function from64(t) {
+  return Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+}
+function randomBytes(n = 32) {
+  return crypto.getRandomValues(new Uint8Array(n));
+}
+function b64url(a) {
+  return to64(a).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function passwordKey(password, salt) {
+  const base = await crypto.subtle.importKey('raw', bytes(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: from64(salt), iterations: 600000 },
+    base,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+function vaultParams(id, iv) {
+  return { name: 'AES-GCM', iv: from64(iv), additionalData: bytes(localPrefix + id) };
+}
+async function pack(a, json) {
+  const iv = to64(randomBytes(12)),
+    body = await crypto.subtle.encrypt(vaultParams(a.id, iv), a.key, bytes(json));
+  return JSON.stringify({ id: a.id, name: a.name, salt: a.salt, iv, body: to64(body) });
+}
+async function unpack(header, key) {
+  const raw = await crypto.subtle.decrypt(vaultParams(header.id, header.iv), key, from64(header.body));
+  return validate(JSON.parse(new TextDecoder().decode(raw)));
+}
+function localAccounts() {
+  let found = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k?.startsWith(localPrefix)) continue;
+      try {
+        const item = JSON.parse(localStorage.getItem(k));
+        if (
+          k === localPrefix + item.id &&
+          /^[a-zA-Z0-9-]{8,80}$/.test(item.id) &&
+          typeof item.name === 'string'
+        )
+          found.push(item);
+      } catch {}
+    }
+  } catch {}
+  return found.sort((a, b) => a.name.localeCompare(b.name, 'hr'));
+}
+function savingError() {
+  notify('Spremanje nije uspjelo. Oslobodi prostor i izvezi JSON kopiju prije odjave.', false, 8000);
+}
+function storeDb() {
+  const a = account,
+    json = JSON.stringify(db);
+  if (!a?.key) {
+    try {
+      localStorage.setItem(a?.slot || KEY, json);
+      return true;
+    } catch {
+      savingError();
+      return false;
+    }
+  }
+  saving++;
+  writeQueue = writeQueue.then(async () => {
+    try {
+      const body = await pack(a, json);
+      if (localStorage.getItem(a.slot) !== a.last) throw Error('promjena');
+      localStorage.setItem(a.slot, body);
+      a.last = body;
+      a.failed = false;
+    } catch {
+      a.failed = true;
+      if (a === account) savingError();
+    } finally {
+      saving--;
+    }
+  });
+  return true;
+}
+function activate(a, data) {
+  accountEpoch++;
+  loginId++;
+  importId++;
+  draft = null;
+  undoData = null;
+  selected = '';
+  pane = 'list';
+  tool = 'focus';
+  archive = false;
+  period = 30;
+  element = '';
+  sortBy = 'name';
+  account = a;
+  db = data;
+  loadProblem = false;
+  go('home');
+}
+function guestData() {
+  const raw = localStorage.getItem(KEY);
+  return raw ? validate(JSON.parse(raw)) : demo();
+}
+function accountMark() {
+  return account
+    ? `<span class="accountMark">${esc(Array.from(account.name)[0]?.toLocaleUpperCase('hr') || 'M')}</span>`
+    : `<span class="accountMark">${I('user', 21)}</span>`;
+}
+function accountTitle() {
+  return account?.name || 'Moj račun';
+}
+function accountType() {
+  return !account
+    ? 'Gost · prijava i računi'
+    : account.key
+      ? 'Lokalni račun'
+      : account.provider === 'apple'
+        ? 'Apple račun'
+        : 'Google račun';
+}
+function accountEntry() {
+  return `<button type="button" class="profileEntry row" data-do="account">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><span class="sub ellipsis">${esc(accountType())}</span></span>${I('right', 17, 'dim')}</button>`;
+}
+function downloadEntry() {
+  return desktop
+    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 2.0 · PDF radi i bez interneta</span></span></div>`
+    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi aplikaciju za računalo</span></span>${I('download', 19, 'accent')}</button>`;
+}
+function downloadWindows() {
+  show(
+    'Aplikacija za Windows',
+    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 2.0</h3><span class="sub">Windows 10 i 11 · x64 · oko 9 MB</span></div></div><p>Preuzmi datoteku i pokreni je na računalu. Za čitanje PDF-a i spremanje ocjena nije potrebna veza s internetom.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Podaci su odvojeni čak i kad koristiš isti račun.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Ovo izdanje nema digitalni potpis izdavača.</p><a class="btn primary" download="MojDnevnik.exe" href="./MojDnevnik.exe">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
+  );
+}
+function accountDialog() {
+  const list = localAccounts();
+  if (account) {
+    show(
+      'Moj račun',
+      `<div class="form"><div class="row">${accountMark()}<div class="grow"><h3>${esc(accountTitle())}</h3><span class="sub">${accountType()}</span></div></div><div class="calc">${nSub(db.subjects.length)} · ${nGr(db.rows.filter((r) => r.val).length)}<p class="mt">${account.key ? 'Podaci su šifrirani lozinkom na ovom uređaju.' : 'Prijava potvrđuje tvoj identitet. Ocjene su spremljene samo na ovom uređaju.'}</p></div><div>${menu('profile', 'cap', 'Profil učenika', 'Ime, razred i škola')}${menu('export', 'download', 'Izvezi kopiju', 'JSON kopija nije šifrirana.')}${menu('restore', 'file', 'Uvezi kopiju')}</div>${btn('logout', 'Odjavi se', 'primary', 'signout')}${btn('deleteAccount', account.key ? 'Izbriši lokalni račun' : 'Ukloni podatke s uređaja', 'danger', 'trash')}</div>`
+    );
+    return;
+  }
+  const available = desktop || !!authConfig();
+  show(
+    'Moj račun',
+    `<div class="form">
+ ${list.length ? `<div><h3>Lokalni računi</h3>${list.map((a) => menu('unlock:' + a.id, 'user', a.name, 'Prijava lozinkom', I('lock', 18, 'dim'))).join('')}</div>` : ''}
+ ${btn('register', 'Napravi lokalni račun', 'primary', 'plus')}
+ <div class="accountDivider">Ili se prijavi putem</div>
+ <div class="providers">${['google', 'apple'].map((p, i) => `<button class="btn oauth" data-do="oauth:${p}" ${available ? '' : 'disabled'}>${I(p, 21)}${i ? 'Apple' : 'Google'}</button>`).join('')}</div>
+ ${available ? '' : '<p class="hint">Google i Apple prijava još nisu povezane s ovom stranicom. Lokalni računi već rade.</p>'}
+ <div class="row top hint">${I('lock', 17)}<span>Svaki račun ima svoje ocjene i postavke na ovom uređaju. Odjava te vraća u način rada za goste. Za prijenos na drugi uređaj koristi JSON kopiju.</span></div>
+ </div>`
+  );
+}
+function registerForm(existingId = '') {
+  const a = localAccounts().find((x) => x.id === existingId);
+  if (existingId && !a) return accountDialog();
+  const allowCopy =
+    !a &&
+    !db.demo &&
+    (db.rows.length || db.exams.length || db.todos.length || db.subjects.length || db.meta.name);
+  show(
+    a ? 'Prijava' : 'Novi lokalni račun',
+    `<form id="credentials" class="form">
+ ${a ? `<h3>${esc(a.name)}</h3>` : field('Ime računa', 'username', '', 'required autocomplete="username" maxlength="48" placeholder="Npr. Moj dnevnik"')}
+ ${field('Lozinka', 'password', '', `required type="password" minlength="8" maxlength="256" autocomplete="${a ? 'current' : 'new'}-password"`)}
+ ${a ? '' : field('Ponovi lozinku', 'repeat', '', 'required type="password" minlength="8" maxlength="256" autocomplete="new-password"')}
+ ${allowCopy ? `<label class="row"><input type="checkbox" name="copy">Kopiraj podatke gosta u novi račun</label><p class="sub">Izvorni podaci ostaju dostupni gostu. Ako želiš, ukloni ih nakon provjere kopije.</p>` : ''}
+ <p class="hint">${a ? 'Otključaj podatke spremljene na ovom uređaju.' : 'Odaberi barem 8 znakova. Lozinka šifrira tvoje podatke. Ne možemo je vratiti ako je zaboraviš. Ime računa ostaje vidljivo na ovom uređaju.'}</p>
+ <div class="err" role="alert"></div><button class="btn primary">${a ? 'Prijavi se' : 'Izradi račun'}</button>${btn('account', 'Natrag')}</form>`,
+    'input'
+  );
+  const form = $('#credentials');
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (form.dataset.busy) return;
+    const fd = new FormData(form),
+      pass = fd.get('password'),
+      name = a?.name || clean(fd.get('username'));
+    if (!name) return errorForm('Upiši ime računa.');
+    if (!a && pass !== fd.get('repeat')) return errorForm('Lozinke se ne podudaraju.');
+    if (!globalThis.crypto?.subtle)
+      return errorForm('Za račun je potrebna sigurna HTTPS veza ili Windows aplikacija.');
+    form.dataset.busy = '1';
+    const submit = form.querySelector('button');
+    submit.disabled = true;
+    const id = a?.id || uid(),
+      slot = localPrefix + id,
+      salt = a?.salt || to64(randomBytes(16));
+    try {
+      const key = await passwordKey(pass, salt),
+        next = { id, slot, key, salt, name },
+        last = localStorage.getItem(slot);
+      if (a) {
+        next.last = last;
+        const data = await unpack(JSON.parse(last), key);
+        if (form.isConnected) activate(next, data);
+      } else {
+        const init = fd.has('copy') ? validate(JSON.parse(JSON.stringify(db))) : cleanState(),
+          raw = await pack(next, JSON.stringify(init));
+        if (!form.isConnected) return;
+        if (localAccounts().some((v) => norm(v.name) === norm(name)))
+          return errorForm('Račun s tim imenom već postoji.');
+        localStorage.setItem(slot, raw);
+        next.last = raw;
+        activate(next, init);
+      }
+    } catch {
+      if (form.isConnected)
+        errorForm(
+          a
+            ? 'Provjeri lozinku. Ako je točna, provjeri postoji li račun na uređaju.'
+            : 'Nije moguće spremiti račun. Provjeri dopuštenja za pohranu.'
+        );
+    } finally {
+      delete form.dataset.busy;
+      submit.disabled = false;
+    }
+  };
+}
+async function logout(remove = false) {
+  const a = account;
+  if (!a) return;
+  await writeQueue;
+  if (a !== account) return;
+  if (a.failed && !remove) return savingError();
+  try {
+    const data = guestData();
+    if (remove) localStorage.removeItem(a.slot);
+    activate(null, data);
+    notify(remove ? 'Lokalni podaci računa su uklonjeni.' : 'Odjavljen si. Sada koristiš profil gosta.');
+  } catch {
+    notify('Provjeri dozvole za lokalnu pohranu.');
+  }
+}
+// Opcionalna prijava preko Supabase Auth. PKCE verifikator ostaje na uređaju.
+// Koristimo samo javnu oznaku projekta i publishable key. Privatni ključevi ne pripadaju u web aplikaciju.
+function authConfig(project = $('meta[name=md-project]')?.content, key = $('meta[name=md-public]')?.content) {
+  if (!/^[a-z0-9]{20}$/.test(project) || !/^sb_publishable_[A-Za-z0-9_-]{12,180}$/.test(key)) return null;
+  return { project, key, base: 'https://' + project + '.supabase.co/auth/v1' };
+}
+async function desktopConfig() {
+  const res = await fetch(published + 'index.html', {
+    cache: 'no-store',
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    redirect: 'error',
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!res.ok) throw Error('config');
+  const head = (await res.text()).split('</head>')[0];
+  const get = (k) =>
+    head.match(
+      new RegExp('<meta\\s+name=["\\x27]md-' + k + '["\\x27]\\s+content=["\\x27]([^"\\x27]*)["\\x27]', 'i')
+    )?.[1] || '';
+  return authConfig(get('project'), get('public'));
+}
+function authFailure(msg) {
+  show(
+    'Prijava nije dovršena',
+    `<p class="hint">${esc(msg)}</p>${btn('account', 'Natrag na račune', 'primary full mt')}`
+  );
+}
+function busyLogin(text) {
+  show(
+    'Prijava',
+    `<div class="spin"></div><p class="hint centered" id="authWait">${esc(text)}</p>${btn('account', 'Odustani', 'full mt')}`
+  );
+  return ++loginId;
+}
+function cancelAuth() {
+  loginId++;
+  if (desktopJob) {
+    desktopJob = null;
+    window.chrome.webview.postMessage('cancel-login');
+  }
+}
+async function beginOAuth(provider) {
+  if (account || !['apple', 'google'].includes(provider)) return;
+  const version = busyLogin('Pripremam sigurnu prijavu…');
+  try {
+    const config = authConfig() || (desktop ? await desktopConfig() : null);
+    if (version !== loginId) return;
+    if (!config)
+      return authFailure(
+        'Prijava preko Googlea i Applea još nije postavljena. Možeš napraviti lokalni račun.'
+      );
+    const verifier = b64url(randomBytes(48)),
+      challenge = b64url(await crypto.subtle.digest('SHA-256', bytes(verifier)));
+    if (version !== loginId) return;
+    let state = { verifier, provider, project: config.project, start: Date.now() };
+    if (desktop) {
+      const attempt = b64url(randomBytes());
+      desktopJob = { state, config, version, attempt };
+      $('#authWait').textContent = 'Dovrši prijavu u svojem pregledniku. Ovaj prozor ostavi otvoren.';
+      window.chrome.webview.postMessage(
+        JSON.stringify({ provider, project: config.project, challenge, attempt })
+      );
+      return;
+    }
+    if (
+      location.protocol !== 'https:' &&
+      location.hostname !== 'localhost' &&
+      location.hostname !== '127.0.0.1'
+    )
+      return authFailure('Otvori objavljenu stranicu za online prijavu.');
+    const params = new URLSearchParams({
+      provider,
+      redirect_to: location.origin + location.pathname,
+      code_challenge: challenge,
+      code_challenge_method: 's256',
+    });
+    sessionStorage.setItem(pendingName, JSON.stringify(state));
+    location.assign(config.base + '/authorize?' + params);
+  } catch {
+    if (version === loginId)
+      authFailure('Prijava trenutno nije dostupna. Provjeri vezu i postavke za spremanje podataka.');
+  }
+}
+async function redeem(code, state, config, version) {
+  if (version !== loginId || !$('#authWait')) return;
+  if (
+    !config ||
+    config.project !== state.project ||
+    Date.now() - state.start > 600000 ||
+    !code ||
+    !/^[a-zA-Z0-9_-]{20,256}$/.test(code)
+  ) {
+    return authFailure(
+      code === 'busy'
+        ? 'Druga prijava je već otvorena. Pričekaj pa pokušaj ponovo.'
+        : 'Prijava je prekinuta ili je istekla. Pokušaj ponovo.'
+    );
+  }
+  $('#authWait').textContent = 'Provjeravam račun…';
+  const headers = { apikey: config.key, 'Content-Type': 'application/json' };
+  const send = (path, method, body) =>
+    fetch(config.base + path, {
+      method,
+      headers,
+      body,
+      credentials: 'omit',
+      cache: 'no-store',
+      redirect: 'error',
+      referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(18000),
+    });
+  try {
+    const res = await send(
+      '/token?grant_type=pkce',
+      'POST',
+      JSON.stringify({ auth_code: code, code_verifier: state.verifier })
+    );
+    if (!res.ok) throw Error('token');
+    const data = await res.json();
+    if (!data.access_token) throw Error('session');
+    headers.Authorization = 'Bearer ' + data.access_token;
+    let user;
+    try {
+      const check = await send('/user', 'GET');
+      if (!check.ok) throw Error('identity');
+      user = await check.json();
+    } finally {
+      send('/logout?scope=local', 'POST').catch(() => {});
+    }
+    if (!/^[0-9a-f-]{36}$/i.test(user.id) || !user.identities?.some((i) => i.provider === state.provider))
+      throw Error('identity');
+    if (version !== loginId) return;
+    const slot = 'mojdnevnik.social.v2.' + config.project + '.' + user.id;
+    const raw = localStorage.getItem(slot);
+    const a = {
+      slot,
+      provider: state.provider,
+      name: clean(user.user_metadata?.full_name || user.email || 'Moj račun').slice(0, 100),
+    };
+    const d = raw ? validate(JSON.parse(raw)) : cleanState();
+    activate(a, d);
+    notify('Prijava je uspjela.');
+  } catch {
+    if (version === loginId)
+      authFailure('Račun nije potvrđen ili se spremljeni podaci ne mogu otvoriti. Pokušaj ponovo.');
+  }
+}
+function connectLogin() {
+  if (desktop) {
+    window.addEventListener('md-auth', (event) => {
+      const job = desktopJob;
+      if (!job || event.detail?.attempt !== job.attempt) return;
+      desktopJob = null;
+      redeem(event.detail.code, job.state, job.config, job.version);
+    });
+    return;
+  }
+  const url = new URL(location.href),
+    hash = new URLSearchParams(url.hash.slice(1));
+  if (!url.searchParams.has('code') && !url.searchParams.has('error') && !hash.has('error')) return;
+  let state;
+  try {
+    state = JSON.parse(sessionStorage.getItem(pendingName));
+    sessionStorage.removeItem(pendingName);
+  } catch {}
+  const code = url.searchParams.get('code');
+  history.replaceState(null, '', location.pathname);
+  if (!state) return authFailure('Otvori prijavu iz preglednika u kojem je želiš završiti.');
+  redeem(code, state, authConfig(), busyLogin('Potvrđujem prijavu…'));
+}
+
 function fresh() {
   return {
     version: 1,
@@ -2078,7 +2853,7 @@ function validate(o) {
       Number.isFinite(t.end) &&
       t.end >= 0
   );
-  return o;
+  return standardize(o);
 }
 let db,
   loadProblem = false;
@@ -2112,15 +2887,10 @@ function notify(msg, undo = false, delay = 3300) {
   noticeTimer = setTimeout(() => (toast.hidden = true), delay);
 }
 function save() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(db));
-    return true;
-  } catch {
-    notify('Spremanje nije uspjelo. Provjeri slobodan prostor i izvezi kopiju.', false, 7500);
-    return false;
-  }
+  return storeDb();
 }
 function close() {
+  if ($('#authWait')) cancelAuth();
   if (modal.open) modal.close();
   modal.innerHTML = '';
   document.body.append(toast);
@@ -2217,21 +2987,6 @@ function priorities(st) {
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score);
 }
-const styles = [
-  [/matemat/, 'math', '#2975ed'],
-  [/fizik/, 'atom', '#8855cc'],
-  [/kemij/, 'flask', '#079c86'],
-  [/biolog|prirod/, 'leaf', '#25964c'],
-  [/povij|latinsk/, 'history', '#d08421'],
-  [/geograf/, 'globe', '#058ba7'],
-  [/hrvats/, 'book', '#e07124'],
-  [/engles/, 'language', '#396ace'],
-  [/informat/, 'monitor', '#5162d9'],
-  [/tjeles/, 'ball', '#df5265'],
-  [/glazb/, 'music', '#cb5184'],
-  [/likovn/, 'pen', '#a15bc5'],
-  [/jezik/, 'language', '#147c72'],
-];
 function avatar(name) {
   let [, i, c] = styles.find(([re]) => re.test(norm(name))) || [0, 'book', '#2275c3'];
   return `<span class="avatar" style="--c:${c}">${I(i, 23)}</span>`;
@@ -2289,7 +3044,7 @@ function nav() {
       .map((k) => item(k, false))
       .join(
         ''
-      )}</nav><div class="sidefoot">${item('settings', false)}<button class="identity row" data-do="go:upload"><span class="avatar">${I('cap', 23)}</span><span class="grow"><strong class="ellipsis">${esc(db.demo ? 'Primjer podataka' : db.meta.name || 'Moji podaci')}</strong><small class="ellipsis">${esc([db.meta.className, db.meta.year || yearLabel()].filter(Boolean).join(' · '))}</small></span>${I('right', 15, 'dim')}</button></div>`;
+      )}</nav><div class="sidefoot">${desktop ? '' : `<button class="nav" data-do="windows">${I('windows', 20)} Za Windows</button>`}${item('settings', false)}<button class="identity row" data-do="account">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><small class="ellipsis">${esc(accountType())}</small></span>${I('right', 15, 'dim')}</button></div>`;
   $('#dock').innerHTML = Object.keys(routes)
     .filter((k) => k !== 'upload')
     .map((k) => item(k, true))
@@ -2302,7 +3057,7 @@ function render() {
   let st = summarize(),
     t = routes[page][0];
   document.title = t + ' · MojDnevnik';
-  let head = `<header class="topbar"><div class="grow"><h1>${t}</h1><div class="meta">${page === 'home' ? fmt(today(), 'long') : esc(db.meta.year || yearLabel())}${db.demo ? `<button class="example" data-do="go:upload">Primjer ${I('down', 12)}</button>` : ''}</div></div><div class="action"><button data-do="search" class="quick desktop">${I('search', 18)} Pretraži<kbd>⌘ K</kbd></button>${page === 'home' ? ic('go:upload', 'cloud', 'Učitaj PDF ili tekst', 'mobile cloudbtn') : ''}${ic('search', 'search', 'Pretraži', 'mobile')}${ic('add', 'plus', 'Dodaj', 'mobile primary')}${btn('add', 'Dodaj', 'desktop primary', 'plus')}</div></header>`;
+  let head = `<header class="topbar"><div class="grow"><h1>${page === 'home' ? `<span class="logo mobileBrand">${logo}</span>` : ''}${t}</h1><div class="meta">${page === 'home' ? fmt(today(), 'long') : esc(db.meta.year || yearLabel())}${db.demo ? `<button class="example" data-do="go:upload">Primjer ${I('down', 12)}</button>` : ''}</div></div><div class="action"><button data-do="search" class="quick desktop">${I('search', 18)} Pretraži<kbd>⌘ K</kbd></button>${page === 'home' ? `<button class="mobile icon myProfile" data-do="account" title="Moj račun" aria-label="Moj račun">${account ? esc(Array.from(account.name)[0]?.toLocaleUpperCase('hr') || 'M') : I('user', 21)}</button>` : ''}${ic('search', 'search', 'Pretraži', 'mobile')}${ic('add', 'plus', 'Dodaj', 'mobile primary')}${btn('add', 'Dodaj', 'desktop primary', 'plus')}</div></header>`;
   $('#app').innerHTML =
     head +
     {
@@ -2736,13 +3491,13 @@ function toolsPage(st) {
   return `<div class="stack ${tool === 'focus' ? '' : 'narrow'}">${tabs}${content}</div>`;
 }
 function uploadPage() {
-  return `<div class="two"><div class="stack"><div class="panel"><button class="drop full" data-do="pdf">${I('cloud', 42)}<h2>Učitaj PDF iz e-Dnevnika</h2><p class="hint">Odaberi datoteku s uređaja ili je povuci ovamo.</p><span class="btn primary">Odaberi PDF</span></button><div class="row mt hint">${I('lock', 17)}PDF se čita na ovom uređaju. Za učitavanje čitača PDF.js potrebna je internetska veza.</div></div>
+  return `<div class="two"><div class="stack"><div class="panel"><button class="drop full" data-do="pdf">${I('cloud', 42)}<h2>Učitaj PDF iz e-Dnevnika</h2><p class="hint">Odaberi datoteku s uređaja ili je povuci ovamo.</p><span class="btn primary">Odaberi PDF</span></button><div class="row mt hint">${I('lock', 17)}PDF se čita na ovom uređaju. ${desktop ? 'Ugrađeni čitač radi bez internetske veze.' : 'Za učitavanje čitača PDF.js potrebna je internetska veza.'}</div></div>
  <div class="card">${menu('demo', 'cap', 'Učitaj primjer podataka', 'Isprobaj sve funkcije na oglednim ocjenama.')}${menu('clear', 'trash', db.demo ? 'Kreni bez primjera' : 'Izbriši sve podatke', 'Zadrži postavke izgleda i cilja.')}</div></div>
  <section class="panel">${heading('Zalijepi tekst')}<p class="hint mb">Za svaki zapis upiši predmet, datum, bilješku, element i ocjenu. Stupce odvoji znakom | ili tabulatorom. Za bilješku bez ocjene ostavi zadnje polje prazno.</p>
  <form id="pasteForm" class="form"><textarea required rows="7" name="paste" aria-label="Tekst iz e-Dnevnika" placeholder="Matematika | 12. 10. 2026. | Test 14/20 | Algebra | 4"></textarea><details><summary>Ostali podržani formati</summary><p class="hint">Zaglavlje sa stupcima Datum, Bilješka, Element vrednovanja i Ocjena može biti bilo kojim redom. Naziv stavi u redak „Predmet: Matematika”. Možeš upisati i jedan zapis u obliku „12. 10. 2026. Test, ocjena: 4”. Ako stupci nisu jasni, tekst ostaje bilješka.</p></details><div class="err"></div><button class="btn primary">Pregledaj zapise</button></form></section></div>`;
 }
 function settingsPage() {
-  return `<div class="two"><div class="stack"><section class="panel">${heading('Izgled')}${segments(
+  return `<div class="two"><div class="stack">${accountEntry()}<div class="card">${downloadEntry()}</div><section class="panel">${heading('Izgled')}${segments(
     [
       ['mode:white', 'Bijeli'],
       ['mode:black', 'Crni OLED'],
@@ -2752,7 +3507,7 @@ function settingsPage() {
   )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div></section><div class="panel">${goals()}</div></div>
  <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF ili zalijepljeni tekst'))}
  ${section('Sigurnosna kopija', menu('export', 'download', 'Izvezi JSON') + menu('restore', 'file', 'Uvezi JSON') + menu('reset', 'reset', 'Vrati početne postavke', 'Briše sve podatke i postavke.'))}
- <div class="panel"><h3 class="mb">MojDnevnik</h3><p class="hint">Podaci se čuvaju u ovom pregledniku na ovom uređaju. Prije brisanja povijesti ili promjene uređaja izvezi kopiju i čuvaj je na sigurnom.</p><details class="mt"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
+ <div class="panel"><h3 class="mb">MojDnevnik</h3><p class="hint">Podaci se čuvaju ${desktop ? 'u ovoj aplikaciji' : 'u ovom pregledniku'} na ovom uređaju. Izvezi kopiju prije promjene uređaja. JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
 }
 // Datumi se računaju prema danu zapisa kako stara najava ne bi postala novi ispit.
 const datePattern = /\b(\d{1,2})\s*\.\s*(\d{1,2})(?:\s*\.\s*(\d{4}|\d{2})\b)?\s*\.?(?!\d)/g;
@@ -3207,6 +3962,9 @@ function metadata(lines, m) {
 }
 function possibleSubject(l) {
   let n = l.n;
+  if (/^\s*(?:elementi?\s+)?(?:vrednovanja|ocjenjivanja)\s+iz\s+predmeta\s+/i.test(l.text))
+    return schoolLabels.has(norm(subjectText(l.text)));
+  if (/\b(?:ocjenjivanja|vrednovanja|ocjenjivanje)\b/.test(n)) return false;
   if (
     l.text.length > 95 ||
     !/[a-z]{2}/.test(n) ||
@@ -3217,13 +3975,7 @@ function possibleSubject(l) {
     return false;
   return !/\d+\.\s*\d+\.|%|[!?]|:.*:/.test(n);
 }
-function subjectText(s) {
-  return clean(
-    s
-      .replace(/^(?:nastavni )?predmet\s*:?\s*/i, '')
-      .replace(/\s+\((?:obvezni|izborni|fakultativni)[^)]*\)$/i, '')
-  );
-}
+
 function readPages(pages) {
   let meta = {},
     rows = [],
@@ -3262,7 +4014,7 @@ function readPages(pages) {
       let candidates = before.filter((l) => !hi || l.y > h.y - h.h * 5);
       let score = (l) =>
         (/predmet\s*:/.test(l.n) ? 150 : 0) +
-        (styles.some(([re]) => re.test(l.n)) ? 65 : 0) +
+        (schoolLabels.has(norm(subjectText(l.text))) ? 95 : styles.some(([re]) => re.test(l.n)) ? 35 : 0) +
         (l.h / h.h) * 12 +
         (l.text.toUpperCase() === l.text ? 12 : 0) -
         Math.min(10, (h.y - l.y) / 55);
@@ -3289,7 +4041,15 @@ function readPages(pages) {
           body.pop();
         }
       }
-      let name = subjectText((below || above)?.text || '') || lastName || 'Nepoznat predmet';
+      const best =
+        above &&
+        below &&
+        schoolLabels.has(norm(subjectText(above.text))) &&
+        !schoolLabels.has(norm(subjectText(below.text)))
+          ? above
+          : below || above;
+      if (below && best !== below) body.push(below);
+      let name = subjectText(best?.text || '') || lastName || 'Nepoznat predmet';
       if (name === 'Nepoznat predmet')
         warnings.push('Stranica ' + (pi + 1) + ' nema naslov. Upiši naziv predmeta.');
       let split = columns(h, body, width, edges),
@@ -3322,7 +4082,7 @@ function readPages(pages) {
     }
     if (!used && !previous) warnings.push('Nema datiranih zapisa na stranici ' + (pi + 1) + '.');
   }
-  return { rows, meta, warnings: [...new Set(warnings)] };
+  return prepareRows({ rows, meta, warnings: [...new Set(warnings)] });
 }
 function parseText(raw) {
   let lines = raw
@@ -3490,6 +4250,7 @@ async function loadPDF(file) {
   }
 }
 function preview(data) {
+  prepareRows(data);
   if (!data.rows.length) {
     show(
       'Nema prepoznatih zapisa',
@@ -3578,6 +4339,7 @@ function commitImport(fd) {
   else perform();
 }
 function ensureSubject(name) {
+  name = subjectText(name) || clean(name);
   let s = db.subjects.find((x) => norm(x.name) === norm(name));
   if (!s) {
     s = { name: clean(name), id: uid(), final: 0 };
@@ -3661,9 +4423,12 @@ function edit(type, id = '', noteOnly = false) {
       id = r?.id || uid(),
       next = { ...data, id };
     if (type === 'subjects') {
-      if (!get('name') || db.subjects.some((s) => s.id !== id && norm(s.name) === norm(get('name'))))
+      if (
+        !get('name') ||
+        db.subjects.some((s) => s.id !== id && norm(s.name) === norm(subjectText(get('name'))))
+      )
         return errorForm('Upiši jedinstveni naziv predmeta.');
-      Object.assign(next, { name: clean(get('name')), final: +get('final') });
+      Object.assign(next, { name: subjectText(get('name')) || clean(get('name')), final: +get('final') });
     } else if (type === 'todos') {
       if (!get('text')) return errorForm('Upiši zadatak.');
       Object.assign(next, { text: get('text'), done: r?.done || false });
@@ -3671,11 +4436,11 @@ function edit(type, id = '', noteOnly = false) {
       if (!get('sid') && !get('name')) return errorForm('Upiši naziv predmeta.');
       if (type === 'rows') {
         if (!get('note') && !+get('val')) return errorForm('Odaberi ocjenu ili dodaj bilješku.');
-        Object.assign(next, { val: +get('val'), el: get('el') });
+        Object.assign(next, { val: +get('val'), el: elementText(get('el')) });
       } else {
         if (!get('title')) return errorForm('Upiši naziv ispita.');
         Object.assign(next, {
-          title: get('title'),
+          title: labelCase(get('title')),
           done: fd.has('done'),
           edited: true,
           when: get('date') ? '' : data.when || 'Datum još nije određen',
@@ -3863,6 +4628,30 @@ function dispatch(action) {
     s = subject(selected),
     t = db.timer;
   switch (k) {
+    case 'account':
+      return accountDialog();
+    case 'register':
+      return registerForm();
+    case 'unlock':
+      return registerForm(a);
+    case 'oauth':
+      return beginOAuth(a);
+    case 'logout':
+      return logout();
+    case 'deleteAccount':
+      if (account)
+        return confirmBox(
+          account.key ? 'Izbrisati lokalni račun?' : 'Ukloniti podatke?',
+          account.key
+            ? 'Trajno ćeš izbrisati račun i njegove podatke na ovom uređaju. Ostali računi ostaju sačuvani.'
+            : 'Brišu se samo podaci ovog računa na uređaju. Tvoj Google ili Apple račun ostaje aktivan.',
+          'Izbriši',
+          () => logout(true),
+          true
+        );
+      return;
+    case 'windows':
+      return downloadWindows();
     case 'go':
       return go(a);
     case 'close':
@@ -4113,7 +4902,9 @@ $('#json').onchange = async (e) => {
   e.target.value = '';
   if (!file) return;
   try {
+    let epoch = accountEpoch;
     let data = validate(JSON.parse(await file.text()));
+    if (epoch !== accountEpoch) return;
     confirmBox(
       'Vratiti sigurnosnu kopiju?',
       nSub(data.subjects.length) +
@@ -4189,6 +4980,13 @@ window.addEventListener('pageshow', heartbeat);
 document.addEventListener('visibilitychange', heartbeat);
 installIcons();
 render();
+connectLogin();
+window.addEventListener('beforeunload', (event) => {
+  if (saving || account?.failed) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+});
 setInterval(heartbeat, 1000);
 let swipeY = null;
 modal.addEventListener(
