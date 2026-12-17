@@ -1,13 +1,18 @@
-# e-dnevnik-organizator
+MojDnevnik
+Otvori aplikaciju
 
-Mobilna web aplikacija za brzu analizu ocjena, prosjeka i nadolazećih ispita iz CARNET e-Dnevnika. Svi podaci se obrađuju lokalno na uređaju.
+Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi u pregledniku na mobitelu i računalu, bez registracije.
+Kako krenuti?
+1. Otvori aplikaciju i isprobaj je na primjeru podataka.
+2. Za svoje ocjene dodirni + → Učitaj PDF ili tekst i odaberi PDF iz e-Dnevnika.
+3. Provjeri ocjene i termine pa dodirni Spremi podatke.
+Ocjene i ispite možeš dodavati i ručno.
+Što možeš isprobati?
+- U Ocjenama odaberi predmet i provjeri kako bi ti sljedeća ocjena promijenila prosjek.
+- U Vremeniku pogledaj koliko je dana ostalo do ispita i izvezi termine u svoj kalendar.
+- U Alatima postavi ciljani prosjek, složi popis zadataka ili pokreni 25 minuta fokusiranog učenja.
+Savjet za mobitel — u izborniku preglednika odaberi Dodaj na početni zaslon za brži pristup.
+Privatnost
+PDF se obrađuje na tvojem uređaju. Podaci ostaju u pregledniku i ne prenose se automatski na druge uređaje. Prije promjene mobitela ili brisanja podataka preglednika spremi kopiju kroz Postavke → Izvezi JSON.
 
-## Mogućnosti
-- **Učitavanje iz e-Dnevnika:** Podržava učitavanje PDF ispisa ocjena ili izravno lijepljenje teksta s ocjenama i vremenikom ispita.
-- **Analiza prioriteta:** Automatski izdvaja jedinice, granične prosjeke (npr. `3.45`, `4.48`) i predmete koje je najhitnije učiti.
-- **Vremenik ispita:** Prikazuje nadolazeće pisane provjere uz odbrojavanje dana.
-- **Simulator ocjena:** Izračunava kako nova ocjena mijenja prosjek i zaključnu ocjenu iz pojedinog predmeta.
-
-## Korištenje na mobitelu
-1. Otvori aplikaciju na [sm0laa.github.io/e-dnevnik](https://sm0laa.github.io/e-dnevnik/).
-2. U izborniku preglednika odaberi **Dodaj na početni zaslon** (*Add to Home Screen*) za korištenje kao mobilnu aplikaciju.
+MojDnevnik je neslužbeni alat. Zaključne ocjene u simulatoru samo su procjene.
