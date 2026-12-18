@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MojDnevnik">
 <meta name="referrer" content="no-referrer">
-<meta name="application-version" content="1.2">
-<title>MojDnevnik 1.2</title>
+<meta name="application-version" content="1.3">
+<title>MojDnevnik 1.3</title>
 <style>
 /* Osnove i palete */
 :root {
@@ -3017,6 +3017,1264 @@ dialog:has(#query) {
     }
   }
 }
+/* Početno postavljanje */
+#welcome {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  padding: calc(30px + var(--top)) max(24px, env(safe-area-inset-right)) calc(30px + var(--bottom))
+    max(24px, env(safe-area-inset-left));
+  overflow: auto;
+}
+#welcome::backdrop {
+  background: var(--bg);
+  backdrop-filter: none;
+}
+#welcome[open] {
+  display: flex;
+  animation: none;
+}
+.introShell {
+  display: grid;
+  grid-template-columns: 1fr 1.14fr;
+  position: relative;
+  width: min(955px, 100%);
+  margin: auto;
+  min-height: min(608px, calc(100dvh - 60px));
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 30px 90px -38px #09112738;
+  overflow: hidden;
+  background: var(--card);
+}
+.welcomeArt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 34px 32px;
+  isolation: isolate;
+  border-right: 1px solid var(--line);
+  background: var(--side);
+  overflow: hidden;
+}
+.welcomeArt:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 50% 49%,
+    color-mix(in srgb, var(--sw) 18%, transparent) 0%,
+    transparent 68%
+  );
+}
+.welcomeArt:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(color-mix(in srgb, var(--sw) 29%, transparent) 0.9px, transparent 1.2px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse, #000 20%, transparent 77%);
+  -webkit-mask-image: radial-gradient(ellipse, #000 20%, transparent 77%);
+}
+.welcomeArt .brand {
+  gap: 9px;
+  font-size: 18px;
+}
+.welcomeArt .logo {
+  width: 30px;
+  height: 30px;
+}
+.secureFoot {
+  gap: 6px;
+  color: var(--dim);
+  font-size: 12.5px;
+}
+#setupGraphic {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.mockStack {
+  position: relative;
+  width: min(100%, 358px);
+  aspect-ratio: 1.04;
+}
+.mockAlert,
+.mockPlot {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--line) 86%, var(--sw));
+  box-shadow:
+    0 18px 50px -14px #1f2c5226,
+    0 6px 16px -6px #0001,
+    inset 0 1px #ffffff08;
+  border-radius: 17px;
+  background: var(--card);
+}
+.dark .mockAlert,
+.dark .mockPlot {
+  box-shadow:
+    0 18px 50px -12px #0006,
+    0 5px 15px -4px #0002,
+    inset 0 1px #ffffff09;
+}
+.mockPlot {
+  width: 88%;
+  left: 0;
+  top: 23%;
+  padding: 20px;
+  transform: rotate(-4deg);
+  display: grid;
+  gap: 4px;
+  z-index: 1;
+}
+.mockPlot > .between {
+  color: var(--dim);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.mockPlot .row {
+  gap: 7px;
+}
+.mockPlot > svg {
+  height: auto;
+  max-height: 76px;
+  width: 100%;
+  margin-top: 7px;
+  overflow: visible;
+}
+.mockPlot > b {
+  font-size: 44px;
+  line-height: 1.18;
+  letter-spacing: -0.06em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mockAlert {
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  gap: 11px;
+  width: 75%;
+  transform: rotate(5deg);
+  background: var(--raised);
+  top: 3%;
+  right: 3%;
+}
+.mockAlert small {
+  font-size: 11.5px;
+}
+.mockAlert strong {
+  font-size: 14px;
+  font-weight: 580;
+}
+.mockTimer {
+  top: auto;
+  bottom: 8%;
+  z-index: 2;
+  right: 1%;
+  width: 57%;
+  transform: rotate(4deg);
+  padding: 11px 15px 11px 12px;
+  gap: 9px;
+}
+.mockTimer > span:last-child {
+  margin-left: auto;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+.mockPlay {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--solid);
+  color: white;
+  display: grid;
+  place-items: center;
+}
+.introMain {
+  display: flex;
+  flex-direction: column;
+  padding: 23px clamp(28px, 4vw, 48px) 36px;
+}
+.introBar {
+  margin-bottom: 20px;
+  min-height: 37px;
+}
+.introBar > button {
+  color: var(--dim);
+  font-weight: 500;
+  min-height: 38px;
+  font-size: 13px;
+  gap: 5px;
+}
+.introBar .brand {
+  font-size: 14px;
+  color: var(--dim);
+}
+#welcome[data-step='0'] .introBar .brand {
+  visibility: hidden;
+}
+.introMeter {
+  margin-bottom: 25px;
+}
+.introMeter .between {
+  font-size: 12px;
+  color: var(--dim);
+  font-weight: 530;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+.introMeter .between span:first-child {
+  color: var(--a);
+}
+.introMeter > div:last-child {
+  display: flex;
+  gap: 5px;
+}
+.introMeter i {
+  background: var(--line);
+  height: 3px;
+  flex: 1;
+  border-radius: 3px;
+}
+.introMeter i.visited {
+  background: var(--sw);
+}
+#introTitle {
+  outline: none;
+  font-size: clamp(24px, 2.4vw, 31px);
+  letter-spacing: -0.046em;
+  font-weight: 640;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.introHint {
+  color: var(--dim);
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin-top: 10px;
+  text-wrap: pretty;
+}
+#introBody {
+  margin-top: 24px;
+}
+#welcome[data-step='0'] .introSlide {
+  margin-block: auto;
+}
+#welcome[data-step='0'] #introTitle {
+  font-size: clamp(30px, 3vw, 38px);
+}
+.startFacts {
+  display: grid;
+  gap: 18px;
+  padding: 7px 0 24px;
+}
+.startFacts .row {
+  color: var(--ink2);
+  font-weight: 480;
+  gap: 12px;
+  font-size: 14.5px;
+}
+.startFacts .row svg {
+  color: var(--a);
+}
+.introActions {
+  display: grid;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 25px;
+}
+.introActions .btn {
+  min-height: 48px;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  border-radius: 12px;
+  font-weight: 560;
+}
+.introActions .quiet {
+  min-height: 38px;
+  font-size: 14px;
+}
+.introActions .primary {
+  gap: 9px;
+}
+.introActions .primary svg {
+  transition: transform 0.18s ease;
+}
+.introActions .primary:hover svg {
+  transform: translateX(3px);
+}
+.introChips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.introChips button {
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  letter-spacing: -0.025em;
+}
+.introChips button[aria-pressed='true'] {
+  color: var(--a);
+  border-color: var(--sw);
+  background: var(--tint);
+}
+.targetBox {
+  padding: 18px 20px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 60%, var(--card));
+  margin-bottom: 15px;
+}
+.targetNum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+#introGoal {
+  width: 150px;
+  padding: 0;
+  border: 1px solid transparent;
+  text-align: center;
+  background: none;
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1.28;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+#introGoal:focus {
+  border-color: var(--sw);
+  background: var(--card);
+}
+#introRange {
+  width: 100%;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  display: block;
+}
+#introRange::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--sw) var(--pct), var(--line) var(--pct));
+}
+#introRange::-moz-range-track {
+  height: 6px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--sw) var(--pct), var(--line) var(--pct));
+}
+#introRange::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--sw);
+  border: 3px solid var(--card);
+  box-shadow:
+    0 1px 5px #0004,
+    0 0 0 1px var(--sw);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  margin-top: -8px;
+}
+#introRange::-moz-range-thumb {
+  background: var(--sw);
+  border: 3px solid var(--card);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.targetBox small {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+#introBody .err {
+  margin-top: 10px;
+}
+.questionLabel {
+  font-weight: 550;
+  font-size: 13.5px;
+  margin: 18px 0 9px;
+}
+.studyChoices .hint {
+  margin-top: 16px;
+}
+.dayPreview {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--side) 45%, var(--card));
+}
+.dayPreview .between > .row {
+  color: var(--dim);
+  font-size: 13px;
+  gap: 6px;
+}
+.dayPreview .between b {
+  font-size: 17px;
+  letter-spacing: -0.04em;
+}
+.blocks {
+  display: flex;
+  gap: 5px;
+  margin-top: 13px;
+}
+.blocks i {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sw) 25%, transparent);
+  border-radius: 7px;
+  color: var(--a);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 550;
+}
+.styleChoices .seg button {
+  min-height: 36px;
+}
+.introColors {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px 5px;
+}
+.introColors button {
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.introColors button span {
+  width: 35px;
+  height: 35px;
+  color: #fff;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #ffffff30;
+  background: var(--hue);
+  display: grid;
+  place-items: center;
+}
+.introColors [aria-pressed='true'] span {
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 5px var(--a);
+}
+.introColors svg {
+  stroke-width: 2.5;
+}
+.motionToggle {
+  font-weight: 500;
+  color: var(--ink2);
+  text-align: left;
+  margin-top: 24px;
+  border-top: 1px solid var(--split);
+  padding-top: 17px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.motionToggle i {
+  flex-shrink: 0;
+  width: 40px;
+  height: 24px;
+  border-radius: 20px;
+  background: var(--faint);
+  transition: background 0.2s;
+}
+.motionToggle i:after {
+  content: '';
+  display: block;
+  margin: 3px;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0003;
+  transition: transform 0.21s;
+}
+.motionToggle[aria-checked='true'] i:after {
+  transform: translateX(16px);
+}
+.motionToggle[aria-checked='true'] i {
+  background: var(--solid);
+}
+#welcome[data-step='4'] .introBar {
+  margin-bottom: 9px;
+}
+#welcome[data-step='4'] .introMain {
+  padding-bottom: 22px;
+}
+#welcome[data-step='4'] .introMeter {
+  margin-bottom: 16px;
+}
+#welcome[data-step='4'] #introBody {
+  margin-top: 9px;
+}
+.introSources .menuline {
+  padding: 9px 1px;
+  min-height: 58px;
+}
+.introSources .menuline .sub {
+  font-size: 12px;
+}
+.introSources > .link {
+  margin-top: 10px;
+  font-size: 13px;
+}
+#welcome[data-step='4'] .introActions {
+  padding-top: 14px;
+}
+.whatsNew {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 15px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--sw) 26%, var(--line));
+  background: var(--tint);
+  margin-bottom: var(--gap);
+}
+.whatsNew .avatar {
+  background: var(--card);
+  color: var(--a);
+}
+.whatsNew strong {
+  font-size: 14px;
+}
+.whatsNew .sub {
+  font-size: 12.5px;
+  color: var(--ink2);
+}
+.whatsNew .btn.pale {
+  background: var(--solid);
+  color: white;
+}
+.whatsNew .icon {
+  color: var(--ink2);
+}
+/* Vodič */
+#guideCard {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 17px 20px 19px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 12px 64px #0004,
+    0 2px 6px #0002;
+  width: min(364px, calc(100vw - 24px));
+  min-width: 0;
+  max-width: none;
+  max-height: min(70dvh, 350px);
+  overflow: auto;
+  animation: none;
+}
+#guideCard::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#guideFocus {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  outline: 2px solid var(--sw);
+  border-radius: 17px;
+  box-shadow: 0 0 0 200vmax rgb(4 7 15 / 0.74);
+  transition:
+    top 0.26s ease,
+    left 0.26s ease,
+    width 0.26s ease,
+    height 0.26s ease;
+}
+.guideLabel {
+  gap: 6px;
+  color: var(--a);
+  font-size: 13px;
+  font-weight: 550;
+}
+#guideTitle {
+  margin: 12px 0 6px;
+  font-size: 20px;
+  letter-spacing: -0.035em;
+  outline: none;
+}
+#guideText {
+  font-size: 14px;
+  color: var(--ink2);
+  margin-bottom: 17px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+#guideCard .link {
+  min-height: 34px;
+  color: var(--dim);
+  font-size: 12.5px;
+}
+#guideCard .primary {
+  min-width: 99px;
+}
+.guideDots {
+  display: flex;
+  gap: 5px;
+}
+.guideDots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 20px;
+  background: var(--line);
+}
+.guideDots .current {
+  width: 15px;
+  background: var(--sw);
+}
+.dayBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 0 auto;
+  font-size: 11.5px;
+  color: var(--dim);
+  white-space: nowrap;
+  min-height: 30px;
+}
+.dayBadge i {
+  display: block;
+  width: 45px;
+  height: 4px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.dayBadge i b {
+  height: 100%;
+  display: block;
+  background: var(--sw);
+  border-radius: 4px;
+}
+.timerTitle .dayBadge + .icon {
+  margin-left: 0;
+}
+.presets {
+  gap: 6px;
+}
+.presets .btn {
+  min-height: 35px;
+  flex: 1;
+  padding-inline: 4px;
+}
+.timerCard .timerTitle {
+  min-height: 30px;
+}
+.importChoices .drop {
+  min-height: 195px;
+  padding: 22px 10px;
+}
+.sourceGuide {
+  justify-content: center;
+  padding: 10px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.importChoices {
+  padding-bottom: 9px;
+}
+.tableHelp strong {
+  color: var(--ink2);
+}
+.tableHelp .link {
+  margin-top: 14px;
+}
+.sampleTable {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+.sampleTable table {
+  border-collapse: collapse;
+  font-size: 12.5px;
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.sampleTable th {
+  font-weight: 550;
+  background: var(--soft);
+}
+.sampleTable td,
+.sampleTable th {
+  padding: 9px 10px;
+}
+.sampleTable td {
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+}
+.howList {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: guide;
+}
+.howList li {
+  counter-increment: guide;
+  position: relative;
+  padding-left: 38px;
+}
+.howList li:before {
+  content: counter(guide);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--a);
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 8px;
+}
+.batchRows,
+#batchMarks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#batchMarks {
+  flex-wrap: wrap;
+}
+.batchRows {
+  padding: 9px 7px 9px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+.batchRows .badge {
+  height: 26px;
+  width: 26px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+#markCount {
+  margin-top: -6px;
+}
+@media (min-width: 745px) and (max-width: 895px) {
+  .introShell {
+    grid-template-columns: 0.86fr 1.2fr;
+  }
+  .welcomeArt {
+    padding: 20px 17px;
+  }
+  .mockPlot {
+    padding: 14px;
+  }
+  .mockPlot > b {
+    font-size: 34px;
+  }
+  .mockAlert {
+    gap: 7px;
+    padding: 9px;
+  }
+  .mockTimer {
+    width: 65%;
+    bottom: 3%;
+  }
+}
+@media (max-width: 744px) {
+  #welcome {
+    padding: 0;
+    background: var(--card);
+  }
+  .introShell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    height: auto;
+    width: min(100%, 540px);
+    margin: 0 auto;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    padding: var(--top) max(0px, env(safe-area-inset-right)) var(--bottom) max(0px, env(safe-area-inset-left));
+  }
+  .introMain {
+    padding: 11px 23px 20px;
+    flex: 1;
+  }
+  #welcome[data-step='0'] .introMain {
+    padding-top: 0;
+  }
+  .introBar {
+    margin-bottom: 22px;
+  }
+  #welcome[data-step='0'] .introBar {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: calc(12px + var(--top));
+  }
+  #welcome[data-step='0'] .introBar .brand {
+    visibility: visible;
+    color: var(--ink);
+    font-size: 16px;
+    gap: 8px;
+  }
+  #welcome[data-step='0'] .introBar .logo {
+    width: 26px;
+    height: 26px;
+  }
+  .introBar > button {
+    min-height: 42px;
+  }
+  .welcomeArt {
+    display: none;
+    border: 0;
+    min-height: 0;
+    padding: 58px 25px 6px;
+    background: transparent;
+  }
+  #welcome[data-step='0'] .welcomeArt {
+    display: flex;
+  }
+  .welcomeArt > .brand,
+  .secureFoot {
+    display: none;
+  }
+  .mockStack {
+    width: min(87%, 31dvh, 300px);
+  }
+  .mockPlot {
+    padding: 14px;
+    border-radius: 14px;
+  }
+  .mockPlot .between {
+    font-size: 11.5px;
+  }
+  .mockPlot .row {
+    gap: 5px;
+  }
+  .mockPlot > b {
+    font-size: 35px;
+  }
+  .mockPlot > svg {
+    max-height: 52px;
+    margin-top: 0;
+  }
+  .mockAlert {
+    padding: 9px;
+    gap: 7px;
+    border-radius: 13px;
+    width: 80%;
+  }
+  .mockAlert .avatar,
+  .mockAlert .badge {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  .mockAlert .avatar svg {
+    width: 16px;
+  }
+  .mockAlert small {
+    font-size: 10px;
+  }
+  .mockAlert strong {
+    font-size: 12px;
+  }
+  .mockTimer {
+    bottom: 4%;
+    width: 66%;
+    font-size: 12px;
+  }
+  .mockTimer > span:last-child {
+    font-size: 14px;
+  }
+  .mockPlay {
+    width: 26px;
+    height: 26px;
+  }
+  #welcome[data-step='0'] .introSlide {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+  #welcome[data-step='0'] .introActions {
+    margin-top: 0;
+  }
+  #welcome[data-step='0'] #introTitle {
+    font-size: 31px;
+  }
+  #introTitle {
+    font-size: 28px;
+  }
+  .startFacts {
+    gap: 14px;
+    padding-block: 0;
+  }
+  .startFacts .row {
+    font-size: 14px;
+  }
+  .introMeter {
+    margin-bottom: 30px;
+  }
+  .introHint {
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  #introBody {
+    margin-top: 27px;
+  }
+  .introActions {
+    padding-block: 26px 4px;
+  }
+  .introActions .btn {
+    min-height: 50px;
+  }
+  .introActions .quiet {
+    min-height: 41px;
+  }
+  .styleChoices .seg button {
+    font-size: 13px;
+    min-height: 39px;
+  }
+  .questionLabel {
+    margin-top: 23px;
+  }
+  .introColors {
+    row-gap: 14px;
+  }
+  .introColors button span {
+    width: 36px;
+    height: 36px;
+  }
+  .introSources .menuline {
+    min-height: 62px;
+    padding: 10px 0;
+  }
+  .whatsNew {
+    position: relative;
+    padding: 14px;
+    gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .whatsNew .row {
+    grid-column: 1/-1;
+  }
+  .whatsNew .icon {
+    grid-area: 1/2;
+    align-self: start;
+    margin-right: -5px;
+    margin-top: -4px;
+  }
+  .whatsNew .avatar {
+    display: none;
+  }
+  .whatsNew .btn {
+    flex: 1;
+    min-height: 36px;
+  }
+  .timerCard .timerTitle {
+    width: 100%;
+    gap: 7px;
+  }
+  .timerCard .timerTitle .icon {
+    display: none;
+  }
+  .timerCard .dayBadge {
+    font-size: 11.5px;
+    margin: 0;
+  }
+  .timerCard .dayBadge i {
+    display: none;
+  }
+  .timerCard .timerTitle h2 {
+    flex-shrink: 0;
+  }
+  .presets .btn {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .presets {
+    gap: 4px;
+  }
+  #guideCard {
+    padding: 13px 16px 16px;
+  }
+  #guideTitle {
+    margin-top: 7px;
+  }
+  #guideCard .btn.primary {
+    min-height: 42px;
+  }
+}
+@media (max-width: 380px), (max-width: 744px) and (max-height: 730px) {
+  .introMain {
+    padding: 6px 17px 14px;
+  }
+  .introBar,
+  .introMeter {
+    margin-bottom: 14px;
+  }
+  #welcome[data-step='0'] .introBar {
+    left: 16px;
+    right: 16px;
+    top: calc(6px + var(--top));
+  }
+  #welcome[data-step='0'] #introTitle {
+    font-size: 26px;
+  }
+  .welcomeArt {
+    padding-top: 52px;
+  }
+  .mockStack {
+    width: clamp(195px, 31dvh, 240px);
+  }
+  .mockPlot {
+    padding: 11px;
+  }
+  .mockPlot > b {
+    font-size: 29px;
+  }
+  .mockPlot > svg {
+    max-height: 45px;
+  }
+  .mockTimer {
+    width: 72%;
+    bottom: 2%;
+  }
+  .mockAlert {
+    padding: 7px;
+  }
+  .introHint {
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+  #introTitle {
+    font-size: 25px;
+  }
+  #introBody {
+    margin-top: 17px;
+  }
+  .introActions {
+    padding-top: 18px;
+    gap: 3px;
+  }
+  .introActions .btn {
+    min-height: 45px;
+  }
+  .introActions .quiet {
+    min-height: 39px;
+  }
+  .introChips button,
+  .styleChoices .seg button {
+    font-size: 12.5px;
+  }
+  .startFacts {
+    gap: 10px;
+  }
+  .introColors button span {
+    width: 31px;
+    height: 31px;
+  }
+  .introSources .menuline {
+    min-height: 54px;
+    padding: 6px 0;
+  }
+  .introSources .menuline .sub {
+    font-size: 11.5px;
+  }
+  .sampleTable td,
+  .sampleTable th {
+    padding: 8px 6px;
+  }
+  .sampleTable table {
+    font-size: 12px;
+  }
+  .timerCard .dayBadge {
+    font-size: 10.5px;
+  }
+  .timerCard .dayBadge svg {
+    display: none;
+  }
+  .timerCard .timerTitle {
+    gap: 5px;
+  }
+  .presets .btn {
+    font-size: 11.5px;
+    letter-spacing: -0.02em;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .welcomeArt .mockStack {
+    display: none;
+  }
+  #welcome[data-step='0'] .introMain {
+    padding-top: 16px;
+  }
+  #guideCard {
+    max-height: 90dvh;
+  }
+}
+@media (hover: hover) {
+  .introChips button:hover,
+  .introBar button:hover,
+  .dayBadge:hover {
+    color: var(--a);
+  }
+  .introColors button:hover span {
+    transform: scale(1.07);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sceneIn {
+    animation: sceneEnter 0.24s cubic-bezier(0.22, 0.7, 0.3, 1);
+  }
+  .introSlide {
+    animation: introEnter 0.28s cubic-bezier(0.22, 0.7, 0.3, 1);
+  }
+  .introSlide.backSlide {
+    --slide: -13px;
+  }
+  .mockStack {
+    animation: sceneEnter 0.43s ease-out;
+  }
+  .mockPlot .inkTrace {
+    animation: handDraw 0.75s ease-out;
+  }
+  .sceneIn .plot > svg {
+    animation: drawReveal 0.62s cubic-bezier(0.23, 0.64, 0.34, 1);
+  }
+  .mockGrade {
+    animation: cardDown 0.48s ease-out;
+  }
+  .mockTimer {
+    animation: cardUp 0.52s ease-out;
+  }
+  #guideCard[open] h2,
+  #guideCard[open] p,
+  #toast:not([hidden]),
+  #batchMarks .badge:last-child {
+    animation: sceneEnter 0.2s ease-out;
+  }
+  .blocks i,
+  .introColors [aria-pressed='true'] svg,
+  .choice button.on,
+  .dayBadge i b {
+    animation: popIn 0.2s ease-out;
+  }
+  #welcome .introColors button span {
+    transition:
+      transform 0.14s ease,
+      box-shadow 0.16s ease;
+  }
+  .mockTimer,
+  .mockGrade {
+    transition: box-shadow 0.2s ease;
+  }
+  .focusclock .progress {
+    transition: stroke-dasharray 0.45s linear;
+  }
+  .timerCard .clockOpen:hover .clocktext {
+    transform: translateY(-1px);
+  }
+  @keyframes sceneEnter {
+    from {
+      opacity: 0.42;
+      translate: 0 5px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes introEnter {
+    from {
+      opacity: 0.3;
+      transform: translateX(var(--slide, 13px));
+    }
+  }
+  @keyframes handDraw {
+    from {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes drawReveal {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 -2% 0 0);
+    }
+  }
+  @keyframes cardDown {
+    from {
+      opacity: 0;
+      transform: translateY(17px) rotate(0);
+    }
+  }
+  @keyframes cardUp {
+    from {
+      opacity: 0;
+      transform: translateY(-14px) rotate(0);
+    }
+  }
+  @keyframes popIn {
+    from {
+      transform: scale(0.91);
+      opacity: 0.5;
+    }
+  }
+}
+.still *,
+.still *::before,
+.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
 </style>
 </head>
 <body>
@@ -3024,6 +4282,10 @@ dialog:has(#query) {
 <div class="frame"><main class="main" id="app"></main></div>
 <nav id="dock" class="dock" aria-label="Glavna navigacija"></nav>
 <button id="mini" class="focusmini" data-do="focus" hidden></button>
+<dialog id="welcome" aria-labelledby="introTitle"></dialog>
+<div id="guideFocus" hidden></div>
+<dialog id="guideCard" aria-labelledby="guideTitle" aria-describedby="guideText"></dialog>
+<input type="file" id="tableFile" accept=".xlsx,.csv,.tsv,.txt" hidden>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 <div id="toast" role="status" hidden></div>
 <div id="drag" hidden></div>
@@ -3457,6 +4719,13 @@ function storeDb() {
   return true;
 }
 function activate(a, data) {
+  if (onboarding) {
+    onboarding = null;
+    $('#welcome')?.close();
+    if ($('#welcome')) $('#welcome').innerHTML = '';
+    noteVisit();
+  }
+  pendingStudy = null;
   accountEpoch++;
   loginId++;
   importId++;
@@ -3503,13 +4772,13 @@ function accountEntry() {
 }
 function downloadEntry() {
   return desktop
-    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.2 · PDF radi i bez interneta</span></span></div>`
-    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.2 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
+    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.3 · PDF radi i bez interneta</span></span></div>`
+    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.3 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
 }
 function downloadWindows() {
   show(
     'Aplikacija za Windows',
-    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.2</h3><span class="sub">Windows 10 i 11 · x64 · oko 9 MB</span></div></div><p>Preuzmi datoteku i pokreni je na računalu. Za čitanje PDF-a i spremanje ocjena nije potrebna veza s internetom.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Podaci su odvojeni čak i kad koristiš isti račun.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Ovo izdanje nema digitalni potpis izdavača.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.2/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
+    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.3</h3><span class="sub">Windows 10 i 11 · x64 · oko 9 MB</span></div></div><p>Preuzmi datoteku i pokreni je na računalu. Za čitanje PDF-a i spremanje ocjena nije potrebna veza s internetom.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Podaci su odvojeni čak i kad koristiš isti račun.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Ovo izdanje nema digitalni potpis izdavača.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.3/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
   );
 }
 function accountDialog() {
@@ -3627,7 +4896,8 @@ function localForm(create = false) {
         localStorage.setItem(slot, raw);
         next.last = raw;
         activate(next, init);
-        notify('Lokalni račun je spreman.');
+        if (!fd.has('copy')) startSetup();
+        else notify('Lokalni račun je spreman.');
       }
     } catch {
       if (form.isConnected)
@@ -3830,6 +5100,503 @@ function connectLogin() {
   redeem(code, state, authConfig(), busyLogin('Potvrđujem prijavu…'));
 }
 
+// Postavke se prvo prikazuju na probnom prikazu. Potvrda ih sprema u aktivni profil.
+let onboarding = null,
+  tour = null,
+  tourFrame = 0,
+  lastScreen = '',
+  upgradeVisible = false,
+  firstVisit = false;
+const sessionLengths = [15, 25, 45, 60],
+  dayCounts = [1, 2, 3, 4],
+  visitKey = 'mojdnevnik.welcome.13';
+const sessionMin = (o = db) => (sessionLengths.includes(o.sessionMin) ? o.sessionMin : 25);
+const dayCount = (o = db) => (dayCounts.includes(o.dayCount) ? o.dayCount : 2);
+function idleTimer(o = db, sid = '') {
+  const min = sessionMin(o);
+  return { sid, min, rest: false, left: min * 60, end: 0 };
+}
+function prefs(o) {
+  return {
+    theme: o.theme,
+    goal: o.goal,
+    mode: o.mode,
+    sessionMin: sessionMin(o),
+    dayCount: dayCount(o),
+    reduceMotion: o.reduceMotion === true,
+  };
+}
+function setPrefs(o, values) {
+  const t = o.timer,
+    old = sessionMin(o);
+  Object.assign(o, values);
+  if (
+    !t.rest &&
+    !t.end &&
+    t.left === t.min * 60 &&
+    (old !== sessionMin(o) || (t.min === 25 && sessionMin(o) !== 25))
+  )
+    o.timer = idleTimer(o, t.sid);
+}
+Object.assign(icons, {
+  table: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M3 14.5h18M10 9v11"/>',
+  paste:
+    '<rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 12h8m-8 4h6"/>',
+  external: 'M14 4h6v6m0-6L10 14m1-9H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5',
+  guide: '<circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/>',
+  tune: '<path d="M4 6h7m5 0h4M4 18h4m5 0h7M4 12h1m5 0h10"/><circle cx="13.5" cy="6" r="2.3"/><circle cx="10.5" cy="18" r="2.3"/><circle cx="7.5" cy="12" r="2.3"/>',
+  fast: 'M13.5 2 4 14h7l-.5 8L20 10h-7z',
+  motion: 'M2 7h6M2 12h4M2 17h6M11 5a8 8 0 1 1 0 14M12 9l4 3-4 3Z',
+  help: '<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.6 1.3-2 1.3-2 3M12 17.2v.1"/>',
+});
+function noteVisit() {
+  upgradeVisible = firstVisit = false;
+  try {
+    localStorage.setItem(visitKey, 'done');
+  } catch {}
+}
+function welcome() {
+  if (
+    loadProblem ||
+    modal.open ||
+    location.hash.includes('access_token=') ||
+    new URLSearchParams(location.search).has('code')
+  )
+    return;
+  try {
+    if (localStorage.getItem(visitKey) === 'done') return;
+    firstVisit = !localStorage.getItem(KEY) && !localAccounts().length;
+    if (firstVisit) startSetup(true);
+    else {
+      upgradeVisible = true;
+      render();
+    }
+  } catch (e) {
+    if (firstVisit) throw e;
+  }
+}
+function welcomeRow() {
+  if (!upgradeVisible || tour) return '';
+  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.3</strong><p class="sub">Odaberi cilj i ritam učenja ili upoznaj nove načine unosa ocjena.</p></div><div class="row">${btn('setup', 'Postavi', 'pale small')}${btn('guide', 'Vodič', 'outlined small', 'guide')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
+}
+function motionToggle(inside = false) {
+  const on = !!(inside ? onboarding.prefs : db).reduceMotion;
+  return `<button type="button" class="motionToggle full row" role="switch" aria-checked="${on}" data-do="${inside ? 'introMotion' : 'motion'}">${I('motion', 19, 'dim')}<span class="grow">Smanji animacije</span><i></i></button>`;
+}
+function setupPreview(o) {
+  return `<div class="mockStack" aria-hidden="true">
+ <div class="mockAlert mockGrade">${avatar('Matematika')}<span class="grow"><strong>Matematika</strong><small>Pisana provjera</small></span>${badge(5)}</div>
+ <div class="mockPlot"><div class="between"><span class="row">${I('goal', 17)}Ciljani prosjek</span>${I('trend', 18, 'accent')}</div><b id="mockNumber">${num(o.goal)}</b>
+ <svg viewBox="0 0 288 74" preserveAspectRatio="none"><defs><linearGradient id="introColor" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--sw)" stop-opacity=".38"/><stop offset="1" stop-color="var(--sw)" stop-opacity="0"/></linearGradient></defs>
+ <path d="M2 12h284M2 35h284M2 58h284" stroke="var(--plotline)" stroke-dasharray="3 4" stroke-width="1"/>
+ <path fill="url(#introColor)" d="M2 58C24 56 34 36 52 42S78 58 99 40S122 14 141 23S166 49 184 30S204 14 221 24S251 4 279 8L279 73H2Z"/>
+ <path class="inkTrace" d="M2 58C24 56 34 36 52 42S78 58 99 40S122 14 141 23S166 49 184 30S204 14 221 24S251 4 279 8" stroke="var(--sw)" stroke-width="2.7" fill="none" stroke-linecap="round" pathLength="1"/>
+ <circle cx="279" cy="8" r="8" fill="var(--sw)" opacity=".18"/><circle cx="279" cy="8" r="3.9" fill="var(--sw)"/></svg></div>
+ <div class="mockAlert mockTimer"><span class="mockPlay">${I('play', 15)}</span><b>Fokus</b><span>${o.sessionMin}:00</span></div></div>`;
+}
+const introTitles = [
+  'Postavi svoj dnevnik',
+  'Koji prosjek želiš postići?',
+  'Koliko želiš učiti dnevno?',
+  'Odaberi izgled',
+  'Dodaj svoje ocjene',
+];
+const introHints = [
+  'Odaberi cilj, prilagodi izgled i uvezi ocjene. Za početak ti ne treba račun.',
+  'Odaberi vrijednost ili upiši svoj cilj. Planer će izračunati koje su ti zaključne ocjene potrebne.',
+  'Odaberi koliko traje jedan fokus i koliko ih želiš završiti u danu. Pauze se ne ubrajaju.',
+  'Isprobaj različite načine prikaza i boje. Promjene odmah vidiš na zaslonu.',
+  'Odaberi način unosa ili ostavi ocjene za kasnije. Prije spremanja možeš provjeriti svaki zapis.',
+];
+function startSetup(first = false) {
+  close();
+  if (tour) endGuide();
+  onboarding = { first, step: first ? 0 : 1, prefs: prefs(db), epoch: accountEpoch };
+  paintSetup();
+}
+function cancelSetup() {
+  if (!onboarding) return;
+  const first = onboarding.first;
+  onboarding = null;
+  $('#welcome').close();
+  $('#welcome').innerHTML = '';
+  if (first) noteVisit();
+  render();
+}
+function newGuestConflict() {
+  if (!onboarding?.first || account) return false;
+  try {
+    if (!localStorage.getItem(KEY)) return false;
+    activate(null, guestData());
+    show(
+      'Podaci su promijenjeni',
+      '<p>Druga kartica spremila je podatke dok je postavljanje bilo otvoreno. Učitali smo zadnju spremljenu verziju. Za nastavak otvori postavljanje u Postavkama.</p>'
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+function finishSetup(source) {
+  if (newGuestConflict()) return;
+  const w = onboarding;
+  if (!w || w.epoch !== accountEpoch) return;
+  if (source === 'empty' && w.first) db = fresh();
+  if (source === 'sample' && w.first) db = demo();
+  if (source !== 'restore') setPrefs(db, w.prefs);
+  noteVisit();
+  onboarding = null;
+  $('#welcome').close();
+  $('#welcome').innerHTML = '';
+  page = 'home';
+  selected = '';
+  pane = 'list';
+  taskFilter = 'all';
+  simGrades = [];
+  simSubject = '';
+  close();
+  render();
+  window.scrollTo(0, 0);
+  if (!save(source === 'import' || source === 'restore')) return;
+  startGuide();
+}
+function choiceGroup(kind, values, selected, label) {
+  return `<div class="introChips" role="group" aria-label="${esc(label)}">${values.map(([value, title]) => `<button type="button" data-do="${kind}:${value}" aria-pressed="${value === selected}">${esc(title)}</button>`).join('')}</div>`;
+}
+function studyChoices(p, inside = true) {
+  return `<div class="studyChoices">
+ <div class="dayPreview"><div class="between"><span class="row">${I('timer', 18)} Dnevni cilj</span><b>${p.sessionMin * p.dayCount} min</b></div><div class="blocks">${Array.from({ length: p.dayCount }, () => `<i>${p.sessionMin} min</i>`).join('')}</div></div>
+ <div class="questionLabel">Trajanje fokusa</div>${choiceGroup(
+   'prefMin',
+   sessionLengths.map((v) => [v, v + ' min']),
+   p.sessionMin,
+   'Trajanje fokusa'
+ )}
+ <div class="questionLabel">Broj intervala dnevno</div>${choiceGroup(
+   'prefCount',
+   dayCounts.map((v) => [v, v]),
+   p.dayCount,
+   'Broj intervala dnevno'
+ )}
+ ${!inside || db.timer.rest || db.timer.end || db.timer.left < db.timer.min * 60 ? '<p class="hint">Promjena trajanja vrijedi za sljedeći fokus. Interval u tijeku ostaje sačuvan.</p>' : ''}</div>`;
+}
+function dailyBadge() {
+  const done = studyStats().now,
+    total = dayCount() * sessionMin(),
+    pct = Math.min(100, (done / total) * 100);
+  return `<button data-do="daily" class="dayBadge" title="Uredi dnevni cilj" aria-label="Danas ${done} od ${total} minuta. Uredi dnevni cilj.">${done >= total ? I('check', 14, 'green') : ''}<span>${done} / ${total} min</span><i><b style="width:${pct}%"></b></i></button>`;
+}
+let pendingStudy = null;
+function dailyDialog() {
+  if (!pendingStudy) pendingStudy = prefs(db);
+  show(
+    'Moj ritam učenja',
+    `<div class="form">${studyChoices(pendingStudy, false)}${btn('dailySave', 'Spremi', 'primary')}</div>`
+  );
+}
+function updatePref(k, v) {
+  const target = onboarding ? onboarding.prefs : pendingStudy;
+  if (!target) return;
+  if (k === 'prefMin' && sessionLengths.includes(+v)) target.sessionMin = +v;
+  if (k === 'prefCount' && dayCounts.includes(+v)) target.dayCount = +v;
+  if (onboarding) refreshChoices(k + ':' + v);
+  else {
+    dailyDialog();
+    modal.querySelector('[data-do="' + k + ':' + v + '"]')?.focus({ preventScroll: true });
+  }
+}
+function goalInput(p) {
+  return `<div class="targetBox">
+ <div class="targetNum">${ic('goalStep:-1', 'minus', 'Smanji za 0,05', 'outlined')}<label><input id="introGoal" aria-label="Ciljani prosjek" inputmode="decimal" maxlength="5" value="${num(p.goal)}" autocomplete="off"></label>${ic('goalStep:1', 'plus', 'Povećaj za 0,05', 'outlined')}</div>
+ <input id="introRange" type="range" min="1" max="5" step="0.01" value="${p.goal}" aria-label="Odaberi ciljani prosjek" style="--pct:${(p.goal - 1) * 25}%">
+ <div class="between"><small>1,00</small><small>5,00</small></div>
+ </div>${choiceGroup(
+   'prefGoal',
+   [3.5, 4, 4.5, 5].map((x) => [x, num(x)]),
+   p.goal,
+   'Brzi odabir prosjeka'
+ )}<div class="err" role="alert"></div>`;
+}
+function previewGoal(v, typing = false) {
+  const q = $('#introGoal');
+  if (!q || !onboarding) return false;
+  const s = String(v).trim(),
+    goal = +s.replace(',', '.'),
+    ok = /^[1-5]([.,]\d{1,2})?$/.test(s) && goal <= 5;
+  q.setAttribute('aria-invalid', !ok);
+  $('#welcome .err').textContent = ok || typing ? '' : 'Upiši broj od 1,00 do 5,00.';
+  if (!ok) return false;
+  onboarding.prefs.goal = goal;
+  if (!typing) q.value = num(goal);
+  $('#mockNumber').textContent = num(goal);
+  $('#introRange').value = goal;
+  $('#introRange').style.setProperty('--pct', (goal - 1) * 25 + '%');
+  $$('#welcome [data-do^="prefGoal:"]').forEach((b) =>
+    b.setAttribute('aria-pressed', +b.dataset.do.split(':')[1] === goal)
+  );
+  return true;
+}
+function themeChoices(p) {
+  return `<div class="styleChoices">${segments(
+    [
+      ['prefMode:graphite', 'Grafit'],
+      ['prefMode:white', 'Bijeli'],
+      ['prefMode:black', 'OLED'],
+      ['prefMode:system', 'Sustav'],
+    ],
+    'prefMode:' + p.mode
+  )}
+ <div class="between questionLabel"><span>Boja sučelja</span><span class="accent">${esc(themes[p.theme][0])}</span></div>
+ <div class="introColors">${themes.map(([t, c], i) => `<button type="button" aria-label="${esc(t)}" title="${esc(t)}" aria-pressed="${p.theme === i}" data-do="prefTheme:${i}" style="--hue:${c}"><span>${p.theme === i ? I('check', 19) : ''}</span></button>`).join('')}</div>
+ ${motionToggle(true)}</div>`;
+}
+function setupBody(s, p) {
+  if (s === 1) return goalInput(p);
+  if (s === 2) return studyChoices(p);
+  if (s === 3) return themeChoices(p);
+  if (s === 4) return `<div class="introSources">${sourceButtons(true)}</div>`;
+  return `<div class="startFacts">${[
+    ['goal', 'Prati prosjek i postavi cilj'],
+    ['calendar', 'Pripremi se za sljedeći ispit'],
+    ['timer', 'Organiziraj vrijeme učenja'],
+  ]
+    .map(([i, t]) => `<div class="row">${I(i, 19)}${t}</div>`)
+    .join('')}</div>`;
+}
+function refreshChoices(action) {
+  const { step: s, prefs: p } = onboarding;
+  appearance();
+  $('#introBody').innerHTML = setupBody(s, p);
+  $('#setupGraphic').innerHTML = setupPreview(p);
+  const el = $('#welcome [data-do="' + action + '"]');
+  el?.focus({ preventScroll: true });
+}
+function paintSetup(dir = 1) {
+  const box = $('#welcome'),
+    { step: s, prefs: p, first } = onboarding;
+  appearance();
+  box.dataset.step = s;
+  const end = s === 4,
+    hide = s === 0 || (!first && s === 1);
+  box.innerHTML = `<div class="introShell">
+ <div class="welcomeArt"><div class="brand"><span class="logo">${logo}</span><strong>MojDnevnik</strong></div><div id="setupGraphic">${setupPreview(p)}</div><div class="secureFoot row">${I('lock', 15)}Podaci ostaju na ovom uređaju</div></div>
+ <div class="introMain">
+ <div class="introBar between">${hide ? `<span class="brand">${s ? '' : `<span class="logo">${logo}</span>`}<strong>${s ? 'Postavljanje' : 'MojDnevnik'}</strong></span>` : `<button type="button" data-do="introBack" class="row">${I('back', 17)}Natrag</button>`}<button type="button" data-do="introCancel">${first ? 'Preskoči' : 'Odustani'}</button></div>
+ ${s ? `<div class="introMeter"><div class="between"><span>${['', 'Cilj', 'Učenje', 'Izgled', 'Ocjene'][s]}</span><span>${s} od 4</span></div><div>${[1, 2, 3, 4].map((n) => `<i class="${n <= s ? 'visited' : ''}"></i>`).join('')}</div></div>` : ''}
+ <div class="introSlide ${dir < 0 ? 'backSlide' : ''}">
+ <h2 tabindex="-1" id="introTitle">${introTitles[s]}</h2><p class="introHint">${introHints[s]}</p>
+ <div id="introBody">${setupBody(s, p)}</div></div>
+ <div class="introActions">
+ ${end ? `${btn('introFinish', first ? 'Nastavi bez ocjena' : 'Spremi postavke', 'primary full')}${first ? btn('introDemo', 'Isprobaj na primjeru', 'quiet full', 'cap') : ''}` : `<button type="button" data-do="introNext" class="btn primary full">${s ? 'Nastavi' : 'Krenimo'} ${I('arrow', 18)}</button>${!s ? btn('account', localAccounts().length ? 'Prijavi se' : 'Lokalni račun', 'quiet full', 'user') : ''}`}
+ </div></div></div>`;
+  if (!box.open) box.showModal();
+  box.scrollTop = 0;
+  $('#introTitle').focus({ preventScroll: true });
+  if (s === 1) {
+    const q = $('#introGoal');
+    q.oninput = () => previewGoal(q.value, true);
+    q.onfocus = () => q.select();
+    q.onkeydown = (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        setupNext();
+      }
+    };
+    $('#introRange').oninput = (e) => previewGoal(e.target.value);
+  }
+}
+function setupNext() {
+  if (!onboarding || onboarding.step === 4) return;
+  if (onboarding.step === 1 && !previewGoal($('#introGoal').value)) return;
+  onboarding.step++;
+  paintSetup();
+}
+
+// Vodič ističe stvarne kontrole, bez promjena u ocjenama.
+function guideSteps() {
+  const hasGrades = !!db.rows.find((r) => r.val);
+  return [
+    [
+      'home',
+      '.hero',
+      'trend',
+      'Tvoj pregled',
+      hasGrades
+        ? 'Dodirni graf za pojedini datum. Gore odaberi razdoblje, a ispod grafa otvori ocjene, predmete ili planer cilja.'
+        : 'Kad uneseš ocjene s različitih datuma, ovdje ćeš vidjeti kako se mijenja prosjek. Dodirom na cilj otvaraš planer.',
+    ],
+    [
+      'upload',
+      '.importChoices',
+      'upload',
+      'Kako dodati ocjene',
+      'Učitaj PDF iz e-Dnevnika, dodaj tablicu ili odaberi brzi unos za više ocjena. Prije spremanja možeš isključiti pojedine retke.',
+    ],
+    [
+      'grades',
+      db.subjects.length ? '.master .menuline' : '.page-grades .panel',
+      'book',
+      'Isprobaj ocjene',
+      db.subjects.length
+        ? 'Odaberi predmet. U odjeljku „Što ako dobijem…” dodirni jednu ili više ocjena za izračun novog prosjeka. Simulacija se ne sprema.'
+        : 'Dodaj predmet pa u simulatoru isprobaj što bi se dogodilo s prosjekom kad bi dobio novu ocjenu.',
+    ],
+    [
+      'calendar',
+      '.month',
+      'calendar',
+      'Pronađi ispit',
+      'Točkice označavaju dane s ispitima. Dodirni datum za popis ispita ili za unos novog termina. Ponovni dodir uklanja filtar.',
+    ],
+    [
+      'home',
+      '.timerCard',
+      'timer',
+      'Pokreni fokus',
+      'Odaberi predmet i pokreni sat gumbom s trokutom. Dodirni vrijeme za postavke fokusa ili broj minuta kraj naslova za dnevni cilj.',
+    ],
+    [
+      'home',
+      '.pageHead .aiBtn',
+      'coach',
+      'Što učiti sljedeće?',
+      'Pitaj pomoćnika „Što da učim 45 minuta?” i spremi plan u zadatke. Ovaj vodič možeš ponovno otvoriti u Postavkama.',
+    ],
+  ];
+}
+function startGuide() {
+  if (onboarding || tour) return;
+  close();
+  noteVisit();
+  tour = {
+    steps: guideSteps(),
+    index: 0,
+    restore: [
+      page,
+      selected,
+      pane,
+      element,
+      tool,
+      taskFilter,
+      archive,
+      monthCursor,
+      chosenDay,
+      simSubject,
+      simGrades.slice(),
+      scrollY,
+    ],
+    undo: undoData,
+  };
+  paintGuide();
+}
+function paintGuide() {
+  if (!tour) return;
+  let { steps, index } = tour;
+  const [route, selector, icon, title, body] = steps[index],
+    end = index === steps.length - 1,
+    card = $('#guideCard');
+  page = route;
+  if (page === 'grades') {
+    pane = 'list';
+    selected = db.subjects[0]?.id || '';
+    element = '';
+  }
+  if (page === 'calendar') {
+    chosenDay = monthCursor = '';
+    archive = false;
+  }
+  render();
+  card.innerHTML = `<div class="between"><div class="guideLabel row">${I(icon, 18)} Vodič · ${index + 1} od ${steps.length}</div><button type="button" class="link" data-do="guideEnd">Preskoči vodič</button></div><h2 tabindex="-1" id="guideTitle">${title}</h2><p id="guideText">${body}</p><div class="between"><div class="guideDots" aria-hidden="true">${steps.map((_, n) => `<i class="${index === n ? 'current' : ''}"></i>`).join('')}</div><div class="row tight">${index ? ic('guideBack', 'back', 'Prethodni korak', 'outlined') : ''}<button class="btn primary" data-do="guideNext">${end ? 'Završi' : 'Dalje'} ${I(end ? 'check' : 'arrow', 16)}</button></div></div>`;
+  if (!card.open) card.showModal();
+  $('#guideTitle').focus({ preventScroll: true });
+  card.scrollTop = 0;
+  $('#guideFocus').hidden = false;
+  positionGuide();
+}
+function positionGuide() {
+  if (!tour) return;
+  const node = $(tour.steps[tour.index][1]) || $('.pageHead');
+  const card = $('#guideCard'),
+    spot = $('#guideFocus'),
+    bar = $('.appbar'),
+    dock = $('#dock');
+  const width = document.documentElement.clientWidth,
+    height = window.innerHeight;
+  const top = Math.max(8, bar.getBoundingClientRect().bottom + 10),
+    bottom = Math.min(height - 10, dock.offsetHeight ? dock.getBoundingClientRect().top - 9 : height - 10);
+  const ch = card.offsetHeight,
+    cw = card.offsetWidth;
+  const rect = node.getBoundingClientRect();
+  const margin = 17;
+  const side = rect.left > cw + margin * 2 || width - rect.right > cw + margin * 2;
+  const maxSpot = Math.max(40, bottom - top - (side ? 0 : ch + margin));
+  const sh = Math.min(maxSpot, rect.height),
+    targetY = top + Math.max(0, (maxSpot - sh) * 0.32);
+  const desiredScroll = Math.max(0, rect.top + window.scrollY - targetY);
+  window.scrollTo({ top: desiredScroll, left: 0, behavior: 'instant' });
+  const r = node.getBoundingClientRect(),
+    h = Math.min(sh, Math.max(35, bottom - r.top));
+  const x = Math.max(5, r.left - 5),
+    y = Math.max(5, r.top - 5),
+    w = Math.min(width - x - 5, r.width + 10);
+  let left = x + (w - cw) / 2,
+    ty = y + h + margin + 6;
+  if (side) {
+    left = r.left > cw + margin * 2 ? x - cw - margin : x + w + margin;
+    ty = y + (h - ch) / 2;
+  } else if (ty + ch > height - 10 && y - ch - margin >= 8) ty = y - ch - margin;
+  const cardY = Math.max(8, Math.min(ty, height - ch - 10));
+  const cut = cardY >= y && !side ? Math.max(32, cardY - y - 9) : h + 10;
+  Object.assign(spot.style, {
+    top: y + 'px',
+    left: x + 'px',
+    width: w + 'px',
+    height: Math.min(h + 10, cut) + 'px',
+  });
+  Object.assign(card.style, {
+    top: cardY + 'px',
+    left: Math.max(10, Math.min(left, width - cw - 10)) + 'px',
+  });
+}
+function adjustGuide() {
+  if (tour) {
+    cancelAnimationFrame(tourFrame);
+    tourFrame = requestAnimationFrame(positionGuide);
+  }
+}
+function endGuide() {
+  if (!tour) return;
+  const previous = tour;
+  let scroll;
+  tour = null;
+  $('#guideCard').close();
+  $('#guideFocus').hidden = true;
+  [
+    page,
+    selected,
+    pane,
+    element,
+    tool,
+    taskFilter,
+    archive,
+    monthCursor,
+    chosenDay,
+    simSubject,
+    simGrades,
+    scroll,
+  ] = previous.restore;
+  render();
+  window.scrollTo(0, scroll);
+  if (previous.undo && previous.undo === undoData && !account?.failed)
+    notify('Uvoz je spremljen.', true, 6500);
+}
+function moveGuide(n) {
+  if (!tour) return;
+  if (tour.index + n >= tour.steps.length) return endGuide();
+  tour.index = Math.max(0, tour.index + n);
+  paintGuide();
+}
+
 const datePattern = /\b(\d{1,2})\s*\.\s*(\d{1,2})(?:\s*\.\s*(\d{4}|\d{2})\b)?\s*\.?(?!\d)/g;
 function fresh() {
   return {
@@ -3838,6 +5605,9 @@ function fresh() {
     theme: 0,
     mode: 'graphite',
     goal: 4.5,
+    sessionMin: 25,
+    dayCount: 2,
+    reduceMotion: false,
     meta: {},
     subjects: [],
     rows: [],
@@ -3983,6 +5753,7 @@ function validate(o) {
   );
   t.left = Math.max(1, Math.min(t.min * 60, Math.ceil(t.left)));
   if (t.end) t.end = Math.min(t.end, Date.now() + t.left * 1000);
+  Object.assign(o, prefs(o));
   return checkCalendar(standardize(o));
 }
 let db,
@@ -4011,7 +5782,14 @@ const modal = $('#modal'),
   toast = $('#toast');
 function notify(msg, undo = false, delay = 3300) {
   clearTimeout(noticeTimer);
-  (modal.open ? modal : document.body).append(toast);
+  (modal.open
+    ? modal
+    : $('#welcome')?.open
+      ? $('#welcome')
+      : $('#guideCard')?.open
+        ? $('#guideCard')
+        : document.body
+  ).append(toast);
   toast.innerHTML = esc(msg) + (undo ? ' <button data-do="undo">Poništi</button>' : '');
   toast.hidden = false;
   noticeTimer = setTimeout(() => (toast.hidden = true), delay);
@@ -4144,18 +5922,20 @@ try {
   sidebarMini = localStorage.getItem('mojdnevnik.sidebar') === 'compact';
 } catch {}
 const toolNames = { focus: 'Fokus', todos: 'Zadaci', plan: 'Planer uspjeha', measures: 'Evidencija' };
-const userTheme = () =>
-  db.mode === 'graphite' || db.mode === 'black' || (db.mode === 'system' && sys.matches);
+const userTheme = (o = onboarding?.prefs || db) =>
+  o.mode === 'graphite' || o.mode === 'black' || (o.mode === 'system' && sys.matches);
 function appearance() {
+  const settings = onboarding?.prefs || db;
+  document.documentElement.classList.toggle('still', settings.reduceMotion === true);
   const root = document.documentElement,
     dark = userTheme();
   root.classList.toggle('dark', dark);
-  root.classList.toggle('oled', db.mode === 'black');
+  root.classList.toggle('oled', settings.mode === 'black');
   root.classList.toggle('compact', sidebarMini);
-  const [, sw, solid] = themes[db.theme],
-    basic = db.theme === 0,
-    dim = [1, 9, 10].includes(db.theme);
-  const primary = basic ? '#356be4' : dark && db.theme === 1 ? '#38393d' : solid;
+  const [, sw, solid] = themes[settings.theme],
+    basic = settings.theme === 0,
+    dim = [1, 9, 10].includes(settings.theme);
+  const primary = basic ? '#356be4' : dark && settings.theme === 1 ? '#38393d' : solid;
   const accent = basic
     ? dark
       ? '#82acff'
@@ -4171,7 +5951,7 @@ function appearance() {
     tint: 'color-mix(in srgb,var(--sw) ' + (dark ? '14' : '9') + '%,var(--card))',
   }))
     root.style.setProperty('--' + k, v);
-  $('meta[name=theme-color]').content = db.mode === 'black' ? '#000000' : dark ? '#101114' : '#ffffff';
+  $('meta[name=theme-color]').content = settings.mode === 'black' ? '#000000' : dark ? '#101114' : '#ffffff';
 }
 Object.assign(icons, {
   home: '<rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>',
@@ -4231,7 +6011,7 @@ function render() {
   const st = summarize(),
     home = page === 'home',
     title = page === 'tools' ? toolNames[tool] || 'Alati' : routes[page][0];
-  document.title = title + ' · MojDnevnik 1.2';
+  document.title = title + ' · MojDnevnik 1.3';
   const date = fmt(today(), 'long');
   const label = db.demo
     ? `<button class="demoTag" data-do="go:upload" title="Otvori uvoz podataka">Primjer ${I('down', 12)}</button>`
@@ -4260,7 +6040,12 @@ function render() {
     upload: uploadPage,
     settings: settingsPage,
   }[page](st);
-  $('#app').innerHTML = bar + `<div class="workspace page-${page}">${head}${body}</div>`;
+  $('#app').innerHTML =
+    bar + `<div class="workspace page-${page}">${head}${home ? welcomeRow() : ''}${body}</div>`;
+  const screen = page + (page === 'tools' ? tool : page === 'grades' ? pane + selected : '');
+  if (!tour && screen !== lastScreen) $('.workspace').classList.add('sceneIn');
+  lastScreen = screen;
+  if (tour) adjustGuide();
   if ($('#plot')) drawChart();
   if ($('#sim') && simSubject === selected && simGrades.length) simulate('restore');
   tick();
@@ -4460,8 +6245,7 @@ function clockFace() {
 }
 function timerPanel(mini = false) {
   const t = db.timer,
-    active = t.end || t.left < t.min * 60,
-    total = db.focus.filter((f) => f.date === today()).reduce((a, r) => a + r.min, 0);
+    active = t.end || t.left < t.min * 60;
   const sid = t.sid || db.subjects[0]?.id;
   const subjectPicker = db.subjects.length
     ? `<label class="picker">${I('book', 15)}<select id="timerSub" aria-label="Predmet za fokus" ${active ? 'disabled' : ''}>${options(sid)}</select>${active ? '' : I('down', 15)}</label>`
@@ -4469,14 +6253,14 @@ function timerPanel(mini = false) {
   const play = t.end ? 'Zaustavi' : t.left === t.min * 60 ? 'Pokreni' : 'Nastavi';
   const actions = `<div class="timerActions"><button class="btn primary" aria-label="${play}" data-do="run">${I(t.end ? 'pause' : 'play', 16)}<span>${play}</span></button>${ic('restart', 'reset', 'Ispočetka', 'outlined')}</div>`;
   if (mini)
-    return `<section class="panel timerCard"><div class="timerTitle">${I('timer', 18)}<h2>${t.rest ? 'Pauza' : 'Fokus'}</h2>${ic('section:focus', 'expand', 'Otvori fokus', 'sm quiet')}</div><button aria-label="Otvori postavke fokusa" class="clockOpen" type="button" data-do="section:focus">${clockFace()}</button>${subjectPicker}${actions}</section>`;
-  return `<section class="panel timerFull">${heading('Pomodoro', `<span class="pill a">Danas ${total} min</span>`)}${segments(
+    return `<section class="panel timerCard"><div class="timerTitle">${I('timer', 18)}<h2>${t.rest ? 'Pauza' : 'Fokus'}</h2>${dailyBadge()}${ic('section:focus', 'expand', 'Otvori fokus', 'sm quiet')}</div><button aria-label="Otvori postavke fokusa" class="clockOpen" type="button" data-do="section:focus">${clockFace()}</button>${subjectPicker}${actions}</section>`;
+  return `<section class="panel timerFull">${heading('Pomodoro', dailyBadge())}${segments(
     [
       ['stage:0', 'Fokus'],
       ['stage:1', 'Pauza'],
     ],
     'stage:' + Number(t.rest)
-  )}${clockFace()}${subjectPicker}<div class="presets">${[5, 15, 25, 45].map((n) => btn('minutes:' + n, n + ' min', 'small ' + (n === t.min ? 'pale' : 'outlined'))).join('')}</div>${actions}</section>`;
+  )}${clockFace()}${subjectPicker}<div class="presets">${[5, 15, 25, 45, 60].map((n) => btn('minutes:' + n, n + ' min', 'small ' + (n === t.min ? 'pale' : 'outlined'))).join('')}</div>${actions}</section>`;
 }
 const dayNames = ['Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub', 'Ned'];
 function dayCell(d, counts, compact = false) {
@@ -4769,7 +6553,7 @@ function studyRequest(query, st, previous = '') {
   const sid = match?.id || (/\b(?:sve|svih|opci|ukupno|svi)\b/.test(q) ? '' : previous);
   const horizon = /prekosutra/.test(q) ? 2 : /sutra/.test(q) ? 1 : /danas/.test(q) ? 0 : null;
   const week = /ov\w* tjed\w*|do kraja tjedna/.test(q);
-  return { mode, sid, goal, grade, horizon, week, min: min ?? 25, query: clean(query) };
+  return { mode, sid, goal, grade, horizon, week, min: min ?? sessionMin(), query: clean(query) };
 }
 function studyStats(sid = '') {
   const history = db.focus.filter((f) => (!sid || f.sid === sid) && f.date <= today());
@@ -4875,7 +6659,7 @@ function studyPlan(st, minutes, sid = '') {
 }
 
 function coachCard(st) {
-  const first = studyPlan(st, 25)[0],
+  const first = studyPlan(st, sessionMin())[0],
     t = db.timer;
   const ongoing = (t.end || t.left < t.min * 60) && t.sid;
   const active = ongoing ? subject(t.sid) : null,
@@ -4884,7 +6668,7 @@ function coachCard(st) {
   const action = active
     ? btn('focus', 'Otvori', 'small pale', 'timer')
     : s
-      ? btn('learn:' + s.id + ':25', '25 min', 'small pale', 'play')
+      ? btn('learn:' + s.id + ':' + sessionMin(), sessionMin() + ' min', 'small pale', 'play')
       : '';
   return `<section class="panel coachCard">
     <button class="coachTitle full" data-do="coach"><span>${I('coach', 20)} AI pomoćnik</span><span>Pitaj ${I('right', 15)}</span></button>
@@ -4992,7 +6776,7 @@ function addStudyTasks(plan) {
 }
 function openCoach(mode = 'plan', sid = '') {
   const st = summarize();
-  let req = { mode, sid, min: 25, horizon: null, query: '' };
+  let req = { mode, sid, min: sessionMin(), horizon: null, query: '' };
   show(
     'AI pomoćnik',
     `<div class="coachSheet form">
@@ -5261,6 +7045,18 @@ function simulate(v) {
   else if (v !== 'restore') ar.push(v);
   simGrades = ar;
   out.dataset.items = JSON.stringify(ar);
+  if (
+    v !== 'restore' &&
+    !document.documentElement.classList.contains('still') &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+    out.animate?.(
+      [
+        { opacity: 0.65, transform: 'translateY(3px)' },
+        { opacity: 1, transform: 'translateY(0px)' },
+      ],
+      { duration: 175 }
+    );
   let s = summarize().find((s) => s.id === selected),
     avg = mean([...s.grades.map((r) => r.val), ...ar]);
   out.innerHTML = ar.length
@@ -5321,7 +7117,7 @@ function tick() {
       db.todos.find((x) => x.id === t.taskId && x.studySid === t.sid && x.studyMin === t.min);
     if (task) task.done = true;
     if (!rest) db.focus.push({ id: uid(), date: iso(new Date(t.end)), sid: t.sid, min: t.min });
-    db.timer = { sid: t.sid, rest: !rest, min: rest ? 25 : 5, left: rest ? 1500 : 300, end: 0 };
+    db.timer = rest ? idleTimer(db, t.sid) : { sid: t.sid, rest: true, min: 5, left: 300, end: 0 };
     if (save())
       notify(
         rest
@@ -5439,12 +7235,510 @@ function toolsPage(st) {
           : `<p class="hint">Izdvojene bilješke o ponašanju, izostancima i mjerama. Otvori bilješku za provjeru konteksta.</p>${section('Evidencija (' + ms.length + ')', ms.map((r) => menu('grade:' + r.id, 'alert', sname(r.sid), fmt(r.date) + ' · ' + r.note)).join('') || empty('Nema izdvojenih bilješki', '', '', 'check'), '', link('note', 'Dodaj', 'plus'))}`;
   return `<div class="stack ${tool === 'focus' ? '' : 'narrow'}"><div class="toolTabs">${tabs}</div>${content}</div>`;
 }
-function uploadPage() {
-  return `<div class="two"><div class="stack"><div class="panel"><button class="drop full" data-do="pdf">${I('cloud', 42)}<h2>Učitaj PDF iz e-Dnevnika</h2><p class="hint">Odaberi datoteku s uređaja ili je povuci ovamo.</p><span class="btn primary">Odaberi PDF</span></button><div class="row mt hint">${I('lock', 17)}PDF se čita na ovom uređaju. ${desktop ? 'Ugrađeni čitač radi bez internetske veze.' : 'Za učitavanje čitača PDF.js potrebna je internetska veza.'}</div></div>
- <div class="card">${menu('demo', 'cap', 'Učitaj primjer podataka', 'Isprobaj sve funkcije na oglednim ocjenama.')}${menu('clear', 'trash', db.demo ? 'Kreni bez primjera' : 'Izbriši sve podatke', 'Zadrži postavke izgleda i cilja.')}</div></div>
- <section class="panel">${heading('Zalijepi tekst')}<p class="hint mb">Za svaki zapis upiši predmet, datum, bilješku, element i ocjenu. Stupce odvoji znakom | ili tabulatorom. Za bilješku bez ocjene ostavi zadnje polje prazno.</p>
- <form id="pasteForm" class="form"><textarea required rows="7" name="paste" aria-label="Tekst iz e-Dnevnika" placeholder="Matematika | 12. 10. 2026. | Test 14/20 | Algebra | 4"></textarea><details><summary>Ostali podržani formati</summary><p class="hint">Zaglavlje sa stupcima Datum, Bilješka, Element vrednovanja i Ocjena može biti bilo kojim redom. Naziv stavi u redak „Predmet: Matematika”. Možeš upisati i jedan zapis u obliku „12. 10. 2026. Test, ocjena: 4”. Ako stupci nisu jasni, tekst ostaje bilješka.</p></details><div class="err"></div><button class="btn primary">Pregledaj zapise</button></form></section></div>`;
+// Uvoz tablica. Broj je ocjena jedino u stupcu izričito označenom kao Ocjena.
+const maxImportRows = 3500;
+function tableError(msg) {
+  throw Object.assign(new Error(msg), { tableMessage: msg });
 }
+function readDelimited(raw, sep) {
+  const data = [];
+  let row = [],
+    v = '',
+    quoted = false;
+  const cell = () => {
+    if (row.length >= 150) tableError('Tablica ima više od 150 stupaca. Ukloni prazne stupce.');
+    row.push(v);
+    v = '';
+  };
+  const line = () => {
+    cell();
+    if (row.some((s) => s.trim())) data.push(row);
+    row = [];
+    if (data.length > maxImportRows + 20)
+      tableError('Tablica je preduga. Uvezi najviše ' + maxImportRows + ' redaka odjednom.');
+  };
+  for (let i = 0; i < raw.length; i++) {
+    const c = raw[i];
+    if (quoted) {
+      if (c === '"' && raw[i + 1] === '"') {
+        v += '"';
+        i++;
+      } else if (c === '"') quoted = false;
+      else v += c;
+    } else if (c === '"' && !v.trim()) {
+      v = '';
+      quoted = true;
+    } else if (c === sep) cell();
+    else if (c === '\r' || c === '\n') {
+      line();
+      if (c === '\r' && raw[i + 1] === '\n') i++;
+    } else v += c;
+  }
+  if (quoted) tableError('Jedno polje ima nezatvorene navodnike. Provjeri CSV datoteku.');
+  if (v || row.length) line();
+  return data;
+}
+function columnId(name) {
+  const token = norm(name).replace(/[_-]/g, ' ');
+  for (const [k, labels] of [
+    ['name', ['predmet', 'nastavni predmet', 'naziv predmeta', 'subject']],
+    ['date', ['datum', 'datum ocjene', 'datum upisa', 'date']],
+    ['val', ['ocjena', 'brojcana ocjena', 'grade']],
+    ['note', ['biljeska', 'biljeske', 'napomena', 'opis', 'note']],
+    ['el', ['element vrednovanja', 'element', 'element ocjenjivanja', 'category']],
+  ])
+    if (labels.includes(token)) return k;
+  return '';
+}
+function headerMatch(fields) {
+  const h = fields.map(columnId);
+  return ['name', 'date', 'val'].every((k) => h.includes(k));
+}
+function delimiterFor(raw) {
+  const s = raw.replace(/^\uFEFF/, '').split(/\r\n?|\n/, 20);
+  for (const line of s) {
+    const found = ['\t', ';', '|', ','].find((sep) =>
+      headerMatch(line.split(sep).map((v) => v.trim().replace(/^"|"$/g, '')))
+    );
+    if (found) return found;
+  }
+  return '';
+}
+function tableDate(v, d1904 = false) {
+  if (typeof v === 'number' && v >= 1 && v < 2958466) {
+    const d = new Date(
+      Date.UTC(d1904 ? 1904 : 1899, d1904 ? 0 : 11, d1904 ? 1 : 30) + Math.floor(v) * 86400000
+    );
+    const x = d.toISOString().slice(0, 10);
+    return valid(x) ? x : '';
+  }
+  const s = clean(v);
+  if (/^\d{4}-\d\d-\d\d(?:T\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z?)?$/.test(s) && valid(s.slice(0, 10)))
+    return s.slice(0, 10);
+  const m = s.match(/^(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{4})\.?$/);
+  if (!m) return '';
+  const iso = m[3] + '-' + pad(+m[2]) + '-' + pad(+m[1]);
+  return valid(iso) ? iso : '';
+}
+function parseTable(data, d1904 = false) {
+  let head = data.slice(0, 20).findIndex(headerMatch);
+  if (head === -1)
+    tableError(
+      'U prvi redak upiši nazive stupaca Predmet, Datum i Ocjena. Možeš dodati i Bilješku te Element vrednovanja.'
+    );
+  let cols = Array.from(data[head], columnId).filter(Boolean);
+  if (new Set(cols).size !== cols.length)
+    tableError('Isti naziv stupca pojavljuje se dvaput. Svaki stupac treba imati svoj naziv.');
+  const fields = Array.from(data[head], columnId);
+  const pos = (k) => fields.indexOf(k);
+  const rows = [],
+    warnings = [];
+  let units = 0;
+  for (let i = head + 1; i < data.length; i++) {
+    if (data[i].some((v) => typeof v === 'string' && v.length > 16000))
+      tableError('Jedno polje ima više od 16.000 znakova. Skrati ga i pokušaj ponovno.');
+    let r = data[i],
+      at = (k) => r[pos(k)],
+      txt = (k) => clean(at(k)),
+      name = txt('name'),
+      date = tableDate(at('date'), d1904),
+      grade = txt('val'),
+      note = txt('note'),
+      el = txt('el');
+    const issue = (msg) => {
+      if (warnings.length < 40) warnings.push('Preskočen je redak ' + (i + 1) + ' · ' + msg);
+      else if (warnings.length === 40) warnings.push('Preostale neispravne retke također smo preskočili.');
+    };
+    if (![name, date, grade, note, el].some(Boolean)) continue;
+    if (r.some((v, j) => j >= fields.length && clean(v))) {
+      issue('više vrijednosti nego stupaca');
+      continue;
+    }
+    if (!name || name.length > 160) {
+      issue('provjeri predmet');
+      continue;
+    }
+    if (!date || date > today()) {
+      issue('datum nije ispravan ili je u budućnosti');
+      continue;
+    }
+    if (grade && !/^[1-5]$/.test(grade)) {
+      issue('ocjena mora biti cijeli broj od 1 do 5');
+      continue;
+    }
+    if (!grade && !note) {
+      issue('nema ocjene ni bilješke');
+      continue;
+    }
+    if (note.length > 12000 || el.length > 250) {
+      issue('bilješka ili element su predugi');
+      continue;
+    }
+    units += name.length + note.length + el.length;
+    if (units > 1500000)
+      tableError('Bilješke i nazivi zauzimaju previše prostora. Podijeli unos na više datoteka.');
+    rows.push({ name, date, val: +grade, el, note });
+    if (rows.length > maxImportRows) tableError('Najviše ' + maxImportRows + ' zapisa po uvozu.');
+  }
+  if (!rows.length) tableError(warnings[0] || 'Tablica sadrži zaglavlje, ali nema zapisa.');
+  return { rows, meta: {}, warnings };
+}
+function fromText(raw, strict = false) {
+  let s = raw.replace(/^\uFEFF/, '').replace(/^sep=[,;|\t]\r?\n/i, '');
+  if (s.length > 3000000) tableError('Tekst je prevelik. Uvezi ga u manjim dijelovima.');
+  const sep = delimiterFor(s);
+  if (sep) return parseTable(readDelimited(s, sep));
+  if (strict)
+    tableError('Nedostaje zaglavlje s nazivima Predmet, Datum i Ocjena. Preuzmi predložak za primjer.');
+  return parseText(s);
+}
+function decodeText(b) {
+  if (b[0] === 255 && b[1] === 254) return new TextDecoder('utf-16le').decode(b);
+  if (b[0] === 254 && b[1] === 255) return new TextDecoder('utf-16be').decode(b);
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(b);
+  } catch {
+    return new TextDecoder('windows-1250').decode(b);
+  }
+}
+// Čita se samo sadržaj standardnih Open XML tablica. Makronaredbe i vanjske veze ne obrađujemo.
+function openSheetArchive(bytes) {
+  const fail = () => tableError('Ne mogu otvoriti ovu radnu knjigu. Spremi je kao nezaštićeni XLSX ili CSV.');
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const u16 = (i) => view.getUint16(i, true),
+    u32 = (i) => view.getUint32(i, true);
+  let i = bytes.length - 22;
+  while (i >= 0 && i >= bytes.length - 65557 && u32(i) !== 0x06054b50) i--;
+  if (i < 0 || i < bytes.length - 65557 || u16(i + 10) > 1800) fail();
+  const n = u16(i + 10),
+    dirs = new Map();
+  let pos = u32(i + 16),
+    remaining = 24 * 1024 * 1024;
+  for (let j = 0; j < n; j++) {
+    if (pos + 46 > i || u32(pos) !== 0x02014b50) fail();
+    const length = u16(pos + 28),
+      name = new TextDecoder().decode(bytes.subarray(pos + 46, pos + 46 + length));
+    if (dirs.has(name)) fail();
+    dirs.set(name, pos);
+    pos += 46 + length + u16(pos + 30) + u16(pos + 32);
+  }
+  return async (name) => {
+    const c = dirs.get(name);
+    if (c === undefined) return null;
+    const method = u16(c + 10),
+      size = u32(c + 24),
+      count = u32(c + 20),
+      local = u32(c + 42);
+    if (u16(c + 8) & 1 || local + 30 > i || u32(local) !== 0x04034b50 || ![0, 8].includes(method)) fail();
+    const start = local + 30 + u16(local + 26) + u16(local + 28);
+    if (start + count > i || size > remaining || size > 12 * 1024 * 1024)
+      tableError('List je prevelik. Spremi manji dio kao CSV.');
+    remaining -= size;
+    let buf = bytes.subarray(start, start + count);
+    if (method === 8) {
+      if (!globalThis.DecompressionStream)
+        tableError('Ovaj preglednik ne podržava XLSX. Spremi tablicu kao CSV.');
+      let raw;
+      try {
+        raw = new DecompressionStream('deflate-raw');
+      } catch {
+        tableError('Ovaj preglednik ne podržava čitanje XLSX datoteka. Pokušaj s CSV datotekom.');
+      }
+      const reader = new Blob([buf]).stream().pipeThrough(raw).getReader();
+      const dst = new Uint8Array(size);
+      let offset = 0;
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (offset + value.length > size) fail();
+          dst.set(value, offset);
+          offset += value.length;
+        }
+      } finally {
+        await reader.cancel().catch(() => {});
+      }
+      if (offset !== size) fail();
+      buf = dst;
+    }
+    if (buf.length !== size) fail();
+    // Provjera kontrolnog zbroja pohranjenog u ZIP zapisu.
+    let crc = -1;
+    for (const b of buf) {
+      crc ^= b;
+      for (let k = 0; k < 8; k++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+    if (~crc >>> 0 !== u32(c + 16)) fail();
+    const str = new TextDecoder('utf-8', { fatal: true }).decode(buf);
+    if (/<!DOCTYPE|<!ENTITY/i.test(str)) fail();
+    const doc = new DOMParser().parseFromString(str, 'application/xml');
+    if (doc.getElementsByTagNameNS('*', 'parsererror').length) fail();
+    return doc;
+  };
+}
+const xmlAll = (node, key) => Array.from(node?.getElementsByTagNameNS('*', key) || []);
+function sheetGrid(doc) {
+  const records = xmlAll(doc, 'row');
+  if (records.length > maxImportRows + 20)
+    tableError('List je predug. Prebaci najviše ' + maxImportRows + ' redaka na zaseban list.');
+  const data = [];
+  let count = 0;
+  for (const row of records) {
+    const result = [];
+    for (const cell of xmlAll(row, 'c')) {
+      if (++count > 65000) tableError('List je prevelik. Ukloni prazne stupce i retke pa pokušaj ponovno.');
+      const ref = (cell.getAttribute('r') || '').match(/^([A-Z]+)\d+$/);
+      const j = ref ? [...ref[1]].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0) - 1 : result.length;
+      const val = xmlAll(cell, 'v')[0]?.textContent ?? '',
+        type = cell.getAttribute('t') || 'n';
+      if (j < 0 || j >= 150) {
+        if (val) tableError('Tablica ima previše stupaca. Ostavi najviše 150.');
+        continue;
+      }
+      if (xmlAll(cell, 'f').length)
+        tableError(
+          'List sadrži formule. Kopiraj stupce s ocjenama u novi list kao vrijednosti ili izvezi CSV.'
+        );
+      if (type === 's') {
+        if (!/^\d+$/.test(val) || doc._texts[+val] === undefined)
+          tableError('Nedostaje tekst ćelije. Ponovno spremi datoteku ili upotrijebi CSV.');
+        result[j] = doc._texts[+val];
+      } else if (type === 'inlineStr')
+        result[j] = xmlAll(cell, 't')
+          .map((t) => t.textContent)
+          .join('');
+      else if (type === 'n' && val.trim() && Number.isFinite(+val)) result[j] = Number(val);
+      else result[j] = ['b', 'e'].includes(type) ? '' : val;
+    }
+    data.push(result);
+  }
+  return data;
+}
+async function readWorkbook(bytes) {
+  const get = openSheetArchive(bytes);
+  const book = await get('xl/workbook.xml'),
+    relationships = await get('xl/_rels/workbook.xml.rels');
+  const paths = new Map(
+    xmlAll(relationships, 'Relationship')
+      .filter((e) => e.getAttribute('TargetMode') !== 'External')
+      .map((e) => [e.getAttribute('Id'), e.getAttribute('Target') || ''])
+  );
+  const date1904 = ['true', '1'].includes(xmlAll(book, 'workbookPr')[0]?.getAttribute('date1904'));
+  const sheets = [];
+  for (const node of xmlAll(book, 'sheet')) {
+    if (['hidden', 'veryHidden'].includes(node.getAttribute('state'))) continue;
+    const id =
+      node.getAttribute('r:id') || Array.from(node.attributes).find((a) => a.localName === 'id')?.value;
+    const link = paths.get(id) || '';
+    const file = link[0] === '/' ? link.slice(1) : 'xl/' + link.replace(/^\.\//, '');
+    if (!/^xl\/worksheets\/[a-zA-Z0-9._-]+\.xml$/.test(file)) continue;
+    sheets.push({ name: node.getAttribute('name') || 'List ' + (sheets.length + 1), file });
+  }
+  if (!sheets.length) tableError('Nema vidljivih listova s podacima. Spremi list s ocjenama kao CSV.');
+  const texts = xmlAll(await get('xl/sharedStrings.xml'), 'si').map((s) =>
+    xmlAll(s, 't')
+      .map((t) => t.textContent)
+      .join('')
+  );
+  return {
+    sheets,
+    async read(index) {
+      const doc = await get(sheets[index].file);
+      if (!doc) tableError('List nije dostupan.');
+      doc._texts = texts;
+      return parseTable(sheetGrid(doc), date1904);
+    },
+  };
+}
+function csvFile(template = false) {
+  const rows = [['Predmet', 'Datum', 'Ocjena', 'Element vrednovanja', 'Bilješka']];
+  if (!template) for (const r of db.rows) rows.push([sname(r.sid), r.date, r.val || '', r.el, r.note]);
+  const cell = (v) => {
+    let s = String(v);
+    if (/^[\s\u0000-\u001f]*[=+@-]/.test(s)) s = "'" + s;
+    return '"' + s.replaceAll('"', '""') + '"';
+  };
+  download(
+    template ? 'Predlozak-ocjena.csv' : 'Ocjene-' + today() + '.csv',
+    'text/csv;charset=utf-8',
+    '\uFEFF' + rows.map((r) => r.map(cell).join(';')).join('\r\n') + '\r\n'
+  );
+}
+
+function sourceButtons(setup = false) {
+  return (
+    [
+      ...(setup ? [['pdf', 'file', 'PDF iz e-Dnevnika', 'Odaberi datoteku sa svojeg uređaja']] : []),
+      ['tableFile', 'table', 'Excel ili tekstna datoteka', 'XLSX, CSV, TSV i TXT'],
+      ['batch', 'fast', 'Brzi unos', 'Više ocjena iz istog predmeta'],
+      ...(setup ? [['pasteNow', 'paste', 'Zalijepi tekst', 'Iz tablice, bilježaka ili poruke']] : []),
+      ['restore', 'reset', 'Vrati JSON kopiju', 'Zamjenjuje podatke i postavke profila'],
+    ]
+      .map(([k, i, t, h]) => menu(k, i, t, h))
+      .join('') +
+    (setup
+      ? link('carnet', 'Kako preuzeti ocjene iz e-Dnevnika?', 'help') +
+        link('tableTips', 'Kako pripremiti tablicu?', 'table')
+      : '')
+  );
+}
+function carnetInfo() {
+  show(
+    'Ocjene iz e-Dnevnika',
+    `<div class="form"><ol class="howList">
+ <li>U pregledniku otvori službeni <strong>e-Dnevnik za učenike i roditelje</strong> na adresi <strong>ocjene.skole.hr</strong>. Prijavi se samo na službenoj stranici.</li>
+ <li>U odjeljku <strong>Ocjene</strong> odaberi <strong>Sve ocjene</strong>, zatim <strong>Sve u PDF</strong>. Spremi datoteku na uređaj.</li>
+ <li>Vrati se u MojDnevnik, odaberi PDF i pregledaj zapise prije spremanja.</li></ol>
+ <p class="hint">Uvoz je ručan. Za ažuriranje ponovi izvoz pa odaberi spajanje zapisa. Potpuno jednaki zapisi bit će preskočeni.</p>
+ ${desktop ? '' : `<a class="btn outlined" href="https://ocjene.skole.hr/" target="_blank" rel="noopener noreferrer">Otvori e-Dnevnik ${I('external', 16)}</a>`}
+ ${btn('pdf', 'Odaberi spremljeni PDF', 'primary', 'upload')}</div>`
+  );
+}
+function pasteArea() {
+  return `<p class="hint mb">Zalijepi retke iz tablice sa zaglavljem ili upiši po jedan zapis u svaki redak.</p>
+ <form id="pasteForm" class="form"><textarea required rows="5" name="paste" aria-label="Tekst iz e-Dnevnika" placeholder="Matematika | 12. 10. 2026. | Test 14/20 | Algebra | 4"></textarea><details><summary>Kako oblikovati tekst?</summary><p class="hint">Stupce odvoji znakom | ili tabulatorom. Redom navedi predmet, datum, bilješku, element i ocjenu. Možeš upisati i samo predmet, datum i ocjenu. Za bilješku bez ocjene ostavi zadnje polje prazno.</p><p class="hint mt">Ako je naziv predmeta iznad tablice, napiši „Predmet: Matematika”. U sljedeći redak možeš staviti nazive Datum, Bilješka, Element vrednovanja i Ocjena bilo kojim redom.</p></details><div class="err" role="alert"></div><button class="btn primary">Pregledaj zapise</button></form>`;
+}
+function tableHelp() {
+  return `<div class="tableHelp"><p class="hint">U prvi redak upiši <strong>Predmet</strong>, <strong>Datum</strong> i <strong>Ocjena</strong>. Stupci <strong>Element vrednovanja</strong> i <strong>Bilješka</strong> nisu obvezni. Redoslijed stupaca možeš mijenjati.</p>
+ <div class="sampleTable"><table><thead><tr><th>Predmet</th><th>Datum</th><th>Ocjena</th></tr></thead><tbody><tr><td>Matematika</td><td>12. 10. 2026.</td><td>4</td></tr><tr><td>Fizika</td><td>15. 10. 2026.</td><td>5</td></tr></tbody></table></div>
+ <p class="hint">U Excelu odaberi jedan list s vrijednostima bez formula. Za CSV možeš koristiti zarez, točku sa zarezom ili tabulator. TXT može sadržavati i zapise kao u polju za lijepljenje.</p>
+ ${link('csvSample', 'Preuzmi prazni CSV predložak', 'download')}</div>`;
+}
+function uploadPage() {
+  return `<div class="two uploadGrid">
+ <div class="stack">
+ <section class="panel importChoices">
+ <button class="drop full" data-do="pdf">${I('cloud', 35)}<h2>PDF iz e-Dnevnika</h2><p class="hint">Odaberi PDF ili ga povuci ovamo.</p><span class="btn primary">Odaberi PDF</span></button>
+ <div class="between sourceGuide">${link('carnet', 'Kako preuzeti ocjene?', 'help')}</div>
+ ${sourceButtons()}</section>
+ <div class="row hint">${I('lock', 17)}<span>Datoteke se čitaju na tvojem uređaju. ${desktop ? 'PDF čitač ugrađen je u aplikaciju.' : 'Za dohvat PDF čitača potrebna je internetska veza.'}</span></div>
+ </div>
+ <div class="stack">
+ <section class="panel">${heading('Zalijepi tekst')}${pasteArea()}</section>
+ <section class="panel">${heading('Uvoz iz tablice')}${tableHelp()}</section>
+ <div class="card">${menu('demo', 'cap', 'Učitaj primjer podataka', 'Isprobaj aplikaciju na oglednim ocjenama.')}${menu('clear', 'trash', db.demo ? 'Kreni bez primjera' : 'Izbriši sve podatke', 'Zadrži ciljeve i postavke izgleda.')}</div></div></div>`;
+}
+function importFailure(message) {
+  show(
+    'Provjeri datoteku',
+    `<div class="form"><p>${esc(message)}</p>${btn('tableFile', 'Odaberi drugu datoteku', 'primary', 'table')}${tableHelp()}</div>`
+  );
+}
+async function loadTable(file) {
+  if (!file) return;
+  const seq = ++importId,
+    epoch = accountEpoch;
+  const good = () => seq === importId && epoch === accountEpoch && $('#sheetWait');
+  const fail = (e) => {
+    if (good())
+      importFailure(
+        e.tableMessage ||
+          'Ne mogu pročitati datoteku. Provjeri je li ispravno spremljena ili je pretvori u CSV.'
+      );
+  };
+  if (file.size > 12582912) return importFailure('Datoteka je veća od 12 MB. Podijeli je na manje tablice.');
+  show(
+    'Uvoz podataka',
+    '<div id="sheetWait" class="centered hint"><div class="spin"></div>Čitam tablicu…</div>'
+  );
+  try {
+    const b = new Uint8Array(await file.arrayBuffer());
+    if (!good()) return;
+    if (!/\.xlsx$/i.test(file.name)) {
+      const txt = decodeText(b);
+      if (txt.includes('\0')) tableError('Sadržaj datoteke nije tekst. Odaberi XLSX ili CSV.');
+      const result = fromText(txt, !/\.txt$/i.test(file.name));
+      if (!result.rows.length)
+        tableError('Provjeri raspored zapisa u datoteci. Nema čitljivih ocjena ni bilješki.');
+      return preview(result);
+    }
+    const book = await readWorkbook(b);
+    if (!good()) return;
+    const read = async (n) => {
+      if (!good()) return;
+      $('#sheetWait').innerHTML = '<div class="spin"></div>';
+      try {
+        const data = await book.read(n);
+        if (good()) preview(data);
+      } catch (e) {
+        fail(e);
+      }
+    };
+    if (book.sheets.length === 1) return await read(0);
+    show(
+      'Odaberi list',
+      `<div id="sheetWait"><p class="hint mb">Uvezi jedan list s ocjenama.</p>${book.sheets.map((v, i) => `<button type="button" class="menuline" data-sheet="${i}">${I('table', 19, 'accent')}<strong class="grow">${esc(v.name)}</strong>${I('right', 16, 'dim')}</button>`).join('')}</div>`
+    );
+    $('#sheetWait').onclick = (e) => {
+      const el = e.target.closest('button[data-sheet]');
+      if (el) read(+el.dataset.sheet);
+    };
+  } catch (e) {
+    fail(e);
+  }
+}
+function openDataFile(file) {
+  if (!file) return;
+  if (/\.(csv|tsv|xlsx|txt)$/i.test(file.name)) return loadTable(file);
+  if (/\.json$/i.test(file.name)) return loadBackup(file);
+  if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') return loadPDF(file);
+  notify('Odaberi PDF, XLSX, CSV, TSV, TXT ili JSON datoteku.');
+}
+function quickGrades() {
+  const ids = onboarding?.first ? [] : db.subjects;
+  const sample = !!(db.demo && !onboarding?.first);
+  const options = ids.map((s) => `<option value="${esc(s.name)}"></option>`).join('');
+  show(
+    'Brzi unos',
+    `<form id="batchForm" class="form">
+ ${sample ? '<p class="demoNote">Spremanje će zamijeniti ogledne podatke tvojim ocjenama.</p>' : ''}
+ <label class="field">Predmet<input name="name" list="fastNames" maxlength="160" required placeholder="Npr. Matematika" autocomplete="off" value="${esc(!sample && !onboarding && page === 'grades' && subject(selected) ? sname(selected) : '')}"></label><datalist id="fastNames">${options}</datalist>
+ ${dateField('Datum', 'date', today(), 'max="' + today() + '" required')}
+ <div class="field">Ocjene<div class="choice">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-mark="${n}">${n}</button>`).join('')}</div></div>
+ <div class="batchRows"><div id="batchMarks" class="grow"></div><button type="button" id="removeMark" class="icon quiet" title="Ukloni posljednju ocjenu" aria-label="Ukloni posljednju ocjenu">${I('reset', 17)}</button></div>
+ <p class="hint" id="markCount" aria-live="polite"></p>
+ ${field('Element vrednovanja (neobvezno)', 'el', '', 'maxlength="250"')}
+ <div class="err" role="alert"></div><button type="submit" class="btn primary">Pregledaj ocjene</button></form>`
+  );
+  const form = $('#batchForm'),
+    grades = [];
+  function refresh() {
+    $('#batchMarks').innerHTML =
+      grades.map(badge).join('') || '<span class="hint">Dodirni ocjene redom.</span>';
+    $('#markCount').textContent = grades.length
+      ? nGr(grades.length) + ' · Prosjek unosa ' + num(mean(grades))
+      : 'Sve ocjene iz ovog unosa imat će isti datum i predmet.';
+    $('#removeMark').disabled = !grades.length;
+    form.querySelector('.err').textContent = '';
+  }
+  refresh();
+  form.onclick = (e) => {
+    const mark = e.target.closest('[data-mark]');
+    if (mark) {
+      if (grades.length >= 60) return errorForm('Unesi najviše 60 ocjena odjednom.');
+      grades.push(+mark.dataset.mark);
+    } else if (e.target.closest('#removeMark')) grades.pop();
+    else return;
+    refresh();
+  };
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const fd = new FormData(form),
+      name = clean(fd.get('name')),
+      el = clean(fd.get('el')),
+      date = fd.get('date');
+    if (!name || !grades.length) return errorForm('Upiši predmet i odaberi barem jednu ocjenu.');
+    if (!valid(date) || date > today()) return errorForm('Odaberi današnji ili raniji datum.');
+    preview({
+      batch: true,
+      meta: {},
+      warnings: [],
+      rows: grades.map((val) => ({ name, el, val, date, note: '' })),
+    });
+  };
+}
+
 function undatedExams() {
   const pending = db.exams.filter((e) => !e.hidden && !valid(e.date) && (!e.source || e.edited));
   return pending.length
@@ -5455,7 +7749,7 @@ function undatedExams() {
     : '';
 }
 function settingsPage() {
-  return `<div class="two"><div class="stack">${accountEntry()}<div class="card">${downloadEntry()}</div><section class="panel">${heading('Izgled')}${segments(
+  return `<div class="two"><div class="stack">${accountEntry()}<div class="card">${menu('setup', 'tune', 'Postavi dnevnik', 'Cilj, učenje, izgled i uvoz ocjena')}${menu('guide', 'guide', 'Vodič kroz aplikaciju', 'Upoznaj glavne funkcije u šest koraka')}${menu('daily', 'timer', 'Ritam učenja', sessionMin() + ' min po intervalu · ' + dayCount() * sessionMin() + ' min dnevno')}</div><div class="card">${downloadEntry()}</div><section class="panel">${heading('Izgled')}${segments(
     [
       ['mode:graphite', 'Grafit'],
       ['mode:white', 'Bijeli'],
@@ -5463,10 +7757,10 @@ function settingsPage() {
       ['mode:system', 'Sustav'],
     ],
     'mode:' + db.mode
-  )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div></section><div class="panel">${goals()}</div></div>
- <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF ili zalijepljeni tekst'))}
+  )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div>${motionToggle()}</section><div class="panel">${goals()}</div></div>
+ <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF, Excel, CSV, TSV i tekst') + menu('csvExport', 'table', 'Izvezi ocjene u CSV', 'Ocjene i bilješke za tablični prikaz'))}
  ${undatedExams()}${section('Sigurnosna kopija', menu('export', 'download', 'Izvezi JSON') + menu('restore', 'file', 'Uvezi JSON') + menu('reset', 'reset', 'Vrati početne postavke', 'Briše sve podatke i postavke.'))}
- <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.2</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">Podaci se čuvaju ${desktop ? 'u ovoj aplikaciji' : 'u ovom pregledniku'} na ovom uređaju. Izvezi kopiju prije promjene uređaja. JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
+ <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.3</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">Podaci se čuvaju ${desktop ? 'u ovoj aplikaciji' : 'u ovom pregledniku'} na ovom uređaju. Izvezi kopiju prije promjene uređaja. JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
 }
 // Datumi se računaju prema danu zapisa kako stara najava ne bi postala novi ispit.
 
@@ -6230,22 +8524,27 @@ async function loadPDF(file) {
     if (seq === importId && $('#status'))
       show(
         'Učitavanje nije uspjelo',
-        `<p>${e.name === 'PasswordException' ? 'Dokument je zaštićen lozinkom. Odaberi otključan PDF.' : e.message.startsWith('Čitač') ? esc(e.message) : 'Provjeri je li PDF ispravan i imaš li pristup internetu. Možeš pokušati i s lijepljenjem teksta.'}</p>${btn('go:upload', 'Natrag na uvoz', 'primary full mt')}`
+        `<p>${e.name === 'PasswordException' ? 'Dokument je zaštićen lozinkom. Odaberi otključan PDF.' : e.message.startsWith('Čitač') ? esc(e.message) : 'Provjeri je li PDF ispravan i imaš li pristup internetu. Možeš pokušati i s lijepljenjem teksta.'}</p>${btn(onboarding ? 'close' : 'go:upload', 'Natrag na uvoz', 'primary full mt')}`
       );
   }
 }
 function preview(data) {
+  if (data.rows.length > maxImportRows || new Set(data.rows.map((x) => norm(x.name))).size > 220) {
+    show('Previše zapisa', '<p>Odaberi do 3.500 zapisa i 220 predmeta po uvozu.</p>');
+    return;
+  }
   prepareRows(data);
   if (!data.rows.length) {
     show(
       'Nema prepoznatih zapisa',
-      `<p class="hint">Provjeri sadrži li dokument tekst, datume i zaglavlje tablice. Fotografije i skenirane stranice ne mogu se čitati. Možeš i zalijepiti tekst.</p>${btn('go:upload', 'Pokušaj ponovno', 'primary full mt')}`
+      `<p class="hint">Provjeri sadrži li dokument tekst, datume i zaglavlje tablice. Fotografije i skenirane stranice ne mogu se čitati. Možeš i zalijepiti tekst.</p>${btn(onboarding ? 'close' : 'go:upload', 'Pokušaj ponovno', 'primary full mt')}`
     );
     return;
   }
   let { rows, meta, warnings } = data,
     groups = [...new Set(rows.map((r) => r.name))];
   draft = { ...data, groups };
+  const rowIndex = new Map(rows.map((item, index) => [item, index]));
   let ev = rows.flatMap((r) => derive(r).map((e) => ({ ...e, name: r.name }))),
     up = ev.filter((e) => !e.done && valid(e.date) && days(e.date) >= 0);
   show(
@@ -6258,18 +8557,18 @@ function preview(data) {
  ${groups
    .map((name, i) => {
      let subset = rows.filter((r) => r.name === name);
-     return `<div><label class="field">Predmet ${i + 1}<input required maxlength="160" name="s${i}" value="${esc(name)}"></label><details><summary>Zapisi (${subset.length}) · ${nGr(subset.filter((r) => r.val).length)}</summary>${subset.map((r) => `<label class="row ruled top"><input type="checkbox" checked name="r${rows.indexOf(r)}"><span class="grow">${fmt(r.date)} · ${esc(r.el || 'Bilješka')}<span class="sub" style="display:block">${esc(r.note)}</span></span>${badge(r.val)}</label>`).join('')}</details></div>`;
+     return `<div><label class="field">Predmet ${i + 1}<input required maxlength="160" name="s${i}" value="${esc(name)}"></label><details ${groups.length === 1 && rows.length <= 10 ? 'open' : ''}><summary>Zapisi (${subset.length}) · ${nGr(subset.filter((r) => r.val).length)}</summary>${subset.map((r) => `<label class="row ruled top"><input type="checkbox" checked name="r${rowIndex.get(r)}"><span class="grow">${fmt(r.date)} · ${esc(r.el || 'Bilješka')}<span class="sub" style="display:block">${esc(r.note)}</span></span>${badge(r.val)}</label>`).join('')}</details></div>`;
    })
    .join('')}
- ${db.demo ? '<p class="hint">Uvoz će zamijeniti primjer i sve izmjene u njemu.</p>' : `<label class="field">Način uvoza<select name="method"><option value="merge">Spoji i preskoči ponovljene zapise</option><option value="replace">Zamijeni sve školske podatke</option></select></label>`}
+ ${onboarding?.first ? '' : db.demo ? '<p class="hint">Uvoz će zamijeniti primjer i sve izmjene u njemu.</p>' : data.batch ? '<p class="hint">Sve odabrane ocjene dodat će se postojećim ocjenama.</p>' : `<label class="field">Način uvoza<select name="method"><option value="merge">Spoji i preskoči ponovljene zapise</option><option value="replace">Zamijeni sve školske podatke</option></select></label>`}
  <div class="err"></div><button class="btn primary">Spremi podatke</button></form>`
   );
 }
 function cleanState() {
-  return { ...fresh(), theme: db.theme, goal: db.goal, mode: db.mode };
+  return { ...fresh(), ...prefs(db), timer: idleTimer() };
 }
 function commitImport(fd) {
-  let { groups, rows, meta } = draft,
+  let { groups, rows, meta, batch } = draft,
     chosen = rows
       .filter((r, i) => fd.has('r' + i))
       .map((r) => ({ ...r, name: clean(fd.get('s' + groups.indexOf(r.name))) }));
@@ -6277,6 +8576,7 @@ function commitImport(fd) {
     return errorForm('Odaberi zapise i upiši naziv svakog predmeta.');
   const replace = db.demo || fd.get('method') === 'replace';
   let perform = () => {
+    if (newGuestConflict()) return;
     snapshot();
     if (replace) db = cleanState();
     let key = (r) => [r.sid, r.date, r.val, norm(r.el), norm(r.note)].join('\u001e'),
@@ -6288,7 +8588,7 @@ function commitImport(fd) {
       r.id = uid();
       r.sid = s.id;
       let k = key(r);
-      if (counts.get(k)) {
+      if (!batch && counts.get(k)) {
         counts.set(k, counts.get(k) - 1);
         continue;
       }
@@ -6303,7 +8603,11 @@ function commitImport(fd) {
     simSubject = chosenDay = monthCursor = '';
     taskFilter = 'all';
     page = 'home';
-    changed('Spremljeno novih zapisa: ' + numAdded + '.', true);
+    if (onboarding) return finishSetup('import');
+    changed(
+      numAdded ? 'Spremljeno novih zapisa: ' + numAdded + '.' : 'Nema novih zapisa. Preskočeni su duplikati.',
+      true
+    );
     window.scrollTo(0, 0);
   };
   if (replace && !db.demo)
@@ -6336,7 +8640,7 @@ function ensureSubject(name) {
   return s;
 }
 function errorForm(message) {
-  let e = $('dialog[open] .err') || $('.err');
+  let e = (modal.open ? modal.querySelector('.err') : null) || $('dialog[open] .err') || $('.err');
   if (e) {
     e.textContent = message;
     e.scrollIntoView({ block: 'nearest' });
@@ -6485,7 +8789,7 @@ function removeItem(type, id) {
       snapshot();
       if (type === 'subjects') {
         for (let k of ['rows', 'exams', 'focus']) db[k] = db[k].filter((x) => x.sid !== id);
-        if (db.timer.sid === id) db.timer = fresh().timer;
+        if (db.timer.sid === id) db.timer = idleTimer();
         pane = 'list';
         selected = '';
         simGrades = [];
@@ -6570,6 +8874,11 @@ function search() {
         );
     for (const [k, i, t] of [
       ['grade', 'plusCircle', 'Dodaj ocjenu'],
+      ['guide', 'guide', 'Vodič kroz aplikaciju'],
+      ['setup', 'tune', 'Postavi dnevnik'],
+      ['batch', 'fast', 'Brzi unos ocjena'],
+      ['go:upload', 'table', 'Uvoz ocjena iz Excela, CSV-a ili PDF-a'],
+      ['carnet', 'help', 'Kako preuzeti ocjene iz e-Dnevnika?'],
       ['note', 'file', 'Dodaj bilješku'],
       ['exam', 'calendar', 'Dodaj ispit'],
       ['todo', 'checkCircle', 'Dodaj zadatak'],
@@ -6679,7 +8988,10 @@ function resetData(k) {
     k === 'demo' ? 'Učitaj' : 'Izbriši',
     () => {
       let b = cleanState();
-      if (k === 'demo') b = { ...demo(), theme: db.theme, goal: db.goal, mode: db.mode };
+      if (k === 'demo') {
+        b = demo();
+        setPrefs(b, prefs(db));
+      }
       db = hard ? fresh() : b;
       if (hard) {
         sidebarMini = false;
@@ -6709,6 +9021,81 @@ function dispatch(action) {
     s = subject(selected),
     t = db.timer;
   switch (k) {
+    case 'setup':
+      return startSetup();
+    case 'guide':
+      return startGuide();
+    case 'dismissIntro':
+      noteVisit();
+      render();
+      return;
+    case 'guideEnd':
+      return endGuide();
+    case 'guideBack':
+      return moveGuide(-1);
+    case 'guideNext':
+      return moveGuide(1);
+    case 'introNext':
+      return setupNext();
+    case 'introBack':
+      onboarding.step = Math.max(0, onboarding.step - 1);
+      return paintSetup(-1);
+    case 'introCancel':
+      return cancelSetup();
+    case 'introDemo':
+      return finishSetup('sample');
+    case 'introFinish':
+      return finishSetup('empty');
+    case 'prefGoal':
+      return previewGoal(a);
+    case 'goalStep':
+      return previewGoal(
+        Math.min(5, Math.max(1, Math.round((onboarding.prefs.goal + 0.05 * Number(a)) * 100) / 100))
+      );
+    case 'prefMin':
+    case 'prefCount':
+      return updatePref(k, a);
+    case 'prefMode':
+      onboarding.prefs.mode = a;
+      return refreshChoices(action);
+    case 'prefTheme':
+      onboarding.prefs.theme = +a;
+      return refreshChoices(action);
+    case 'introMotion':
+      onboarding.prefs.reduceMotion = !onboarding.prefs.reduceMotion;
+      return refreshChoices(action);
+    case 'motion':
+      db.reduceMotion = !db.reduceMotion;
+      render();
+      save();
+      return;
+    case 'daily':
+      pendingStudy = null;
+      return dailyDialog();
+    case 'dailySave':
+      setPrefs(db, pendingStudy);
+      pendingStudy = null;
+      changed('Cilj učenja je spremljen.');
+      return;
+    case 'batch':
+      return quickGrades();
+    case 'tableTips':
+      return show(
+        'Uvoz iz tablice',
+        tableHelp() + btn('tableFile', 'Odaberi datoteku', 'primary full mt', 'table')
+      );
+    case 'tableFile':
+      close();
+      $('#tableFile').click();
+      return;
+    case 'csvSample':
+      return csvFile(true);
+    case 'csvExport':
+      return csvFile();
+    case 'carnet':
+      return carnetInfo();
+    case 'pasteNow':
+      return show('Zalijepi tekst', pasteArea(), 'textarea');
     case 'collapse':
       sidebarMini = !sidebarMini;
       try {
@@ -6805,11 +9192,12 @@ function dispatch(action) {
       return show(
         'Dodaj',
         menu('grade', 'book', 'Ocjena') +
+          menu('batch', 'fast', 'Brzi unos ocjena') +
           menu('note', 'file', 'Bilješka') +
           menu('exam', 'calendar', 'Ispit') +
           menu('todo', 'list', 'Zadatak') +
           menu('editSub', 'plus', 'Predmet') +
-          menu('go:upload', 'cloud', 'Učitaj PDF ili tekst') +
+          menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF, Excel, CSV, tekst ili sigurnosna kopija') +
           (db.demo
             ? `<div class="calc mt">Uređuješ primjer podataka.${link('clear', 'Kreni s praznim dnevnikom')}</div>`
             : '')
@@ -6947,11 +9335,11 @@ function dispatch(action) {
       let sid = a;
       if ((t.sid !== sid || t.rest) && (t.end || t.left < t.min * 60))
         return confirmBox('Promijeniti predmet?', 'Trenutni interval će se prekinuti.', 'Promijeni', () => {
-          db.timer = { ...fresh().timer, sid };
+          db.timer = idleTimer(db, sid);
           save();
           launchTool('focus');
         });
-      if (t.rest) db.timer = { ...fresh().timer, sid };
+      if (t.rest) db.timer = idleTimer(db, sid);
       else t.sid = sid;
       save();
       return launchTool('focus');
@@ -6972,7 +9360,7 @@ function dispatch(action) {
     case 'restart':
       return setTimer(t.min, t.rest);
     case 'stage':
-      if (t.rest !== !!+a) setTimer(+a ? 5 : 25, !!+a);
+      if (t.rest !== !!+a) setTimer(+a ? 5 : sessionMin(), !!+a);
       return;
     case 'mode':
     case 'theme':
@@ -7013,7 +9401,11 @@ document.addEventListener('submit', (e) => {
   let fd = new FormData(e.target);
   switch (e.target.id) {
     case 'pasteForm':
-      preview(parseText(fd.get('paste')));
+      try {
+        preview(fromText(fd.get('paste')));
+      } catch (ex) {
+        errorForm(ex.tableMessage || 'Provjeri format zapisa i pokušaj ponovno.');
+      }
       break;
     case 'goalForm': {
       let goal = +fd.get('goal').replace(',', '.');
@@ -7054,14 +9446,27 @@ $('#pdf').onchange = (e) => {
   e.target.value = '';
   loadPDF(f);
 };
-$('#json').onchange = async (e) => {
-  let file = e.target.files[0];
+$('#tableFile').onchange = (e) => {
+  const file = e.target.files[0];
   e.target.value = '';
+  openDataFile(file);
+};
+$('#json').onchange = (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  loadBackup(file);
+};
+async function loadBackup(file) {
   if (!file) return;
+  if (file.size > 12582912)
+    return show('Kopija je prevelika', '<p>Odaberi JSON kopiju aplikacije do 12 MB.</p>');
+  const epoch = accountEpoch,
+    seq = ++importId;
+  show('Provjera kopije', '<p id="backupWait" class="hint">Čitam JSON datoteku…</p>');
+  const current = () => epoch === accountEpoch && seq === importId && $('#backupWait');
   try {
-    let epoch = accountEpoch;
     let data = validate(JSON.parse(await file.text()));
-    if (epoch !== accountEpoch) return;
+    if (!current()) return;
     confirmBox(
       'Vratiti sigurnosnu kopiju?',
       nSub(data.subjects.length) +
@@ -7070,6 +9475,7 @@ $('#json').onchange = async (e) => {
         '. Kopija će zamijeniti sadašnje podatke i postavke.',
       'Uvezi',
       () => {
+        if (newGuestConflict()) return;
         snapshot();
         db = data;
         selected = '';
@@ -7077,18 +9483,24 @@ $('#json').onchange = async (e) => {
         simSubject = chosenDay = monthCursor = '';
         taskFilter = 'all';
         page = 'home';
+        if (onboarding) return finishSetup('restore');
         changed('Kopija je učitana.', true);
         scrollTo(0, 0);
       }
     );
   } catch {
-    notify('Kopija nije valjana. Provjeri JSON datoteku.', false, 5000);
+    if (current())
+      show(
+        'Kopija nije valjana',
+        '<p>Odaberi JSON datoteku koju je izvezao MojDnevnik. Podaci nisu promijenjeni.</p>' +
+          btn('restore', 'Odaberi kopiju', 'primary full mt')
+      );
   }
-};
+}
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
-    if (!modal.open) search();
+    if (!modal.open && !onboarding && !tour) search();
     else $('#query')?.select();
   }
 });
@@ -7102,9 +9514,11 @@ modal.addEventListener('cancel', (e) => {
   close();
 });
 let depth = 0;
-$('#drag').innerHTML = I('cloud', 64) + '<h2>Ispusti PDF za uvoz</h2>';
+$('#drag').innerHTML =
+  I('cloud', 64) + '<h2>Ispusti datoteku za uvoz</h2><p>PDF · XLSX · CSV · TSV · TXT · JSON</p>';
 window.addEventListener('dragenter', (e) => {
-  if (e.dataTransfer?.types.includes('Files')) {
+  if (e.dataTransfer?.types.includes('Files') && !tour && !modal.open) {
+    if (onboarding) $('#welcome').append($('#drag'));
     e.preventDefault();
     depth++;
     $('#drag').hidden = false;
@@ -7112,23 +9526,31 @@ window.addEventListener('dragenter', (e) => {
 });
 window.addEventListener('dragover', (e) => e.preventDefault());
 window.addEventListener('dragleave', () => {
-  if (--depth <= 0) {
+  if (depth > 0 && --depth <= 0) {
     depth = 0;
     $('#drag').hidden = true;
+    document.body.append($('#drag'));
   }
 });
 window.addEventListener('drop', (e) => {
   e.preventDefault();
   depth = 0;
   $('#drag').hidden = true;
+  document.body.append($('#drag'));
   if (modal.open) {
-    notify('Dovrši otvoreni unos pa ispusti PDF.');
+    notify('Dovrši otvoreni unos pa ispusti datoteku.');
     return;
   }
-  loadPDF(e.dataTransfer?.files[0]);
+  if (tour) return;
+  if (onboarding && onboarding.step !== 4) {
+    onboarding.step = 4;
+    paintSetup();
+  }
+  openDataFile(e.dataTransfer?.files[0]);
 });
 window.addEventListener('resize', () => {
   if ($('#plot')) drawChart();
+  adjustGuide();
 });
 wide.addEventListener('change', () => {
   if (page === 'grades') render();
@@ -7143,9 +9565,24 @@ function heartbeat() {
 }
 window.addEventListener('pageshow', heartbeat);
 document.addEventListener('visibilitychange', heartbeat);
+$('#welcome').addEventListener('cancel', (e) => {
+  e.preventDefault();
+  cancelSetup();
+});
+$('#guideCard').addEventListener('cancel', (e) => {
+  e.preventDefault();
+  endGuide();
+});
+$('#guideCard').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    moveGuide(e.key === 'ArrowRight' ? 1 : -1);
+  }
+});
 installIcons();
 render();
 connectLogin();
+welcome();
 window.addEventListener('beforeunload', (event) => {
   if (saving || account?.failed) {
     event.preventDefault();

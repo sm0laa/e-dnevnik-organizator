@@ -1,0 +1,27 @@
+name: Objavi MojDnevnik 1.3
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/izdanja/v1.3.md'
+permissions:
+  contents: write
+concurrency: izdanja-mojdnevnik
+jobs:
+  release:
+    if: github.repository == 'sm0laa/e-dnevnik-organizator' && github.event.head_commit.message == 'Objavi MojDnevnik 1.3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Provjeri datoteke i objavi izdanje za web i Windows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view v1.2 --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft' | grep -Fx false
+          cp .github/izdanja/MojDnevnik-1.3-Izvor.zip .
+          sha256sum -c .github/izdanja/SHA256SUMS.txt
+          gh release create v1.3 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "MojDnevnik 1.3" --notes-file .github/izdanja/v1.3.md MojDnevnik.exe index.html .github/izdanja/MojDnevnik-1.3-Izvor.zip .github/izdanja/SHA256SUMS.txt
