@@ -7,606 +7,1149 @@
 <meta name="md-public" content="">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f6fa">
+<meta name="theme-color" content="#101114">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MojDnevnik">
 <meta name="referrer" content="no-referrer">
-<meta name="application-version" content="1.1">
-<title>MojDnevnik 1.1</title>
+<meta name="application-version" content="1.2">
+<title>MojDnevnik 1.2</title>
 <style>
+/* Osnove i palete */
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --side: #f3f4f7;
+  --card: #fff;
+  --raised: #fff;
+  --ink: #17191e;
+  --ink2: #393f4a;
+  --dim: #646b78;
+  --muted: #6b7280;
+  --faint: #8c94a3;
+  --soft: #f1f3f6;
+  --hover: #eef0f4;
+  --line: #e1e4ea;
+  --split: #eceef2;
+  --plotline: #dce1ea;
+  --tick: #a3b6d3;
+  --a: #2459c9;
+  --solid: #356be4;
+  --sw: #3673ef;
+  --tint: #edf3ff;
+  --green: #107952;
+  --orange: #a4560a;
+  --red: #c52f46;
+  --mix: 19%;
+  --base: #000;
+  --shadow: 0 1px 2px #17224104, 0 1px 4px #17224104;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--sw) 22%, transparent);
+  --side-w: 228px;
+  --pad: clamp(24px, 3vw, 54px);
+  --gap: 18px;
+  --radius: 15px;
+  --inside: 21px;
+  --bar: 62px;
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --top: env(safe-area-inset-top, 0px);
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #101114;
+  --side: #0e0f12;
+  --card: #18191e;
+  --raised: #212329;
+  --ink: #f3f4f6;
+  --ink2: #d5d7df;
+  --dim: #a1a5b1;
+  --muted: #9397a5;
+  --faint: #777e8f;
+  --soft: #23252c;
+  --hover: #25272e;
+  --line: #2c2e36;
+  --split: #292b32;
+  --plotline: #343640;
+  --tick: #415579;
+  --shadow: inset 0 1px #ffffff03, 0 1px 2px #0001;
+  --green: #58d4a0;
+  --orange: #f4b770;
+  --red: #ff808d;
+  --mix: 34%;
+  --base: #fff;
+}
+:root.oled {
+  --bg: #000;
+  --side: #000;
+  --card: #0d0e10;
+  --raised: #191a1c;
+  --soft: #1a1b1e;
+  --line: #26272b;
+  --split: #202124;
+  --hover: #18191c;
+}
 * {
   box-sizing: border-box;
+  min-width: 0;
   -webkit-tap-highlight-color: transparent;
 }
-:root {
-  --bg: #f4f5f9;
-  --card: #fff;
-  --soft: #f1f3f7;
-  --ink: #131922;
-  --dim: #687281;
-  --muted: #758090;
-  --line: #e6e9ef;
-  --a: #0675eb;
-  --tint: #e7f2ff;
-  --green: #108654;
-  --red: #cf3435;
-  --orange: #b85a09;
-  --side: 235px;
-  --pad: 18px;
-  --space: 20px;
-  --radius: 21px;
-  --shadow: 0 2px 6px #1a2e5110, 0 0 0 1px #172f5104;
-  --safe: env(safe-area-inset-bottom, 0px);
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar) + var(--top) + 10px);
+  accent-color: var(--solid);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+body,
+button,
+input,
+textarea,
+select {
   font:
-    16px/1.4 -apple-system,
+    400 14px/1.45 -apple-system,
     BlinkMacSystemFont,
     'SF Pro Text',
     'Segoe UI',
     Arial,
     sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.012em;
   color: var(--ink);
-  background: var(--bg);
-  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
 }
-:root.dark {
-  color-scheme: dark;
-  --bg: #000;
-  --card: #19191c;
-  --soft: #28282c;
-  --line: #333338;
-  --ink: #f7f7fa;
-  --dim: #aaaab4;
-  --muted: #9c9ca7;
-  --green: #49cf8a;
-  --red: #ff7575;
-  --orange: #ffaf52;
-  --shadow: 0 0 0 1px #ffffff08;
+body {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
-body,
 h1,
 h2,
 h3,
-p,
-form {
+p {
   margin: 0;
 }
-body {
-  overflow-x: hidden;
+h1,
+h2,
+h3 {
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
 }
-body:has(dialog[open]) {
-  overflow: hidden;
+h1 {
+  font-size: 30px;
+  letter-spacing: -0.044em;
+}
+h2 {
+  font-size: 16px;
+}
+h3 {
+  font-size: 15px;
+}
+b,
+strong {
+  font-weight: 600;
 }
 button,
-input,
-textarea,
+a,
+summary,
 select {
-  font: inherit;
-  letter-spacing: inherit;
-  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 button {
   border: none;
   background: none;
-  cursor: pointer;
   padding: 0;
-  touch-action: manipulation;
-  user-select: none;
   transition:
-    opacity 0.15s,
     background 0.15s,
-    transform 0.15s;
+    color 0.15s,
+    border-color 0.15s,
+    filter 0.15s,
+    box-shadow 0.15s;
 }
-button:active {
-  opacity: 0.68;
-  transform: scale(0.982);
+button,
+a {
+  color: inherit;
+  text-decoration: none;
 }
-button:disabled {
-  opacity: 0.44;
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--sw);
+  outline-offset: 3px;
+}
+button:disabled,
+select:disabled {
+  opacity: 0.62;
   cursor: default;
 }
-button:focus-visible,
-summary:focus-visible {
-  outline: 3px solid var(--a);
-  outline-offset: 2px;
+button:not(:disabled):active,
+.btn:active {
+  filter: brightness(0.86);
 }
-svg {
+svg,
+img {
   display: block;
   flex-shrink: 0;
 }
-button svg {
-  pointer-events: none;
-}
-strong,
-b {
-  font-weight: 650;
-}
-h1 {
-  font-size: 34px;
-  letter-spacing: -1.25px;
-  line-height: 1.13;
-  font-weight: 730;
-}
-h2 {
-  font-size: 21px;
-  letter-spacing: -0.65px;
-  line-height: 1.22;
-}
-h3 {
-  font-size: 17px;
-  line-height: 1.3;
-  letter-spacing: -0.35px;
+svg {
+  stroke-width: 1.75;
 }
 small,
+.hint,
 .sub,
-.hint {
+.dim,
+.chev,
+time {
   color: var(--dim);
+}
+.hint,
+.sub,
+small,
+time {
   font-size: 13px;
-  font-weight: 430;
+  font-weight: 400;
   line-height: 1.45;
-  letter-spacing: -0.01em;
+  display: block;
 }
-.hint {
-  font-size: 14px;
-  line-height: 1.52;
+.sub {
+  margin-top: 2px;
 }
-.dim {
-  color: var(--dim);
+.sub:empty {
+  display: none;
 }
-.accent,
-.link {
-  color: var(--a);
+.chev {
+  color: var(--faint);
 }
-.red {
-  color: var(--red) !important;
+.red,
+.err {
+  color: var(--red);
 }
 .green {
-  color: var(--green) !important;
+  color: var(--green);
 }
 .orange {
-  color: var(--orange) !important;
+  color: var(--orange);
+}
+.accent {
+  color: var(--a);
+}
+.mono,
+time,
+.metric,
+.big,
+.badge,
+.stat b,
+.pill,
+.delta,
+.day,
+.plot {
+  font-variant-numeric: tabular-nums;
 }
 .ellipsis {
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  display: block;
-}
-.wrap,
-p,
-h3,
-.grow {
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-.grow {
-  flex: 1;
-  min-width: 0;
 }
 .row,
 .between,
-.center,
+.action,
+.heading,
+.barLeft,
 .btn,
+.icon,
 .link,
 .pill,
-.brand,
-.icon,
-.nav,
-.avatar,
-.badge,
-.menuline,
-.tab,
 .seg,
-.logo,
-.meta,
-.heading,
-.action,
+.brand,
+.pageHead,
+.nav,
 .quick,
+.dateHint,
+.demoTag,
+.identity,
+.delta,
+.timerTitle,
 .stat,
-.searchbar {
+.timerActions,
+.menuline,
+.searchbar,
+.askBox,
+.oauth,
+.monthFoot,
+.picker,
+.guestLogin,
+.valueLine,
+.presets {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .between,
-.heading {
+.heading,
+.pageHead,
+.monthFoot {
   justify-content: space-between;
 }
+.heading {
+  margin-bottom: 16px;
+  min-height: 24px;
+}
 .center,
-.btn,
-.icon,
-.avatar,
-.badge,
-.pill,
-.tab,
-.logo,
-.stat {
+.centered {
   justify-content: center;
-}
-.stack,
-.grid,
-.form {
-  display: grid;
-  min-width: 0;
-  gap: 14px;
-  align-content: start;
-}
-.stack {
-  gap: var(--space);
-}
-.grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
 }
 .tight {
-  gap: 6px;
+  gap: 5px;
 }
-.loose {
-  gap: 16px;
+.grow {
+  flex: 1;
+}
+.full {
+  width: 100%;
+}
+.wrap {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
 }
 .top {
   align-items: flex-start;
 }
-.full {
-  width: 100%;
+.nobreak {
+  white-space: nowrap;
 }
 .mt {
   margin-top: 16px;
 }
 .mb {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
-.centered {
-  text-align: center;
+.grid,
+.two,
+.dash,
+.stack,
+.form,
+.calendarLayout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
 }
-.nobreak {
-  white-space: nowrap;
+.grid {
+  gap: 10px;
+  align-items: stretch;
 }
-.hidden,
-[hidden] {
-  display: none !important;
+.stack,
+.form {
+  grid-template-columns: minmax(0, 1fr);
 }
-.mono {
-  font-variant-numeric: tabular-nums;
+.form {
+  gap: 15px;
 }
-.desktop,
-aside {
-  display: none;
+.form .heading {
+  margin-bottom: 0;
+}
+.narrow {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.panel,
+.card,
+.section,
+.profileEntry {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: var(--inside);
+}
+.card {
+  padding-block: 3px;
+}
+.section {
+  padding-block: 0 5px;
+}
+.section > .heading {
+  margin: 0;
+  padding: 16px 0 12px;
+}
+.section > .card {
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
 }
 .icon,
-.avatar,
-.badge,
-.logo {
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: 50%;
+.btn,
+.oauth,
+.guestLogin {
+  justify-content: center;
+  font-size: 13.5px;
+  line-height: 1.2;
+  font-weight: 530;
+  gap: 7px;
+  min-height: 37px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  white-space: nowrap;
+  background: var(--soft);
+  color: var(--ink);
 }
 .icon {
-  background: var(--card);
-  box-shadow: var(--shadow);
-  position: relative;
+  width: 37px;
+  height: 37px;
+  padding: 0;
+  flex-shrink: 0;
 }
-.icon.flat {
-  background: var(--soft);
-  box-shadow: none;
+.icon svg {
+  width: 18px;
+  height: 18px;
 }
 .icon.sm {
-  width: 32px;
-  height: 32px;
+  height: 31px;
+  width: 31px;
+  min-height: 31px;
 }
-.btn {
-  min-height: 45px;
-  padding: 10px 16px;
-  border-radius: 14px;
-  font-weight: 600;
-  gap: 7px;
-  background: var(--soft);
-  font-size: 15px;
+.icon.sm svg {
+  width: 16px;
+  height: 16px;
 }
 .btn.small {
-  font-size: 14px;
-  min-height: 37px;
-  padding: 8px 13px;
-  border-radius: 11px;
+  font-size: 12.5px;
+  min-height: 31px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  gap: 5px;
 }
+.btn.primary,
+.icon.primary,
 .primary {
   background: var(--solid);
   color: white;
+  box-shadow:
+    inset 0 1px #ffffff20,
+    0 1px 2px #0002;
+  border-color: #00000008;
 }
 .pale {
   background: var(--tint);
   color: var(--a);
 }
 .danger {
-  color: var(--red);
   background: color-mix(in srgb, var(--red) 10%, var(--card));
+  color: var(--red);
+}
+.outlined,
+.guestLogin {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+  color: var(--ink2);
+}
+.quiet,
+.flat {
+  background: transparent;
+  color: var(--dim);
 }
 .link {
-  gap: 3px;
-  font-size: 14px;
-  font-weight: 550;
-  min-height: 36px;
-}
-.pill {
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 500;
   gap: 4px;
-  padding: 5px 9px;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 12px;
-  line-height: 1.25;
+  color: var(--a);
+  min-height: 26px;
   white-space: nowrap;
+}
+.link svg {
+  width: 14px;
+}
+.pill,
+.demoTag,
+.delta {
+  display: inline-flex;
+  justify-content: center;
+  line-height: 1.25;
+  font-size: 12px;
+  padding: 4px 8px;
+  gap: 4px;
+  font-weight: 530;
+  border-radius: 6px;
   background: var(--soft);
   color: var(--dim);
-}
-.pill.a {
-  color: var(--a);
-  background: var(--tint);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .pill.warn {
-  background: color-mix(in srgb, var(--orange) 11%, var(--card));
   color: var(--orange);
+  background: color-mix(in srgb, var(--orange) 10%, transparent);
 }
-.pill.bad {
-  background: color-mix(in srgb, var(--red) 10%, var(--card));
-  color: var(--red);
+.pill.a {
+  background: var(--tint);
+  color: var(--a);
 }
-.heading {
-  margin-bottom: 9px;
-  min-height: 32px;
-  gap: 5px;
+.seg {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--side) 80%, var(--card));
+  padding: 3px;
+  gap: 2px;
 }
-.heading h2 {
+.seg button {
   flex: 1;
-}
-.heading .link {
-  min-height: 32px;
-}
-.panel,
-.card {
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  min-width: 0;
-}
-.panel {
-  padding: var(--pad);
-}
-.card {
-  overflow: hidden;
-}
-.panel > .heading {
-  margin-bottom: 12px;
-}
-.panel .card {
-  box-shadow: none;
-  border-radius: 0;
-}
-.section {
-  min-width: 0;
-}
-.section > .heading {
-  padding: 0 2px;
-  margin-bottom: 8px;
-}
-.main {
-  max-width: 1180px;
-  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(99px + var(--safe))
-    max(16px, env(safe-area-inset-left));
-  margin: 0 auto;
-}
-.topbar {
-  margin: 1px 1px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.topbar .action {
-  gap: 9px;
-}
-.topbar h1 {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.meta {
-  margin-top: 4px;
-  gap: 7px;
   font-size: 13px;
-  color: var(--dim);
   font-weight: 500;
-  min-height: 20px;
+  min-height: 31px;
+  color: var(--dim);
+  line-height: 1.15;
+  padding: 6px 7px;
+  border-radius: 7px;
+  border: 1px solid transparent;
 }
-.example {
-  color: var(--a);
-  font-weight: 550;
-  display: flex;
-  align-items: center;
-  gap: 1px;
+.seg button.on {
+  background: var(--raised);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: 0 1px 3px #0000000e;
 }
-.meta .example:before {
-  content: '';
-  display: inline-block;
-  width: 3px;
-  height: 3px;
-  border-radius: 100%;
-  margin-right: 5px;
-  background: var(--dim);
-}
-.dock {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 5;
-  display: flex;
-  align-items: stretch;
-  background: color-mix(in srgb, var(--card) 91%, transparent);
-  backdrop-filter: saturate(170%) blur(22px);
-  -webkit-backdrop-filter: saturate(170%) blur(22px);
-  border-top: 1px solid var(--line);
-  padding: 6px max(4px, env(safe-area-inset-right)) calc(6px + var(--safe))
-    max(4px, env(safe-area-inset-left));
-}
-.tab {
-  flex: 1;
-  min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 10.7px;
-  font-weight: 550;
-  min-height: 48px;
-  color: var(--muted);
-}
-.tab.on {
-  color: var(--a);
-}
-.tab.on svg {
-  stroke-width: 2.2;
-}
-.tab.on svg .fill,
-.nav.on svg .fill {
-  fill: currentColor;
-}
-.nav.on svg .cut,
-.tab.on svg .cut {
-  stroke: var(--card);
+.logo,
+.accountMark,
+.avatar,
+.badge,
+.datebox,
+.navCount,
+.check,
+.goal,
+.rank {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 .logo {
-  border-radius: 12px;
-  color: white;
-  background: linear-gradient(145deg, #3599ff, #0067eb);
   width: 38px;
   height: 38px;
-  box-shadow: 0 3px 6px #006deb21;
+  overflow: hidden;
+  border-radius: 10px;
 }
-.dash,
-.two {
+.logo img {
+  width: 100%;
+  height: 100%;
+}
+.accountMark {
+  background: var(--tint);
+  color: var(--a);
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+  font-weight: 650;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--sw) 25%, var(--line));
+}
+.accountMark svg {
+  width: 18px;
+  height: 18px;
+}
+.avatar,
+.badge {
+  --c: var(--sw);
+  width: 36px;
+  height: 36px;
+  background: color-mix(in srgb, var(--c) 13%, var(--card));
+  color: color-mix(in srgb, var(--base) var(--mix), var(--c));
+  border-radius: 10px;
+}
+.avatar svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.85;
+}
+.badge {
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+  font-weight: 650;
+  border-radius: 8px;
+}
+.menuline,
+.ruled {
+  padding: 13px 0;
+  gap: 12px;
+  min-height: 58px;
+  text-align: left;
+  width: 100%;
+  position: relative;
+}
+.menuline + .menuline,
+.ruled + .ruled {
+  border-top: 1px solid var(--split);
+}
+.menuline strong {
+  font-size: 14px;
+  color: var(--ink);
+  letter-spacing: -0.018em;
+  line-height: 1.35;
+  display: block;
+  font-weight: 550;
+}
+.menuline .sub {
+  font-size: 12.5px;
+}
+.menuline.selected {
+  color: var(--a);
+}
+.menuline.selected strong,
+.menuline.selected .sub {
+  color: var(--a);
+}
+.menuline.selected:before {
+  content: '';
+  position: absolute;
+  inset: 1px calc(var(--inside) * -0.5);
+  border-radius: 9px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--sw) 8%, transparent);
+}
+.empty,
+.drop,
+.noChart {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 11px;
+  padding: 30px 12px;
+}
+.empty p:empty {
+  display: none;
+}
+.empty p,
+.noChart {
+  color: var(--dim);
+  font-size: 13px;
+}
+.empty .avatar {
+  margin-bottom: 2px;
+  width: 43px;
+  height: 43px;
+  color: var(--a);
+  background: var(--tint);
+  border-radius: 13px;
+}
+.empty .btn {
+  margin-top: 4px;
+}
+.empty .btn + .btn {
+  margin-top: 0;
+}
+/* Navigacija */
+#side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--side-w);
+  background: var(--side);
+  border-right: 1px solid var(--line);
+  padding: 0 14px 12px;
+  z-index: 5;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#side nav {
+  margin-bottom: 24px;
+}
+.brand {
+  font-size: 17px;
+  letter-spacing: -0.045em;
+  gap: 10px;
+  text-align: left;
+}
+.brand strong {
+  font-weight: 650;
+}
+.brand .logo {
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+}
+#side .brand {
+  min-height: var(--bar);
+  padding: 0 9px;
+}
+.quick {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  gap: 8px;
+  font-size: 13px;
+  color: var(--dim);
+  min-height: 36px;
+  margin: 11px 1px 3px;
+  padding-inline: 10px 6px;
+  box-shadow: var(--shadow);
+}
+.quick kbd {
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  padding: 0 5px;
+  background: var(--soft);
+  border-radius: 4px;
+}
+.navGroup {
+  margin-top: 27px;
+}
+.navCaption {
+  font-weight: 550;
+  font-size: 12px;
+  padding: 0 11px 8px;
+  color: var(--muted);
+}
+.nav {
+  font-size: 14px;
+  font-weight: 480;
+  gap: 11px;
+  width: 100%;
+  border-radius: 8px;
+  padding: 8px 11px;
+  min-height: 38px;
+  color: var(--ink2);
+  margin-bottom: 2px;
+  text-align: left;
+}
+.nav svg {
+  color: var(--dim);
+}
+.navCount {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 11px;
+  line-height: 1;
+  min-width: 20px;
+  height: 19px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+.nav.on {
+  background: var(--tint);
+  color: var(--a);
+  font-weight: 570;
+}
+.nav.on svg,
+.nav.on .navCount {
+  color: inherit;
+}
+.nav.on .navCount {
+  border-color: transparent;
+  background: var(--card);
+}
+.sidefoot {
+  margin-top: auto;
+}
+.identity {
+  width: 100%;
+  margin-top: 11px;
+  padding: 16px 6px 6px;
+  font-size: 13.5px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+.identity small {
+  font-size: 12px;
+}
+.frame {
+  margin-left: var(--side-w);
+}
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--top) var(--pad) 0;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  height: calc(var(--bar) + var(--top));
+}
+.barLeft {
+  font-size: 13px;
+  gap: 8px;
+  font-weight: 480;
+  color: var(--dim);
+}
+.barLeft .icon {
+  margin-left: -8px;
+  margin-right: 2px;
+}
+.separator {
+  width: 1px;
+  background: var(--line);
+  height: 17px;
+  margin-right: 7px;
+}
+.action .btn {
+  padding-inline: 13px;
+  min-height: 34px;
+}
+.action .separator {
+  margin-right: 5px;
+}
+.action .btn svg {
+  width: 16px;
+  height: 16px;
+}
+.demoTag {
+  font-size: 11px;
+  padding: 3px 6px;
+  font-weight: 500;
+  margin-left: 4px;
+  gap: 3px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--dim);
+}
+.mobile,
+.dock,
+.toolTabs {
+  display: none;
+}
+.workspace {
+  max-width: calc(1200px + 2 * var(--pad));
+  margin: 0 auto;
+  padding: 29px var(--pad) 65px;
+}
+.pageHead {
+  margin-bottom: 23px;
+}
+.pageTitle {
   display: grid;
-  gap: var(--space);
-  min-width: 0;
+  gap: 5px;
 }
+.dateHint {
+  font-size: 13.5px;
+  color: var(--dim);
+  gap: 7px;
+}
+.pageHead .aiBtn {
+  align-self: center;
+  gap: 8px;
+}
+.aiBtn svg {
+  color: var(--a);
+  stroke-width: 1.9;
+}
+@media (min-width: 1000px) {
+  :root.compact {
+    --side-w: 68px;
+  }
+  .compact #side {
+    padding-inline: 12px;
+  }
+  .compact
+    #side
+    :is(
+      .brand strong,
+      .quick span,
+      .navCaption,
+      kbd,
+      .navLabel,
+      .navCount,
+      .identity > .grow,
+      .identity > svg
+    ) {
+    display: none;
+  }
+  .compact #side :is(.brand, .nav, .identity, .quick) {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .compact #side .navGroup + .navGroup {
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
+/* Pregled i graf */
 .dash {
-  grid-template-areas: 'hero' 'coach' 'up' 'latest' 'advice' 'tasks';
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.52fr) minmax(314px, 1fr);
+  grid-template-areas: 'hero timer' 'latest up' 'tasks advice';
+  align-items: stretch;
 }
 .hero {
   grid-area: hero;
-  position: relative;
-  padding: 19px 19px 0;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: 23px;
-  background: linear-gradient(115deg, var(--blue1), var(--blue2));
-  color: #fff;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--blue2) 17%, transparent);
-  min-width: 0;
-  align-self: start;
+  padding-bottom: 0;
 }
 .heroTitle {
   font-weight: 550;
   font-size: 15px;
-  color: #ffffffef;
-  gap: 6px;
+  gap: 7px;
+  letter-spacing: -0.025em;
 }
-.period {
-  background: #ffffff25;
-  font-weight: 550;
-  font-size: 13px;
-  padding: 7px 10px 7px 12px;
-  border-radius: 30px;
-  gap: 6px;
+.heroTitle svg {
+  width: 14px;
+  height: 14px;
+}
+.hero .seg {
+  flex: none;
+  padding: 2px;
+  border-radius: 8px;
+  gap: 1px;
+}
+.hero .seg button {
+  flex: auto;
+  min-height: 24px;
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-weight: 540;
+}
+.valueLine {
+  margin-top: 1px;
+  gap: 12px;
 }
 .big {
   font-size: 48px;
-  font-weight: 680;
-  letter-spacing: -2px;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 1.2;
 }
 .delta {
-  font-size: 13px;
-  letter-spacing: -0.2px;
-  font-weight: 600;
-  gap: 3px;
-  background: #ffffff27;
-  color: white;
-  padding: 5px 8px;
-  align-self: center;
-  margin-top: 7px;
+  padding: 4px 7px;
+  gap: 4px;
+  margin-top: 8px;
+  letter-spacing: 0;
+  font-size: 12.5px;
+}
+.gain {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 11%, transparent);
+}
+.loss {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 11%, transparent);
 }
 .plot {
-  height: 92px;
   position: relative;
-  margin: 7px 0 0;
+  width: 100%;
+  height: 157px;
+  flex: auto;
   touch-action: pan-y;
+  margin: 13px 0 17px;
+  border-radius: 5px;
+  cursor: crosshair;
 }
 .plot svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-.axis {
-  display: flex;
-  justify-content: space-between;
-  color: #ffffffd8;
-  font-size: 11.5px;
-  font-weight: 500;
+.plot text {
+  fill: var(--muted);
+  font-size: 11px;
   letter-spacing: 0;
-  margin-top: 2px;
+}
+.plot svg path[stroke-dasharray] {
+  stroke-width: 1;
 }
 .pointer {
   position: absolute;
-  height: 100%;
-  width: 1px;
-  background: #ffffff88;
   top: 0;
+  bottom: 27px;
+  border-left: 1px dashed var(--sw);
   pointer-events: none;
 }
 .pointer i {
   display: block;
   position: absolute;
-  left: -5px;
-  height: 11px;
-  width: 11px;
-  background: var(--blue2);
-  border: 2px solid white;
+  left: -5.5px;
+  background: var(--sw);
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 2.5px var(--card);
   border-radius: 50%;
 }
 .tooltip {
   position: absolute;
-  background: var(--card);
-  color: var(--ink);
-  font-size: 12px;
-  border-radius: 10px;
-  box-shadow: 0 2px 6px #0001;
-  padding: 6px 9px;
-  white-space: nowrap;
-  pointer-events: none;
-  top: -25px;
   transform: translateX(-50%);
+  pointer-events: none;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  box-shadow: 0 4px 12px #0002;
+  white-space: nowrap;
+}
+.noChart {
+  flex: 1;
+}
+.noChart h2 {
+  color: var(--ink);
 }
 .heroFooter {
-  border-top: 1px solid #ffffff3b;
-  margin-top: 15px;
   display: flex;
-  align-items: center;
-  padding: 13px 0 15px;
-  justify-content: space-between;
+  border-top: 1px solid var(--split);
+  min-height: 54px;
+  margin-inline: calc(-1 * var(--inside));
+  padding: 0 2px;
 }
 .stat {
-  gap: 5px;
-  font-weight: 530;
+  position: relative;
+  flex: 1;
+  justify-content: center;
   font-size: 13px;
-  letter-spacing: -0.2px;
-  white-space: nowrap;
+  font-weight: 440;
+  color: var(--dim);
+  gap: 7px;
+  letter-spacing: -0.01em;
 }
-.stat svg {
-  opacity: 0.9;
+.stat b {
+  color: var(--ink);
+  font-weight: 600;
 }
-.divider {
-  background: #ffffff4d;
+.stat + .stat:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 18px;
   width: 1px;
-  height: 15px;
+  background: var(--line);
+}
+.timerCard {
+  grid-area: timer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.timerTitle {
+  width: 100%;
+  gap: 8px;
+  min-height: 24px;
+}
+.timerTitle > svg {
+  color: var(--dim);
+}
+.timerTitle .icon {
+  margin: -4px -6px -4px auto;
+}
+.focusclock {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 180px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--sw) 6%, transparent) 45%,
+    transparent 100%
+  );
+}
+.focusclock svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.clocktext {
+  display: grid;
+  place-items: center;
+  gap: 1px;
+  position: relative;
+}
+.clocktext b {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 580;
+  letter-spacing: -0.048em;
+  font-variant-numeric: tabular-nums;
+}
+.clocktext span {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--dim);
+}
+.picker {
+  position: relative;
+  max-width: 100%;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  justify-content: center;
+  min-height: 31px;
+  color: var(--dim);
+}
+.picker select {
+  font: inherit;
+  color: var(--ink2);
+  background: none;
+  line-height: 1.3;
+  border-radius: 5px;
+  border: none;
+  padding: 4px 24px;
+  min-height: 30px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  appearance: none;
+  -webkit-appearance: none;
+  text-align: center;
+  text-align-last: center;
+  field-sizing: content;
+}
+.picker select:disabled {
+  opacity: 1;
+}
+.picker select option {
+  background: var(--card);
+  color: var(--ink);
+}
+.picker svg {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+}
+.picker svg:last-child {
+  left: auto;
+  right: 0;
+}
+.timerActions {
+  gap: 9px;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8px;
+}
+.timerActions .btn {
+  width: clamp(155px, 54%, 235px);
+  min-height: 38px;
+  font-weight: 550;
+}
+.timerActions .icon {
+  width: 38px;
+  height: 38px;
+}
+.timerActions .icon svg {
+  width: 16px;
+  height: 16px;
 }
 .up {
   grid-area: up;
@@ -614,1055 +1157,145 @@ aside {
 .latest {
   grid-area: latest;
 }
-.advice {
-  grid-area: advice;
-}
 .tasks {
   grid-area: tasks;
 }
-.menuline {
-  width: 100%;
-  text-align: left;
-  gap: 12px;
-  font-size: 16px;
+.dash > .advice {
+  grid-area: advice;
+}
+.dash .section .heading {
+  padding: 17px 0 9px;
+}
+.dash .heading .link {
+  color: var(--dim);
+  font-size: 12.5px;
+}
+.dash .menuline {
+  min-height: 62px;
+  padding: 11px 0;
+}
+.recent time {
+  font-size: 12px;
+  margin: 0 9px;
+  white-space: nowrap;
+}
+.recent .badge {
+  margin-right: 0;
+}
+.recent .chev {
+  margin-left: -5px;
+}
+.week,
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  gap: 4px;
+}
+.week {
+  margin: 6px 0 8px;
+  border-bottom: 1px solid var(--split);
+  padding-bottom: 14px;
+}
+.day {
   position: relative;
-  min-height: 55px;
-  padding: 13px var(--pad);
-  line-height: 1.34;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 9px;
+  min-height: 40px;
+  padding-bottom: 5px;
+  font-weight: 500;
+  color: var(--ink2);
 }
-.menuline + .menuline:before,
-.ruled + .ruled:before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: var(--pad);
-  height: 1px;
-  background: var(--line);
+.day b {
+  font-size: 14px;
+  font-weight: 550;
 }
-.withpic > .menuline + .menuline:before {
-  left: calc(var(--pad) + 54px);
-}
-.menuline strong {
+.day span,
+.monthGrid > span {
   display: block;
-  font-weight: 600;
-  letter-spacing: -0.32px;
-}
-.menuline .sub {
-  display: block;
-  margin-top: 3px;
-}
-.menuline > .chev {
   color: var(--muted);
-  opacity: 0.73;
-  margin-left: -4px;
+  font-size: 11px;
+  font-weight: 470;
 }
-.avatar,
-.badge {
-  background: color-mix(in srgb, var(--c, var(--a)) 11%, var(--card));
-  color: var(--c, var(--a));
-  border-radius: 13px;
-  width: 42px;
-  height: 42px;
-  font-size: 17px;
-  font-weight: 650;
+.week .day {
+  min-height: 55px;
+  gap: 3px;
+  padding: 4px 0 9px;
 }
-.dark .avatar,
-.dark .badge {
-  color: color-mix(in srgb, var(--c, var(--a)) 75%, #fff);
-  background: color-mix(in srgb, var(--c, var(--a)) 20%, var(--card));
+.week .day.now,
+.monthGrid .active {
+  color: white;
+  background: var(--solid);
 }
-.badge {
-  width: 35px;
-  height: 35px;
-  border-radius: 11px;
-  font-size: 18px;
+.week .day.now span {
+  color: white;
+}
+.day i,
+.monthFoot i {
+  position: absolute;
+  bottom: 5px;
+  width: 4px;
+  height: 4px;
+  background: var(--sw);
+  border-radius: 50%;
+}
+.week .day.now i,
+.day.active i {
+  background: white;
 }
 .datebox {
-  display: grid;
-  text-align: center;
-  align-content: center;
-  color: var(--a);
-  background: var(--tint);
-  line-height: 1.1;
-  font-size: 18px;
-  border-radius: 12px;
-  width: 43px;
-  height: 47px;
-  font-weight: 670;
-  flex-shrink: 0;
+  width: 39px;
+  height: 42px;
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--ink);
+  line-height: 1;
 }
 .datebox span {
   font-size: 10px;
-  font-weight: 650;
   text-transform: uppercase;
-  letter-spacing: 0.25px;
-  margin-bottom: 2px;
+  letter-spacing: 0.035em;
+  color: var(--dim);
+  font-weight: 600;
 }
-.mini {
-  font-size: 12px;
-  font-weight: 550;
+.datebox b {
+  font-size: 17px;
+  margin-top: 3px;
+  letter-spacing: -0.04em;
+}
+.dash .examItem {
+  min-height: 68px;
+  gap: 0 11px;
+}
+.miniExam .pill.a {
+  color: var(--dim);
+  background: var(--soft);
+}
+.goal {
+  position: relative;
+}
+.goal b {
+  position: absolute;
+  letter-spacing: -0.04em;
+  font-size: 13px;
 }
 .ring {
   transform: rotate(-90deg);
 }
-.goal {
-  position: relative;
-  flex-shrink: 0;
-}
-.goal b {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-}
-.bar {
-  height: 7px;
-  border-radius: 8px;
-  background: var(--soft);
-  overflow: hidden;
-}
-.bar i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--a);
-}
-.ruled {
-  position: relative;
-  padding: 14px 0;
-}
-.ruled + .ruled:before {
-  left: 0;
-}
-.ruled:last-child {
-  padding-bottom: 0;
-}
 .rank {
-  font-size: 14px;
-  font-weight: 600;
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
   color: var(--dim);
-  width: 20px;
-}
-.empty {
-  text-align: center;
-  padding: 25px 18px;
-  font-size: 14px;
-  color: var(--dim);
-}
-.empty h3 {
-  margin-bottom: 5px;
-  color: var(--ink);
-}
-.empty .avatar {
-  margin: 0 auto 13px;
-}
-.empty .btn {
-  margin: 15px auto 0;
-}
-.empty p {
-  max-width: 380px;
-  margin: 0 auto;
-}
-.form {
-  gap: 16px;
-}
-.field {
-  display: grid;
-  gap: 7px;
-  font-size: 14px;
-  font-weight: 550;
-  min-width: 0;
-}
-input,
-select,
-textarea,
-.searchbar {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
   background: var(--soft);
-  padding: 12px 13px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  font-size: 16px;
-  line-height: 1.3;
-  outline: none;
-  font-weight: 400;
 }
-input,
-select {
-  height: 46px;
-}
-input:focus,
-select:focus,
-textarea:focus,
-.searchbar:focus-within {
-  border-color: var(--a);
-}
-input[type='date'] {
-  -webkit-appearance: none;
-  text-align: left;
-}
-input::-webkit-date-and-time-value {
-  text-align: left;
-}
-textarea {
-  resize: vertical;
-  min-height: 88px;
-}
-input[type='checkbox'] {
-  width: 21px;
-  min-width: 21px;
-  height: 21px;
-  padding: 0;
-  accent-color: var(--a);
-}
-.searchbar {
-  padding: 0 12px;
-  color: var(--dim);
-  gap: 8px;
-}
-.searchbar input {
-  border: 0;
-  background: none;
-  color: var(--ink);
-  padding: 0;
-}
-.seg {
-  padding: 4px;
-  gap: 3px;
-  border-radius: 13px;
-  background: color-mix(in srgb, var(--ink) 7%, var(--bg));
-}
-.seg button {
-  flex: 1;
-  padding: 8px 4px;
-  min-height: 35px;
-  border-radius: 10px;
+.rank + .grow strong {
   font-size: 14px;
-  font-weight: 550;
-  color: var(--dim);
-}
-.seg .on {
-  background: var(--card);
-  box-shadow: 0 1px 4px #0002;
-  color: var(--ink);
-}
-.choice {
-  display: flex;
-  gap: 7px;
-}
-.choice button {
-  border-radius: 13px;
-  flex: 1;
-  font-size: 19px;
-  min-height: 47px;
-  background: var(--soft);
-  font-weight: 600;
-}
-.choice .on {
-  background: var(--solid);
-  color: white;
-}
-.choice .on svg {
-  margin: auto;
-}
-.calc {
-  border-radius: 15px;
-  padding: 16px;
-  background: var(--tint);
-  font-size: 14px;
-}
-.calc b {
-  font-size: 22px;
-  display: block;
-  margin-top: 4px;
-}
-.metric {
-  font-size: 30px;
-  letter-spacing: -1px;
-  font-weight: 670;
-  line-height: 1.2;
-}
-.selected {
-  background: var(--tint);
-}
-.grade-row {
-  align-items: flex-start;
-  padding-top: 16px;
-  padding-bottom: 16px;
-}
-.grade-row p {
-  margin-top: 5px;
-  font-size: 14px;
-  color: var(--dim);
-  white-space: pre-line;
-}
-.grade-row time {
-  display: block;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-.filters {
-  display: flex;
-  gap: 7px;
-  overflow: auto;
-  scrollbar-width: none;
-  padding-bottom: 3px;
-}
-.filters button {
-  padding: 9px 14px;
-  border-radius: 50px;
-  background: var(--card);
-  font-weight: 550;
-  font-size: 14px;
-  white-space: nowrap;
-}
-.filters .on {
-  background: var(--solid);
-  color: white;
-}
-.filtergroup {
-  min-width: 0;
-  overflow: hidden;
-}
-.check {
-  flex-shrink: 0;
-  border: 1.7px solid var(--muted);
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-.check.done {
-  background: var(--solid);
-  color: white;
-  border-color: transparent;
-}
-.strike {
-  text-decoration: line-through;
-  color: var(--dim);
-}
-.swatches {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 6px;
-}
-.swatch {
-  display: grid;
-  align-content: start;
-  justify-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 520;
-  line-height: 1.2;
-}
-.swatch span {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--sw);
-  color: white;
-  box-shadow: inset 0 0 0 1px #80808020;
-}
-.swatch.on span {
-  outline: 2px solid var(--sw);
-  outline-offset: 3px;
-}
-.dark .swatch.on span {
-  outline-color: white;
-}
-.drop {
-  padding: 30px 18px;
-  border: 1.5px dashed color-mix(in srgb, var(--a) 50%, transparent);
-  background: var(--tint);
-  border-radius: 18px;
-  text-align: center;
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  cursor: pointer;
-}
-.drop .hint {
-  max-width: 390px;
-}
-.drop h2 {
-  font-size: 20px;
-}
-.drop svg {
-  color: var(--a);
-}
-#drag {
-  position: fixed;
-  inset: 0;
-  background: color-mix(in srgb, var(--card) 90%, transparent);
-  z-index: 100;
-  pointer-events: none;
-  backdrop-filter: blur(8px);
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 20px;
-  color: var(--a);
-}
-details {
-  font-size: 14px;
-  min-width: 0;
-}
-summary {
-  cursor: pointer;
-  font-weight: 600;
-  padding: 7px 0;
-}
-.focusclock {
-  position: relative;
-  margin: 24px auto;
-  width: min(245px, 100%);
-  aspect-ratio: 1;
-}
-.focusclock svg {
-  width: 100%;
-  height: 100%;
-}
-.clocktext {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.clocktext b {
-  font-size: 48px;
-  letter-spacing: -1.8px;
-}
-.focusmini {
-  display: flex;
-  position: fixed;
-  z-index: 4;
-  right: 16px;
-  bottom: calc(71px + var(--safe));
-  box-shadow: 0 3px 10px #0002;
-  align-items: center;
-  gap: 6px;
-  background: var(--solid);
-  color: white;
-  padding: 10px 15px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 40px;
-}
-dialog {
-  background: var(--card);
-  color: var(--ink);
-  border: 0;
-  padding: 0;
-  max-width: 100%;
-  width: 100%;
-  max-height: 92vh;
-  max-height: 92dvh;
-  border-radius: 25px 25px 0 0;
-  box-shadow: 0 20px 70px #0003;
-  margin: auto auto 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-dialog::backdrop {
-  background: #050b1b66;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-dialog[open] {
-  animation: rise 0.19s ease-out;
-}
-.sheethead {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  padding: 20px var(--pad) 14px;
-  background: var(--card);
-}
-.sheethead:before {
-  content: '';
-  position: absolute;
-  top: 7px;
-  left: calc(50% - 18px);
-  width: 36px;
-  height: 4px;
-  border-radius: 8px;
-  background: var(--line);
-}
-.sheetbody {
-  padding: 4px var(--pad) calc(22px + var(--safe));
-}
-.sheetbody .menuline,
-.panel .menuline {
-  padding-left: 0;
-  padding-right: 0;
-}
-.sheetbody .menuline + .menuline:before,
-.panel .menuline + .menuline:before {
-  left: 0;
-}
-.sheetbody .card {
-  box-shadow: none;
-  border-radius: 0;
-}
-#toast {
-  position: fixed;
-  bottom: calc(85px + var(--safe));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
-  max-width: 90vw;
-  width: max-content;
-  background: var(--ink);
-  color: var(--card);
-  padding: 12px 17px;
-  border-radius: 16px;
-  box-shadow: 0 3px 15px #0002;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-#toast button {
-  font-weight: 650;
-  text-decoration: underline;
-}
-dialog #toast {
-  position: sticky;
-  bottom: 14px;
-  transform: none;
-  margin: 0 auto 14px;
-  max-width: 94%;
-  left: 0;
-}
-.err {
-  color: var(--red);
-  font-size: 14px;
-}
-.err:empty {
-  display: none;
-}
-.spin {
-  width: 34px;
-  height: 34px;
-  border: 3px solid var(--tint);
-  border-top-color: var(--a);
-  animation: spin 1s linear infinite;
-  border-radius: 50%;
-  margin: 12px auto;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes rise {
-  from {
-    transform: translateY(25px);
-    opacity: 0.4;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-@media (max-width: 365px) {
-  :root {
-    --pad: 14px;
-    --space: 16px;
-    --radius: 17px;
-  }
-  .main {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-  .hero {
-    padding: 16px 14px 0;
-  }
-  .stat {
-    font-size: 12px;
-    gap: 4px;
-  }
-  .stat svg {
-    width: 15px;
-  }
-  .topbar h1 {
-    font-size: 29px;
-  }
-  .meta {
-    font-size: 12px;
-    gap: 5px;
-  }
-  .topbar .action {
-    gap: 6px;
-  }
-  .icon {
-    width: 36px;
-    height: 36px;
-  }
-  .menuline {
-    font-size: 15px;
-    gap: 9px;
-  }
-  .menuline .sub {
-    font-size: 12px;
-  }
-  .pill {
-    font-size: 11px;
-    padding: 5px 7px;
-  }
-  .grid {
-    gap: 10px;
-  }
-  .seg button {
-    font-size: 13px;
-  }
-  .datebox {
-    width: 38px;
-    height: 43px;
-  }
-  .avatar {
-    width: 38px;
-    height: 38px;
-  }
-  .tab {
-    font-size: 10px;
-  }
-}
-@media (min-width: 620px) {
-  :root {
-    --pad: 21px;
-    --space: 22px;
-  }
-  .main {
-    padding: 30px 26px calc(92px + var(--safe));
-  }
-  .topbar {
-    margin-bottom: 26px;
-  }
-  dialog {
-    border-radius: 24px;
-    max-width: 510px;
-    margin: auto;
-  }
-  .sheethead:before {
-    display: none;
-  }
-  .sheethead {
-    padding-top: 22px;
-  }
-  .sheetbody {
-    padding-bottom: 25px;
-  }
-  .hero {
-    padding: 24px 24px 0;
-  }
-  .big {
-    font-size: 54px;
-  }
-  .plot {
-    height: 123px;
-  }
-  .axis {
-    font-size: 12px;
-  }
-  .stat {
-    font-size: 14px;
-    gap: 7px;
-  }
-  .heroFooter {
-    padding: 17px 0 18px;
-    margin-top: 18px;
-  }
-  .swatches {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .two {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-  .datebox {
-    width: 46px;
-    height: 50px;
-  }
-  .section > .heading {
-    margin-bottom: 11px;
-  }
-  .narrow {
-    max-width: 760px;
-    margin: auto;
-  }
-}
-@media (min-width: 800px) {
-  .dash {
-    grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
-    grid-template-areas: 'hero up' 'latest coach' 'latest advice' 'latest tasks';
-    grid-template-rows: auto auto auto 1fr;
-    align-items: start;
-  }
-  .dash > .section {
-    background: var(--card);
-    box-shadow: var(--shadow);
-    padding: 19px 21px 5px;
-    border-radius: var(--radius);
-  }
-  .dash .section > .heading {
-    padding: 0;
-    margin-bottom: 4px;
-  }
-  .dash .section > .card {
-    box-shadow: none;
-    border-radius: 0;
-  }
-  .dash .menuline {
-    padding: 15px 0;
-  }
-  .dash .menuline + .menuline:before {
-    left: 54px;
-  }
-  .dash .up {
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-  }
-  .dash .up .card {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    justify-content: center;
-  }
-  .up .menuline {
-    flex: 1;
-  }
-  .masters {
-    grid-template-columns: minmax(265px, 0.83fr) minmax(0, 1.3fr);
-  }
-  .masters .master {
-    position: sticky;
-    top: 20px;
-    max-height: calc(100vh - 45px);
-    overflow: auto;
-    border-radius: 17px;
-    scrollbar-width: thin;
-    padding: 1px 2px 6px;
-  }
-  .backlist {
-    display: none;
-  }
-  .dash .tasks .menuline + .menuline:before {
-    left: 34px;
-  }
-  .dash .up .menuline {
-    gap: 10px;
-  }
-  .main {
-    max-width: 1170px;
-  }
-  .heroFooter {
-    margin-top: 19px;
-  }
-  .hero {
-    padding: 23px 24px 0;
-  }
-  .plot {
-    height: 120px;
-  }
-  .stat {
-    gap: 5px;
-  }
-  .menuline strong {
-    font-size: 15.5px;
-  }
-}
-@media (min-width: 1000px) {
-  :root {
-    --space: 24px;
-  }
-  .desktop,
-  aside {
-    display: flex;
-  }
-  .mobile,
-  .dock {
-    display: none;
-  }
-  .main {
-    padding: 38px clamp(26px, 3.2vw, 56px) 60px;
-  }
-  .frame {
-    margin-left: var(--side);
-  }
-  aside {
-    flex-direction: column;
-    position: fixed;
-    inset: 0 auto 0 0;
-    width: var(--side);
-    background: var(--card);
-    border-right: 1px solid var(--line);
-    padding: 32px 16px 20px;
-    overflow: auto;
-    gap: 5px;
-  }
-  .brand {
-    gap: 11px;
-    font-size: 21px;
-    letter-spacing: -0.8px;
-    font-weight: 720;
-    padding: 0 10px;
-    margin-bottom: 33px;
-  }
-  .nav {
-    font-size: 15.5px;
-    line-height: 1.4;
-    font-weight: 530;
-    padding: 13px 15px;
-    border-radius: 13px;
-    gap: 14px;
-    color: var(--dim);
-    text-align: left;
-  }
-  .nav.on {
-    background: var(--tint);
-    color: var(--a);
-    font-weight: 610;
-  }
-  .nav .pill {
-    margin-left: auto;
-    padding: 3px 7px;
-  }
-  .sidefoot {
-    margin-top: auto;
-    padding-top: 20px;
-    display: grid;
-    gap: 16px;
-  }
-  .identity {
-    padding: 20px 6px 5px;
-    border-top: 1px solid var(--line);
-    font-size: 14px;
-    text-align: left;
-  }
-  .identity .avatar {
-    border-radius: 50%;
-  }
-  .identity small {
-    font-size: 12px;
-  }
-  .quick {
-    background: var(--card);
-    color: var(--dim);
-    height: 43px;
-    width: 235px;
-    border-radius: 14px;
-    padding: 0 13px;
-    box-shadow: var(--shadow);
-    font-size: 14px;
-  }
-  .quick kbd {
-    font-family: inherit;
-    font-weight: 500;
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    font-size: 12px;
-    padding: 2px 5px;
-    margin-left: auto;
-  }
-  .topbar {
-    margin: 0 0 28px;
-  }
-  .meta {
-    font-size: 14px;
-    margin-top: 6px;
-  }
-  .topbar .action {
-    gap: 14px;
-  }
-  .topbar .btn {
-    min-height: 43px;
-    padding: 10px 17px;
-  }
-  .focusmini,
-  #toast {
-    bottom: 24px;
-  }
-  .topbar h1 {
-    font-size: 36px;
-  }
-  .nav:hover,
-  .menuline:hover,
-  .quick:hover,
-  .flat:hover {
-    background-color: var(--soft);
-  }
-  .btn:hover,
-  .link:hover,
-  .icon:hover {
-    filter: brightness(0.96);
-  }
-  .dash .section {
-    padding: 21px 23px 7px;
-  }
-  .dash .menuline {
-    padding: 16px 0;
-  }
-  .dash .menuline:hover {
-    background: none;
-  }
-  .dash button.menuline:hover strong {
-    color: var(--a);
-  }
-  .dark aside {
-    background: #0d0d0f;
-  }
-  .hero {
-    padding: 24px 26px 0;
-  }
-  .plot {
-    height: 132px;
-  }
-  .heroFooter {
-    padding: 18px 0;
-  }
-  .big {
-    font-size: 56px;
-  }
-}
-@media (min-width: 1000px) and (max-width: 1140px) {
-  :root {
-    --side: 204px;
-    --space: 18px;
-    --pad: 17px;
-  }
-  .brand {
-    font-size: 18px;
-    padding: 0 4px;
-  }
-  .dash {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  }
-  .dash .section {
-    padding: 16px 16px 5px;
-  }
-  .dash .menuline {
-    gap: 9px;
-  }
-  .stat {
-    font-size: 13px;
-  }
-  .hero {
-    padding: 20px 19px 0;
-  }
-  .main {
-    padding: 30px 23px;
-  }
-  .nav {
-    gap: 10px;
-    padding-left: 10px;
-  }
-  .quick {
-    width: 190px;
-  }
-  .identity {
-    gap: 7px;
-  }
-  .identity .avatar {
-    width: 34px;
-    height: 34px;
-  }
-  .identity strong {
-    font-size: 13px;
-  }
 }
 
-@media (max-width: 619px) {
-  .grid > .btn {
-    padding-left: 6px;
-    padding-right: 6px;
-    gap: 4px;
-    font-size: 14px;
-  }
-  .topbar .action {
-    gap: 7px;
-  }
-  .clocktext .sub {
-    max-width: 170px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .period,
-  .stat,
-  .heroTitle,
-  .example,
-  .link,
-  .icon.sm {
-    position: relative;
-  }
-  .period:after,
-  .stat:after,
-  .heroTitle:after,
-  .example:after,
-  .link:after,
-  .icon.sm:after {
-    content: '';
-    position: absolute;
-    inset: -6px -3px;
-  }
-  #modal .sheethead {
-    touch-action: pan-x;
-  }
-}
-@media (min-width: 366px) and (max-width: 384px) {
-  .topbar .action .icon {
-    width: 37px;
-    height: 37px;
-  }
-  .meta {
-    font-size: 12px;
-  }
-}
-@media (max-width: 365px) {
-  .topbar .cloudbtn {
-    display: none;
-  }
-  .grid > .btn {
-    font-size: 13px;
-  }
-  .focusclock + .row .btn {
-    font-size: 12px;
-    white-space: nowrap;
-    padding: 8px 7px;
-  }
-  .focusclock + .row {
-    gap: 6px;
-  }
-}
-@media (max-width: 400px) {
-  .stat {
-    font-size: 12.5px;
-  }
-  .menuline .sub {
-    font-size: 12.5px;
-  }
-}
-@media (min-width: 800px) {
-  .masters .grid > .btn {
-    padding: 9px 5px;
-  }
-}
 .dateinput {
   position: relative;
   display: flex;
@@ -1719,310 +1352,554 @@ dialog #toast {
   height: auto;
   opacity: 1;
 }
-
-.logo {
-  overflow: hidden;
-  background: none;
+/* Predmeti, učenje, kalendar */
+.masters {
+  grid-template-columns: minmax(323px, 0.88fr) minmax(0, 1.34fr);
 }
-.logo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.master .spark {
+  color: var(--sw);
+  opacity: 0.85;
 }
-.accountMark {
+.master .menuline {
+  gap: 10px;
+}
+.master .mono {
+  font-size: 15px;
+  letter-spacing: -0.03em;
+}
+.metric {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.28;
+  margin-top: 3px;
+}
+.grade-row {
+  align-items: flex-start;
+}
+.grade-row time {
+  margin-bottom: 3px;
+  font-size: 12px;
+}
+.grade-row p {
+  margin-top: 5px;
+  color: var(--ink2);
+  white-space: pre-line;
+}
+.grade-row .badge,
+.grade-row .chev {
+  margin-top: 3px;
+}
+.choice,
+.providers,
+.swatches {
   display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  font-weight: 680;
-  line-height: 1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+#vals {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.choice button {
+  padding: 9px 0;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.choice button.on {
+  background: var(--solid);
+  color: white;
+}
+.calc {
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 14px;
+  color: var(--ink2);
+}
+.calc b {
+  display: block;
+  color: var(--ink);
+  font-size: 23px;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+.calc p {
+  font-size: 13px;
+}
+.calendarLayout {
+  grid-template-columns: minmax(315px, 0.85fr) minmax(0, 1.35fr);
+}
+.monthGrid {
+  margin: 16px 0;
+  gap: 4px 2px;
+}
+.monthGrid > span {
+  padding-block: 7px;
+}
+.monthGrid .day {
+  min-height: 43px;
+}
+.monthGrid .now:not(.active) {
   background: var(--tint);
   color: var(--a);
 }
-.profileEntry {
-  width: 100%;
-  gap: 13px;
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: var(--shadow);
-  text-align: left;
-  padding: var(--pad);
-}
-.profileEntry strong {
-  font-size: 17px;
-}
-.accountDivider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.monthFoot {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
   color: var(--dim);
-  font-size: 13px;
+  font-size: 12px;
 }
-.accountDivider:before,
-.accountDivider:after {
-  content: '';
-  flex: 1;
-  background: var(--line);
-  height: 1px;
+.monthFoot i {
+  display: inline-block;
+  position: static;
+  vertical-align: middle;
+  margin-right: 5px;
+  width: 6px;
+  height: 6px;
 }
-.providers {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+.timerFull .focusclock {
+  width: min(270px, 90%);
+  margin: 24px auto 16px;
 }
-.oauth {
-  min-height: 48px;
-  color: var(--ink);
-  background: var(--card);
-  border: 1px solid var(--line);
-  gap: 10px;
+.timerFull .clocktext b {
+  font-size: clamp(38px, 4vw, 54px);
 }
-.oauth:disabled {
-  opacity: 0.6;
-}
-.btn[href] {
-  text-decoration: none;
-}
-.desktopInfo {
-  padding: var(--pad);
-}
-.desktopInfo .sub {
-  display: block;
-}
-.identity .accountMark {
-  width: 37px;
-  height: 37px;
-}
-.identity {
-  position: relative;
-}
-.heading .link,
-.identity > svg,
-.menuline > .chev,
-.profileEntry > svg,
-.btn svg {
-  align-self: center;
-  flex-shrink: 0;
-}
-.menuline > .avatar,
-.menuline > .badge,
-.menuline > .datebox {
-  align-self: center;
-}
-.grade-row > .badge {
-  align-self: flex-start;
-  margin-top: 3px;
-}
-.avatar svg,
-.icon svg,
-.tab svg,
-.badge svg,
-.accountMark svg {
-  display: block;
-  margin: auto;
-}
-.tab svg {
+.timerFull .picker {
   margin: 0 auto;
-}
-.icon,
-.avatar,
-.badge,
-.accountMark,
-.datebox {
-  line-height: 1.12;
-}
-.tab {
-  padding: 2px 0;
-}
-.sidefoot {
-  gap: 7px;
-}
-.sidefoot .nav {
+  width: fit-content;
   font-size: 15px;
 }
-.sidefoot .identity {
-  margin-top: 7px;
+.presets {
+  margin: 20px auto;
+  justify-content: center;
+  flex-wrap: wrap;
 }
-.icon.myProfile {
+.timerFull .timerActions {
+  margin: 10px auto 6px;
+}
+.timerFull .timerActions .btn {
+  width: auto;
+  flex: 1;
+}
+.timerFull .timerActions > * {
+  min-height: 44px;
+}
+.timerFull .timerActions .icon {
+  width: 44px;
+}
+.check {
+  border: 1.5px solid var(--muted);
+  height: 18px;
+  width: 18px;
+  border-radius: 6px;
+}
+.check.done {
+  background: var(--solid);
+  border-color: transparent;
+  color: white;
+}
+.strike {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.taskPage .menuline {
+  padding-block: 9px;
+}
+.focusmini,
+#toast {
+  position: fixed;
+  z-index: 8;
+  bottom: 22px;
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--raised);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 36px #0002;
+  font-size: 14px;
+  font-weight: 500;
+  max-width: 90vw;
+}
+.focusmini {
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: var(--solid);
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+#toast {
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  padding: 12px 18px;
+  pointer-events: none;
+}
+#toast button {
   color: var(--a);
-  font-weight: 620;
-  font-size: 17px;
+  font-weight: 600;
+  pointer-events: auto;
+  margin-left: 10px;
 }
-.mobileBrand {
-  width: 34px;
-  height: 34px;
-  display: none;
+.profileEntry,
+.desktopInfo {
+  padding-block: 16px;
+  text-align: left;
+  width: 100%;
 }
-@media (max-width: 999px) {
-  .mobileBrand {
-    display: flex;
-    width: 33px;
-    height: 33px;
-    border-radius: 10px;
-    margin-right: 1px;
-  }
-  .topbar h1 {
-    gap: 8px;
-  }
-  .topbar .action {
-    align-self: flex-start;
-    padding-top: 1px;
-  }
-  .topbar .meta {
-    flex-wrap: wrap;
-  }
+.profileEntry .accountMark {
+  width: 42px;
+  height: 42px;
 }
-@media (max-width: 365px) {
-  .topbar .mobileBrand {
-    width: 29px;
-    height: 29px;
-    border-radius: 9px;
-  }
-  .topbar .action {
-    gap: 5px;
-  }
-  .topbar h1 {
-    font-size: 27px;
-  }
-  .topbar .icon {
-    width: 35px;
-    height: 35px;
-  }
-  .topbar .icon svg {
-    width: 20px;
-    height: 20px;
-  }
-  .topbar .meta {
-    font-size: 11.5px;
-  }
+.swatches {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px 7px;
 }
-@media (max-width: 330px) {
-  .topbar h1 {
-    font-size: 25px;
-  }
-  .topbar .action {
-    gap: 4px;
-  }
-  .topbar .mobileBrand {
-    width: 26px;
-    height: 26px;
-  }
-  .topbar .icon {
-    width: 34px;
-    height: 34px;
-  }
-  .stat {
-    gap: 3px;
-    font-size: 11.8px;
-  }
-}
-@media (min-width: 1000px) and (max-width: 1140px) {
-  .sidefoot .nav {
-    font-size: 14px;
-    padding-right: 2px;
-  }
-}
-body[data-platform='win'] .appHelp {
-  display: none;
-}
-/* Vremenik – prva dva retka ostaju zajedno neovisno o duljini bilješke. */
-.datebox,
-.accountMark {
+.swatch {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0;
-  text-align: center;
+  gap: 9px;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 500;
 }
-.datebox > svg,
-.datebox > b,
-.datebox > span {
-  display: block;
-  text-align: center;
-  margin-inline: auto;
+.swatch.on {
+  color: var(--ink);
 }
-.datebox > b {
-  font-weight: 680;
-  font-variant-numeric: tabular-nums;
-}
-.menuline.examItem {
+.swatch > span {
+  height: 34px;
+  width: 34px;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-auto-rows: auto;
-  align-items: center;
-  row-gap: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sw);
+  color: white;
+  border: 1px solid #ffffff25;
 }
-.examItem .datebox {
-  grid-row: 1;
-  grid-column: 1;
+.swatch.on > span {
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 5px var(--a);
 }
-.examSubject {
-  grid-row: 1;
-  grid-column: 2;
-  min-width: 0;
-  overflow-wrap: anywhere;
+.swatch svg {
+  height: 19px;
+  width: 19px;
+  stroke-width: 2.6;
 }
-.examItem > .pill,
-.examItem > .chev {
-  grid-row: 1;
-  grid-column: 3;
-  justify-self: end;
+.drop {
+  background: var(--tint);
+  border-radius: 12px;
+  border: 1px dashed color-mix(in srgb, var(--sw) 55%, var(--line));
+  min-height: 238px;
 }
-.examItem > .examNote,
-.examItem > .examAlert {
-  grid-column: 2 / -1;
-  overflow-wrap: anywhere;
-  min-width: 0;
+.drop svg {
+  color: var(--a);
+}
+.drop .btn {
   margin-top: 6px;
 }
-.examItem > .examNote {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+#drag {
+  position: fixed;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 15px;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--tint) 88%, transparent);
+  backdrop-filter: blur(16px);
+  color: var(--a);
+  z-index: 20;
 }
-.examItem > .examAlert {
-  font-weight: 550;
-  margin-top: 4px;
+.spin {
+  border: 3px solid var(--soft);
+  width: 32px;
+  height: 32px;
+  border-top-color: var(--sw);
+  border-radius: 100%;
+  margin: 15px auto;
+  animation: rotate 0.8s linear infinite;
 }
-.examItem.miniExam {
-  align-content: center;
-}
-.examItem.miniExam > .sub {
-  grid-column: 2 / -1;
-}
-.longExam .examSubject strong {
-  text-wrap: pretty;
-}
-.dock .tab {
-  min-width: 0;
-  flex: 1 1 0;
-  align-items: center;
-  justify-content: center;
-}
-.dock .tab svg {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  align-self: center;
-}
-@media (min-width: 620px) {
-  .narrow {
-    width: 100%;
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
   }
 }
-@media (max-width: 365px) {
-  .longExam .examSubject strong {
-    font-size: 14px;
+/* Obrasci i prozori */
+.field {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: minmax(0, 1fr);
+  font-weight: 530;
+  font-size: 13.5px;
+}
+.field .sub {
+  font-size: 12px;
+}
+input:not([type='checkbox'], [type='radio']),
+select,
+textarea,
+.datevalue,
+.searchbar {
+  background-color: color-mix(in srgb, var(--bg) 60%, var(--card));
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 10px 11px;
+  width: 100%;
+  min-height: 43px;
+  line-height: 1.4;
+  max-width: 100%;
+}
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  height: 18px;
+  width: 18px;
+  margin: 2px 3px 2px 0;
+  flex-shrink: 0;
+}
+::placeholder {
+  color: var(--muted);
+}
+input:focus,
+textarea:focus,
+select:focus,
+.searchbar:focus-within {
+  outline: none;
+  border-color: var(--sw);
+  box-shadow: var(--ring);
+}
+.searchbar {
+  padding: 4px 10px 4px 14px;
+  color: var(--dim);
+}
+.searchbar input:not([type='checkbox'], [type='radio']) {
+  padding: 0;
+  min-height: 36px;
+  border: none;
+  box-shadow: none;
+  background: none;
+  flex: 1;
+}
+#results {
+  max-height: min(52vh, 470px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#results .menuline {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 9px;
+  min-height: 48px;
+}
+#results .menuline[aria-selected='true'] {
+  background: var(--tint);
+}
+#results .menuline[aria-selected='true'] strong {
+  color: var(--a);
+}
+#results .sub {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+summary {
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--a);
+  padding: 4px 0;
+}
+details[open] summary {
+  margin-bottom: 7px;
+}
+.err:empty {
+  display: none;
+}
+.err {
+  font-size: 13px;
+}
+.providers {
+  grid-template-columns: 1fr 1fr;
+}
+.form > .btn,
+.sheetbody .grid > .btn,
+#goalForm .btn {
+  min-height: 43px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  border: none;
+  background: var(--card);
+  border-radius: 19px;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 28px 120px #0004,
+    0 6px 25px #0002;
+  width: min(486px, 94vw);
+  margin: auto;
+  padding: 0;
+  color: var(--ink);
+  overscroll-behavior: contain;
+  max-height: 90vh;
+  max-height: 90dvh;
+  scrollbar-width: thin;
+}
+dialog[open] {
+  animation: appear 0.17s ease-out;
+}
+dialog:has(#query) {
+  width: min(560px, 94vw);
+  margin-top: 10vh;
+}
+dialog::backdrop {
+  background: #05060a78;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.sheethead {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  padding: 16px var(--inside);
+  background: var(--card);
+  border-bottom: 1px solid var(--split);
+}
+.sheethead h2 {
+  font-size: 18px;
+}
+.sheethead .icon {
+  background: var(--soft);
+  border-radius: 50%;
+  margin-right: -3px;
+}
+.sheetbody {
+  padding: var(--inside);
+}
+.sheetbody:has(> .menuline:first-child) {
+  padding-block: 5px 10px;
+}
+.sheetbody > .panel {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+@keyframes appear {
+  from {
+    transform: translateY(7px);
+    opacity: 0.5;
   }
 }
 
-.dash > .coachCard {
-  grid-area: coach;
+.localLogin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.localLogin .seg button {
+  min-height: 37px;
+}
+.localLogin .field {
+  min-width: 0;
+}
+.localLogin input,
+.localLogin select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  height: 48px;
+}
+.localLogin .err:empty {
+  display: none;
+}
+.localLogin .passwordBox {
+  display: block;
+  position: relative;
+}
+.localLogin .passwordBox input {
+  padding-right: 52px;
+}
+.localLogin .peek {
+  position: absolute;
+  inset: 0 2px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 45px;
+  color: var(--dim);
+  border-radius: 11px;
+}
+.localLogin .peek[aria-pressed='true'] {
+  color: var(--a);
+}
+.localLogin .labelled {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--dim);
+  line-height: 1.45;
+}
+.localLogin .labelled svg {
+  margin-top: 1px;
+}
+.localLogin .providers {
+  margin-top: 8px;
+}
+.localLogin .oauthMore summary {
+  font-weight: 550;
+  min-height: 36px;
+  color: var(--a);
+  font-size: 14px;
+}
+.localLogin .btn.primary {
+  min-height: 48px;
+}
+.localLogin .hint {
+  font-size: 13.5px;
+}
+.localLogin .helpLogin {
+  font-size: 14px;
+  color: var(--a);
+  min-height: 34px;
+  text-align: center;
+  font-weight: 550;
+}
+.versionInfo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.versionInfo .logo {
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+}
+.versionInfo a {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--a);
+  font-size: 14px;
+  text-decoration: none;
+}
+.versionInfo small {
+  display: block;
+  margin-top: 1px;
 }
 .coachTitle,
 .coachTitle > span {
@@ -2237,143 +2114,908 @@ body[data-platform='win'] .appHelp {
     font-size: 12px;
   }
 }
-.localLogin {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-}
-.localLogin .seg button {
-  min-height: 37px;
-}
-.localLogin .field {
-  min-width: 0;
-}
-.localLogin input,
-.localLogin select {
-  min-width: 0;
-  max-width: 100%;
-  width: 100%;
-  height: 48px;
-}
-.localLogin .err:empty {
-  display: none;
-}
-.localLogin .passwordBox {
-  display: block;
-  position: relative;
-}
-.localLogin .passwordBox input {
-  padding-right: 52px;
-}
-.localLogin .peek {
-  position: absolute;
-  inset: 0 2px 0 auto;
-  display: grid;
-  place-items: center;
-  width: 45px;
-  color: var(--dim);
-  border-radius: 11px;
-}
-.localLogin .peek[aria-pressed='true'] {
-  color: var(--a);
-}
-.localLogin .labelled {
+/* Vremenik – prva dva retka ostaju zajedno neovisno o duljini bilješke. */
+.datebox,
+.accountMark {
   display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  font-size: 13px;
-  color: var(--dim);
-  line-height: 1.45;
-}
-.localLogin .labelled svg {
-  margin-top: 1px;
-}
-.localLogin .providers {
-  margin-top: 8px;
-}
-.localLogin .oauthMore summary {
-  font-weight: 550;
-  min-height: 36px;
-  color: var(--a);
-  font-size: 14px;
-}
-.localLogin .btn.primary {
-  min-height: 48px;
-}
-.localLogin .hint {
-  font-size: 13.5px;
-}
-.localLogin .helpLogin {
-  font-size: 14px;
-  color: var(--a);
-  min-height: 34px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
   text-align: center;
+}
+.datebox > svg,
+.datebox > b,
+.datebox > span {
+  display: block;
+  text-align: center;
+  margin-inline: auto;
+}
+.datebox > b {
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.menuline.examItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-auto-rows: auto;
+  align-items: center;
+  row-gap: 0;
+}
+.examItem .datebox {
+  grid-row: 1;
+  grid-column: 1;
+}
+.examSubject {
+  grid-row: 1;
+  grid-column: 2;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.examItem > .pill,
+.examItem > .chev {
+  grid-row: 1;
+  grid-column: 3;
+  justify-self: end;
+}
+.examItem > .examNote,
+.examItem > .examAlert {
+  grid-column: 2 / -1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin-top: 6px;
+}
+.examItem > .examNote {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.examItem > .examAlert {
   font-weight: 550;
+  margin-top: 4px;
 }
-@media (max-width: 999px) {
-  .topbar .guestLogin {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 40px;
-    padding: 0 13px;
-    background: var(--card);
-    color: var(--a);
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
+.examItem.miniExam {
+  align-content: center;
 }
-@media (max-width: 385px) {
-  .topbar .guestLogin {
-    font-size: 13px;
-    padding: 0 10px;
-    height: 36px;
-  }
-  .topbar:has(.guestLogin) h1 {
-    font-size: 28px;
-    gap: 5px;
-  }
-  .topbar:has(.guestLogin) .meta {
-    font-size: 11.5px;
-  }
+.examItem.miniExam > .sub {
+  grid-column: 2 / -1;
 }
-@media (max-width: 350px) {
-  .topbar:has(.guestLogin) .mobileBrand {
+.longExam .examSubject strong {
+  text-wrap: pretty;
+}
+/* Prilagodba zaslonu i unosu */
+.budget button,
+.coachSheet .askBox,
+.coachCard .btn.small,
+.planStep .btn.small {
+  border-radius: 9px;
+}
+.budget button,
+.coachTitle,
+.coachCard .btn.small,
+.planStep .btn.small {
+  font-size: 13px;
+}
+.coachTitle {
+  margin-top: -3px;
+}
+.coachSheet .askBox {
+  border-radius: 13px;
+}
+.studyText {
+  font-size: 14px;
+}
+.coachSheet .panel {
+  border-radius: 12px;
+  padding: 15px;
+}
+@media (min-width: 1000px) and (max-width: 1180px) {
+  :root {
+    --side-w: 208px;
+    --pad: 22px;
+    --inside: 16px;
+    --gap: 14px;
+  }
+  .dash {
+    grid-template-columns: minmax(0, 1.4fr) minmax(305px, 1fr);
+  }
+  .master .spark {
     display: none;
   }
-  .topbar:has(.guestLogin) h1 {
-    font-size: 26px;
+}
+@media (min-width: 800px) {
+  .timerFull,
+  .month {
+    position: sticky;
+    top: calc(var(--bar) + var(--top) + 19px);
   }
-  .topbar .guestLogin {
+  .page-tools > .narrow:has(#goalForm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+  .page-tools > .narrow .toolTabs {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 999px) {
+  :root {
+    --side-w: 0px;
+    --pad: 22px;
+    --bar: 58px;
+    --gap: 15px;
+    --inside: 17px;
+  }
+  .desktop,
+  #side {
+    display: none !important;
+  }
+  .mobile,
+  .dock {
+    display: flex;
+  }
+  .toolTabs {
+    display: block;
+  }
+  .appbar,
+  .workspace,
+  .dock {
+    padding-left: max(var(--pad), env(safe-area-inset-left));
+    padding-right: max(var(--pad), env(safe-area-inset-right));
+  }
+  .appbar .brand {
+    color: var(--ink);
+    font-size: 16px;
+    gap: 8px;
+  }
+  .appbar .logo {
+    width: 26px;
+    height: 26px;
+  }
+  .action {
+    gap: 7px;
+  }
+  .action .icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .action .icon.primary,
+  .action .who {
+    width: 34px;
     height: 34px;
-    padding: 0 9px;
+    min-height: 34px;
+    border-radius: 10px;
+  }
+  .guestLogin {
+    background: none;
+    color: var(--a);
+    box-shadow: none;
+    border-color: transparent;
+    padding-inline: 4px;
+    min-height: 40px;
+    font-size: 14px;
+  }
+  .workspace {
+    padding-top: 22px;
+    padding-bottom: calc(115px + var(--bottom));
+  }
+  .pageHead {
+    margin-bottom: 19px;
+  }
+  .dash {
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  }
+  .dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+    backdrop-filter: saturate(140%) blur(20px);
+    -webkit-backdrop-filter: saturate(140%) blur(20px);
+    padding-top: 5px;
+    border-top: 1px solid var(--line);
+    padding-bottom: calc(6px + var(--bottom));
+  }
+  .tab {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 4px;
+    min-height: 52px;
+    color: var(--dim);
+    font-size: 11px;
+    font-weight: 510;
+    max-width: 140px;
+  }
+  .tab svg {
+    width: 22px;
+    height: 22px;
+  }
+  .tab.on {
+    color: var(--a);
+    font-weight: 600;
+  }
+  .tab.on svg {
+    stroke-width: 2.1;
+    fill: color-mix(in srgb, var(--a) 12%, transparent);
+  }
+  .focusmini,
+  #toast {
+    bottom: calc(80px + var(--bottom));
+  }
+  .master .spark {
+    display: none;
   }
 }
-.versionInfo {
+@media (max-width: 799px) {
+  .two,
+  .calendarLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace:not(.page-home) {
+    max-width: 650px;
+  }
+  .master .spark {
+    display: block;
+  }
+  .btn,
+  .icon {
+    min-height: 40px;
+  }
+  .icon {
+    width: 40px;
+  }
+  .seg button {
+    min-height: 35px;
+  }
+  input:not([type='checkbox'], [type='radio']),
+  select,
+  textarea,
+  .datevalue,
+  .searchbar {
+    font-size: 16px;
+  }
+  .sheetbody .btn:not(.small) {
+    min-height: 45px;
+  }
+}
+@media (max-width: 744px) {
+  :root {
+    --pad: 16px;
+    --bar: 56px;
+    --gap: 14px;
+    --inside: 16px;
+  }
+  .workspace {
+    max-width: 600px;
+    padding-top: 18px;
+  }
+  .pageHead {
+    margin-bottom: 17px;
+  }
+  .pageTitle {
+    gap: 4px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+  .pageHead .btn {
+    min-height: 36px;
+    font-size: 13px;
+    padding: 7px 11px;
+    gap: 6px;
+  }
+  .dateHint {
+    font-size: 12px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .demoTag {
+    font-size: 10px;
+    margin-left: 0;
+    padding: 2px 4px;
+    gap: 2px;
+  }
+  .demoTag svg {
+    display: none;
+  }
+  .dash {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'hero' 'timer' 'up' 'latest' 'tasks' 'advice';
+  }
+  .hero {
+    padding-top: 14px;
+  }
+  .hero .seg button {
+    font-size: 11.5px;
+    min-height: 25px;
+    padding: 3px 7px;
+  }
+  .heroTitle {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .valueLine {
+    gap: 10px;
+    margin-top: 3px;
+  }
+  .delta {
+    margin-top: 5px;
+    font-size: 12px;
+  }
+  .big {
+    font-size: 39px;
+  }
+  .plot {
+    height: 123px;
+    margin: 9px 0 11px;
+  }
+  .plot text {
+    font-size: 10.5px;
+  }
+  .heroFooter {
+    min-height: 46px;
+  }
+  .stat {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .stat svg {
+    height: 14px;
+    width: 14px;
+  }
+  .timerCard {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 0 12px;
+    padding: 11px 15px 11px 10px;
+  }
+  .timerCard .focusclock {
+    width: 74px;
+    height: 74px;
+    grid-area: 1/1/3/2;
+  }
+  .timerCard .clocktext b {
+    font-size: 17px;
+  }
+  .timerCard .clocktext span,
+  .timerCard .timerTitle > svg,
+  .timerCard .timerActions .icon,
+  .timerCard .timerActions .btn span,
+  .timerCard .picker svg:first-child {
+    display: none;
+  }
+  .timerCard .timerTitle {
+    grid-area: 1/2/2/3;
+    align-self: end;
+    width: max-content;
+    max-width: 100%;
+    gap: 3px;
+  }
+  .timerTitle h2 {
+    font-size: 15px;
+  }
+  .timerTitle .icon {
+    margin: -3px 0 -3px 0;
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+  .timerTitle .icon svg {
+    width: 13px;
+    height: 13px;
+  }
+  .timerCard .picker,
+  .timerCard > .link {
+    grid-area: 2/2/3/3;
+    width: fit-content;
+    max-width: 100%;
+    align-self: start;
+    justify-self: start;
+  }
+  .timerCard .picker select {
+    font-size: 13.5px;
+    padding: 3px 20px 4px 0;
+    color: var(--dim);
+    text-align: left;
+    text-align-last: left;
+  }
+  .timerCard .timerActions {
+    grid-area: 1/3/3/4;
+    margin: 0;
+  }
+  .timerCard .timerActions .btn {
+    width: 43px;
+    height: 43px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .timerCard .timerActions svg {
+    width: 18px;
+    height: 18px;
+  }
+  .week {
+    margin-top: 6px;
+    padding-bottom: 12px;
+    margin-bottom: 3px;
+  }
+  .dash .section .heading,
+  .section > .heading {
+    padding: 14px 0 7px;
+  }
+  .dash .menuline {
+    min-height: 66px;
+  }
+  .recent time {
+    margin: 0 0 0 2px;
+  }
+  .recent .chev {
+    display: none;
+  }
+  .menuline strong {
+    font-size: 14.5px;
+  }
+  .menuline .sub {
+    font-size: 13px;
+  }
+  .menuline {
+    gap: 11px;
+  }
+  .swatches {
+    gap: 18px 7px;
+  }
+  .timerFull .focusclock {
+    width: min(245px, 92%);
+  }
+  .presets {
+    gap: 7px;
+  }
+  .presets .btn {
+    padding-inline: 10px;
+    min-height: 37px;
+  }
+  .monthGrid .day {
+    min-height: 38px;
+  }
+  .dock {
+    padding-inline: max(6px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-right));
+  }
+  dialog,
+  dialog:has(#query) {
+    min-width: 100%;
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(96dvh - var(--top));
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: var(--bottom);
+  }
+  dialog:has(#query) {
+    height: calc(92dvh - var(--top));
+  }
+  .sheetbody,
+  .sheethead {
+    padding-inline: 19px;
+  }
+  .sheethead {
+    padding-top: 22px;
+    padding-bottom: 13px;
+  }
+  .sheethead:before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 4px;
+    border-radius: 8px;
+    width: 35px;
+    background: var(--line);
+  }
+  .sheetbody {
+    padding-bottom: 23px;
+  }
+  .sheetbody > .menuline {
+    min-height: 64px;
+  }
+  #results {
+    max-height: calc(92dvh - 180px - var(--top) - var(--bottom));
+  }
+  .link {
+    min-height: 30px;
+  }
+  .seg button {
+    padding-inline: 4px;
+  }
+  .month .tight {
+    gap: 1px;
+  }
+  .calendarLayout .wrap > .btn {
+    flex: auto;
+  }
+}
+@media (max-width: 380px) {
+  :root {
+    --inside: 13px;
+    --pad: 12px;
+    --gap: 12px;
+  }
+  .hero .seg button {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .appbar .brand {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .action {
+    gap: 4px;
+  }
+  .demoTag {
+    display: none;
+  }
+  .stat {
+    font-size: 11.5px;
+    gap: 3px;
+  }
+  .stat svg {
+    width: 12px;
+  }
+  .pageHead .aiBtn {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .timerCard {
+    gap: 0 7px;
+    padding-right: 12px;
+  }
+  .timerCard .timerActions .btn {
+    height: 39px;
+    width: 39px;
+    min-height: 39px;
+  }
+  .master .spark {
+    display: none;
+  }
+  .seg button {
+    font-size: 12px;
+  }
+  .btn {
+    padding-inline: 10px;
+  }
+  .month h2 {
+    font-size: 14px;
+  }
+  .swatches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pill {
+    font-size: 11.5px;
+    padding-inline: 6px;
+  }
+  .menuline,
+  .dash .examItem {
+    column-gap: 9px;
+  }
+  .datebox {
+    width: 36px;
+    height: 40px;
+  }
+  .tab {
+    font-size: 10.5px;
+  }
+  .sheethead,
+  .sheetbody {
+    padding-inline: 15px;
+  }
+  .heroTitle {
+    font-size: 13.5px;
+  }
+  .week {
+    gap: 2px;
+  }
+}
+@media (max-width: 346px) {
+  .heroTitle svg,
+  .stat svg {
+    display: none;
+  }
+  .guestLogin {
+    font-size: 12px;
+  }
+  .pageHead .btn {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .hero .seg button {
+    padding-inline: 4px;
+  }
+  .action {
+    gap: 2px;
+  }
+  .month .btn {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  .calendarLayout .wrap {
+    gap: 7px;
+  }
+  .calendarLayout .wrap .btn {
+    font-size: 12px;
+  }
+  .timerCard .timerTitle {
+    gap: 0;
+  }
+  .btn {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .timerCard .picker select {
+    font-size: 12px;
+  }
+  .dateHint {
+    font-size: 11px;
+  }
+}
+@media (hover: hover) {
+  .nav:not(.on):hover,
+  .btn:not(.primary):hover,
+  .icon:not(.primary):hover,
+  .identity:hover,
+  .quick:hover,
+  .seg button:not(.on):hover,
+  .day:not(.active, .now):hover,
+  .stat:hover,
+  .profileEntry:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  .icon.primary:hover,
+  .primary.btn:hover {
+    filter: brightness(1.09);
+  }
+  .menuline:is(button):hover strong,
+  .dash .heading .link:hover,
+  .link:hover,
+  .choice button:not(.on):hover,
+  .picker:hover select,
+  .swatch:hover {
+    color: var(--a);
+  }
+  .choice button:not(.on):hover {
+    background: var(--tint);
+  }
+  .menuline:hover .chev {
+    color: var(--a);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+:root:not(.dark) {
+  --bg: #fff;
+  --side: #f7f8fa;
+  --line: #dfe3e9;
+  --split: #e9ecf1;
+  --shadow: 0 1px 2px #17224108, 0 3px 12px #17224103;
+}
+.titleLine {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 12px;
+  gap: 8px;
 }
-.versionInfo .logo {
-  width: 37px;
-  height: 37px;
-  border-radius: 10px;
+.titleLine .demoTag {
+  display: inline-flex;
+  min-height: 20px;
+  font-size: 10px;
+  border-radius: 6px;
+  padding: 2px 6px;
 }
-.versionInfo a {
+.demoNote {
   display: flex;
+  gap: 3px 8px;
   align-items: center;
-  gap: 2px;
-  color: var(--a);
+  flex-wrap: wrap;
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.demoNote .link {
+  min-height: 22px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.clockOpen {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+}
+.timerTitle .icon {
+  margin-right: 0;
+}
+.menuline.selected:before {
+  inset: 1px 0;
+  background: transparent;
+  box-shadow: 0 0 0 0 transparent;
+}
+.menuline.selected {
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sw) 8%, transparent);
+  box-shadow:
+    8px 0 color-mix(in srgb, var(--sw) 8%, transparent),
+    -8px 0 color-mix(in srgb, var(--sw) 8%, transparent);
+  border-top-color: transparent;
+}
+.menuline.selected + .menuline {
+  border-top-color: transparent;
+}
+.summaryStack {
+  grid-area: advice;
+}
+.taskStack {
+  grid-area: tasks;
+}
+.summaryStack,
+.taskStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  align-items: stretch;
+}
+.dash .summaryStack .coachCard {
+  padding-block: 15px 19px;
+}
+.dash .summaryStack .coachCard .coachPick .avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.dash .summaryStack .coachPick strong {
   font-size: 14px;
-  text-decoration: none;
 }
-.versionInfo small {
-  display: block;
-  margin-top: 1px;
+.dash .summaryStack .coachPick .sub {
+  font-size: 12px;
+}
+.dash .summaryStack .coachCard .btn {
+  font-size: 13px;
+  padding: 7px;
+  min-height: 36px;
+}
+.dash .summaryStack .coachCard .coachTitle {
+  font-size: 13px;
+}
+.activity h3 {
+  text-align: left;
+}
+.activity .studyWeek {
+  margin-top: 19px;
+}
+.taskStack > .section {
+  flex: 1;
+}
+.commandHelp {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--split);
+  margin: 14px 0 -7px;
+  padding-top: 13px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.commandHelp kbd {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.commandHelp span:last-child {
+  margin-left: auto;
+}
+#results {
+  max-height: min(46vh, 400px);
+}
+dialog:has(#query) {
+  max-height: 85dvh;
+}
+.timerTitle h2,
+.timerCard > .picker,
+.day span,
+.week .day b {
+  line-height: 1.35;
+}
+@media (min-width: 745px) {
+  .clockOpen:hover .focusclock {
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--sw) 12%, transparent), transparent);
+  }
+}
+@media (max-width: 744px) {
+  .timerCard .clockOpen {
+    grid-area: 1/1/3/2;
+  }
+  .timerCard .timerTitle {
+    position: relative;
+  }
+  .timerCard .timerTitle .icon:before {
+    content: '';
+    position: absolute;
+    inset: -3px 0;
+  }
+  .timerCard .picker {
+    min-height: 33px;
+  }
+  .timerCard .picker select {
+    min-height: 33px;
+  }
+  .week .day span {
+    font-size: 11.5px;
+  }
+  .hero .seg button {
+    min-height: 28px;
+  }
+  .sheetbody .demoNote {
+    padding-block: 6px;
+  }
+  #results {
+    max-height: calc(87dvh - 180px - var(--top) - var(--bottom));
+  }
+}
+@media (max-width: 349px) {
+  .titleLine {
+    gap: 4px;
+  }
+  .titleLine .demoTag {
+    padding-inline: 3px;
+    font-size: 9.5px;
+  }
+  .pageHead h1 {
+    font-size: 24px;
+  }
+  .pageHead .btn {
+    font-size: 11.5px;
+  }
+  .navCount,
+  .commandHelp {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .day.active,
+  .seg button.on {
+    transition:
+      background 0.16s ease,
+      color 0.16s ease;
+  }
+  .primary:active {
+    transform: scale(0.975);
+  }
+  .check.done svg {
+    animation: appear 0.12s;
+  }
+  .tab.on svg {
+    animation: tabIn 0.17s;
+  }
+  @keyframes tabIn {
+    from {
+      transform: translateY(1px);
+    }
+  }
 }
 </style>
 </head>
@@ -2494,8 +3136,8 @@ function installIcons() {
           lang: 'hr',
           start_url: location.origin + location.pathname,
           display: 'standalone',
-          background_color: '#f4f5f9',
-          theme_color: '#087bfa',
+          background_color: '#101114',
+          theme_color: '#101114',
           icons: [{ src: iconFile, sizes: '512x512', type: 'image/png' }],
         })
       )
@@ -2589,21 +3231,7 @@ const themes = [
 ];
 const sys = matchMedia('(prefers-color-scheme:dark)'),
   wide = matchMedia('(min-width:800px)');
-function appearance() {
-  let dark = db.mode === 'black' || (db.mode === 'system' && sys.matches),
-    r = document.documentElement;
-  r.classList.toggle('dark', dark);
-  let [, sw, solid] = themes[db.theme];
-  for (let [k, v] of Object.entries({
-    a: dark ? `color-mix(in srgb,${sw} ${[1, 9, 10].includes(db.theme) ? 36 : 66}%,white)` : solid,
-    solid: dark && db.theme === 1 ? '#38383d' : solid,
-    tint: 'color-mix(in srgb,var(--a) ' + (dark ? '17' : '10') + '%,var(--card))',
-    blue1: db.theme === 0 ? '#158aff' : `color-mix(in srgb,${sw} 90%,${solid})`,
-    blue2: db.theme === 0 ? '#075de3' : `color-mix(in srgb,${solid} 88%,black)`,
-  }))
-    r.style.setProperty('--' + k, v);
-  $('meta[name=theme-color]').content = dark ? '#000000' : '#f4f5f9';
-}
+
 // Nazive i elemente sređujemo odvojeno od izvornog teksta bilješke.
 const schoolNames = [
   'Hrvatski jezik',
@@ -2835,6 +3463,9 @@ function activate(a, data) {
   draft = null;
   undoData = null;
   selected = '';
+  simGrades = [];
+  simSubject = chosenDay = monthCursor = '';
+  taskFilter = 'all';
   pane = 'list';
   tool = 'focus';
   archive = false;
@@ -2872,13 +3503,13 @@ function accountEntry() {
 }
 function downloadEntry() {
   return desktop
-    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.1 · PDF radi i bez interneta</span></span></div>`
-    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.1 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
+    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.2 · PDF radi i bez interneta</span></span></div>`
+    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.2 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
 }
 function downloadWindows() {
   show(
     'Aplikacija za Windows',
-    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.1</h3><span class="sub">Windows 10 i 11 · x64 · oko 9 MB</span></div></div><p>Preuzmi datoteku i pokreni je na računalu. Za čitanje PDF-a i spremanje ocjena nije potrebna veza s internetom.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Podaci su odvojeni čak i kad koristiš isti račun.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Ovo izdanje nema digitalni potpis izdavača.</p><a class="btn primary" download="MojDnevnik.exe" href="./MojDnevnik.exe">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
+    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.2</h3><span class="sub">Windows 10 i 11 · x64 · oko 9 MB</span></div></div><p>Preuzmi datoteku i pokreni je na računalu. Za čitanje PDF-a i spremanje ocjena nije potrebna veza s internetom.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Podaci su odvojeni čak i kad koristiš isti račun.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Ovo izdanje nema digitalni potpis izdavača.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.2/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
   );
 }
 function accountDialog() {
@@ -3205,7 +3836,7 @@ function fresh() {
     version: 1,
     demo: false,
     theme: 0,
-    mode: 'system',
+    mode: 'graphite',
     goal: 4.5,
     meta: {},
     subjects: [],
@@ -3297,7 +3928,7 @@ function validate(o) {
     o &&
       o.version === 1 &&
       bool(o.demo) &&
-      ['black', 'white', 'system'].includes(o.mode) &&
+      ['black', 'white', 'system', 'graphite'].includes(o.mode) &&
       Number.isInteger(o.theme) &&
       themes[o.theme] &&
       Number.isFinite(o.goal) &&
@@ -3350,6 +3981,8 @@ function validate(o) {
       Number.isFinite(t.end) &&
       t.end >= 0
   );
+  t.left = Math.max(1, Math.min(t.min * 60, Math.ceil(t.left)));
+  if (t.end) t.end = Math.min(t.end, Date.now() + t.left * 1000);
   return checkCalendar(standardize(o));
 }
 let db,
@@ -3383,7 +4016,11 @@ function notify(msg, undo = false, delay = 3300) {
   toast.hidden = false;
   noticeTimer = setTimeout(() => (toast.hidden = true), delay);
 }
-function save() {
+function save(keepUndo = false) {
+  if (!keepUndo && undoData) {
+    undoData = null;
+    if (toast.querySelector('[data-do=undo]')) toast.hidden = true;
+  }
   return storeDb();
 }
 function close() {
@@ -3403,7 +4040,7 @@ function show(title, html, focus = '') {
 function changed(message, undo = false) {
   close();
   render();
-  if (save() && message) notify(message, undo, undo ? 5500 : 3000);
+  if (save(undo) && message) notify(message, undo, undo ? 5500 : 3000);
 }
 function confirmBox(title, body, label, fn, del = false) {
   show(
@@ -3497,55 +4134,149 @@ const routes = {
   upload: ['Učitaj', 'cloud'],
   settings: ['Postavke', 'settings'],
 };
+let sidebarMini = false,
+  monthCursor = '',
+  chosenDay = '',
+  taskFilter = 'all',
+  simSubject = '',
+  simGrades = [];
+try {
+  sidebarMini = localStorage.getItem('mojdnevnik.sidebar') === 'compact';
+} catch {}
+const toolNames = { focus: 'Fokus', todos: 'Zadaci', plan: 'Planer uspjeha', measures: 'Evidencija' };
+const userTheme = () =>
+  db.mode === 'graphite' || db.mode === 'black' || (db.mode === 'system' && sys.matches);
+function appearance() {
+  const root = document.documentElement,
+    dark = userTheme();
+  root.classList.toggle('dark', dark);
+  root.classList.toggle('oled', db.mode === 'black');
+  root.classList.toggle('compact', sidebarMini);
+  const [, sw, solid] = themes[db.theme],
+    basic = db.theme === 0,
+    dim = [1, 9, 10].includes(db.theme);
+  const primary = basic ? '#356be4' : dark && db.theme === 1 ? '#38393d' : solid;
+  const accent = basic
+    ? dark
+      ? '#82acff'
+      : '#2459c9'
+    : dark
+      ? `color-mix(in srgb,${sw} ${dim ? 29 : 61}%,white)`
+      : primary;
+  const line = basic ? (dark ? '#679aff' : '#3673ef') : dark ? accent : primary;
+  for (const [k, v] of Object.entries({
+    a: accent,
+    solid: primary,
+    sw: line,
+    tint: 'color-mix(in srgb,var(--sw) ' + (dark ? '14' : '9') + '%,var(--card))',
+  }))
+    root.style.setProperty('--' + k, v);
+  $('meta[name=theme-color]').content = db.mode === 'black' ? '#000000' : dark ? '#101114' : '#ffffff';
+}
+Object.assign(icons, {
+  home: '<rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>',
+  notebook:
+    '<path d="M6 4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM3 7h5m-5 5h5m-5 5h5m4-10h4"/>',
+  cabinet: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/>',
+  calendar:
+    '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13.5 4H8m3.7 0h.6m3.7 0h.5m-9 3.5H8m3.7 0h.6"/>',
+  checkCircle: '<path d="M21 11v1a9 9 0 1 1-5.3-8.2"/><path d="m8 11 4 4L21 5"/>',
+  upload: 'M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4M12 15V3m-5 5 5-5 5 5',
+  play: '<path fill="currentColor" stroke="none" d="M6.5 4.7a1.55 1.55 0 0 1 2.4-1.3l11 7.3a1.55 1.55 0 0 1 0 2.6l-11 7.3a1.55 1.55 0 0 1-2.4-1.3Z"/>',
+  pause:
+    '<rect x="5.3" y="4" width="4.3" height="16" rx="1.1" fill="currentColor" stroke="none"/><rect x="14.4" y="4" width="4.3" height="16" rx="1.1" fill="currentColor" stroke="none"/>',
+  sun: '<circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  moon: 'M20.9 13A9 9 0 1 1 11 3a7.1 7.1 0 0 0 9.9 10Z',
+  expand: 'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+  chevrons: 'm8 9 4-4 4 4M8 15l4 4 4-4',
+  trend: 'm3 17 6.5-6.5 4 4L21 7m-6 0h6v6',
+  descending: 'm3 7 6.5 6.5 4-4L21 17m-6 0h6v-6',
+  arrow: 'M4 12h16m-6-6 6 6-6 6',
+  coach:
+    '<path d="M10 3c1.4 6.5 2.6 7.6 9 9-6.4 1.4-7.6 2.5-9 9-1.4-6.5-2.6-7.6-9-9 6.4-1.4 7.6-2.5 9-9Z"/><path d="M19 2v6m-3-3h6"/>',
+  more: '<g stroke="none" fill="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></g>',
+  sort: 'M8 20V4m-4 4 4-4 4 4m4-4v16m-4-4 4 4 4-4',
+  plusCircle: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4v8"/>',
+});
 function nav() {
-  let n = upcoming().length;
-  function item(k, m) {
-    let [t, i] = routes[k],
-      on = k === page;
-    return `<button type="button" class="${m ? 'tab' : 'nav'}${on ? ' on' : ''}" data-do="go:${k}" ${on ? 'aria-current="page"' : ''}>${I(i, m ? 24 : 21)}${t}${!m && k === 'calendar' && n ? `<span class="pill a">${n}</span>` : ''}</button>`;
+  const n = upcoming().length,
+    tasks = db.todos.filter((x) => !x.done).length;
+  function item(act, icon, title, num = 0) {
+    const active = act === 'go:' + page || (page === 'tools' && act === 'section:' + tool);
+    return `<button type="button" class="nav${active ? ' on' : ''}" data-do="${act}" aria-label="${esc(title)}" title="${esc(title)}" ${active ? 'aria-current="page"' : ''}>${I(icon, 18)}<span class="navLabel">${esc(title)}</span>${num ? `<span class="navCount">${num}</span>` : ''}</button>`;
   }
   $('#side').innerHTML =
-    `<button class="brand" data-do="go:home"><span class="logo">${logo}</span>MojDnevnik</button><nav class="stack tight" aria-label="Glavna navigacija">${Object.keys(
-      routes
+    `<button class="brand" data-do="go:home" aria-label="MojDnevnik"><span class="logo">${logo}</span><strong>MojDnevnik</strong></button>
+    <button class="quick" data-do="search" aria-label="Pretraži" title="Pretraži">${I('search', 17)}<span>Pretraži</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></button>
+    <nav aria-label="Glavna navigacija">
+    <div class="navGroup"><div class="navCaption">Dnevnik</div>
+    ${item('go:home', 'home', 'Pregled')}${item('go:grades', 'book', 'Ocjene')}${item('go:calendar', 'calendar', 'Vremenik', n)}${item('section:todos', 'checkCircle', 'Zadaci', tasks)}</div>
+    <div class="navGroup"><div class="navCaption">Učenje</div>
+    ${item('coach', 'coach', 'AI pomoćnik')}${item('section:focus', 'timer', 'Fokus')}${item('section:plan', 'goal', 'Planer uspjeha')}${item('section:measures', 'notebook', 'Evidencija')}</div>
+    </nav>
+    <div class="sidefoot">${desktop ? '' : item('windows', 'windows', 'Za Windows')}${item('go:upload', 'upload', 'Učitaj podatke')}${item('go:settings', 'settings', 'Postavke')}
+    <button class="identity row" data-do="account" title="${esc(accountTitle())}">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><small class="ellipsis">${esc(accountType())}</small></span>${I('chevrons', 16, 'dim')}</button></div>`;
+  $('#dock').innerHTML = Object.entries(routes)
+    .filter(([k]) => k !== 'upload')
+    .map(
+      ([k, [name, icon]]) =>
+        `<button type="button" class="tab${k === page ? ' on' : ''}" data-do="go:${k}" ${k === page ? 'aria-current="page"' : ''}>${I(icon, 22)}<span>${name}</span></button>`
     )
-      .slice(0, 5)
-      .map((k) => item(k, false))
-      .join(
-        ''
-      )}</nav><div class="sidefoot">${desktop ? '' : `<button class="nav" data-do="windows">${I('windows', 20)} Za Windows</button>`}${item('settings', false)}<button class="identity row" data-do="account">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><small class="ellipsis">${esc(accountType())}</small></span>${I('right', 15, 'dim')}</button></div>`;
-  $('#dock').innerHTML = Object.keys(routes)
-    .filter((k) => k !== 'upload')
-    .map((k) => item(k, true))
     .join('');
 }
 function render() {
   appearance();
   nav();
   chartData = null;
-  let st = summarize(),
-    t = routes[page][0];
-  document.title = t + ' · MojDnevnik 1.1';
-  let head = `<header class="topbar"><div class="grow"><h1>${page === 'home' ? `<span class="logo mobileBrand">${logo}</span>` : ''}${t}</h1><div class="meta">${page === 'home' ? fmt(today(), 'long') : esc(db.meta.year || yearLabel())}${db.demo ? `<button class="example" data-do="go:upload">Primjer ${I('down', 12)}</button>` : ''}</div></div><div class="action"><button data-do="search" class="quick desktop">${I('search', 18)} Pretraži<kbd>⌘ K</kbd></button>${page === 'home' ? (account ? `<button class="mobile icon myProfile" data-do="account" title="Moj račun" aria-label="Moj račun">${esc(Array.from(account.name)[0]?.toLocaleUpperCase('hr') || 'M')}</button>` : `<button class="mobile guestLogin" data-do="account" aria-label="Prijava na lokalni račun">Prijava</button>`) : ''}${ic('search', 'search', 'Pretraži', 'mobile')}${ic('add', 'plus', 'Dodaj', 'mobile primary')}${btn('add', 'Dodaj', 'desktop primary', 'plus')}</div></header>`;
-  $('#app').innerHTML =
-    head +
-    {
-      home: dashboard,
-      grades: gradesPage,
-      calendar: calendarPage,
-      tools: toolsPage,
-      upload: uploadPage,
-      settings: settingsPage,
-    }[page](st);
+  const st = summarize(),
+    home = page === 'home',
+    title = page === 'tools' ? toolNames[tool] || 'Alati' : routes[page][0];
+  document.title = title + ' · MojDnevnik 1.2';
+  const date = fmt(today(), 'long');
+  const label = db.demo
+    ? `<button class="demoTag" data-do="go:upload" title="Otvori uvoz podataka">Primjer ${I('down', 12)}</button>`
+    : '';
+  const bar = `<header class="appbar">
+    <div class="barLeft desktop">${ic('collapse', 'cabinet', sidebarMini ? 'Proširi navigaciju' : 'Sažmi navigaciju', 'quiet')}<span class="separator"></span>${I('cap', 18)}<span class="ellipsis">${esc(db.meta.year || yearLabel())}</span>${label}</div>
+    <div class="barLeft mobile"><button class="brand" data-do="go:home"><span class="logo">${logo}</span><strong>MojDnevnik</strong></button></div>
+    <div class="action desktop">${ic('contrast', userTheme() ? 'sun' : 'moon', userTheme() ? 'Uključi bijeli prikaz' : 'Uključi tamni prikaz', 'quiet')}<span class="separator"></span>${btn('go:upload', 'Učitaj', 'outlined', 'upload')}${btn('add', 'Dodaj', 'primary', 'plus')}</div>
+    <div class="action mobile">${account ? `<button class="who" data-do="account" aria-label="Moj račun">${accountMark()}</button>` : `<button class="guestLogin" data-do="account">Prijava</button>`}${ic('search', 'search', 'Pretraži', 'quiet')}${ic('add', 'plus', 'Dodaj', 'primary')}</div>
+  </header>`;
+  const action = home
+    ? `<button data-do="coach" class="btn outlined aiBtn">${I('coach', 17)} AI pomoćnik</button>`
+    : page === 'grades'
+      ? btn('grade', 'Ocjena', 'outlined', 'plus')
+      : page === 'calendar'
+        ? btn('exam', 'Ispit', 'outlined', 'plus')
+        : page === 'tools'
+          ? btn('coach', 'AI pomoćnik', 'outlined aiBtn', 'coach')
+          : '';
+  const head = `<div class="pageHead"><div class="pageTitle"><div class="titleLine"><h1>${esc(title)}</h1>${home && db.demo ? `<span class="mobile">${label}</span>` : ''}</div>${home ? `<div class="dateHint">${I('calendar', 15, 'desktop')}${date}</div>` : ''}</div>${action}</div>`;
+  const body = {
+    home: dashboard,
+    grades: gradesPage,
+    calendar: calendarPage,
+    tools: toolsPage,
+    upload: uploadPage,
+    settings: settingsPage,
+  }[page](st);
+  $('#app').innerHTML = bar + `<div class="workspace page-${page}">${head}${body}</div>`;
   if ($('#plot')) drawChart();
+  if ($('#sim') && simSubject === selected && simGrades.length) simulate('restore');
   tick();
 }
+
 function go(k) {
   close();
+  if (k === 'tools' && tool === 'todos') taskFilter = 'all';
   if (k === 'grades') {
     pane = 'list';
     element = '';
   }
-  if (k === 'calendar') archive = false;
+  if (k === 'calendar') {
+    archive = false;
+    chosenDay = monthCursor = '';
+  }
   page = k;
   render();
   window.scrollTo(0, 0);
@@ -3584,34 +4315,7 @@ function historySeries(st) {
   if (res.length > 65) res = res.filter((r, i) => !(i % Math.ceil(res.length / 64)) || i === res.length - 1);
   return res;
 }
-function hero(st) {
-  let avg = overall(st),
-    pts = historySeries(st),
-    diff = avg - (pts[0]?.v ?? avg),
-    label = period === 0 ? 'Sve ocjene' : period + ' dana';
-  let dates =
-    pts.length > 1
-      ? Array.from({ length: 5 }, (_, i) =>
-          fmt(shift(Math.round((days(today(), pts[0].date) * i) / 4), pts[0].date), 'axis')
-        )
-      : [];
-  chartData = pts;
-  return `<section class="hero"><div class="between"><button class="row heroTitle" data-do="average">Opći prosjek ${I('info', 16)}</button><button class="row period" data-do="period">${label} ${I('down', 15)}</button></div><div class="row"><span class="big">${num(avg)}</span>${avg == null ? '' : `<button data-do="average" class="pill delta">${diff ? I(diff < 0 ? 'fall' : 'rise', 15) + (diff > 0 ? '+' : '') + num(diff) : 'Bez promjene'}</button>`}</div>
- ${pts.length > 1 ? `<div class="plot" id="plot" role="img" aria-label="Kretanje općeg prosjeka od ${num(pts[0].v)} do ${num(avg)}"></div><div class="axis">${[...new Set(dates)].map((d) => '<span>' + d + '</span>').join('')}</div>` : `<p style="padding:18px 0 15px">${avg == null ? 'Učitaj izvoz iz e-Dnevnika ili dodaj prvu ocjenu.' : 'Graf će se prikazati kad ocjene obuhvate barem dva datuma.'}</p>${avg == null ? btn('go:upload', 'Učitaj podatke', 'small pale', 'cloud') : ''}`}
- <div class="heroFooter"><button class="stat" data-do="allgrades">${I('list', 18)}${nGr(db.rows.filter((r) => r.val).length)}</button><span class="divider"></span><button class="stat" data-do="go:grades">${I('book', 17)}${nSub(st.length)}</button><span class="divider"></span><button class="stat" data-do="plan">${I('goal', 18)}Cilj ${num(db.goal)}</button></div></section>`;
-}
-function drawChart() {
-  const p = $('#plot'),
-    pts = chartData;
-  if (!p || !pts?.length) return;
-  let w = p.clientWidth,
-    h = p.clientHeight,
-    lo = Math.min(...pts.map((x) => x.v)),
-    hi = Math.max(...pts.map((x) => x.v));
-  let xy = pts.map((r, i) => [
-    4 + ((w - 10) * days(r.date, pts[0].date)) / Math.max(1, days(today(), pts[0].date)),
-    hi === lo ? h * 0.5 : h - 12 - ((h - 23) * (r.v - lo)) / (hi - lo),
-  ]);
+function curve(xy) {
   let path = 'M' + xy[0].join(' ');
   // Monotona interpolacija prolazi kroz svaki prikazani podatak bez prekoračenja vrhova.
   const slopes = xy.slice(1).map(([x, y], i) => (y - xy[i][1]) / Math.max(0.001, x - xy[i][0]));
@@ -3626,22 +4330,229 @@ function drawChart() {
       s = (x - a) / 3;
     path += ` C${a + s} ${b + s * tangents[i - 1]} ${x - s} ${y - s * tangents[i]} ${x} ${y}`;
   }
-  let [x, y] = xy.at(-1);
-  p.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="white" stop-opacity=".32"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs>${[0.13, 0.5, 0.87].map((f) => `<path d="M0 ${h * f}H${w}" stroke="white" stroke-dasharray="3 5" opacity=".23"/>`).join('')}<path fill="url(#fade)" d="${path} L${x} ${h} L4 ${h}Z"/><path fill="none" stroke="white" stroke-width="2.9" stroke-linecap="round" d="${path}"/><circle cx="${x}" cy="${y}" r="10" fill="#ffffff38"/><circle cx="${x}" cy="${y}" r="5" fill="white"/></svg><div class="pointer" hidden><i></i></div><div class="tooltip" hidden></div>`;
-  function point(e) {
-    let a = e.clientX - p.getBoundingClientRect().left,
-      j = xy.reduce((best, [x], i) => (Math.abs(a - x) < Math.abs(a - xy[best][0]) ? i : best), 0);
-    let q = p.querySelector('.pointer'),
+  return path;
+}
+function hero(st) {
+  const avg = overall(st),
+    pts = historySeries(st),
+    diff = avg - (pts[0]?.v ?? avg);
+  chartData = pts;
+  const tabs = segments(
+    [
+      ['periodSet:7', '7 d'],
+      ['periodSet:30', '30 d'],
+      ['periodSet:90', '90 d'],
+      ['periodSet:0', 'Sve'],
+    ],
+    'periodSet:' + period
+  );
+  const title = `<button data-do="average" class="row heroTitle">Opći prosjek ${I('info', 15, 'dim')}</button>`;
+  const change =
+    pts.length < 2
+      ? ''
+      : `<button class="delta ${diff > 0 ? 'gain' : diff < 0 ? 'loss' : ''}" data-do="average">${diff ? I(diff > 0 ? 'trend' : 'descending', 15) + (diff > 0 ? '+' : '') + num(diff) : 'Bez promjene'}</button>`;
+  const graph =
+    pts.length > 1
+      ? `<div class="plot" id="plot" tabindex="0" role="slider" aria-label="Kretanje prosjeka po datumima" aria-valuemin="1" aria-valuemax="${pts.length}" aria-valuenow="${pts.length}" aria-valuetext="${fmt(today())} · ${num(avg)}"></div>`
+      : `<div class="noChart">${avg == null ? `<h2>Započni svoj dnevnik</h2><p class="hint">Uvezi ocjene iz e-Dnevnika ili ih dodaj ručno.</p><div class="row">${btn('go:upload', 'Učitaj PDF', 'primary', 'upload')}${btn('grade', 'Ocjena', 'outlined', 'plus')}</div>` : 'Graf će se prikazati kad ocjene obuhvate barem dva datuma.'}</div>`;
+  return `<section class="panel hero"><div class="between">${title}${tabs}</div><div class="valueLine">${avg != null ? `<b class="big">${num(avg)}</b>${change}` : ''}</div>${graph}
+  <div class="heroFooter">${[
+    ['allgrades', 'list', 'Ocjene', db.rows.filter((r) => r.val).length],
+    ['go:grades', 'book', 'Predmeti', st.length],
+    ['plan', 'goal', 'Cilj', num(db.goal)],
+  ]
+    .map(([a, i, l, n]) => `<button class="stat" data-do="${a}">${I(i, 16)}${l} <b>${n}</b></button>`)
+    .join('')}</div></section>`;
+}
+function drawChart() {
+  const p = $('#plot'),
+    pts = chartData;
+  if (!p || !pts?.length || !p.clientWidth) return;
+  const w = p.clientWidth,
+    h = p.clientHeight,
+    start = 33,
+    end = w - 11,
+    bottom = h - 29,
+    top = 10;
+  const values = pts.map((r) => r.v),
+    hi = Math.max(...values),
+    lo = Math.min(...values);
+  const step =
+    [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1, 1.25, 1.5].find((x) => x * 3 >= hi - lo + 0.05) ||
+    1.5;
+  let min = Math.min(lo, Math.round(((lo + hi) / 2 - 1.5 * step) / 0.05) * 0.05);
+  min = Math.max(0, Math.min(min, 5 - 3 * step));
+  const span = Math.max(1, days(today(), pts[0].date)),
+    xy = pts.map((r) => [
+      start + ((end - start) * days(r.date, pts[0].date)) / span,
+      bottom - ((bottom - top) * (r.v - min)) / (step * 3),
+    ]);
+  const n = Math.max(1, Math.min(span, w < 310 ? 3 : w < 420 ? 4 : w < 630 ? 5 : 6));
+  const labels = Array.from(
+    { length: n + 1 },
+    (_, i) =>
+      `<text x="${i === n ? w - 2 : start + ((end - start) * i) / n}" y="${h - 5}" text-anchor="${i === n ? 'end' : 'middle'}">${fmt(shift(Math.round((span * i) / n), pts[0].date), 'axis')}</text>`
+  ).join('');
+  const grid = Array.from({ length: 4 }, (_, i) => {
+    const y = bottom - (i * (bottom - top)) / 3;
+    return `<text x="0" y="${y + 4}">${num(min + step * i)}</text><path d="M${start} ${y}H${end}" stroke="var(--plotline)" stroke-dasharray="3 4"/>`;
+  }).join('');
+  let path = curve(xy),
+    [x, y] = xy.at(-1),
+    cursor = xy.length - 1;
+  p.innerHTML = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--sw)" stop-opacity=".29"/><stop offset="1" stop-color="var(--sw)" stop-opacity=".012"/></linearGradient></defs>${grid}${labels}<path fill="url(#fade)" d="${path} L${x} ${bottom + 3} L${start} ${bottom + 3}Z"/><path d="${path}" stroke="var(--sw)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.55" fill="none"/><circle cx="${x}" cy="${y}" r="9" fill="var(--sw)" opacity=".2"/><circle cx="${x}" cy="${y}" r="4.3" stroke="var(--card)" stroke-width="1.5" fill="var(--sw)"/></svg><div class="pointer" hidden><i></i></div><div class="tooltip" hidden></div>`;
+  function showPoint(j) {
+    cursor = j;
+    const q = p.querySelector('.pointer'),
       t = p.querySelector('.tooltip');
     q.hidden = t.hidden = false;
     q.style.left = xy[j][0] + 'px';
     q.firstChild.style.top = xy[j][1] - 5 + 'px';
-    t.style.left = Math.max(54, Math.min(w - 54, xy[j][0])) + 'px';
+    t.style.left = Math.max(65, Math.min(w - 65, xy[j][0])) + 'px';
+    t.style.top = (xy[j][1] < 42 ? xy[j][1] + 14 : xy[j][1] - 42) + 'px';
     t.textContent = fmt(pts[j].date, 'axis') + ' · ' + num(pts[j].v);
+    p.setAttribute('aria-valuenow', j + 1);
+    p.setAttribute('aria-valuetext', fmt(pts[j].date) + ' · ' + num(pts[j].v));
   }
-  p.onpointerdown = p.onpointermove = point;
-  p.onpointerleave = p.onpointercancel = () => p.querySelectorAll('div').forEach((el) => (el.hidden = true));
+  function hide() {
+    p.querySelectorAll('div').forEach((el) => (el.hidden = true));
+  }
+  p.onpointerdown = p.onpointermove = (e) => {
+    const a = e.clientX - p.getBoundingClientRect().left;
+    showPoint(xy.reduce((best, [x], i) => (Math.abs(a - x) < Math.abs(a - xy[best][0]) ? i : best), 0));
+  };
+  p.onpointerleave = (e) => {
+    if (e.pointerType !== 'touch') hide();
+  };
+  p.onblur = p.onpointercancel = hide;
+  p.onkeydown = (e) => {
+    let next = {
+      ArrowLeft: cursor - 1,
+      ArrowRight: cursor + 1,
+      ArrowUp: cursor + 1,
+      ArrowDown: cursor - 1,
+      Home: 0,
+      End: xy.length - 1,
+    }[e.key];
+    if (e.key === 'Escape') hide();
+    if (next === undefined) return;
+    e.preventDefault();
+    showPoint(Math.max(0, Math.min(xy.length - 1, next)));
+  };
 }
+function spark(s) {
+  const a = s.grades.slice(0, 10).reverse();
+  if (a.length < 2) return '';
+  return `<svg class="spark" role="img" aria-label="${esc('Ocjene od starijih prema novijima: ' + a.map((x) => x.val).join(', '))}" width="56" height="26" viewBox="0 0 56 26"><path d="${curve(a.map((x, i) => [2 + (52 * i) / (a.length - 1), 23 - (x.val - 1) * 5]))}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+}
+function recentLine(r) {
+  const n = sname(r.sid);
+  return `<button data-do="grade:${r.id}" class="menuline recent">${avatar(n)}<span class="grow"><strong class="ellipsis">${esc(n)}</strong><span class="sub ellipsis">${esc(r.el || r.note || 'Ocjena')}</span></span><time>${fmt(r.date, 'rel')}</time>${badge(r.val)}${I('right', 15, 'chev')}</button>`;
+}
+function clockFace() {
+  const t = db.timer;
+  const marks = Array.from(
+    { length: 72 },
+    (_, i) =>
+      `<path transform="rotate(${i * 5} 100 100)" d="M100 6v${i % 6 ? 6 : 11}" stroke-linecap="round" stroke-width="${i % 6 ? 1.6 : 2.5}" stroke="${i % 6 ? 'var(--tick)' : 'var(--sw)'}"/>`
+  ).join('');
+  return `<span class="focusclock"><svg viewBox="0 0 200 200" aria-hidden="true">${marks}<circle cx="100" cy="100" r="77" fill="none" stroke="var(--line)" stroke-width="4"/><circle class="progress" cx="100" cy="100" r="77" fill="none" stroke="var(--sw)" stroke-width="4" stroke-linecap="round" pathLength="100" transform="rotate(-90 100 100)"/></svg><span class="clocktext"><b id="time" role="timer">${clock(t.left)}</b><span>${t.rest ? 'Pauza' : t.end ? 'Učenje' : t.left < t.min * 60 ? 'Zaustavljeno' : 'Pomodoro'}</span></span></span>`;
+}
+function timerPanel(mini = false) {
+  const t = db.timer,
+    active = t.end || t.left < t.min * 60,
+    total = db.focus.filter((f) => f.date === today()).reduce((a, r) => a + r.min, 0);
+  const sid = t.sid || db.subjects[0]?.id;
+  const subjectPicker = db.subjects.length
+    ? `<label class="picker">${I('book', 15)}<select id="timerSub" aria-label="Predmet za fokus" ${active ? 'disabled' : ''}>${options(sid)}</select>${active ? '' : I('down', 15)}</label>`
+    : `<button class="link" data-do="editSub">${I('plus', 15)} Dodaj predmet</button>`;
+  const play = t.end ? 'Zaustavi' : t.left === t.min * 60 ? 'Pokreni' : 'Nastavi';
+  const actions = `<div class="timerActions"><button class="btn primary" aria-label="${play}" data-do="run">${I(t.end ? 'pause' : 'play', 16)}<span>${play}</span></button>${ic('restart', 'reset', 'Ispočetka', 'outlined')}</div>`;
+  if (mini)
+    return `<section class="panel timerCard"><div class="timerTitle">${I('timer', 18)}<h2>${t.rest ? 'Pauza' : 'Fokus'}</h2>${ic('section:focus', 'expand', 'Otvori fokus', 'sm quiet')}</div><button aria-label="Otvori postavke fokusa" class="clockOpen" type="button" data-do="section:focus">${clockFace()}</button>${subjectPicker}${actions}</section>`;
+  return `<section class="panel timerFull">${heading('Pomodoro', `<span class="pill a">Danas ${total} min</span>`)}${segments(
+    [
+      ['stage:0', 'Fokus'],
+      ['stage:1', 'Pauza'],
+    ],
+    'stage:' + Number(t.rest)
+  )}${clockFace()}${subjectPicker}<div class="presets">${[5, 15, 25, 45].map((n) => btn('minutes:' + n, n + ' min', 'small ' + (n === t.min ? 'pale' : 'outlined'))).join('')}</div>${actions}</section>`;
+}
+const dayNames = ['Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub', 'Ned'];
+function dayCell(d, counts, compact = false) {
+  const selected = chosenDay === d && !compact,
+    now = d === today(),
+    count = counts.get(d);
+  return `<button data-do="${compact ? 'jumpDay' : 'day'}:${d}" class="day${now ? ' now' : ''}${selected ? ' active' : ''}${count ? ' hasEvent' : ''}" aria-label="${fmt(d, 'long') + (count ? ', ' + nEx(count) : '')}" ${now ? 'aria-current="date"' : ''} ${compact ? '' : `aria-pressed="${selected}"`}>${compact ? `<span>${dayNames[(asDate(d).getDay() + 6) % 7]}</span>` : ''}<b>${asDate(d).getDate()}</b>${count ? ' <i></i>' : ''}</button>`;
+}
+function eventCount(list) {
+  const days = new Map();
+  for (const e of list) days.set(e.date, (days.get(e.date) || 0) + 1);
+  return days;
+}
+function dashboard(st) {
+  const up = upcoming(),
+    last = db.rows
+      .filter((r) => r.val)
+      .reverse()
+      .sort(desc);
+  const week = eventCount(up);
+  const strip = `<div class="week">${Array.from({ length: 7 }, (_, i) => dayCell(shift(i), week, true)).join('')}</div>`;
+  return `<div class="dash">
+ ${hero(st)}${timerPanel(true)}
+ ${section(
+   'Sljedeći ispiti',
+   strip +
+     (up
+       .slice(0, 3)
+       .map((e) => examLine(e, st, true))
+       .join('') ||
+       empty('Nema najavljenih ispita', '', btn('exam', 'Dodaj ispit', 'small pale', 'plus'), 'calendar')),
+   'up',
+   link('go:calendar', 'Vidi sve')
+ )}
+ ${section('Zadnje ocjene', last.slice(0, 5).map(recentLine).join('') || empty('Još nema ocjena', '', btn('grade', 'Dodaj ocjenu', 'small pale', 'plus')), 'latest', link('allgrades', 'Vidi sve'))}
+ <div class="taskStack">${section('Zadaci', todoList(4), 'tasks', link('todos', 'Vidi sve'))}${db.focus.length ? `<section class="panel activity"><button class="row full" data-do="progress">${I('timer', 17, 'dim')}<h3 class="grow">Vrijeme učenja</h3><span class="sub">Zadnjih 7 dana</span>${I('right', 15, 'dim')}</button><div class="mt">${weeklyChart('', true)}</div></section>` : ''}</div><div class="summaryStack">${advice(st)}${st.length ? coachCard(st) : ''}</div></div>`;
+}
+function calendarPage(st) {
+  const next = upcoming(),
+    old = db.exams.filter((e) => !e.hidden && valid(e.date) && (e.done || days(e.date) < 0)).sort(desc);
+  const all = archive ? old : next,
+    arr = chosenDay ? all.filter((e) => e.date === chosenDay) : all;
+  const ref = monthCursor || today(),
+    first = ref.slice(0, 8) + '01',
+    d = asDate(first),
+    n = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(),
+    offset = (d.getDay() + 6) % 7;
+  const counts = eventCount([...next, ...old]);
+  const month = [
+    'Siječanj',
+    'Veljača',
+    'Ožujak',
+    'Travanj',
+    'Svibanj',
+    'Lipanj',
+    'Srpanj',
+    'Kolovoz',
+    'Rujan',
+    'Listopad',
+    'Studeni',
+    'Prosinac',
+  ];
+  const grid = `<section class="panel month">
+  <div class="between"><h2>${month[d.getMonth()]} ${d.getFullYear()}.</h2><div class="row tight">${ic('month:-1', 'back', 'Prethodni mjesec', 'sm quiet')}${btn('month:0', 'Danas', 'outlined small')}${ic('month:1', 'right', 'Sljedeći mjesec', 'sm quiet')}</div></div>
+  <div class="monthGrid">${dayNames.map((x) => `<span>${x}</span>`).join('')}${'<i></i>'.repeat(offset)}${Array.from({ length: n }, (_, i) => dayCell(shift(i, first), counts)).join('')}</div><div class="monthFoot">${chosenDay ? link('day:clear', 'Ukloni filtar', 'close') : '<span><i></i> Ispit</span>'}${link('exam', 'Dodaj ispit', 'plus')}</div></section>`;
+  return `<div class="calendarLayout">${grid}<div class="stack">${segments(
+    [
+      ['arch:0', 'Nadolazeći (' + next.length + ')'],
+      ['arch:1', 'Arhiva (' + old.length + ')'],
+    ],
+    'arch:' + Number(archive)
+  )}
+ ${section(chosenDay ? fmt(chosenDay, 'long') : archive ? 'Prošle provjere' : 'Dogovoreni termini', arr.map((e) => examLine(e, st)).join('') || empty(chosenDay ? 'Nema ispita za ovaj dan' : archive ? 'Arhiva je prazna' : 'Nema dogovorenih ispita', chosenDay ? '' : archive ? 'Ovdje ćeš vidjeti ranije provjere.' : 'Dodaj ispit ili učitaj bilješke iz e-Dnevnika.', chosenDay ? btn('exam', 'Dodaj ispit', 'pale', 'plus') : '', 'calendar'), 'withpic', chosenDay ? link('day:clear', 'Svi dani', 'close') : '')}
+ <p class="hint">${archive ? 'Ovdje su završene provjere i termini kojima je prošao datum.' : 'Iz bilješki se dodaju samo najave s točnim datumom. Dodirni ispit za cijelu bilješku.'}</p>${!archive && next.length ? `<div class="row wrap">${btn('coach', 'Isplaniraj učenje', 'primary', 'coach')}${btn('ics', 'Izvezi sve u .ics', 'outlined', 'calendar')}</div>` : ''}</div></div>`;
+}
+
 function examLine(e, st, mini = false) {
   const s = st.find((a) => a.id === e.sid),
     d = asDate(e.date),
@@ -3659,10 +4570,6 @@ function examLine(e, st, mini = false) {
   return `<button type="button" class="menuline examItem ${mini ? 'miniExam' : 'longExam'}" data-do="exam:${e.id}">${date}<span class="examSubject"><strong class="${mini ? 'ellipsis' : ''}">${esc(s?.name)}</strong><span class="sub ${mini ? 'ellipsis' : ''}">${esc(e.title)}</span></span>${status}${detail}${warning ? `<span class="sub red examAlert">${esc(warning)}</span>` : ''}</button>`;
 }
 
-function recentLine(r) {
-  let n = sname(r.sid);
-  return `<button data-do="grade:${r.id}" class="menuline">${avatar(n)}<span class="grow"><strong class="ellipsis">${esc(n)}</strong><span class="sub ellipsis">${esc(r.el || r.note || 'Ocjena')} · ${fmt(r.date, 'rel')}</span></span>${badge(r.val)}${I('right', 16, 'chev')}</button>`;
-}
 function goalAdvice(st) {
   let n = st.filter((s) => s.mark).length,
     sum = st.reduce((a, s) => a + s.mark, 0),
@@ -3984,13 +4891,13 @@ function coachCard(st) {
     ${s ? `<div class="row"><button class="row grow coachPick" data-do="coach">${avatar(s.name)}<span class="grow"><strong>${esc(s.name)}</strong><span class="sub">${esc(label)}</span></span></button>${action}</div>` : `<p class="hint">Dodaj prvi predmet za svoj plan učenja.</p>${btn('go:upload', 'Učitaj podatke', 'small pale mt', 'cloud')}`}
    </section>`;
 }
-function weeklyChart(sid) {
+function weeklyChart(sid, brief = false) {
   const { week, streak, total, now } = studyStats(sid),
     top = Math.max(1, ...week);
   const names = ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub'];
   return `<div class="studyStats"><div><span class="sub">Danas</span><strong>${now} min</strong></div><div><span class="sub">7 dana</span><strong>${total} min</strong></div><div><span class="sub">U nizu</span><strong>${streak} ${word(streak, 'dan', 'dana', 'dana')}</strong></div></div>
   <div class="studyWeek" aria-label="Minute učenja u posljednjih sedam dana">${week.map((v, i) => `<div title="${fmt(shift(i - 6))} · ${v} min"><b>${v}</b><span style="height:${v ? Math.max(4, (70 * v) / top) : 3}px" class="${v ? 'filled' : ''}"></span>${names[asDate(shift(i - 6)).getDay()]}</div>`).join('')}</div>
-  <p class="hint">Broje se dovršeni intervali fokusa. Pauze se ne ubrajaju.</p>`;
+  ${brief ? '' : '<p class="hint">Broje se dovršeni intervali fokusa. Pauze se ne ubrajaju.</p>'}`;
 }
 function gradeTip(s, goal, grade) {
   if (!s.grades.length) return 'Još nema upisanih ocjena.';
@@ -4079,6 +4986,7 @@ function addStudyTasks(plan) {
   }
   page = 'tools';
   tool = 'todos';
+  taskFilter = 'all';
   changed('Plan je spremljen u zadatke.', true);
   window.scrollTo(0, 0);
 }
@@ -4278,27 +5186,7 @@ function advice(st, full = false) {
      : ''
  }</div>`;
 }
-function dashboard(st) {
-  let up = upcoming(),
-    last = db.rows
-      .filter((x) => x.val)
-      .reverse()
-      .sort(desc);
-  return `<div class="dash">${hero(st)}
- ${coachCard(st)}
- ${section(
-   'Sljedeći ispiti',
-   up
-     .slice(0, 3)
-     .map((e) => examLine(e, st, true))
-     .join('') ||
-     empty('Nema najavljenih ispita', '', btn('exam', 'Dodaj ispit', 'small pale', 'plus'), 'calendar'),
-   'up',
-   link('go:calendar', 'Vidi sve')
- )}
- ${section('Zadnje ocjene', last.slice(0, 7).map(recentLine).join('') || empty('Još nema ocjena', '', btn('grade', 'Dodaj ocjenu', 'small pale', 'plus')), 'latest', link('allgrades', 'Vidi sve'))}
- ${advice(st)}${section('Zadaci', todoList(3), 'tasks', link('todos', 'Vidi sve'))}</div>`;
-}
+
 function gradeRow(r) {
   return `<button data-do="grade:${r.id}" class="menuline grade-row">${badge(r.val)}<div class="grow"><time>${fmt(r.date)}</time><strong>${esc(r.el || (r.val ? 'Ocjena' : 'Bilješka'))}</strong><p>${esc(r.note)}</p></div>${I('right', 16, 'chev')}</button>`;
 }
@@ -4314,6 +5202,10 @@ function gradesPage(st) {
   if (!st.length)
     return `<div class="panel">${empty('Dodaj prvi predmet', 'Predmete možeš i uvesti iz e-Dnevnika.', btn('editSub', 'Dodaj predmet', 'pale', 'plus') + btn('go:upload', 'Učitaj PDF', 'primary', 'cloud'))}</div>`;
   let s = st.find((a) => a.id === selected) || st[0];
+  if (simSubject !== s.id) {
+    simSubject = s.id;
+    simGrades = [];
+  }
   selected = s.id;
   let sorted = st
     .slice()
@@ -4324,7 +5216,7 @@ function gradesPage(st) {
           ? (b.rows[0]?.date || '').localeCompare(a.rows[0]?.date || '')
           : a.name.localeCompare(b.name, 'hr')
     );
-  let list = `<div class="master">${section('Predmeti', sorted.map((v) => `<button data-do="subject:${v.id}" class="menuline ${wide.matches && v.id === selected ? 'selected' : ''}">${avatar(v.name)}<span class="grow"><strong>${esc(v.name)}</strong><span class="sub ${v.critical ? 'red' : v.border ? 'orange' : ''}">${nGr(v.grades.length)}${v.critical ? ' · Kritično' : v.border ? ' · Na granici' : ''}</span></span><b class="mono">${num(v.avg)}</b>${I('right', 16, 'chev')}</button>`).join(''), 'withpic', link('sort', { name: 'Abecedno', avg: 'Po prosjeku', last: 'Po datumu' }[sortBy], 'down'))}${btn('editSub', 'Dodaj predmet', 'pale full mt', 'plus')}</div>`;
+  let list = `<div class="master">${section('Predmeti', sorted.map((v) => `<button data-do="subject:${v.id}" class="menuline ${wide.matches && v.id === selected ? 'selected' : ''}">${avatar(v.name)}<span class="grow"><strong>${esc(v.name)}</strong><span class="sub ${v.critical ? 'red' : v.border ? 'orange' : ''}">${nGr(v.grades.length)}${v.critical ? ' · Kritično' : v.border ? ' · Na granici' : ''}</span></span>${spark(v)}<b class="mono">${num(v.avg)}</b>${I('right', 16, 'chev')}</button>`).join(''), 'withpic', link('sort', { name: 'Abecedno', avg: 'Po prosjeku', last: 'Po datumu' }[sortBy], 'down'))}${btn('editSub', 'Dodaj predmet', 'pale full mt', 'plus')}</div>`;
   if (!wide.matches && pane === 'list') return list;
   let groups = new Map();
   for (let r of s.rows) {
@@ -4359,10 +5251,15 @@ function gradesPage(st) {
 }
 function simulate(v) {
   const out = $('#sim');
-  let ar = JSON.parse(out.dataset.items || '[]');
+  if (simSubject !== selected) {
+    simGrades = [];
+    simSubject = selected;
+  }
+  let ar = simGrades;
   if (v === 0) ar = [];
   else if (v < 0) ar.pop();
-  else ar.push(v);
+  else if (v !== 'restore') ar.push(v);
+  simGrades = ar;
   out.dataset.items = JSON.stringify(ar);
   let s = summarize().find((s) => s.id === selected),
     avg = mean([...s.grades.map((r) => r.val), ...ar]);
@@ -4370,20 +5267,7 @@ function simulate(v) {
     ? `<div class="row mb"><div class="grow wrap">${ar.join(' · ')}</div>${ic('sim:-1', 'minus', 'Ukloni zadnju', 'sm flat')}</div><div class="grid calc"><div>Novi prosjek<b>${num(avg)}</b></div><div>Procjena zaključne<b>${Math.round(avg)}</b></div></div><p class="sub mt">Simulacija koristi običnu aritmetičku sredinu. Nastavnik odlučuje o zaključnoj ocjeni.</p>`
     : '<p class="hint">Odaberi ocjenu za simulaciju.</p>';
 }
-function calendarPage(st) {
-  let next = upcoming(),
-    old = db.exams.filter((e) => !e.hidden && valid(e.date) && (e.done || days(e.date) < 0)).sort(desc),
-    arr = archive ? old : next;
-  return `<div class="stack narrow">${segments(
-    [
-      ['arch:0', 'Nadolazeći (' + next.length + ')'],
-      ['arch:1', 'Arhiva (' + old.length + ')'],
-    ],
-    'arch:' + Number(archive)
-  )}
- ${section(archive ? 'Prošle provjere' : 'Dogovoreni termini', arr.map((e) => examLine(e, st)).join('') || empty(archive ? 'Arhiva je prazna' : 'Nema dogovorenih ispita', archive ? 'Ovdje ćeš vidjeti ranije provjere.' : 'Dodaj ispit ili učitaj bilješke iz e-Dnevnika.', '', 'calendar'), 'withpic', link('exam', 'Dodaj', 'plus'))}
- <p class="hint">${archive ? 'Tu su završene provjere i termini kojima je prošao datum.' : 'Iz bilješki se dodaju samo najave s točnim datumom. Dodirni ispit za cijelu bilješku.'}</p>${!archive && next.length ? `${btn('coach', 'Isplaniraj učenje', 'primary', 'coach')}${btn('ics', 'Izvezi u kalendar (.ics)', 'pale', 'calendar')}` : ''}</div>`;
-}
+
 function options(sid, add = false) {
   return (
     db.subjects
@@ -4392,7 +5276,9 @@ function options(sid, add = false) {
   );
 }
 function todoList(max = 0) {
-  let list = db.todos.slice().sort((a, b) => a.done - b.done);
+  let list = db.todos
+    .filter((x) => max || taskFilter === 'all' || x.done === (taskFilter === 'done'))
+    .sort((a, b) => a.done - b.done);
   if (max) list = list.slice(0, max);
   return (
     list
@@ -4400,25 +5286,20 @@ function todoList(max = 0) {
         (x) =>
           `<div class="menuline"><button data-do="toggle:${x.id}" aria-pressed="${x.done}" class="row grow" style="text-align:left;min-height:32px"><span class="check ${x.done ? 'done' : ''}">${x.done ? I('check', 15) : ''}</span><span class="grow ${x.done ? 'strike' : ''}">${esc(x.text)}</span></button>${plannedTaskButton(x)}${ic('todo:' + x.id, 'pen', 'Uredi zadatak', 'sm flat')}</div>`
       )
-      .join('') || empty('Nema zadataka', '', btn('todo', 'Dodaj zadatak', 'pale small', 'plus'), 'list')
+      .join('') ||
+    empty(
+      !max && taskFilter === 'done'
+        ? 'Nema dovršenih zadataka'
+        : !max && taskFilter === 'open'
+          ? 'Sve je riješeno'
+          : 'Nema zadataka',
+      '',
+      btn('todo', 'Dodaj zadatak', 'pale small', 'plus'),
+      'list'
+    )
   );
 }
-function timerPanel() {
-  let t = db.timer,
-    active = t.end || t.left < t.min * 60,
-    total = db.focus.filter((f) => f.date === today()).reduce((a, r) => a + r.min, 0);
-  return `<section class="panel">${heading('Pomodoro', `<span class="pill a">Danas ${total} min</span>`)}<div class="form">${segments(
-    [
-      ['stage:0', 'Fokus'],
-      ['stage:1', 'Pauza'],
-    ],
-    'stage:' + Number(t.rest)
-  )}
- ${db.subjects.length ? `<label class="field">Predmet<select id="timerSub" ${active ? 'disabled' : ''}>${options(t.sid)}</select></label>` : btn('editSub', 'Dodaj predmet za učenje', 'pale', 'plus')}</div>
- <div class="focusclock">${ring(1, 240, 4)}<div class="clocktext"><b id="time" class="mono">${clock(t.left)}</b><span class="sub">${t.rest ? 'Predah' : esc(t.sid ? sname(t.sid) : db.subjects[0]?.name || 'Vrijeme za učenje')}</span></div></div>
- <div class="row center mb">${[5, 15, 25, 45].map((n) => btn('minutes:' + n, n + ' min', 'small ' + (n === t.min ? 'pale' : ''))).join('')}</div>
- <div class="grid">${btn('run', t.end ? 'Zaustavi' : t.left === t.min * 60 ? 'Pokreni' : 'Nastavi', 'primary', t.end ? 'pause' : 'play')}${btn('restart', 'Ispočetka', '', 'reset')}</div></section>`;
-}
+
 function clock(n) {
   return pad(Math.floor(n / 60)) + ':' + pad(n % 60);
 }
@@ -4454,7 +5335,11 @@ function tick() {
     try {
       navigator.vibrate?.([160, 80, 160]);
     } catch {}
-    render();
+    if ($('#time') || page === 'home' || (page === 'tools' && tool === 'todos')) render();
+    else {
+      nav();
+      mini.hidden = true;
+    }
   }
 }
 function setTimer(min, rest, sid = db.timer.sid) {
@@ -4490,7 +5375,7 @@ function planner(st) {
     best.target++;
     missing--;
   }
-  return `<div class="panel">${heading('Planer uspjeha')}${goals()}<div class="calc mt"><div class="grid"><div>Trenutno<b>${num(overall(st))}</b></div><div>Prema planu<b>${num(mean(plan.map((r) => r.target)))}</b></div></div><p class="mt">${!s.length ? 'Za plan prvo dodaj ocjene.' : missing > 0 || s.some((r) => r.final === 1) ? 'Cilj uz prolaz nije ostvariv s već zaključenim ocjenama.' : goalAdvice(st)}</p></div>
+  return `<div class="panel">${heading('Cilj i procjena')}${goals()}<div class="calc mt"><div class="grid"><div>Trenutno<b>${num(overall(st))}</b></div><div>Prema planu<b>${num(mean(plan.map((r) => r.target)))}</b></div></div><p class="mt">${!s.length ? 'Za plan prvo dodaj ocjene.' : missing > 0 || s.some((r) => r.final === 1) ? 'Cilj uz prolaz nije ostvariv s već zaključenim ocjenama.' : goalAdvice(st)}</p></div>
  <p class="hint mt">Plan predlaže više zaključne ocjene najprije tamo gdje je razlika do sljedeće ocjene najmanja. Predmeti bez ocjena nisu uključeni.</p></div>
  ${
    s.length
@@ -4543,9 +5428,16 @@ function toolsPage(st) {
       : tool === 'plan'
         ? planner(st)
         : tool === 'todos'
-          ? section('Moji zadaci', todoList(), '', link('todo', 'Dodaj', 'plus'))
+          ? `<div class="panel taskPage">${heading('Moji zadaci', link('todo', 'Dodaj', 'plus'))}${segments(
+              [
+                ['taskFilter:all', 'Svi (' + db.todos.length + ')'],
+                ['taskFilter:open', 'Aktivni (' + db.todos.filter((x) => !x.done).length + ')'],
+                ['taskFilter:done', 'Gotovi (' + db.todos.filter((x) => x.done).length + ')'],
+              ],
+              'taskFilter:' + taskFilter
+            )}<div class="mt">${todoList()}</div></div>`
           : `<p class="hint">Izdvojene bilješke o ponašanju, izostancima i mjerama. Otvori bilješku za provjeru konteksta.</p>${section('Evidencija (' + ms.length + ')', ms.map((r) => menu('grade:' + r.id, 'alert', sname(r.sid), fmt(r.date) + ' · ' + r.note)).join('') || empty('Nema izdvojenih bilješki', '', '', 'check'), '', link('note', 'Dodaj', 'plus'))}`;
-  return `<div class="stack ${tool === 'focus' ? '' : 'narrow'}">${tabs}${content}</div>`;
+  return `<div class="stack ${tool === 'focus' ? '' : 'narrow'}"><div class="toolTabs">${tabs}</div>${content}</div>`;
 }
 function uploadPage() {
   return `<div class="two"><div class="stack"><div class="panel"><button class="drop full" data-do="pdf">${I('cloud', 42)}<h2>Učitaj PDF iz e-Dnevnika</h2><p class="hint">Odaberi datoteku s uređaja ili je povuci ovamo.</p><span class="btn primary">Odaberi PDF</span></button><div class="row mt hint">${I('lock', 17)}PDF se čita na ovom uređaju. ${desktop ? 'Ugrađeni čitač radi bez internetske veze.' : 'Za učitavanje čitača PDF.js potrebna je internetska veza.'}</div></div>
@@ -4565,6 +5457,7 @@ function undatedExams() {
 function settingsPage() {
   return `<div class="two"><div class="stack">${accountEntry()}<div class="card">${downloadEntry()}</div><section class="panel">${heading('Izgled')}${segments(
     [
+      ['mode:graphite', 'Grafit'],
       ['mode:white', 'Bijeli'],
       ['mode:black', 'Crni OLED'],
       ['mode:system', 'Sustav'],
@@ -4573,7 +5466,7 @@ function settingsPage() {
   )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div></section><div class="panel">${goals()}</div></div>
  <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF ili zalijepljeni tekst'))}
  ${undatedExams()}${section('Sigurnosna kopija', menu('export', 'download', 'Izvezi JSON') + menu('restore', 'file', 'Uvezi JSON') + menu('reset', 'reset', 'Vrati početne postavke', 'Briše sve podatke i postavke.'))}
- <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.1</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">Podaci se čuvaju ${desktop ? 'u ovoj aplikaciji' : 'u ovom pregledniku'} na ovom uređaju. Izvezi kopiju prije promjene uređaja. JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
+ <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.2</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">Podaci se čuvaju ${desktop ? 'u ovoj aplikaciji' : 'u ovom pregledniku'} na ovom uređaju. Izvezi kopiju prije promjene uređaja. JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
 }
 // Datumi se računaju prema danu zapisa kako stara najava ne bi postala novi ispit.
 
@@ -5406,6 +6299,9 @@ function commitImport(fd) {
     Object.assign(db.meta, meta);
     draft = null;
     selected = '';
+    simGrades = [];
+    simSubject = chosenDay = monthCursor = '';
+    taskFilter = 'all';
     page = 'home';
     changed('Spremljeno novih zapisa: ' + numAdded + '.', true);
     window.scrollTo(0, 0);
@@ -5488,7 +6384,12 @@ function edit(type, id = '', noteOnly = false) {
         data.title,
         'required maxlength="250" placeholder="Npr. Pisana provjera"'
       ) +
-      dateField('Datum ispita', 'date', data.date ?? shift(1), 'required') +
+      dateField(
+        'Datum ispita',
+        'date',
+        data.date ?? ((page === 'calendar' && chosenDay) || shift(1)),
+        'required'
+      ) +
       `<label class="row"><input type="checkbox" name="done" ${data.done ? 'checked' : ''}>Završeno · premjesti u arhivu</label>`;
   if (type === 'exams' || type === 'rows')
     form += `<label class="field">Bilješka<textarea name="note" rows="3">${esc(data.note)}</textarea></label>`;
@@ -5505,7 +6406,7 @@ function edit(type, id = '', noteOnly = false) {
     );
   show(
     r ? editTitles[type] : titles[type],
-    `<form class="form" id="editForm">${form}<div class="err"></div><button class="btn primary">Spremi</button>${r ? btn('del:' + type + ':' + id, 'Izbriši', 'danger', 'trash') : ''}</form>`,
+    `<form class="form" id="editForm">${db.demo && !r ? `<div class="demoNote">Uređuješ primjer podataka. ${link('clear', 'Kreni bez primjera', '')}</div>` : ''}${form}<div class="err"></div><button class="btn primary">Spremi</button>${r ? btn('del:' + type + ':' + id, 'Izbriši', 'danger', 'trash') : ''}</form>`,
     type === 'todos' || type === 'subjects' ? 'input' : ''
   );
   $('#editForm').onsubmit = (e) => {
@@ -5523,10 +6424,13 @@ function edit(type, id = '', noteOnly = false) {
       Object.assign(next, { name: subjectText(get('name')) || clean(get('name')), final: +get('final') });
     } else if (type === 'todos') {
       if (!get('text')) return errorForm('Upiši zadatak.');
+      if (!r && taskFilter === 'done') taskFilter = 'all';
       Object.assign(next, { text: get('text'), done: r?.done || false });
     } else {
       if (!get('sid') && !get('name')) return errorForm('Upiši naziv predmeta.');
       if (type === 'rows') {
+        if (!valid(get('date')) || get('date') > today())
+          return errorForm('Odaberi današnji ili raniji datum.');
         if (!get('note') && !+get('val')) return errorForm('Odaberi ocjenu ili dodaj bilješku.');
         Object.assign(next, { val: +get('val'), el: elementText(get('el')) });
       } else {
@@ -5555,8 +6459,16 @@ function edit(type, id = '', noteOnly = false) {
         pane = 'detail';
       }
     }
-    if (type === 'exams' && page === 'calendar') archive = next.done || !!(next.date && days(next.date) < 0);
-    if (type === 'subjects' && page === 'grades') selected = id;
+    if (type === 'exams' && page === 'calendar') {
+      archive = next.done || days(next.date) < 0;
+      monthCursor = next.date;
+      if (chosenDay) chosenDay = next.date;
+    }
+    if (type === 'subjects' && page === 'grades') {
+      selected = id;
+      pane = 'detail';
+      element = '';
+    }
     changed('Spremljeno.');
   };
 }
@@ -5576,8 +6488,21 @@ function removeItem(type, id) {
         if (db.timer.sid === id) db.timer = fresh().timer;
         pane = 'list';
         selected = '';
+        simGrades = [];
+        simSubject = chosenDay = monthCursor = '';
+        taskFilter = 'all';
       }
-      if (type === 'rows') db.exams = db.exams.filter((e) => e.source !== id);
+      if (type === 'rows') {
+        db.exams = db.exams.filter((e) => e.source !== id || (e.edited && !e.hidden));
+        for (const e of db.exams) if (e.source === id) delete e.source;
+      }
+      if (type === 'todos' && db.timer.taskId === id) delete db.timer.taskId;
+      if (type === 'subjects')
+        for (const x of db.todos)
+          if (x.studySid === id) {
+            delete x.studySid;
+            delete x.studyMin;
+          }
       if (type === 'exams' && r.source) r.hidden = true;
       else db[type] = db[type].filter((x) => x.id !== id);
       changed('Zapis je izbrisan.', true);
@@ -5604,22 +6529,65 @@ function profile() {
 function search() {
   show(
     'Pretraži',
-    `<label class="searchbar">${I('search')}<input type="search" id="query" placeholder="Predmeti, bilješke, ispiti i zadaci" autocomplete="off"></label><div id="results" class="mt"></div>`,
+    `<label class="searchbar">${I('search')}<input type="search" id="query" placeholder="Traži predmete, bilješke, radnje…" autocomplete="off"></label><div id="results" class="mt"></div><div class="commandHelp desktop"><span><kbd>↑</kbd> <kbd>↓</kbd> Odaberi</span><span><kbd>Enter</kbd> Otvori</span><span><kbd>Esc</kbd> Zatvori</span></div>`,
     '#query'
   );
   const q = $('#query'),
     out = $('#results');
+  let idx = 0;
+  q.setAttribute('role', 'combobox');
+  q.setAttribute('aria-controls', 'results');
+  q.setAttribute('aria-expanded', 'true');
+  q.setAttribute('aria-label', 'Pretraži dnevnik');
+  out.setAttribute('role', 'listbox');
+  function pick(j, scroll = true) {
+    const items = [...out.querySelectorAll('button')];
+    q.removeAttribute('aria-activedescendant');
+    if (!items.length) return;
+    idx = (j + items.length) % items.length;
+    items.forEach((b, i) => {
+      b.id = 'search' + i;
+      b.setAttribute('role', 'option');
+      b.setAttribute('aria-selected', i === idx);
+    });
+    q.setAttribute('aria-activedescendant', items[idx].id);
+    if (scroll) items[idx].scrollIntoView({ block: 'nearest' });
+  }
   function results() {
     let query = norm(q.value),
       a = [],
       match = (s) => norm(s).includes(query);
-    for (let [k, [t, i]] of Object.entries(routes)) if (match(t)) a.push(menu('go:' + k, i, t));
+    for (let [k, [t, i]] of Object.entries(routes))
+      if (k !== 'tools' && match(t)) a.push(menu('go:' + k, i, t));
+    for (const [k, v] of Object.entries(toolNames))
+      if (match(v))
+        a.push(
+          menu(
+            'section:' + k,
+            { focus: 'timer', todos: 'checkCircle', plan: 'goal', measures: 'notebook' }[k],
+            v
+          )
+        );
+    for (const [k, i, t] of [
+      ['grade', 'plusCircle', 'Dodaj ocjenu'],
+      ['note', 'file', 'Dodaj bilješku'],
+      ['exam', 'calendar', 'Dodaj ispit'],
+      ['todo', 'checkCircle', 'Dodaj zadatak'],
+      ['editSub', 'book', 'Dodaj predmet'],
+      ['account', 'user', account ? 'Moj račun' : 'Prijava'],
+      ['advisor', 'trend', 'Prioriteti za učenje'],
+      ['progress', 'timer', 'Napredak u učenju'],
+    ])
+      if (match(t)) a.push(menu(k, i, t));
     for (let s of db.subjects) if (match(s.name)) a.push(menu('subject:' + s.id, 'book', s.name, 'Predmet'));
     if (match('AI pomoćnik plan za učenje savjetnik'))
       a.push(menu('coach', 'coach', 'AI pomoćnik', 'Što da učim sljedeće?'));
     if (query) {
       for (let e of db.exams)
-        if (!e.hidden && match(e.title + ' ' + sname(e.sid) + ' ' + e.note))
+        if (
+          !e.hidden &&
+          match(e.title + ' ' + sname(e.sid) + ' ' + e.note + ' ' + fmt(e.date) + ' ' + fmt(e.date, 'long'))
+        )
           a.push(menu('exam:' + e.id, 'calendar', sname(e.sid), e.title + ' · ' + fmt(e.date)));
       for (let r of db.rows.slice().sort(desc))
         if (match(sname(r.sid) + ' ' + r.note + ' ' + r.el + ' ' + fmt(r.date)))
@@ -5634,10 +6602,19 @@ function search() {
       for (let t of db.todos) if (match(t.text)) a.push(menu('todo:' + t.id, 'list', t.text, 'Zadatak'));
     }
     out.innerHTML = a.slice(0, 100).join('') || '<p class="hint">Nema rezultata za ovaj upit.</p>';
+    out.scrollTop = 0;
+    pick(0, false);
   }
   q.oninput = results;
   q.onkeydown = (e) => {
-    if (e.key === 'Enter') out.querySelector('button')?.click();
+    if (e.isComposing) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      pick(idx + (e.key === 'ArrowDown' ? 1 : -1));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      out.querySelector('[aria-selected=true]')?.click();
+    }
   };
   results();
 }
@@ -5704,9 +6681,18 @@ function resetData(k) {
       let b = cleanState();
       if (k === 'demo') b = { ...demo(), theme: db.theme, goal: db.goal, mode: db.mode };
       db = hard ? fresh() : b;
+      if (hard) {
+        sidebarMini = false;
+        try {
+          localStorage.removeItem('mojdnevnik.sidebar');
+        } catch {}
+      }
       undoData = null;
       draft = null;
       selected = '';
+      simGrades = [];
+      simSubject = chosenDay = monthCursor = '';
+      taskFilter = 'all';
       pane = 'list';
       period = 30;
       archive = false;
@@ -5723,6 +6709,62 @@ function dispatch(action) {
     s = subject(selected),
     t = db.timer;
   switch (k) {
+    case 'collapse':
+      sidebarMini = !sidebarMini;
+      try {
+        localStorage.setItem('mojdnevnik.sidebar', sidebarMini ? 'compact' : 'full');
+      } catch {}
+      appearance();
+      nav();
+      const toggle = $('[data-do="collapse"]');
+      if (toggle) toggle.title = sidebarMini ? 'Proširi navigaciju' : 'Sažmi navigaciju';
+      toggle?.setAttribute('aria-label', toggle.title);
+      drawChart();
+      return;
+    case 'contrast':
+      db.mode = userTheme() ? 'white' : 'graphite';
+      appearance();
+      {
+        const c = $('[data-do="contrast"]');
+        c.innerHTML = I(userTheme() ? 'sun' : 'moon', 20);
+        c.title = userTheme() ? 'Uključi bijeli prikaz' : 'Uključi tamni prikaz';
+        c.setAttribute('aria-label', c.title);
+        drawChart();
+      }
+      save();
+      return;
+    case 'section':
+      return launchTool(a);
+    case 'taskFilter':
+      taskFilter = a;
+      render();
+      return;
+    case 'jumpDay':
+      close();
+      page = 'calendar';
+      chosenDay = monthCursor = a;
+      archive = false;
+      render();
+      window.scrollTo(0, 0);
+      return;
+    case 'day':
+      chosenDay = a === 'clear' || chosenDay === a ? '' : a;
+      if (chosenDay) {
+        const hasNext = upcoming().some((e) => e.date === a),
+          hasPast = db.exams.some((e) => !e.hidden && e.date === a && e.done);
+        archive = days(a) < 0 || (!hasNext && hasPast) || (archive && hasPast);
+      }
+      render();
+      return;
+    case 'month': {
+      let d = asDate((monthCursor || today()).slice(0, 8) + '01');
+      d.setMonth(d.getMonth() + Number(a));
+      monthCursor = +a ? iso(d) : today();
+      chosenDay = '';
+      if (!+a) archive = false;
+      render();
+      return;
+    }
     case 'account':
       return accountDialog();
     case 'loginLocal':
@@ -5886,6 +6928,11 @@ function dispatch(action) {
       return;
     case 'arch':
       archive = !!+a;
+      chosenDay = '';
+      monthCursor = archive
+        ? db.exams.filter((e) => !e.hidden && valid(e.date) && (e.done || days(e.date) < 0)).sort(desc)[0]
+            ?.date || today()
+        : upcoming()[0]?.date || today();
       render();
       return;
     case 'plan':
@@ -5896,23 +6943,26 @@ function dispatch(action) {
       render();
       return;
     case 'focus': {
-      let sid = a || t.sid || db.subjects[0]?.id || '';
-      if (a && t.sid !== sid && (t.end || t.left < t.min * 60))
+      if (!a) return launchTool('focus');
+      let sid = a;
+      if ((t.sid !== sid || t.rest) && (t.end || t.left < t.min * 60))
         return confirmBox('Promijeniti predmet?', 'Trenutni interval će se prekinuti.', 'Promijeni', () => {
           db.timer = { ...fresh().timer, sid };
           save();
           launchTool('focus');
         });
-      t.sid = sid;
+      if (t.rest) db.timer = { ...fresh().timer, sid };
+      else t.sid = sid;
       save();
       return launchTool('focus');
     }
     case 'run':
+      if (t.end && t.end <= Date.now()) return tick();
       if (t.end) {
         t.left = Math.max(1, Math.ceil((t.end - Date.now()) / 1000));
         t.end = 0;
       } else {
-        t.sid = $('#timerSub')?.value || '';
+        t.sid = $('#timerSub')?.value || t.sid || db.subjects[0]?.id || '';
         t.end = Date.now() + 1000 * t.left;
       }
       changed();
@@ -6023,6 +7073,9 @@ $('#json').onchange = async (e) => {
         snapshot();
         db = data;
         selected = '';
+        simGrades = [];
+        simSubject = chosenDay = monthCursor = '';
+        taskFilter = 'all';
         page = 'home';
         changed('Kopija je učitana.', true);
         scrollTo(0, 0);
@@ -6035,7 +7088,8 @@ $('#json').onchange = async (e) => {
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
-    search();
+    if (!modal.open) search();
+    else $('#query')?.select();
   }
 });
 modal.addEventListener('click', (e) => {
@@ -6067,6 +7121,10 @@ window.addEventListener('drop', (e) => {
   e.preventDefault();
   depth = 0;
   $('#drag').hidden = true;
+  if (modal.open) {
+    notify('Dovrši otvoreni unos pa ispusti PDF.');
+    return;
+  }
   loadPDF(e.dataTransfer?.files[0]);
 });
 window.addEventListener('resize', () => {
@@ -6078,7 +7136,7 @@ wide.addEventListener('change', () => {
 sys.addEventListener('change', appearance);
 let shownDay = today();
 function heartbeat() {
-  if (shownDay !== today() && !modal.open) {
+  if (shownDay !== today() && !modal.open && !$('#pasteForm') && !$('#goalForm')) {
     shownDay = today();
     render();
   } else tick();
