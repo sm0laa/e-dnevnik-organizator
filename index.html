@@ -13,7 +13,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MojDnevnik">
 <meta name="referrer" content="no-referrer">
-<title>MojDnevnik</title>
+<meta name="application-version" content="1.1">
+<title>MojDnevnik 1.1</title>
 <style>
 * {
   box-sizing: border-box;
@@ -2236,6 +2237,144 @@ body[data-platform='win'] .appHelp {
     font-size: 12px;
   }
 }
+.localLogin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.localLogin .seg button {
+  min-height: 37px;
+}
+.localLogin .field {
+  min-width: 0;
+}
+.localLogin input,
+.localLogin select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  height: 48px;
+}
+.localLogin .err:empty {
+  display: none;
+}
+.localLogin .passwordBox {
+  display: block;
+  position: relative;
+}
+.localLogin .passwordBox input {
+  padding-right: 52px;
+}
+.localLogin .peek {
+  position: absolute;
+  inset: 0 2px 0 auto;
+  display: grid;
+  place-items: center;
+  width: 45px;
+  color: var(--dim);
+  border-radius: 11px;
+}
+.localLogin .peek[aria-pressed='true'] {
+  color: var(--a);
+}
+.localLogin .labelled {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  color: var(--dim);
+  line-height: 1.45;
+}
+.localLogin .labelled svg {
+  margin-top: 1px;
+}
+.localLogin .providers {
+  margin-top: 8px;
+}
+.localLogin .oauthMore summary {
+  font-weight: 550;
+  min-height: 36px;
+  color: var(--a);
+  font-size: 14px;
+}
+.localLogin .btn.primary {
+  min-height: 48px;
+}
+.localLogin .hint {
+  font-size: 13.5px;
+}
+.localLogin .helpLogin {
+  font-size: 14px;
+  color: var(--a);
+  min-height: 34px;
+  text-align: center;
+  font-weight: 550;
+}
+@media (max-width: 999px) {
+  .topbar .guestLogin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 13px;
+    background: var(--card);
+    color: var(--a);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 385px) {
+  .topbar .guestLogin {
+    font-size: 13px;
+    padding: 0 10px;
+    height: 36px;
+  }
+  .topbar:has(.guestLogin) h1 {
+    font-size: 28px;
+    gap: 5px;
+  }
+  .topbar:has(.guestLogin) .meta {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 350px) {
+  .topbar:has(.guestLogin) .mobileBrand {
+    display: none;
+  }
+  .topbar:has(.guestLogin) h1 {
+    font-size: 26px;
+  }
+  .topbar .guestLogin {
+    height: 34px;
+    padding: 0 9px;
+  }
+}
+.versionInfo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.versionInfo .logo {
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+}
+.versionInfo a {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--a);
+  font-size: 14px;
+  text-decoration: none;
+}
+.versionInfo small {
+  display: block;
+  margin-top: 1px;
+}
 </style>
 </head>
 <body>
@@ -2318,6 +2457,9 @@ const icons = {
   lock: '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 4v3"/>',
   file: 'M14 2H5v20h14V7l-5-5Zm0 0v6h5M9 12h6m-6 4h6',
   chart: 'M4 20v-6m8 6V4m8 16V9',
+  eye: '<path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff:
+    'M3 3l18 18M10 5.2c.7-.1 1.3-.2 2-.2 6.3 0 10 7 10 7s-.9 1.8-2.7 3.5M6.2 6.8C3.6 8.8 2 12 2 12s3.7 7 10 7c2.2 0 4-.7 5.5-1.6M10 10a3 3 0 0 0 4 4',
   coach:
     '<path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5.8 3.2.6-3.2H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path d="M7.5 9h9m-9 4h5"/>',
   send: 'M12 19V5m-6 6 6-6 6 6',
@@ -2714,11 +2856,11 @@ function accountMark() {
     : `<span class="accountMark">${I('user', 21)}</span>`;
 }
 function accountTitle() {
-  return account?.name || 'Moj račun';
+  return account?.name || 'Prijavi se';
 }
 function accountType() {
   return !account
-    ? 'Gost · prijava i računi'
+    ? 'Lokalni račun'
     : account.key
       ? 'Lokalni račun'
       : account.provider === 'apple'
@@ -2730,17 +2872,16 @@ function accountEntry() {
 }
 function downloadEntry() {
   return desktop
-    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 2.1 · PDF radi i bez interneta</span></span></div>`
-    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi aplikaciju za računalo</span></span>${I('download', 19, 'accent')}</button>`;
+    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.1 · PDF radi i bez interneta</span></span></div>`
+    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.1 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
 }
 function downloadWindows() {
   show(
     'Aplikacija za Windows',
-    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 2.1</h3><span class="sub">Windows 10 i 11 · x64 · oko 9 MB</span></div></div><p>Preuzmi datoteku i pokreni je na računalu. Za čitanje PDF-a i spremanje ocjena nije potrebna veza s internetom.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Podaci su odvojeni čak i kad koristiš isti račun.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Ovo izdanje nema digitalni potpis izdavača.</p><a class="btn primary" download="MojDnevnik.exe" href="./MojDnevnik.exe">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
+    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.1</h3><span class="sub">Windows 10 i 11 · x64 · oko 9 MB</span></div></div><p>Preuzmi datoteku i pokreni je na računalu. Za čitanje PDF-a i spremanje ocjena nije potrebna veza s internetom.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Podaci su odvojeni čak i kad koristiš isti račun.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Ovo izdanje nema digitalni potpis izdavača.</p><a class="btn primary" download="MojDnevnik.exe" href="./MojDnevnik.exe">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
   );
 }
 function accountDialog() {
-  const list = localAccounts();
   if (account) {
     show(
       'Moj račun',
@@ -2748,63 +2889,104 @@ function accountDialog() {
     );
     return;
   }
-  const available = desktop || !!authConfig();
-  show(
-    'Moj račun',
-    `<div class="form">
- ${list.length ? `<div><h3>Lokalni računi</h3>${list.map((a) => menu('unlock:' + a.id, 'user', a.name, 'Prijava lozinkom', I('lock', 18, 'dim'))).join('')}</div>` : ''}
- ${btn('register', 'Napravi lokalni račun', 'primary', 'plus')}
- <div class="accountDivider">Ili se prijavi putem</div>
- <div class="providers">${['google', 'apple'].map((p, i) => `<button class="btn oauth" data-do="oauth:${p}" ${available ? '' : 'disabled'}>${I(p, 21)}${i ? 'Apple' : 'Google'}</button>`).join('')}</div>
- ${available ? '' : '<p class="hint">Google i Apple prijava još nisu povezane s ovom stranicom. Lokalni računi već rade.</p>'}
- <div class="row top hint">${I('lock', 17)}<span>Svaki račun ima svoje ocjene i postavke na ovom uređaju. Odjava te vraća u način rada za goste. Za prijenos na drugi uređaj koristi JSON kopiju.</span></div>
- </div>`
-  );
+  localForm(false);
 }
-function registerForm(existingId = '') {
-  const a = localAccounts().find((x) => x.id === existingId);
-  if (existingId && !a) return accountDialog();
+function secretField(label, name, create) {
+  return `<div class="field"><label for="login-${name}">${label}</label><span class="passwordBox"><input id="login-${name}" type="password" name="${name}" required autocomplete="${create ? 'new-password' : 'current-password'}" minlength="8" maxlength="256" placeholder="${create ? 'Najmanje 8 znakova' : 'Upiši lozinku'}"><button class="peek" type="button" aria-label="Prikaži lozinku" aria-pressed="false">${I('eye', 21)}</button></span></div>`;
+}
+function localForm(create = false) {
+  if (account) return accountDialog();
+  const accounts = localAccounts();
   const allowCopy =
-    !a &&
+    create &&
     !db.demo &&
-    (db.rows.length || db.exams.length || db.todos.length || db.subjects.length || db.meta.name);
+    !!(db.rows.length || db.exams.length || db.todos.length || db.subjects.length || db.meta.name);
+  const external = desktop || !!authConfig();
+  const username =
+    !create && accounts.length
+      ? `<label class="field">Ime računa<select name="username" autocomplete="username">${accounts.map((x) => `<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('')}</select></label>`
+      : field(
+          'Ime računa',
+          'username',
+          '',
+          'required autocomplete="username" maxlength="48" autocapitalize="none" spellcheck="false" placeholder="Npr. Moj dnevnik"'
+        );
+  const login = `<form id="credentials" class="form" method="post">
+    ${username}
+    ${secretField('Lozinka', 'password', create)}
+    ${create ? secretField('Ponovi lozinku', 'repeat', true) : ''}
+    ${allowCopy ? `<div><label class="row"><input type="checkbox" name="copy">Kopiraj podatke gosta u novi račun</label><p class="sub mt">Izvorna kopija ostaje dostupna gostu. Prije uklanjanja provjeri jesu li podaci na računu.</p></div>` : ''}
+    <div class="err" role="alert"></div>
+    <button class="btn primary" type="submit">${I(create ? 'plus' : 'lock', 18)}${create ? 'Izradi račun' : 'Prijavi se'}</button>
+    <span class="labelled">${I('shield', 17)}<span>${create ? 'Lozinka šifrira tvoje podatke. Ako je zaboraviš, ne možemo je vratiti. Ime računa ostaje vidljivo na ovom uređaju.' : 'Račun je dostupan samo ovdje. Nakon odjave ili ponovnog pokretanja aplikacije prijavi se istom lozinkom.'}</span></span>
+    </form>`;
+  const emptyLogin = `<div class="empty"><div class="avatar">${I('user', 24)}</div><h3>Još nema lokalnih računa</h3><p>${desktop ? 'Otvori račun u ovoj aplikaciji. Računi iz preglednika ostaju odvojeni.' : 'Račun vrijedi samo u pregledniku u kojem je izrađen. Za početak otvori novi račun.'}</p>${btn('register', 'Izradi lokalni račun', 'primary full', 'plus')}</div>`;
   show(
-    a ? 'Prijava' : 'Novi lokalni račun',
-    `<form id="credentials" class="form">
- ${a ? `<h3>${esc(a.name)}</h3>` : field('Ime računa', 'username', '', 'required autocomplete="username" maxlength="48" placeholder="Npr. Moj dnevnik"')}
- ${field('Lozinka', 'password', '', `required type="password" minlength="8" maxlength="256" autocomplete="${a ? 'current' : 'new'}-password"`)}
- ${a ? '' : field('Ponovi lozinku', 'repeat', '', 'required type="password" minlength="8" maxlength="256" autocomplete="new-password"')}
- ${allowCopy ? `<label class="row"><input type="checkbox" name="copy">Kopiraj podatke gosta u novi račun</label><p class="sub">Izvorni podaci ostaju dostupni gostu. Ako želiš, ukloni ih nakon provjere kopije.</p>` : ''}
- <p class="hint">${a ? 'Otključaj podatke spremljene na ovom uređaju.' : 'Odaberi barem 8 znakova. Lozinka šifrira tvoje podatke. Ne možemo je vratiti ako je zaboraviš. Ime računa ostaje vidljivo na ovom uređaju.'}</p>
- <div class="err" role="alert"></div><button class="btn primary">${a ? 'Prijavi se' : 'Izradi račun'}</button>${btn('account', 'Natrag')}</form>`,
-    'input'
+    'Lokalni račun',
+    `<div class="localLogin">
+    ${segments(
+      [
+        ['loginLocal', 'Prijava'],
+        ['register', 'Novi račun'],
+      ],
+      create ? 'register' : 'loginLocal'
+    )}
+    ${create || accounts.length ? login : emptyLogin}
+    ${!create && !accounts.length ? '<p class="hint">Već imaš račun na drugom uređaju? Tamo izvezi JSON kopiju. Ovdje izradi račun pa u Postavkama uvezi kopiju.</p>' : ''}
+    ${
+      !create
+        ? `<details class="oauthMore"><summary>Google i Apple</summary><div class="providers">${['google', 'apple'].map((p, i) => `<button class="btn oauth" type="button" data-do="oauth:${p}" ${external ? '' : 'disabled'}>${I(p, 21)}${i ? 'Apple' : 'Google'}</button>`).join('')}</div>
+    <p class="hint mt">${external ? 'Za provjeru dostupnosti potrebna je internetska veza.' : 'Prijava preko Googlea i Applea još nije postavljena. Za lokalni račun ne treba ti e-pošta.'}</p></details>`
+        : ''
+    }
+    <button class="helpLogin" type="button" data-do="close">Nastavi kao gost</button>
+    </div>`
   );
   const form = $('#credentials');
+  if (!form) return;
+  for (const toggle of form.querySelectorAll('.peek'))
+    toggle.onclick = () => {
+      const input = toggle.previousElementSibling,
+        visible = input.type === 'password';
+      input.type = visible ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(visible));
+      toggle.setAttribute('aria-label', visible ? 'Sakrij lozinku' : 'Prikaži lozinku');
+      toggle.innerHTML = I(visible ? 'eyeOff' : 'eye', 21);
+    };
   form.onsubmit = async (e) => {
     e.preventDefault();
     e.stopPropagation();
     if (form.dataset.busy) return;
     const fd = new FormData(form),
       pass = fd.get('password'),
-      name = a?.name || clean(fd.get('username'));
+      name = clean(fd.get('username'));
     if (!name) return errorForm('Upiši ime računa.');
-    if (!a && pass !== fd.get('repeat')) return errorForm('Lozinke se ne podudaraju.');
+    const a = localAccounts().find((v) => norm(v.name) === norm(name));
+    if (!create && !a) return errorForm('Račun više nije dostupan. Ponovno otvori prijavu.');
+    if (create && a) return errorForm('Račun već postoji. Odaberi Prijava i upiši lozinku.');
+    if (create && pass !== fd.get('repeat')) return errorForm('Lozinke se ne podudaraju.');
     if (!globalThis.crypto?.subtle)
-      return errorForm('Za račun je potrebna sigurna HTTPS veza ili Windows aplikacija.');
+      return errorForm('Otvori aplikaciju putem HTTPS-a ili u programu za Windows.');
     form.dataset.busy = '1';
-    const submit = form.querySelector('button');
+    const submit = form.querySelector('button[type="submit"]');
     submit.disabled = true;
+    form.querySelector('.err').textContent = '';
     const id = a?.id || uid(),
       slot = localPrefix + id,
       salt = a?.salt || to64(randomBytes(16));
     try {
       const key = await passwordKey(pass, salt),
-        next = { id, slot, key, salt, name },
+        next = { id, slot, key, salt, name: a?.name || name },
         last = localStorage.getItem(slot);
+      if (!form.isConnected) return;
       if (a) {
         next.last = last;
         const data = await unpack(JSON.parse(last), key);
-        if (form.isConnected) activate(next, data);
+        if (!form.isConnected) return;
+        if (localStorage.getItem(slot) !== last)
+          return errorForm('Račun je promijenjen u drugoj kartici. Ponovno se prijavi.');
+        activate(next, data);
+        notify('Prijava je uspjela.');
       } else {
         const init = fd.has('copy') ? validate(JSON.parse(JSON.stringify(db))) : cleanState(),
           raw = await pack(next, JSON.stringify(init));
@@ -2814,13 +2996,14 @@ function registerForm(existingId = '') {
         localStorage.setItem(slot, raw);
         next.last = raw;
         activate(next, init);
+        notify('Lokalni račun je spreman.');
       }
     } catch {
       if (form.isConnected)
         errorForm(
           a
-            ? 'Provjeri lozinku. Ako je točna, provjeri postoji li račun na uređaju.'
-            : 'Nije moguće spremiti račun. Provjeri dopuštenja za pohranu.'
+            ? 'Prijava nije uspjela. Provjeri ime računa i lozinku.'
+            : 'Račun nije spremljen. Provjeri dopuštenja za pohranu.'
         );
     } finally {
       delete form.dataset.busy;
@@ -2828,6 +3011,7 @@ function registerForm(existingId = '') {
     }
   };
 }
+
 async function logout(remove = false) {
   const a = account;
   if (!a) return;
@@ -3340,8 +3524,8 @@ function render() {
   chartData = null;
   let st = summarize(),
     t = routes[page][0];
-  document.title = t + ' · MojDnevnik';
-  let head = `<header class="topbar"><div class="grow"><h1>${page === 'home' ? `<span class="logo mobileBrand">${logo}</span>` : ''}${t}</h1><div class="meta">${page === 'home' ? fmt(today(), 'long') : esc(db.meta.year || yearLabel())}${db.demo ? `<button class="example" data-do="go:upload">Primjer ${I('down', 12)}</button>` : ''}</div></div><div class="action"><button data-do="search" class="quick desktop">${I('search', 18)} Pretraži<kbd>⌘ K</kbd></button>${page === 'home' ? `<button class="mobile icon myProfile" data-do="account" title="Moj račun" aria-label="Moj račun">${account ? esc(Array.from(account.name)[0]?.toLocaleUpperCase('hr') || 'M') : I('user', 21)}</button>` : ''}${ic('search', 'search', 'Pretraži', 'mobile')}${ic('add', 'plus', 'Dodaj', 'mobile primary')}${btn('add', 'Dodaj', 'desktop primary', 'plus')}</div></header>`;
+  document.title = t + ' · MojDnevnik 1.1';
+  let head = `<header class="topbar"><div class="grow"><h1>${page === 'home' ? `<span class="logo mobileBrand">${logo}</span>` : ''}${t}</h1><div class="meta">${page === 'home' ? fmt(today(), 'long') : esc(db.meta.year || yearLabel())}${db.demo ? `<button class="example" data-do="go:upload">Primjer ${I('down', 12)}</button>` : ''}</div></div><div class="action"><button data-do="search" class="quick desktop">${I('search', 18)} Pretraži<kbd>⌘ K</kbd></button>${page === 'home' ? (account ? `<button class="mobile icon myProfile" data-do="account" title="Moj račun" aria-label="Moj račun">${esc(Array.from(account.name)[0]?.toLocaleUpperCase('hr') || 'M')}</button>` : `<button class="mobile guestLogin" data-do="account" aria-label="Prijava na lokalni račun">Prijava</button>`) : ''}${ic('search', 'search', 'Pretraži', 'mobile')}${ic('add', 'plus', 'Dodaj', 'mobile primary')}${btn('add', 'Dodaj', 'desktop primary', 'plus')}</div></header>`;
   $('#app').innerHTML =
     head +
     {
@@ -4389,7 +4573,7 @@ function settingsPage() {
   )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div></section><div class="panel">${goals()}</div></div>
  <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF ili zalijepljeni tekst'))}
  ${undatedExams()}${section('Sigurnosna kopija', menu('export', 'download', 'Izvezi JSON') + menu('restore', 'file', 'Uvezi JSON') + menu('reset', 'reset', 'Vrati početne postavke', 'Briše sve podatke i postavke.'))}
- <div class="panel"><h3 class="mb">MojDnevnik</h3><p class="hint">Podaci se čuvaju ${desktop ? 'u ovoj aplikaciji' : 'u ovom pregledniku'} na ovom uređaju. Izvezi kopiju prije promjene uređaja. JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
+ <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.1</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">Podaci se čuvaju ${desktop ? 'u ovoj aplikaciji' : 'u ovom pregledniku'} na ovom uređaju. Izvezi kopiju prije promjene uređaja. JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
 }
 // Datumi se računaju prema danu zapisa kako stara najava ne bi postala novi ispit.
 
@@ -5541,10 +5725,10 @@ function dispatch(action) {
   switch (k) {
     case 'account':
       return accountDialog();
+    case 'loginLocal':
+      return localForm(false);
     case 'register':
-      return registerForm();
-    case 'unlock':
-      return registerForm(a);
+      return localForm(true);
     case 'oauth':
       return beginOAuth(a);
     case 'logout':

@@ -35,5 +35,6 @@ jobs:
         run: |
           set -euo pipefail
           gh release view v1.0 --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft' | grep -Fx false
+          cp .github/izdanja/MojDnevnik-1.1-Izvor.zip .
           sha256sum -c .github/izdanja/SHA256SUMS.txt
           gh release create v1.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "MojDnevnik 1.1" --notes-file .github/izdanja/v1.1.md MojDnevnik.exe index.html .github/izdanja/MojDnevnik-1.1-Izvor.zip .github/izdanja/SHA256SUMS.txt
