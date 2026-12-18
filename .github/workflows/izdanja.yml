@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Objavi izvorno web-izdanje
         if: github.event.head_commit.message == 'Objavi MojDnevnik 1.0'
         env:
@@ -24,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           original=3af9b0cb28788d5c24b060cbe896868367ecc498
-          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/index.html?ref=$original" > "$RUNNER_TEMP/index.html"
+          git show "$original:index.html" > "$RUNNER_TEMP/index.html"
           echo "3beaaa3e2af345b1149f0c3c997dd41886e8f1a1eb36f499a274ed9c8c3322f8  $RUNNER_TEMP/index.html" | sha256sum -c -
           gh release create v1.0 --repo "$GITHUB_REPOSITORY" --target "$original" --title "MojDnevnik 1.0" --notes-file .github/izdanja/v1.0.md "$RUNNER_TEMP/index.html"
       - name: Objavi web i Windows izdanje
