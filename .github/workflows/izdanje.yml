@@ -1,0 +1,54 @@
+name: Objavi MojDnevnik 1.5
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/izdanja/v1.5.md'
+  workflow_dispatch:
+permissions:
+  contents: write
+  attestations: write
+  id-token: write
+concurrency: izdanja-mojdnevnik
+jobs:
+  release:
+    if: github.repository == 'sm0laa/e-dnevnik-organizator' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Objavi MojDnevnik 1.5')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Provjeri sadržaj izdanja
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .github/izdanja/MojDnevnik-1.5-*.zip .
+          sha256sum -c .github/izdanja/SHA256SUMS.txt
+          test "$(jq -r '.version' verzija.json)" = "1.5"
+          test "$(jq -r '.windowsSha256' verzija.json)" = "$(sha256sum MojDnevnik.exe | cut -d' ' -f1)"
+          unzip -p MojDnevnik-1.5-Web.zip index.html | cmp - index.html
+          unzip -p MojDnevnik-1.5-Web.zip sw.js | cmp - sw.js
+          unzip -p MojDnevnik-1.5-Web.zip verzija.json | cmp - verzija.json
+      - name: Potvrdi podrijetlo programa i podataka o izdanju
+        id: dokaz
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            MojDnevnik.exe
+            verzija.json
+          create-storage-record: false
+      - name: Provjeri potvrdu i objavi izdanje
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.dokaz.outputs.bundle-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$BUNDLE" MojDnevnik.sigstore.json
+          jq -er '.dsseEnvelope.payload' MojDnevnik.sigstore.json | base64 -d > "$RUNNER_TEMP/potvrda.json"
+          jq -e '.predicateType == "https://slsa.dev/provenance/v1"' "$RUNNER_TEMP/potvrda.json"
+          for name in MojDnevnik.exe verzija.json; do
+            test "$(jq -er --arg name "$name" '.subject[] | select(.name == $name) | .digest.sha256' "$RUNNER_TEMP/potvrda.json")" = "$(sha256sum "$name" | cut -d' ' -f1)"
+          done
+          gh release create v1.5 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "MojDnevnik 1.5" --notes-file .github/izdanja/v1.5.md MojDnevnik.exe index.html verzija.json MojDnevnik.sigstore.json MojDnevnik-1.5-Web.zip MojDnevnik-1.5-Izvor.zip .github/izdanja/SHA256SUMS.txt

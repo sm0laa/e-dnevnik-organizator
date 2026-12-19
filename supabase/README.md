@@ -1,6 +1,8 @@
-# Supabase za MojDnevnik 1.4
+# Supabase za MojDnevnik 1.5
 
 Objavljena aplikacija koristi Supabase Auth i jednu tablicu za mrežne dnevnike. Ako koristiš službeno izdanje, samo otvori **Prijava** u aplikaciji. Ove su upute za postavljanje vlastite instance.
+
+Za nadogradnju s 1.4 ne mijenjaš tablice, pravila pristupa ili povratne adrese. Raspored, popis za torbu, rezultati kviza i pragovi ocjena dio su istog dokumenta.
 
 ## Prijava
 
@@ -15,5 +17,5 @@ Objavljena aplikacija koristi Supabase Auth i jednu tablicu za mrežne dnevnike.
 - Gost i stari lokalni računi čuvaju podatke na uređaju. PDF se čita na uređaju. Prvi prijenos postojećih podataka korisnik potvrđuje. Za prijavljenog korisnika spremaju se uneseni podaci, uključujući ocjene, bilješke, kartice, profil i postavke.
 - RLS provjerava vlasnika, potvrđenu adresu i aktivnu sesiju u bazi. Korisnik može mijenjati samo sadržaj svojeg dnevnika. Identitet vlasnika postavlja baza. Svaka izmjena stvara novu oznaku verzije. Klijent provjerava oznaku pri spremanju i brisanju.
 - Dnevnik ima ograničenje od 950 000 bajtova. Pri neuspjelom spremanju koristi izvoz JSON kopije prije odjave. Brisanje mrežnog dnevnika uklanja njegov sadržaj i zadržava mogućnost ponovne prijave.
-- Google koristi PKCE. Za web se privremeni verifikator čuva u kartici koja je započela prijavu. Zadani preglednik na Windowsu prosljeđuje samo jednokratni kod. Tokeni za pristup dnevniku ostaju u memoriji aplikacije. Potvrda e-pošte i obnova lozinke otvaraju web aplikaciju.
+- Google koristi PKCE. Za web se privremeni verifikator čuva u kartici koja je započela prijavu. Zadani preglednik na Windowsu prosljeđuje samo jednokratni kod. Pristupni token ostaje u memoriji aplikacije. Kad je pamćenje prijave uključeno, zamjenski token za obnovu sprema se šifriran u IndexedDB. I ključ i šifrirani zapis pripadaju istom profilu i istom web-izvoru. Aplikacija provjerava identitet nakon obnove i dopušta otvaranje samo pripadajućeg dnevnika. Za rotaciju tokena među karticama koristi Web Locks kad je dostupan. Odjava zaboravlja prijavu i traži opoziv trenutačne sesije. Na istoj domeni hostaj samo sadržaj kojem vjeruješ. Potvrda e-pošte i obnova lozinke otvaraju web aplikaciju.
 - Nakon promjene konfiguracije provjeri potvrdu e-pošte i obnovu lozinke s probnom adresom, prijavu Googleom i povratak u aplikaciju, odjavu, prijenos između dva uređaja te izolaciju dvaju različitih korisnika. Koristi izmišljene ocjene.

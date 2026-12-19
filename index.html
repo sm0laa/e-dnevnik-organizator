@@ -14,8 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MojDnevnik">
 <meta name="referrer" content="no-referrer">
-<meta name="application-version" content="1.4">
-<title>MojDnevnik 1.4</title>
+<meta name="md-build" content="9f59b7773c552673">
+<meta name="application-version" content="1.5">
+<title>MojDnevnik 1.5</title>
 <style>
 /* Osnove i palete */
 :root {
@@ -4367,7 +4368,7 @@ dialog:has(#query) {
   }
 }
 
-/* MojDnevnik 1.4 */
+/* MojDnevnik 1.5 */
 :root[data-look='horizon'] {
   --card: #fff;
   --bg: #fff;
@@ -5326,6 +5327,99 @@ dialog:has(#query) {
   .installList { margin-top: 14px; gap: 12px; }
   .installList li { font-size: 14px; gap: 11px; }
 }
+/* MojDnevnik 1.5 */
+.staySigned { align-items:center; min-height:44px; cursor:pointer; padding:2px 0; }
+.staySigned small { display:block; font-size:12px; line-height:1.35; color:var(--dim); }
+.staySigned input[type=checkbox] { align-self:center; accent-color:var(--solid); }
+.staySigned strong { font-size:13px; font-weight:550; }
+.invite {
+  display:grid; gap:13px; text-align:left; padding:16px;
+  background:color-mix(in srgb,var(--card) 76%,var(--tint));
+  border:1px solid color-mix(in srgb,var(--a) 22%,var(--line));
+  border-radius:17px;
+}
+.invite .logo { width:42px; height:42px; border-radius:11px; }
+.invite h3 { font-size:15px; letter-spacing:-.02em; line-height:1.35; }
+.invite .sub { font-size:13px; margin-top:4px; }
+.invite .btn { font-weight:560; border-radius:11px; }
+.invite .pale { background:var(--tint); color:var(--a); }
+.toolTabs .seg { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; border-radius:15px; padding:4px; }
+.toolTabs .seg button { padding:7px 4px; min-height:40px; font-size:13px; border-radius:10px; }
+.moreTools, .answerRow { display:grid; gap:var(--gap); }
+.kitHero > div > b { font-size:clamp(23px,5vw,32px); padding-top:5px; max-width:100%; overflow-wrap:anywhere; }
+.kitHero p { color:var(--ink2); font-size:14px; max-width:100%; overflow-wrap:anywhere; }
+.periodBanner { text-align:left; margin-bottom:var(--gap); padding:12px 15px; border:1px solid var(--line); background:var(--card); border-radius:15px; box-shadow:var(--shadow); gap:12px; }
+.periodBanner .sub,.lessonLine .sub { margin-top:3px; font-size:13px; line-height:1.4; }
+.lessonEta { color:var(--a); font-size:12px; background:var(--tint); padding:6px 9px; font-weight:560; border-radius:9px; flex:none; }
+.dayTabs { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; }
+.dayTabs button { min-height:47px; font-size:13px; font-weight:550; border-radius:10px; background:var(--soft); color:var(--dim); padding:8px 0 0; }
+.dayTabs button::after { content:''; display:block; margin:4px auto; width:4px; height:4px; border-radius:50%; }
+.dayTabs .hasClass::after { background:var(--a); }
+.dayTabs button[aria-pressed=true] { background:var(--solid); color:white; }
+.dayTabs .hasClass[aria-pressed=true]::after { background:white; }
+.lessonLine { display:flex; text-align:left; align-items:center; width:100%; gap:12px; padding:13px 0; border-top:1px solid var(--split); }
+.lessonLine .times { font-variant-numeric:tabular-nums; font-size:14px; font-weight:550; display:grid; gap:4px; width:45px; flex-shrink:0; }
+.lessonLine .grow { overflow-wrap:anywhere; }
+.lessonLine.current .times, .lessonLine.current .sub { color:var(--a); }
+#lessonForm input[type=time] { min-width:0; width:100%; line-height:1.25; display:block; max-width:100%; }
+#lessonForm input[type=time]::-webkit-date-and-time-value { text-align:left; }
+#packing .menuline { min-height:58px; padding-inline:0; }
+.bagCheck { display:grid; place-items:center; width:22px; height:22px; border:1.5px solid var(--faint); color:white; border-radius:7px; }
+[aria-pressed=true] .bagCheck { border-color:var(--solid); background:var(--solid); }
+.pointCuts { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; }
+.pointCuts .field { font-size:12px; }
+.pointCuts .field input { padding-inline:4px; text-align:center; }
+.pointOutput, .quizScore { display:flex; align-items:center; gap:14px; padding:16px; font-size:14px; line-height:1.45; color:var(--dim); background:var(--soft); border-radius:14px; }
+.pointOutput strong,.quizScore strong { color:var(--ink); font-size:23px; font-weight:610; font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+.pointOutput .badge { width:49px; height:49px; font-size:24px; }
+.quizTrack { width:100%; height:5px; border-radius:20px; overflow:hidden; background:var(--soft); }
+.quizTrack i { display:block; height:100%; border-radius:inherit; background:var(--solid); }
+#quizPlay > h3 { margin:5px 0; line-height:1.45; font-size:19px; }
+.answerRow { gap:10px; }
+.answerChoice { display:flex; min-height:53px; width:100%; align-items:center; gap:12px; text-align:left; color:var(--ink2); font-size:15px; line-height:1.4; padding:12px; border:1px solid var(--line); border-radius:14px; }
+.answerChoice span:first-child { flex:0 0 28px; height:28px; background:var(--soft); font-size:13px; font-weight:550; border-radius:9px; display:grid; place-items:center; }
+.answerChoice span:last-child { white-space:pre-wrap; overflow-wrap:anywhere; }
+.answerChoice.yes { --state:var(--green); }
+.answerChoice.no { --state:var(--red); }
+.answerChoice:is(.yes,.no) { opacity:1; color:var(--state); border-color:color-mix(in srgb,var(--state) 50%,var(--line)); background:color-mix(in srgb,var(--state) 7%,var(--card)); }
+.answerChoice:is(.yes,.no) span:first-child { background:color-mix(in srgb,var(--state) 10%,var(--card)); }
+#quizMsg:empty {display:none;}
+@media (hover:hover) { .answerChoice:enabled:hover,.periodBanner:hover { background:var(--hover); } }
+@media (prefers-reduced-motion:no-preference) {
+ .answerChoice,.dayTabs button { transition:background-color .2s, color .2s, border-color .2s; }
+ .answerChoice:active { transform:scale(.99); }
+}
+@media (max-width:380px),(max-width:744px) and (max-height:730px) {
+  .invite { padding:12px; gap:8px; }
+  .invite h3 { font-size:14px; }
+  .invite .sub { display:none; }
+  .invite .btn { font-size:13px; }
+  .invite .logo { width:35px; height:35px; }
+  #welcome:has(.invite) #introBody {margin-top:16px}
+  #welcome:has(.invite) .introActions {padding-top:16px}
+  .pointCuts{ gap:6px; }
+  .pointCuts .field { font-size:11px; }
+  .lessonLine,.periodBanner { gap:8px; }
+  .periodBanner .avatar, .lessonLine .avatar { width:32px; height:32px; }
+  .periodBanner .sub {font-size:12px;}
+  .periodBanner > svg {display:none;}
+  .periodBanner {padding:10px;}
+  .dayTabs button {font-size:12px;}
+}
+#versionNotice:empty,#nextClass:empty {display:none;}
+.periodBanner .sub,.periodName {display:block; white-space:normal;overflow-wrap:anywhere;}
+.periodName {line-height:1.3;}
+.quizScore .ring circle:first-child {stroke:var(--line);}
+.wrongList summary {display:flex;align-items:center;gap:6px;list-style:none;padding:9px 0;cursor:pointer;color:var(--a);font-size:14px;}
+.wrongList summary::-webkit-details-marker {display:none;}
+.wrongList[open] summary svg { transform:rotate(90deg); }
+.wrongList p {white-space:pre-wrap;}
+@media (max-width:620px) {
+  .periodBanner .periodLabel {display:none;}
+  .periodBanner .sub {font-variant-numeric:tabular-nums;}
+  .periodBanner > svg {display:none;}
+}
+
 </style>
 </head>
 <body>
@@ -5739,7 +5833,7 @@ function installMobile() {
   const os = isAndroidBrowser() ? 'android' : 'ios';
   const showCode = !isAppleBrowser() && !isAndroidBrowser() && !matchMedia('(max-width: 600px)').matches;
   const saved = !db.demo && (db.subjects.length || db.todos.length || db.exams.length ||
-    db.focus.length || db.cards?.length || db.meta.name);
+    db.focus.length || db.lessons.length || db.quizLog.length || db.cards?.length || db.meta.name);
   const backup = !homeMode() && !account?.cloud && saved
     ? `<div class="installBackup">Spremi kopiju dnevnika prije instalacije. Ako je dnevnik u aplikaciji prazan, odaberi <b>Postavke → Uvezi JSON</b>.<br>${link('export', 'Izvezi JSON', 'download')}</div>` : '';
   const intro = showCode
@@ -5805,6 +5899,7 @@ function mobileSupport() {
     installDone = true;
     installEvent = null;
     $('#welcome .getMobile')?.remove();
+    if ($('#invite') && onboarding?.step === 0) paintSetup();
     installControls();
     if (page === 'settings') render();
   });
@@ -5945,7 +6040,7 @@ function mailError(err) {
   if (err?.message === 'AUTOCONFIRM')
     return 'Prijava je privremeno zaustavljena jer potvrda e-pošte nije uključena.';
   if (
-    err?.message === 'SESSION' ||
+    ['SESSION','DETACHED'].includes(err?.message) ||
     [
       'refresh_token_not_found',
       'refresh_token_already_used',
@@ -6029,25 +6124,218 @@ async function sessionFor(c, data, provider) {
     throw e;
   }
 }
-async function useToken(a, force = false) {
-  if (!force && a.expires > Date.now() + 90000) return a.token;
-  if (a.renewing) return await a.renewing;
-  if (!a.refresh) throw Error('SESSION');
-  a.renewing = (async () => {
-    const data = await authRequest(a.config, '/token?grant_type=refresh_token', { refresh_token: a.refresh });
-    if (!a.refresh) {
-      revokeToken(a.config, data.access_token);
-      throw Error('SESSION');
-    }
-    setSession(a, data);
-    return a.token;
-  })();
+// Pristupni token živi samo u memoriji. Spremamo šifrirani podatak za obnovu,
+// odvojeno od dnevnika, sigurnosnih kopija i predmemorije aplikacije.
+const deviceStore = 'mojdnevnik.session.1.' + (authConfig()?.project || 'none');
+const preference = deviceStore + '.remember';
+function deviceMarker() {
+  try {return localStorage.getItem(deviceStore) || ''} catch {return ''}
+}
+function wantRemember() {
+  try {return localStorage.getItem(preference) !== 'off'} catch {return false}
+}
+function deviceLock(run) {
+  return navigator.locks?.request ? navigator.locks.request(deviceStore, run) : run();
+}
+function useStore(mode, operation) {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(deviceStore, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('session');
+    req.onerror = req.onblocked = () => reject(Error('STORE'));
+    req.onsuccess = () => {
+      const conn = req.result;
+      try {
+        const tx = conn.transaction('session', mode);
+        const op = operation(tx.objectStore('session'));
+        tx.oncomplete = () => {conn.close(); resolve(op.result)};
+        tx.onabort = tx.onerror = () => {conn.close(); reject(Error('STORE'))};
+      } catch (e) {conn.close(); reject(e)}
+    };
+  });
+}
+async function readRemembered(mark) {
+  const box = await useStore('readonly', s => s.get(mark));
+  if (!box || deviceMarker() !== mark) throw Error('DETACHED');
+  const bytesIn = await crypto.subtle.decrypt(
+    {name:'AES-GCM',iv:box.iv,additionalData:bytes(deviceStore + mark)},box.key,box.data
+  );
+  const item = JSON.parse(new TextDecoder().decode(bytesIn));
+  if (!authUuid.test(item.id) || !['email','google'].includes(item.provider) ||
+      typeof item.refresh !== 'string' || !item.refresh || item.refresh.length > 8192) throw Error('SESSION');
+  return {...item,key:box.key};
+}
+async function storeRemembered(a, mark, existingKey) {
+  const key = existingKey || await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  const iv = randomBytes(12);
+  const fields = {id:a.id,provider:a.provider,refresh:a.refresh};
+  const data = await crypto.subtle.encrypt(
+    {name:'AES-GCM',iv,additionalData:bytes(deviceStore + mark)},key,bytes(JSON.stringify(fields))
+  );
+  if (existingKey && deviceMarker() !== mark) throw Error('DETACHED');
+  await useStore('readwrite', s => s.put({key,iv,data}, mark));
+}
+async function forgetHere(mark) {
+  if (!mark) return;
   try {
-    return await a.renewing;
-  } finally {
-    a.renewing = null;
+    if (deviceMarker() === mark) localStorage.removeItem(deviceStore);
+  } catch {}
+  try {await useStore('readwrite', s => s.delete(mark))} catch {}
+}
+async function rememberHere(a, enabled) {
+  const previous = deviceMarker();
+  a.device = '';
+  try {
+    localStorage.setItem(preference, enabled ? 'on' : 'off');
+    if (!enabled) {
+      await forgetHere(previous);
+      return;
+    }
+    await deviceLock(async () => {
+      const mark = b64url(randomBytes(18));
+      const last = deviceMarker();
+      await storeRemembered(a, mark);
+      try {
+        localStorage.setItem(deviceStore, mark);
+        a.device = mark;
+      } catch (e) {await forgetHere(mark); throw e}
+      if (last) await forgetHere(last);
+    });
+  } catch {
+    await forgetHere(previous);
+    a.noStorage = enabled;
   }
 }
+function rememberField(checked) {
+  return `<label class="cloudConsent staySigned"><input type="checkbox" id="keepLogin" ${checked?'checked':''}>
+   <span><strong>Ostani prijavljen na ovom uređaju</strong><small>Isključi na zajedničkom računalu.</small></span></label>`;
+}
+function noteStorage(a) {
+  if (a.noStorage) {
+    a.noStorage = false;
+    notify('Ovaj preglednik nije spremio prijavu. Možeš nastaviti do zatvaranja aplikacije.', false, 6200);
+  }
+}
+function expiredSession(e) {
+  return ['refresh_token_not_found','refresh_token_already_used','bad_jwt','session_not_found','session_expired',
+    'user_not_found','user_banned','invalid_grant','email_not_confirmed'].includes(e?.code) ||
+    ['SESSION','MISMATCH','DETACHED'].includes(e?.message) || e?.status === 401;
+}
+async function useToken(a, force = false) {
+  if (a.device && deviceMarker() !== a.device) throw Error('DETACHED');
+  if (!force && a.expires > Date.now() + 90000) return a.token;
+  if (a.renewing) return a.renewing;
+  if (!a.refresh && !a.device) throw Error('SESSION');
+  const mark = a.device;
+  const run = async () => {
+    let box;
+    if (mark) {
+      box = await readRemembered(mark);
+      if (box.id !== a.id || box.provider !== a.provider || a.device !== mark) throw Error('DETACHED');
+    }
+    const data = await authRequest(a.config, '/token?grant_type=refresh_token', {refresh_token:box?.refresh || a.refresh});
+    if (mark ? (a.device !== mark || deviceMarker() !== mark) : !a.refresh) {
+      revokeToken(a.config, data.access_token);
+      throw Error('DETACHED');
+    }
+    setSession(a, data);
+    if (mark) await storeRemembered(a, mark, box.key);
+    return a.token;
+  };
+  a.renewing = mark ? deviceLock(run) : run();
+  try {return await a.renewing}
+  catch (e) {
+    if (mark && expiredSession(e)) await forgetHere(mark);
+    throw e;
+  } finally {a.renewing = null}
+}
+function afterStartup() {
+  welcome();
+  openInstallationLink();
+}
+let retryDevice = '';
+async function restoreLogin() {
+  const c = authConfig(), mark = deviceMarker();
+  if (!mark || !c || modal.open || account || onboarding) return afterStartup();
+  retryDevice = '';
+  show('Otvaram dnevnik', `<div class="form" id="restoring">
+    <div class="row"><span class="spin"></span><span>Provjeravam spremljenu prijavu…</span></div>
+    ${btn('guestNow','Nastavi kao gost','quiet')}</div>`);
+  const guard = $('#restoring'), epoch = accountEpoch;
+  const active = () => guard.isConnected && accountEpoch === epoch && !account;
+  try {
+    const saved = await readRemembered(mark);
+    if (!active()) return;
+    const a = {cloud:true, remember:true, device:mark, config:c, id:saved.id, provider:saved.provider, expires:0};
+    const token = await useToken(a,true);
+    if (!active()) return;
+    const user = await checkIdentity(c,token);
+    if (user.id !== a.id) throw Error('MISMATCH');
+    a.name = user.email;
+    if (!active()) return;
+    const doc = await cloudDoc(a);
+    if (!active()) return;
+    if (mark !== deviceMarker()) throw Error('DETACHED');
+    if (!doc) throw Error('SESSION');
+    const data = unpackDoc(doc);
+    cloudReady(a,data,doc.updateTime);
+    openInstallationLink();
+  } catch (e) {
+    if (!active()) return;
+    if (expiredSession(e) || e.name === 'OperationError') {
+      await forgetHere(mark);
+      if (!active()) return;
+      close();
+      mailForm();
+      errorForm('Spremljena prijava više ne vrijedi. Prijavi se ponovno.');
+      return;
+    }
+    retryDevice = mark;
+    show('Dnevnik trenutačno nije dostupan', `<div id="retryLogin" class="form">
+      <p class="hint">Prijava je sačuvana. Provjeri internetsku vezu. Podaci gosta odvojeni su od mrežnog dnevnika.</p>
+      ${btn('restoreLogin','Pokušaj ponovno','primary','reset')}${btn('guestNow','Nastavi kao gost','outlined')}
+      ${btn('noLogin','Zaboravi prijavu na ovom uređaju','quiet','signout')}</div>`);
+  }
+}
+function crossTabLogin() {
+  const a = account;
+  if (a?.device && deviceMarker() !== a.device) {
+    a.device = '';
+    a.token = a.refresh = '';
+    clearTimeout(a.soon);
+    if (a.dirty) {
+      a.failed = true;
+      a.reason = 'Prijava je promijenjena u drugoj kartici. Izvezi kopiju ili ponovno potvrdi prijavu.';
+      syncPaint(a);
+      mailAccount();
+    } else {
+      let guest;
+      try {guest = guestData()} catch {guest = fresh()}
+      activate(null,guest);
+      notify('Prijava je promijenjena u drugoj kartici.');
+    }
+  }
+}
+function maintainLogin() {
+  if (document.hidden || !navigator.onLine) return;
+  crossTabLogin();
+  if (retryDevice && deviceMarker() === retryDevice && $('#retryLogin')) {
+    close();
+    restoreLogin();
+    return;
+  }
+  const a = account;
+  if (a?.cloud && !a.deleting && a.refresh && !a.renewing && a.expires < Date.now() + 90000) {
+    useToken(a).catch(e => {
+      if (a === account && expiredSession(e)) {
+        a.failed = true;
+        a.reason = 'Prijava je istekla. Potvrdi prijavu u postavkama računa.';
+        a.refresh = '';
+        syncPaint(a);
+      }
+    });
+  }
+}
+
 async function cloudDoc(a, method = 'GET', text = null, revision = a.rev) {
   if (!authUuid.test(a.id) || (revision && !authUuid.test(revision))) throw Error('FORMAT');
   const create = method === 'PATCH' && !revision,
@@ -6125,7 +6413,7 @@ function syncError(a, err) {
     err.status === 401 ||
     err.code === 'refresh_token_not_found' ||
     err.code === 'refresh_token_already_used' ||
-    err.message === 'SESSION'
+    ['SESSION','DETACHED'].includes(err.message)
   )
     a.reason = 'Prijava je istekla. Za spremanje promjena ponovno potvrdi prijavu.';
   else a.reason = mailError(err);
@@ -6196,6 +6484,7 @@ function cloudReady(a, data, rev) {
   a.reason = '';
   activate(a, data);
   syncPaint(a);
+  if (a.noStorage) setTimeout(() => {if (a === account) noteStorage(a)}, 500);
 }
 async function manualSync() {
   const a = account;
@@ -6295,8 +6584,10 @@ async function exitCloud(discard = false) {
   }
   if (account !== a || a.syncing || (!discard && a.dirty)) return;
   clearTimeout(a.soon);
-  const token = a.token;
+  const token = a.token, previousMark = a.device;
+  a.device = '';
   a.token = a.refresh = '';
+  await forgetHere(previousMark);
   revokeToken(a.config, token);
   let guest;
   try {
@@ -6365,14 +6656,18 @@ function mailForm(mode = 'login', address = '') {
  ${field('E-pošta', 'email', address, 'type="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" autocomplete="username" required placeholder="ime@primjer.hr"')}
  ${reset ? '' : secretField('Lozinka', 'password', create)}
  ${create ? secretField('Ponovi lozinku', 'repeat', true) : ''}
+ ${reset ? '' : rememberField(wantRemember())}
  ${create ? `<label class="cloudConsent"><input type="checkbox" required name="consent"><span>Želim račun na mreži. Nakon registracije potvrdit ću adresu e-pošte. Koristit ću zasebnu lozinku za MojDnevnik.</span></label>` : reset ? '' : '<button type="button" class="link forgot" data-do="mail:forgot">Zaboravljena lozinka?</button>'}
  <div class="err" role="alert"></div>
  <button class="btn primary" type="submit">${reset ? 'Pošalji poveznicu' : create ? 'Izradi račun' : 'Prijavi se'}${I('arrow', 17)}</button></form>
- ${reset ? btn('mail:login', 'Natrag na prijavu', 'quiet') : `<div class="authFoot">${I('shield', 16)}<span>Dnevnik se sprema na Supabase. Osvježavanjem ili zatvaranjem stranice odjavljuješ se.</span></div>${oldLink()}`}
+ ${reset ? btn('mail:login', 'Natrag na prijavu', 'quiet') : `<div class="authFoot">${I('shield', 16)}<span>Dnevnik se sprema na Supabase. Aplikacija ne sprema lozinku.</span></div>${oldLink()}`}
  </div>`
   );
   const form = $('#mailForm');
   bindEyes(form);
+  if ($('#keepLogin')) $('#keepLogin').onchange = e => {
+    try {localStorage.setItem(preference,e.target.checked?'on':'off')} catch {}
+  };
   form.onsubmit = async (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -6414,7 +6709,7 @@ function mailForm(mode = 'login', address = '') {
         return;
       }
       const data = await authRequest(config, '/token?grant_type=password', { email, password });
-      await finishLogin(config, data, 'email', form);
+      await finishLogin(config, data, 'email', form, '', !!form.querySelector('#keepLogin')?.checked);
     } catch (err) {
       if (!form.isConnected) return;
       if (err.code === 'email_not_confirmed') return mailVerify(config, email, false);
@@ -6426,7 +6721,7 @@ function mailForm(mode = 'login', address = '') {
     }
   };
 }
-async function finishLogin(c, data, provider, guard, action = '') {
+async function finishLogin(c, data, provider, guard, action = '', remember = wantRemember()) {
   const previous = account;
   const ok = () => guard?.isConnected && previous === account;
   if (!ok()) {
@@ -6437,12 +6732,16 @@ async function finishLogin(c, data, provider, guard, action = '') {
   let active = false;
   try {
     if (!ok()) return;
+    a.remember = remember;
     if (action) {
       if (!previous?.cloud || previous.id !== a.id) throw Error('MISMATCH');
       if (previous.syncing) await previous.syncing;
       if (!ok()) return;
       const old = previous.token;
+      if (previous.renewing) await previous.renewing.catch(() => {});
+      if (!ok()) return;
       setSession(previous, data);
+      await rememberHere(previous, previous.remember ?? !!previous.device);
       active = true;
       if (previous.token !== old) revokeToken(previous.config, old);
       previous.reason = '';
@@ -6462,6 +6761,8 @@ async function finishLogin(c, data, provider, guard, action = '') {
     }
     if (remote) {
       const content = unpackDoc(remote);
+      await rememberHere(a, a.remember);
+      if (!ok()) {await forgetHere(a.device); return}
       cloudReady(a, content, remote.updateTime);
       active = true;
       notify('Prijava je uspjela. Dnevnik je ažuran.');
@@ -6546,13 +6847,13 @@ function firstOnline(a) {
       db.todos.length ||
       db.exams.length ||
       db.focus.length ||
-      db.cards?.length ||
+      db.cards?.length || db.lessons.length || db.quizLog.length ||
       db.meta.name
     );
   show(
     'Novi dnevnik',
     `<div class="form">${authArt('shield', 'Adresa je potvrđena', a.name)}
- <p class="hint">U tvoj dnevnik na Supabaseu spremaju se ocjene, bilješke, profil učenika, zadaci, kartice, ispiti, vrijeme učenja i postavke. Na drugim uređajima prijavi se istom adresom.</p>
+ <p class="hint">Na Supabase se spremaju ocjene, bilješke, profil učenika, zadaci, kartice, ispiti, raspored, popis za torbu, rezultati kvizova, vrijeme učenja i postavke. Na drugim uređajima prijavi se istom adresom.</p>
  ${canCopy ? `<div class="calc"><h3>Na ovom uređaju</h3><p class="sub">${nSub(db.subjects.length)} · ${nGr(db.rows.filter((r) => r.val).length)}</p><p class="hint mt">Kopiraj samo svoje podatke. Izvorna kopija ostaje na ovom uređaju.</p></div><button id="copyToCloud" class="btn primary">Kopiraj podatke na račun</button>` : ''}
  <button id="startOnline" class="btn ${canCopy ? 'outlined' : 'primary'}">Počni s praznim dnevnikom</button>
  <div role="alert" class="err"></div>${btn('close', 'Odustani', 'quiet')}</div>`
@@ -6570,6 +6871,8 @@ function firstOnline(a) {
       const stored = await cloudDoc(a, 'PATCH', text, '');
       if (!start.isConnected) return;
       if (!stored?.updateTime) throw Error('FORMAT');
+      await rememberHere(a, a.remember);
+      if (!start.isConnected) {await forgetHere(a.device); return}
       cloudReady(a, data, stored.updateTime);
       if (!copy) startSetup();
       else notify('Kopija je spremljena na račun.');
@@ -6597,11 +6900,25 @@ function mailAccount() {
  ${btn('sync', a.conflict ? 'Usporedi kopije' : a.dirty ? 'Pokušaj spremiti' : 'Provjeri promjene', 'primary', 'reset')}
  ${a.failed ? btn('reauth', 'Ponovno potvrdi prijavu', 'outlined', 'lock') : ''}
  <div>${menu('profile', 'cap', 'Profil učenika', 'Ime, razred i škola')}${menu('export', 'download', 'Izvezi kopiju', 'JSON kopija nije šifrirana.')}${menu('restore', 'file', 'Uvezi kopiju', 'Zamjenjuje podatke i postavke računa')}</div>
+ ${rememberField(!!a.device)}
  ${btn('logout', 'Odjavi se', 'outlined', 'signout')}
  ${a.dirty && a.failed ? btn('discardExit', 'Odjavi se bez spremanja', 'danger') : ''}
  ${btn('removeOnline', 'Izbriši mrežni dnevnik', 'quiet danger', 'trash')}</div>`
   );
   syncPaint(a);
+  $('#keepLogin').onchange = async e => {
+    const input=e.target;
+    input.disabled=true;
+    a.remember = input.checked;
+    if (a.renewing) await a.renewing.catch(() => {});
+    if (a !== account) return;
+    await rememberHere(a,input.checked);
+    if (a !== account) {await forgetHere(a.device);return}
+    input.checked=!!a.device;
+    input.disabled=false;
+    if (a.noStorage) return noteStorage(a);
+    notify(a.device ? 'Prijava je spremljena.' : 'Prijava vrijedi samo dok je aplikacija otvorena.');
+  };
 }
 function confirmPassword(remove = false) {
   const a = account;
@@ -6744,6 +7061,7 @@ function cardStudio() {
   const deckNames = [...new Set(all.map((c) => c.deck))].sort((a, b) => a.localeCompare(b, 'hr'));
   return `<section class="weekHero deckHero">${landscape()}<div><span>Ponavljanje za danas</span><b>${due.length} ${word(due.length, 'kartica', 'kartice', 'kartica')}</b>
  ${due.length ? btn('revise', 'Kreni učiti', 'primary', 'play') : all.length ? btn('practice', 'Vježbaj sve', 'primary', 'cards') : btn('makeCard', 'Napravi karticu', 'primary', 'plus')}</div></section>
+ ${db.cards.length>=2?btn('quiz','Pokreni brzi kviz','pale full','quiz'):''}
  <div class="duoCard">${btn('makeCard', 'Nova kartica', 'outlined', 'plus')}${btn('bulkCards', 'Zalijepi popis', 'outlined', 'paste')}</div>
  ${
    all.length
@@ -6768,6 +7086,7 @@ function readDeck(i) {
   show(
     deck,
     `<div class="form"><div class="duoCard">${btn('practice:' + i, 'Vježbaj', 'primary', 'play')}${btn('makeCard::' + i, 'Dodaj', 'outlined', 'plus')}</div>
+ ${list.length>=2?btn('quiz:'+i,'Kviz iz ove zbirke','pale','quiz'):''}
  <div>${list.map((c) => menu('makeCard:' + c.id, 'cards', c.q, c.due <= today() ? 'Za danas' : 'Ponovi ' + fmt(c.due))).join('')}</div></div>`
   );
 }
@@ -6996,15 +7315,139 @@ function accountType() {
 function accountEntry() {
   return `<button type="button" class="profileEntry row" data-do="account">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><span class="sub ellipsis" ${account?.cloud ? 'data-sync-text' : ''}>${esc(accountType())}</span></span>${I('right', 17, 'dim')}</button>`;
 }
+const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.5';
+const buildLabel = document.querySelector('meta[name=md-build]')?.content || '';
+const windowsPrefKey = 'mojdnevnik.automatski';
+let updateMode = 'idle', remoteVersion = '', lastChecked = 0, updateCount = 0;
+const releaseNumber = v => {
+  if(typeof v!=='string'||!/^[1-9]\d{0,3}\.(0|[1-9]\d{0,3})(\.(0|[1-9]\d{0,3}))?$/.test(v))return -1;
+  const [a,b,c=0]=v.split('.').map(Number);
+  return a*1e8+b*1e4+c;
+};
+function autoWindows(){
+  try{return localStorage.getItem(windowsPrefKey)!=='off'}catch{return false}
+}
+function updateLabel(){
+  const target=remoteVersion?' '+remoteVersion:'';
+  return ({
+    idle:desktop?(autoWindows()?'Automatska ažuriranja su uključena':'Ručna provjera'):(webInstall()?'Pri sljedećem otvaranju':'Samostalna HTML datoteka'),
+    latest:'Imaš najnoviju verziju.',
+    checking:'Provjeravam ima li novog izdanja…',
+    downloading:'Preuzimam i provjeravam verziju'+target+'…',
+    invalid:'Provjera ažuriranja nije uspjela. Zadržana je trenutačna verzija.',
+    offline:'Ažuriranje trenutačno nije dostupno. Pokušaj kasnije.',
+    blocked:'Windows nije dopustio zamjenu. Preuzmi izdanje u mapu u koju možeš spremati.',
+    slow:'Pričekaj deset sekundi prije nove provjere.',
+    ready:desktop?'Verzija'+target+' spremna je za sljedeće pokretanje.':'Dostupna je nova verzija'+target+'.',
+  })[updateMode] || '';
+}
+function updateEntry(){
+  return menu('updates','reset','Ažuriranja',updateLabel());
+}
+function updateBanner() {
+  if (updateMode!=='ready' || tour) return '';
+  return `<aside class="whatsNew"><span class="avatar">${I('download',20)}</span><div class="grow"><strong>${esc(updateLabel())}</strong></div>${btn('updates','Detalji','pale small')}</aside>`;
+}
+function updatePaint(){
+  for (const el of $$('[data-do="updates"] .sub, #versionState')) el.textContent = updateLabel();
+  const slot = $('#versionNotice');
+  if (slot) slot.innerHTML=updateBanner();
+  if ($('#updateAction')) $('#updateAction').innerHTML=updateActions();
+}
+function updateActions(){
+  if(!desktop && !webInstall())return `<a class="btn primary full" rel="noreferrer" target="_blank" href="${published}">Otvori web izdanje ${I('external',16)}</a>`;
+  if(updateMode==='ready')return desktop?btn('close','U redu','primary full'):btn('applyWeb','Učitaj novu verziju','primary full','reset');
+  if(updateMode==='checking'||updateMode==='downloading')return '<div class="centered"><div class="spin"></div></div>';
+  return btn('checkUpdates','Provjeri sada','primary full','reset');
+}
+function updatesDialog() {
+  show('Ažuriranja',`<div class="form"><div class="row"><span class="logo">${logo}</span>
+    <div><h3>MojDnevnik ${esc(versionLabel)}</h3><span class="sub">${desktop?'Windows · x64':homeMode()?'Web aplikacija':'Preglednik'}</span></div></div>
+    <p id="versionState" role="status" class="calc">${esc(updateLabel())}</p>
+    ${desktop?`<label class="cloudConsent staySigned"><input type="checkbox" id="automatic" ${autoWindows()?'checked':''}><span><strong>Automatski preuzmi ažuriranja</strong><small>Provjeri pri pokretanju i dok program radi.</small></span></label>
+    <p class="hint">Prije zamjene program provjerava potpis izdanja s GitHuba. Nastavi raditi, a novu verziju otvorit ćeš sljedećim pokretanjem.</p>`:
+    webInstall()?'<p class="hint">Aplikacija automatski dohvaća promjene kad imaš internet. Nova verzija učitat će se pri sljedećem otvaranju. Ne prekidamo učenje ni unos podataka.</p>':'<p class="hint">Za automatska ažuriranja otvori MojDnevnik na webu.</p>'}
+    <div id="updateAction">${updateActions()}</div>
+    ${desktop?btn('releasePage','Otvori izdanja na GitHubu','quiet','external'):`<a class="btn quiet" href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Što je novo? ${I('external',16)}</a>`}
+  </div>`);
+  if($('#automatic'))$('#automatic').onchange=e=>{
+    try{localStorage.setItem(windowsPrefKey,e.target.checked?'on':'off')}
+    catch{e.target.checked=autoWindows();return notify('Postavka se nije spremila.')}
+    if(e.target.checked)checkUpdates(true);
+    else notify('Buduće provjere pokreni ručno.');
+    updatePaint();
+  };
+}
+async function checkUpdates(manual=false){
+  if (updateMode==='ready'||['checking','downloading'].includes(updateMode))return;
+  if (!manual && (document.hidden || !navigator.onLine || Date.now()-lastChecked<3600000 || (desktop&&!autoWindows())))return;
+  if(!desktop && !webInstall())return;
+  lastChecked=Date.now();
+  const id=++updateCount;
+  updateMode='checking';
+  updatePaint();
+  try{
+    if(desktop) {
+      window.chrome.webview.postMessage('check-updates');
+      setTimeout(()=>{
+        if(id===updateCount && ['checking','downloading'].includes(updateMode)){
+          updateMode='offline';updatePaint();
+        }
+      },125000);
+      return;
+    }
+    const res=await fetch('./verzija.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(12000)});
+    if(!res.ok)throw Error('NETWORK');
+    const data=await res.json();
+    if(releaseNumber(data.version)<0||!/^[a-f0-9]{16}$/.test(data.build))throw Error('FORMAT');
+    const next = releaseNumber(data.version)>releaseNumber(versionLabel) ||
+      (data.version===versionLabel && data.build!==buildLabel);
+    if ('serviceWorker' in navigator) {
+      const reg=await navigator.serviceWorker.getRegistration('./');
+      if(reg?.active && (next||manual))await reg.update().catch(()=>{});
+    }
+    if(id!==updateCount)return;
+    remoteVersion=next?data.version:'';
+    updateMode=next?'ready':'latest';
+  }catch{if(id===updateCount)updateMode='offline'}
+  updatePaint();
+}
+function scheduleUpdates() {
+  if(desktop)window.addEventListener('md-update',e=>{
+    if(!['checking','latest','downloading','ready','invalid','blocked','offline','slow'].includes(e.detail?.status))return;
+    if(updateMode==='ready'&&e.detail.status!=='ready')return;
+    updateMode=e.detail.status;
+    if(releaseNumber(e.detail.version)>0)remoteVersion=e.detail.version;
+    updatePaint();
+    if(updateMode==='ready' && !modal.open && !onboarding && !tour)notify(updateLabel(),false,5500);
+  });
+  const automatic=()=>checkUpdates();
+  if(!desktop&&'serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(navigator.onLine && Date.now()-lastChecked>15000)checkUpdates(true);
+  });
+  window.addEventListener('online',()=>{if(updateMode==='offline')lastChecked=0;automatic()});
+  document.addEventListener('visibilitychange',automatic);
+  setTimeout(automatic,2000);
+  setInterval(automatic,3600000);
+}
+async function applyWeb(confirmed=false) {
+  if(desktop || updateMode!=='ready' || !$(confirmed?'#yes':'#updateAction'))return;
+  if(!navigator.onLine)return notify('Za ažuriranje se poveži s internetom.');
+  if(!confirmed && account && !account.device)return confirmBox('Učitati novu verziju?', 'Prijava nije spremljena na ovom uređaju. Nakon osvježavanja trebat ćeš se ponovno prijaviti.', 'Učitaj',()=>applyWeb(true));
+  if(account?.cloud && account.dirty && !(await writeCloud(account)))return notify('Prvo spremi promjene u dnevniku.');
+  if(!$(confirmed?'#yes':'#updateAction')||saving||account?.dirty||account?.failed||account?.syncing||account?.deleting||account?.conflict)return notify('Pričekaj da se završi spremanje.');
+  location.reload();
+}
+
 function downloadEntry() {
   return desktop
-    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.4 · PDF radi i bez interneta</span></span></div>`
-    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.4 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
+    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.5 · PDF radi i bez interneta</span></span></div>`
+    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.5 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
 }
 function downloadWindows() {
   show(
     'Aplikacija za Windows',
-    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.4</h3><span class="sub">Windows 10 i 11 · x64 · oko 9 MB</span></div></div><p>Preuzmi datoteku i pokreni je na računalu. Za čitanje PDF-a i spremanje ocjena nije potrebna veza s internetom.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Ovo izdanje nema digitalni potpis izdavača.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.4/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
+    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.5</h3><span class="sub">Windows 10 i 11 · x64 · oko 23 MB</span></div></div><p>Ako imaš stariji program, zatvori ga i zamijeni novom datotekom. Od verzije 1.5 program sam provjerava ažuriranja. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.5/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
   );
 }
 function accountDialog() {
@@ -7125,11 +7568,12 @@ async function beginOAuth(provider, action = '') {
       'Prijava Googleom',
       `<p>Za prijavu Googleom otvori MojDnevnik na webu ili u aplikaciji za Windows.</p><a class="btn primary full mt" href="${published}" rel="noreferrer">Otvori MojDnevnik na webu</a>`
     );
+  const remember = $('#keepLogin')?.checked ?? wantRemember();
   const version = busyLogin('Pripremam prijavu Googleom…');
   try {
     const verifier = b64url(randomBytes(48)),
       attempt = b64url(randomBytes());
-    const state = { verifier, provider, project: config.project, start: Date.now() };
+    const state = { verifier, provider, remember, project: config.project, start: Date.now() };
     // Kad je otvoren stari ili mrežni račun, zadrži neriješene promjene na izvornom zaslonu.
     if (!desktop && account) {
       if (!window.BroadcastChannel) throw Error('WINDOW');
@@ -7215,7 +7659,7 @@ async function redeem(code, state, config, version, action = '') {
       auth_code: code,
       code_verifier: state.verifier,
     });
-    await finishLogin(config, data, 'google', guard, action);
+    await finishLogin(config, data, 'google', guard, action, state.remember === true);
   } catch (e) {
     if (guard.isConnected && version === loginId) authFailure(mailError(e));
   }
@@ -7305,7 +7749,7 @@ let onboarding = null,
   firstVisit = false;
 const sessionLengths = [15, 25, 45, 60],
   dayCounts = [1, 2, 3, 4],
-  visitKey = 'mojdnevnik.welcome.14';
+  visitKey = 'mojdnevnik.welcome.15';
 const sessionMin = (o = db) => (sessionLengths.includes(o.sessionMin) ? o.sessionMin : 25);
 const dayCount = (o = db) => (dayCounts.includes(o.dayCount) ? o.dayCount : 2);
 function idleTimer(o = db, sid = '') {
@@ -7363,7 +7807,7 @@ function welcome() {
   try {
     if (localStorage.getItem(visitKey) === 'done') return;
     firstVisit =
-      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13');
+      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14');
     if (firstVisit) startSetup(true);
     else {
       upgradeVisible = true;
@@ -7375,7 +7819,7 @@ function welcome() {
 }
 function welcomeRow() {
   if (!upgradeVisible || tour) return '';
-  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.4</strong><p class="sub">Isprobaj kartice za učenje, nove boje i prikaze dnevnika.</p></div><div class="row">${btn('section:cards', 'Kartice', 'pale small')}${btn('go:settings', 'Izgled', 'outlined small', 'palette')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
+  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.5</strong><p class="sub">Isprobaj raspored sati, kviz iz kartica i kalkulator bodova.</p></div><div class="row">${btn('section:extras', 'Novi alati', 'pale small')}${btn('go:settings', 'Postavke', 'outlined small', 'settings')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
 }
 function motionToggle(inside = false) {
   const on = !!(inside ? onboarding.prefs : db).reduceMotion;
@@ -7549,6 +7993,7 @@ function themeChoices(p) {
  <div class="questionLabel">Stil prikaza</div>${lookPicker(p, true)}${motionToggle(true)}</div>`;
 }
 function setupBody(s, p) {
+  if (s === 0 && askInstall()) return inviteInstall();
   if (s === 1) return goalInput(p);
   if (s === 2) return studyChoices(p);
   if (s === 3) return themeChoices(p);
@@ -7579,7 +8024,7 @@ function paintSetup(dir = 1) {
   box.innerHTML = `<div class="introShell">
  <div class="welcomeArt">${landscape()}<div class="brand"><span class="logo">${logo}</span><strong>MojDnevnik</strong></div><div id="setupGraphic">${setupPreview(p)}</div><div class="secureFoot row">${I('lock', 15)}${account?.cloud ? 'Sinkronizacija je uključena' : 'Podaci gosta ostaju na uređaju'}</div></div>
  <div class="introMain">
- <div class="introBar between">${hide ? `<span class="brand">${s ? '' : `<span class="logo">${logo}</span>`}<strong>${s ? 'Postavljanje' : 'MojDnevnik'}</strong></span>` : `<button type="button" data-do="introBack" class="row">${I('back', 17)}Natrag</button>`}${s === 0 ? installIntro() : ''}<button type="button" data-do="introCancel">${first ? 'Preskoči' : 'Odustani'}</button></div>
+ <div class="introBar between">${hide ? `<span class="brand">${s ? '' : `<span class="logo">${logo}</span>`}<strong>${s ? 'Postavljanje' : 'MojDnevnik'}</strong></span>` : `<button type="button" data-do="introBack" class="row">${I('back', 17)}Natrag</button>`}${s === 0 && !askInstall() ? installIntro() : ''}<button type="button" data-do="introCancel">${first ? 'Preskoči' : 'Odustani'}</button></div>
  ${s ? `<div class="introMeter"><div class="between"><span>${['', 'Cilj', 'Učenje', 'Izgled', 'Ocjene'][s]}</span><span>${s} od 4</span></div><div>${[1, 2, 3, 4].map((n) => `<i class="${n <= s ? 'visited' : ''}"></i>`).join('')}</div></div>` : ''}
  <div class="introSlide ${dir < 0 ? 'backSlide' : ''}">
  <h2 tabindex="-1" id="introTitle">${introTitles[s]}</h2><p class="introHint">${introHints[s]}</p>
@@ -7813,6 +8258,10 @@ function fresh() {
     todos: [],
     focus: [],
     cards: [],
+    lessons: [],
+    packed: {date:'',ids:[]},
+    limits: [50,65,80,90],
+    quizLog: [],
     look: 0,
     timer: { sid: '', min: 25, rest: false, left: 1500, end: 0 },
   };
@@ -7968,6 +8417,7 @@ function validate(o) {
     );
     ids.add(c.id);
   }
+  validateExtras(o,ok,id,ids);
   let t = o.timer;
   ok(
     t &&
@@ -8159,6 +8609,7 @@ try {
   sidebarMini = localStorage.getItem('mojdnevnik.sidebar') === 'compact';
 } catch {}
 const toolNames = {
+  extras: 'Još alata',
   cards: 'Kartice za učenje',
   focus: 'Fokus',
   todos: 'Zadaci',
@@ -8236,7 +8687,7 @@ function nav() {
     <div class="navGroup"><div class="navCaption">Dnevnik</div>
     ${item('go:home', 'home', 'Pregled')}${item('go:grades', 'book', 'Ocjene')}${item('go:calendar', 'calendar', 'Vremenik', n)}${item('section:todos', 'checkCircle', 'Zadaci', tasks)}</div>
     <div class="navGroup"><div class="navCaption">Učenje</div>
-    ${item('coach', 'coach', 'AI pomoćnik')}${item('section:focus', 'timer', 'Fokus')}${item('section:cards', 'cards', 'Kartice')}${item('section:plan', 'goal', 'Planer uspjeha')}${item('section:measures', 'notebook', 'Evidencija')}</div>
+    ${item('coach', 'coach', 'AI pomoćnik')}${item('section:focus', 'timer', 'Fokus')}${item('section:cards', 'cards', 'Kartice')}${item('section:plan', 'goal', 'Planer uspjeha')}${item('section:measures', 'notebook', 'Evidencija')}${item('section:extras','tools','Još alata')}</div>
     </nav>
     <div class="sidefoot">${webInstall() ? item('install', 'mobilePhone', 'Za mobitel') : ''}${desktop ? '' : item('windows', 'windows', 'Za Windows')}${item('go:upload', 'upload', 'Učitaj podatke')}${item('go:settings', 'settings', 'Postavke')}
     <button class="identity row" data-do="account" title="${esc(accountTitle())}">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><small class="ellipsis" ${account?.cloud ? 'data-sync-text' : ''}>${esc(accountType())}</small></span>${I('chevrons', 16, 'dim')}</button></div>`;
@@ -8255,7 +8706,7 @@ function render() {
   const st = summarize(),
     home = page === 'home',
     title = page === 'tools' ? toolNames[tool] || 'Alati' : routes[page][0];
-  document.title = title + ' · MojDnevnik 1.4';
+  document.title = title + ' · MojDnevnik 1.5';
   const date = fmt(today(), 'long');
   const label = db.demo
     ? `<button class="demoTag" data-do="go:upload" title="Otvori uvoz podataka">Primjer ${I('down', 12)}</button>`
@@ -8285,7 +8736,7 @@ function render() {
     settings: settingsPage,
   }[page](st);
   $('#app').innerHTML =
-    bar + `<div class="workspace page-${page}">${head}${home ? welcomeRow() : ''}${body}</div>`;
+    bar + `<div class="workspace page-${page}">${head}${home ? '<div id="versionNotice">'+updateBanner()+'</div>'+welcomeRow() : ''}${body}</div>`;
   const screen = page + (page === 'tools' ? tool : page === 'grades' ? pane + selected : '');
   if (!tour && screen !== lastScreen) $('.workspace').classList.add('sceneIn');
   if (!tour && page === 'home' && screen !== lastScreen) animateValue();
@@ -8529,7 +8980,7 @@ function dashboard(st) {
       .sort(desc);
   const week = eventCount(up);
   const strip = `<div class="week">${Array.from({ length: 7 }, (_, i) => dayCell(shift(i), week, true)).join('')}</div>`;
-  return `${quickStats()}<div class="dash">
+  return `${quickStats()}<div id="nextClass">${lessonPreview()}</div><div class="dash">
  ${hero(st)}${timerPanel(true)}
  ${section(
    'Sljedeći ispiti',
@@ -9440,6 +9891,308 @@ function planner(st) {
      : ''
  }`;
 }
+Object.assign(icons,{
+  timetable:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M7.5 2.5V6m9-3.5V6M3 9h18M10 9v12m-7-6h18"/>',
+  score:'<rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 12h1m3 0h.1m3.3 0h.6M8 16.5h1m3 0h.1m3.3 0h.6"/>',
+  quiz:'<path d="M7 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="7" y="2.5" width="10" height="5" rx="2"/><path d="m8 14 2.5 2.5L16 11"/>',
+  bag:'<path d="M5 21a2 2 0 0 1-2-2v-8a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8v8a2 2 0 0 1-2 2ZM8 9h8"/><rect x="7" y="13" width="10" height="8" rx="2"/>',
+});
+const dismissKey = 'mojdnevnik.install.asked';
+function askInstall() {
+  if (!webInstall() || homeMode() || installDone || !onboarding?.first || location.search === '?instaliraj') return false;
+  try {return !localStorage.getItem(dismissKey)} catch {return false}
+}
+function inviteInstall() {
+  const mobile = isAndroidBrowser() || isAppleBrowser() || matchMedia('(max-width: 600px)').matches;
+  return `<section id="invite" class="invite">
+    <div class="row"><span class="logo">${logo}</span><div class="grow">
+    <h3>${mobile ? 'Želiš li dodati MojDnevnik na početni zaslon?' : 'Želiš li MojDnevnik i na mobitelu?'}</h3>
+    <p class="sub">${mobile ? 'Otvori dnevnik jednim dodirom.' : 'Skeniraj QR kod kamerom mobitela.'}</p></div></div>
+    <div class="duoCard">${btn('install',mobile ? 'Da, instaliraj' : 'Pokaži QR kod','pale','download')}${btn('laterInstall','Možda kasnije','quiet')}</div></section>`;
+}
+function dismissInvite() {
+  try {localStorage.setItem(dismissKey,'done')} catch {}
+  if ($('#invite') && onboarding?.step === 0) paintSetup();
+}
+const classWeekdays = ['Ponedjeljak','Utorak','Srijeda','Četvrtak','Petak','Subota','Nedjelja'];
+const dow = date => (asDate(date).getDay()+6)%7;
+const nowMinutes = () => {const t=new Date();return t.getHours()*60+t.getMinutes()};
+const timeText = min => pad(Math.floor(min/60))+':'+pad(min%60);
+const timeNumber = s => /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? +s.slice(0,2)*60 + (+s.slice(3)) : -1;
+const onDay = day => db.lessons.filter(l=>l.day===day).sort((a,b)=>a.from-b.from);
+const valueText = n => new Intl.NumberFormat('hr-HR',{maximumFractionDigits:2}).format(n);
+function validLimits(a) {
+  return Array.isArray(a) && a.length === 4 && a.every((t,i)=>Number.isInteger(t) && t>0 && t<=100 && (!i||t>a[i-1]));
+}
+function validateExtras(o,ok,id,ids) {
+  if (o.lessons===undefined) o.lessons=[];
+  if (o.packed===undefined) o.packed={date:'',ids:[]};
+  if (o.limits===undefined) o.limits=[50,65,80,90];
+  if (o.quizLog===undefined) o.quizLog=[];
+  ok(Array.isArray(o.lessons) && o.lessons.length<=150 && validLimits(o.limits));
+  for (const l of o.lessons) {
+    ok(l && id(l.id) && !ids.has(l.id) && typeof l.name==='string' && clean(l.name) && l.name.length<=100 &&
+      typeof l.room==='string' && l.room.length<=45 && Number.isInteger(l.day) && l.day>=0 && l.day<=6 &&
+      Number.isInteger(l.from) && Number.isInteger(l.to) && l.from>=0 && l.from<l.to && l.to<1440);
+    ids.add(l.id);
+  }
+  ok(o.packed && (o.packed.date===''||valid(o.packed.date)) && Array.isArray(o.packed.ids) && o.packed.ids.length<=150 && o.packed.ids.every(id));
+  ok(Array.isArray(o.quizLog) && o.quizLog.length<=40);
+  for (const r of o.quizLog)
+    ok(r && valid(r.date) && typeof r.name==='string' && r.name.length<=90 && Number.isInteger(r.total) && r.total>0 && r.total<=100 &&
+        Number.isInteger(r.right) && r.right>=0 && r.right<=r.total);
+}
+function nextLesson(skipToday=false) {
+  if (!db.lessons.length) return null;
+  const minute=nowMinutes();
+  for(let n=skipToday?1:0;n<=7;n++){
+    const date=shift(n), l=onDay(dow(date)).find(x=>n>0 || x.to>minute);
+    if(l) return {...l,date,n,active:!n && l.from<=minute};
+  }
+  return null;
+}
+function lessonPreview() {
+  const l = nextLesson();
+  if (!l) return '';
+  const label = l.active ? 'U tijeku' : 'Sljedeći sat';
+  const eta = l.active ? 'Još '+(l.to-nowMinutes())+' min' : !l.n ? 'Za '+(l.from-nowMinutes())+' min' : l.n===1 ? 'Sutra' : classWeekdays[l.day];
+  return `<button type="button" class="row periodBanner full" data-do="schedule:${l.day}">${avatar(l.name)}<span class="grow">
+    <strong class="periodName">${esc(l.name)}</strong><span class="sub"><span class="periodLabel">${label} · </span><span class="nobreak">${timeText(l.from)} – ${timeText(l.to)}</span>${l.room?' · '+esc(l.room):''}</span>
+    </span><span class="lessonEta" aria-label="${label} · ${eta}">${eta}</span>${I('right',16,'dim')}</button>`;
+}
+function moreTools() {
+  const q = db.quizLog.at(-1), l=nextLesson();
+  return `<div class="moreTools">
+    <section class="weekHero kitHero">${landscape()}<div><span>Tjedni raspored</span>
+    <b>${l?esc(l.name):'Raspored sati'}</b><p>${l?classWeekdays[l.day]+' · '+timeText(l.from)+' – '+timeText(l.to)+(l.room?' · '+esc(l.room):''):'Dodaj sate i učionice za svaki dan.'}</p>
+    ${btn('schedule','Otvori raspored','primary','timetable')}</div></section>
+    <div class="card">${menu('quiz','quiz','Brzi kviz',q?'Zadnji rezultat · '+q.right+' od '+q.total:'Provjeri znanje iz svojih kartica')}
+    ${menu('points','score','Kalkulator bodova','Procijeni ocjenu prema svojim pragovima')}
+    ${menu('packBag','bag','Spremi torbu','Popis predmeta za sljedeći školski dan')}</div>
+    ${db.quizLog.length ? section('Rezultati kvizova',db.quizLog.slice(-5).reverse().map(q=>`<div class="menuline"><span class="grow"><strong>${esc(q.name)}</strong><span class="sub">${fmt(q.date,'rel')} · ${q.right} od ${q.total}</span></span><strong class="accent">${Math.round(q.right/q.total*100)} %</strong></div>`).join('')):''}
+  </div>`;
+}
+function timetable(chosen) {
+  const day=chosen!=='' && chosen!=null && +chosen>=0 && +chosen<=6 ? +chosen : nextLesson()?.day ?? Math.min(dow(today()),4);
+  const items=onDay(day), minute=nowMinutes();
+  const current=dow(today())===day;
+  const rows=items.map(l=>{
+    const cur = current && l.from<=minute && minute<l.to;
+    return `<button class="lessonLine${cur?' current':''}" type="button" data-do="lesson:${day}:${l.id}">
+      <span class="times">${timeText(l.from)}<small>${timeText(l.to)}</small></span>${avatar(l.name)}
+      <span class="grow"><strong>${esc(l.name)}</strong><span class="sub">${cur?'U tijeku · ':''}${esc(l.room||'Bez učionice')}</span></span>${I('right',16,'dim')}</button>`;
+  }).join('');
+  show('Raspored sati',`<div class="form timetable">
+    ${db.demo ? '<p class="hint">Uređuješ primjer dnevnika. Za svoj raspored prvo odaberi '+link('clear','Kreni bez primjera')+'.</p>' : ''}
+    <div class="dayTabs">${classWeekdays.map((x,i)=>`<button type="button" title="${x}" aria-label="${x}" class="${onDay(i).length?'hasClass':''}" aria-pressed="${i===day}" data-do="schedule:${i}">${['Pon','Uto','Sri','Čet','Pet','Sub','Ned'][i]}</button>`).join('')}</div>
+    <div class="between"><h3>${classWeekdays[day]}${current?' · danas':''}</h3>${ic('lesson:'+day,'plus','Dodaj sat','sm pale')}</div>
+    ${rows?`<div>${rows}</div>`:`<div class="empty"><div class="avatar">${I('timetable')}</div><h3>Nema upisanih sati</h3><p>Sati se ponavljaju svaki tjedan.</p></div>`}
+    ${btn('lesson:'+day,'Dodaj sat','primary','plus')}
+    ${db.lessons.length?btn('packBag','Spremi torbu','outlined','bag'):''}</div>`);
+}
+function editLesson(day,id) {
+  const d=Number(day), old=db.lessons.find(l=>l.id===id);
+  if (!Number.isInteger(d)||d<0||d>6||(id&&!old)) return;
+  const list=onDay(d), start=old?.from ?? Math.min(1380,(list.at(-1)?.to??475)+5);
+  const names=[...new Set([...db.subjects.map(s=>s.name),...db.lessons.map(l=>l.name)])].filter(x=>x.length<=100);
+  show(old?'Uredi sat':'Novi sat',`<form class="form" id="lessonForm">
+    <label class="field">Dan<select name="day">${classWeekdays.map((n,i)=>`<option value="${i}" ${i===d?'selected':''}>${n}</option>`).join('')}</select></label>
+    ${field('Predmet','name',old?.name||'','list="classNames" maxlength="100" required placeholder="Npr. Matematika" autocomplete="off"')}
+    <datalist id="classNames">${names.map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist>
+    <div class="grid">${field('Početak','from',timeText(start),'type="time" required')}${field('Završetak','to',timeText(old?.to??(start+45)),'type="time" required')}</div>
+    ${field('Učionica','room',old?.room||'','maxlength="45" placeholder="Nije obvezno"')}
+    <p class="hint">Sat će se ponavljati svaki tjedan.</p><div class="err" role="alert"></div>
+    <button class="btn primary" type="submit">Spremi sat</button>
+    <div class="between">${link('schedule:'+d,'Natrag','back')}${old?btn('dropLesson:'+old.id,'Izbriši sat','quiet danger','trash'):''}</div></form>`);
+  const form=$('#lessonForm');
+  form.elements.from.onchange=()=>{
+    const n=timeNumber(form.elements.from.value);
+    if (!old&&n>=0&&n+45<1440)form.elements.to.value=timeText(n+45);
+  };
+  form.onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();
+    const fd=new FormData(form);
+    const item={id:old?.id||uid(),day:+fd.get('day'),name:clean(fd.get('name')),room:clean(fd.get('room')),
+      from:timeNumber(fd.get('from')),to:timeNumber(fd.get('to'))};
+    if (!item.name || item.from<0 || item.to<=item.from) return errorForm('Upiši predmet i vrijeme završetka nakon početka sata.');
+    if (!old && db.lessons.length>=150)return errorForm('Raspored može sadržavati do 150 sati.');
+    if (onDay(item.day).some(l=>l.id!==item.id && l.from<item.to && l.to>item.from)) return errorForm('U to vrijeme već imaš sat. Provjeri početak i završetak.');
+    snapshot();
+    if(old)Object.assign(old,item);else db.lessons.push(item);
+    db.packed.ids=db.packed.ids.filter(i=>i!==item.id);
+    changed('',true);
+    timetable(item.day);
+  };
+}
+function deleteLesson(id) {
+  const l=db.lessons.find(x=>x.id===id);
+  if (!l) return;
+  confirmBox('Izbrisati sat?', l.name+' · '+classWeekdays[l.day]+' u '+timeText(l.from),'Izbriši',()=>{
+    snapshot();
+    db.lessons=db.lessons.filter(x=>x.id!==id);
+    db.packed.ids=db.packed.ids.filter(i=>i!==id);
+    changed('Sat je izbrisan.',true);
+  },true);
+}
+function schoolBag() {
+  const next=nextLesson(true);
+  if (!next) return show('Spremi torbu',empty('Prvo dodaj raspored','Iz rasporeda ćemo složiti popis predmeta za sljedeći školski dan.',btn('schedule','Otvori raspored','primary'),'bag'));
+  const seen=new Set(), items=onDay(next.day).filter(l=>{
+    const key=norm(l.name);
+    if(seen.has(key)) return false;
+    seen.add(key);return true;
+  });
+  const marked=()=>db.packed.date===next.date ? db.packed.ids:[];
+  show('Spremi torbu',`<div class="form"><h3>${fmt(next.date,'long')}</h3><p class="hint">Označi predmete za koje su knjige i pribor spremni. Popis se temelji na tjednom rasporedu.</p>
+    <div id="packing"></div><p class="accent" role="status" id="packState"></p>${btn('schedule:'+next.day,'Pogledaj raspored','outlined','timetable')}</div>`);
+  function paint() {
+    const ids=marked();
+    $('#packing').innerHTML=items.map(l=>`<button type="button" class="menuline" data-pack="${l.id}" aria-pressed="${ids.includes(l.id)}">
+      ${avatar(l.name)}<span class="grow wrap">${esc(l.name)}</span><span class="bagCheck">${ids.includes(l.id)?I('check',16):''}</span></button>`).join('');
+    const count=items.filter(l=>ids.includes(l.id)).length;
+    $('#packState').textContent=count===items.length?'Sve je spremno za sljedeći školski dan.':count+' od '+items.length+' spremno';
+  }
+  paint();
+  $('#packing').onclick=e=>{
+    const id=e.target.closest('[data-pack]')?.dataset.pack;
+    if (!id) return;
+    if (nextLesson(true)?.date!==next.date) return schoolBag();
+    const ids=marked();
+    db.packed={date:next.date,ids:ids.includes(id)?ids.filter(i=>i!==id):[...ids,id]};
+    save();paint();
+    $('#packing [data-pack="'+id+'"]')?.focus({preventScroll:true});
+  };
+}
+function pointCalculator() {
+  show('Kalkulator bodova',`<form id="scoreForm" class="form">
+   <div class="grid">${field('Osvojeni bodovi','won','','inputmode="decimal" maxlength="9" placeholder="Npr. 17,5"')}${field('Ukupno bodova','max','','inputmode="decimal" maxlength="9" placeholder="Npr. 20"')}</div>
+   <div class="pointOutput" id="scoreOutput" role="status"></div>
+   <h3>Pragovi za ocjene</h3><p class="hint">Procjena ovisi o kriterijima nastavnika. Upiši najmanji postotak za svaku ocjenu.</p>
+   <div class="pointCuts">${db.limits.map((v,i)=>field('Za '+(i+2)+' (%)','p'+i,v,'inputmode="numeric" maxlength="3" required')).join('')}</div>
+   <div class="err" role="alert"></div><button class="btn primary" type="submit">Spremi pragove</button>
+   <button class="btn quiet" type="button" id="defaultCuts">Vrati početne pragove</button></form>`);
+  const f=$('#scoreForm'), out=$('#scoreOutput');
+  const limits=()=>[0,1,2,3].map(i=>+f.elements['p'+i].value);
+  const points=s=>/^\d{1,6}([,.]\d{1,2})?$/.test(s.trim())?Math.round(Number(s.replace(',','.'))*100):NaN;
+  function paint(){
+    const cuts=limits(), got=points(f.elements.won.value), max=points(f.elements.max.value);
+    f.querySelector('.err').textContent='';
+    if(!validLimits(cuts))return out.textContent='Pragovi moraju rasti od 1 do 100 %.';
+    if (!f.elements.won.value || !f.elements.max.value) return out.textContent='Upiši oba broja za procjenu ocjene.';
+    if(!Number.isFinite(got)||!(max>0)||got>max)return out.textContent='Provjeri bodove. Ukupan broj mora biti veći od nule, a osvojeni bodovi ne smiju ga premašiti.';
+    const mark=1+cuts.filter(v=>got*100>=max*v).length;
+    const left=mark===5?0:(Math.ceil(max*cuts[mark-1]/100)-got)/100;
+    out.innerHTML=`${badge(mark)}<div class="grow"><strong>${valueText(got/max*100)} %</strong><span class="sub">${mark===5?'Dosegnut je prag za peticu.':'Za ocjenu '+(mark+1)+' trebaš još '+valueText(left)+' '+(Number.isInteger(left)?word(left,'bod','boda','bodova'):'boda')+'.'}</span></div>`;
+  }
+  f.oninput=paint;
+  $('#defaultCuts').onclick=()=>{[50,65,80,90].forEach((v,i)=>f.elements['p'+i].value=v);paint()};
+  f.onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();
+    if (!validLimits(limits()))return errorForm('Unesi rastuće cijele postotke od 1 do 100.');
+    db.limits=limits();
+    if(save())notify('Pragovi su spremljeni.');
+  };
+  paint();
+}
+
+function shuffleCopy(source){
+  const list=source.slice();
+  for(let i=list.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [list[i],list[j]]=[list[j],list[i]];
+  }
+  return list;
+}
+function quizStart(index='') {
+  const decks=[...new Set(db.cards.map(c=>c.deck))];
+  const initial=index!==''?db.cards[+index]?.deck:null;
+  if (db.cards.length<2)
+    return show('Brzi kviz',empty('Dodaj barem dvije kartice','Za kviz su potrebna različita pitanja i odgovori. Zalijepi više parova odjednom.',btn('bulkCards','Dodaj kartice','primary','cards'),'quiz'));
+  show('Brzi kviz',`<form id="quizSetup" class="form">
+    <label class="field">Zbirka<select name="deck"><option value="">Sve zbirke</option>${decks.map((x,i)=>`<option value="${i}" ${x===initial?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+    <label class="field">Najviše pitanja<select name="count">${[5,10,15,20].map(n=>`<option value="${n}">${n}</option>`).join('')}</select></label>
+    <p class="hint" id="quizInfo"></p>
+    <div class="err" role="alert"></div>
+    <button class="btn primary" type="submit">${I('play',17)}Pokreni kviz</button>
+    ${btn('section:cards','Uredi kartice','quiet','cards')}</form>`);
+  const f=$('#quizSetup');
+  function prepare(){
+    const deck=f.elements.deck.value===''?null:decks[+f.elements.deck.value];
+    const cards=db.cards.filter(c=>!deck||c.deck===deck);
+    const grouped=new Map();
+    for(const c of cards){
+      const key=clean(c.q).toLocaleLowerCase('hr');
+      const earlier=grouped.get(key);
+      if(earlier===undefined)grouped.set(key,c);
+      else if(earlier && clean(earlier.a).toLocaleLowerCase('hr')!==clean(c.a).toLocaleLowerCase('hr'))grouped.set(key,null);
+    }
+    const items=[...grouped.values()].filter(Boolean);
+    const pool=[...new Map(items.map(c=>[clean(c.a).toLocaleLowerCase('hr'),c.a])).values()];
+    const count=Math.min(items.length,+f.elements.count.value);
+    const valid=pool.length>1;
+    f.querySelector('[type=submit]').disabled=!valid;
+    $('#quizInfo').textContent=valid ? 'Broj pitanja u ovom krugu je '+count+'. Nakon svakog pitanja vidjet ćeš točan odgovor. Kviz ne mijenja rokove ponavljanja.' : 'Odaberi zbirku s barem dva različita pitanja i odgovora. Preskačemo jednaka pitanja koja imaju različite odgovore.';
+    return {deck,items,pool,count,valid};
+  }
+  f.onchange=prepare;
+  prepare();
+  f.onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();
+    const q=prepare();
+    if(q.valid) quizRound(shuffleCopy(q.items).slice(0,q.count),q.pool,q.deck||'Sve zbirke');
+  };
+}
+function quizRound(items,pool,name) {
+  let i=0, wrong=[];
+  const total=items.length;
+  const key=s=>clean(s).toLocaleLowerCase('hr');
+  function question() {
+    const item=items[i];
+    const choices=shuffleCopy([item.a,...shuffleCopy(pool.filter(v=>key(v)!==key(item.a))).slice(0,3)]);
+    show('Brzi kviz',`<div id="quizPlay" class="form">
+      <div class="between"><span class="sub ellipsis">${esc(item.deck)}</span><strong class="accent nobreak">${i+1} od ${total}</strong></div>
+      <div class="quizTrack"><i style="width:${(i+1)/total*100}%"></i></div>
+      <h3 class="wrap">${esc(item.q)}</h3>
+      <div class="answerRow">${choices.map((s,n)=>`<button type="button" class="answerChoice" data-index="${n}"><span>${'ABCD'[n]}</span><span>${esc(s)}</span></button>`).join('')}</div>
+      <div id="quizMsg" role="status" class="hint"></div>
+      <button class="btn primary" hidden id="quizNext">${i+1===total?'Pogledaj rezultat':'Dalje'} ${I('arrow',17)}</button></div>`);
+    const row=$('#quizPlay .answerRow');
+    row.onclick=e=>{
+      const button=e.target.closest('[data-index]');
+      if(!button||button.disabled)return;
+      const correct=choices.indexOf(item.a), answer=+button.dataset.index;
+      if (answer!==correct) wrong.push(item);
+      for(const b of row.querySelectorAll('button')){
+        b.disabled=true;
+        const n=+b.dataset.index;
+        if(n===correct||n===answer){
+          b.classList.add(n===correct?'yes':'no');
+          b.firstElementChild.innerHTML=I(n===correct?'check':'close',17);
+        }
+      }
+      $('#quizMsg').textContent=correct===answer?'Točno!':'Točan odgovor je '+ 'ABCD'[correct]+'.';
+      const next=$('#quizNext');
+      next.hidden=false;
+      next.onclick=()=>{next.disabled=true;if(++i<total)question();else finish()};
+      next.focus({preventScroll:true});
+      if(next.getBoundingClientRect().bottom>innerHeight-20) next.scrollIntoView({block:'nearest'});
+    };
+  }
+  function finish() {
+    const right=total-wrong.length;
+    db.quizLog.push({date:today(),name,total,right});
+    db.quizLog=db.quizLog.slice(-40);
+    save();render();
+    show('Rezultat kviza',`<div class="form"><div class="quizScore">${ring(right/total,80)}<div>
+      <strong>${right} od ${total}</strong><p class="sub">${right===total?'Sve je točno!':Math.round(100*right/total)+' % točnih odgovora'}</p></div></div>
+      ${wrong.length ? `<button type="button" id="repeatWrong" class="btn primary">${I('reset',16)}Pokušaj ponovno</button>
+        <details class="wrongList"><summary>${I('right',16)}Pregledaj pogreške</summary>${wrong.map(c=>`<div class="ruled wrap"><strong>${esc(c.q)}</strong><p class="hint">${esc(c.a)}</p></div>`).join('')}</details>`:''}
+      ${btn('quiz','Novi kviz',wrong.length?'outlined':'primary','quiz')}${btn('close','Završi','quiet')}</div>`);
+    if(wrong.length)$('#repeatWrong').onclick=()=>quizRound(shuffleCopy(wrong),pool,name);
+  }
+  question();
+}
+
 function toolsPage(st) {
   let ms = measures();
   let tabs = segments(
@@ -9449,10 +10202,12 @@ function toolsPage(st) {
       ['tool:measures', 'Evidencija'],
       ['tool:todos', 'Zadaci'],
       ['tool:cards', 'Kartice'],
+      ['tool:extras', 'Još alata'],
     ],
     'tool:' + tool
   );
   let content =
+    tool === 'extras' ? moreTools() :
     tool === 'cards'
       ? cardStudio()
       : tool === 'focus'
@@ -9999,7 +10754,7 @@ function undatedExams() {
     : '';
 }
 function settingsPage() {
-  return `<div class="two"><div class="stack">${accountEntry()}<div class="card">${menu('setup', 'tune', 'Postavi dnevnik', 'Cilj, učenje, izgled i uvoz ocjena')}${menu('guide', 'guide', 'Vodič kroz aplikaciju', 'Upoznaj glavne funkcije u šest koraka')}${menu('daily', 'timer', 'Ritam učenja', sessionMin() + ' min po intervalu · ' + dayCount() * sessionMin() + ' min dnevno')}</div><div class="card">${installEntry()}${downloadEntry()}</div><section class="panel">${heading('Izgled')}${segments(
+  return `<div class="two"><div class="stack">${accountEntry()}<div class="card">${menu('setup', 'tune', 'Postavi dnevnik', 'Cilj, učenje, izgled i uvoz ocjena')}${menu('guide', 'guide', 'Vodič kroz aplikaciju', 'Upoznaj glavne funkcije u šest koraka')}${menu('daily', 'timer', 'Ritam učenja', sessionMin() + ' min po intervalu · ' + dayCount() * sessionMin() + ' min dnevno')}</div><div class="card">${installEntry()}${downloadEntry()}${updateEntry()}</div><section class="panel">${heading('Izgled')}${segments(
     [
       ['mode:graphite', 'Grafit'],
       ['mode:white', 'Bijeli'],
@@ -10010,7 +10765,7 @@ function settingsPage() {
   )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div><h3 class="lookLabel">Stil prikaza</h3>${lookPicker(db)}${motionToggle()}</section><div class="panel">${goals()}</div></div>
  <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF, Excel, CSV, TSV i tekst') + menu('csvExport', 'table', 'Izvezi ocjene u CSV', 'Ocjene i bilješke za tablični prikaz'))}
  ${undatedExams()}${section('Sigurnosna kopija', menu('export', 'download', 'Izvezi JSON') + menu('restore', 'file', 'Uvezi JSON') + menu('reset', 'reset', 'Vrati početne postavke', 'Briše sve podatke i postavke.'))}
- <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.4</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
+ <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.5</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
 }
 // Datumi se računaju prema danu zapisa kako stara najava ne bi postala novi ispit.
 
@@ -10836,9 +11591,8 @@ function commitImport(fd) {
     if (newGuestConflict()) return;
     snapshot();
     if (replace) {
-      const cards = db.demo ? [] : db.cards;
-      db = cleanState();
-      db.cards = cards;
+      const tools = db.demo ? {} : {cards:db.cards, lessons:db.lessons, packed:db.packed, limits:db.limits, quizLog:db.quizLog};
+      db = Object.assign(cleanState(), tools);
     }
     let key = (r) => [r.sid, r.date, r.val, norm(r.el), norm(r.note)].join('\u001e'),
       counts = new Map(),
@@ -10874,7 +11628,7 @@ function commitImport(fd) {
   if (replace && !db.demo)
     confirmBox(
       'Zamijeniti podatke?',
-      'Uklonit će se postojeće ocjene, ispiti, zadaci i vrijeme učenja. Kartice za učenje ostaju spremljene.',
+      'Uklonit će se postojeće ocjene, ispiti, zadaci i vrijeme učenja. Kartice, kvizovi, raspored, popis za torbu i pragovi za ocjene ostaju spremljeni.',
       'Zamijeni',
       perform,
       true
@@ -11129,12 +11883,17 @@ function search() {
         a.push(
           menu(
             'section:' + k,
-            { cards: 'cards', focus: 'timer', todos: 'checkCircle', plan: 'goal', measures: 'notebook' }[k],
+            { extras: 'tools', cards: 'cards', focus: 'timer', todos: 'checkCircle', plan: 'goal', measures: 'notebook' }[k],
             v
           )
         );
     for (const [k, i, t] of [
       ['grade', 'plusCircle', 'Dodaj ocjenu'],
+      ['updates','reset','Ažuriranja aplikacije'],
+      ['schedule','timetable','Raspored sati'],
+      ['quiz','quiz','Brzi kviz iz kartica'],
+      ['points','score','Kalkulator bodova i postotaka'],
+      ['packBag','bag','Spremi torbu'],
       ['weekReview', 'chart', 'Moj tjedan'],
       ['makeCard', 'cards', 'Nova kartica za učenje'],
       ['guide', 'guide', 'Vodič kroz aplikaciju'],
@@ -11295,6 +12054,12 @@ function dispatch(action) {
       render();
       save();
       return;
+    case 'schedule':return timetable(a);
+    case 'lesson':return editLesson(a,b);
+    case 'dropLesson':return deleteLesson(a);
+    case 'packBag':return schoolBag();
+    case 'points':return pointCalculator();
+    case 'quiz':return quizStart(a);
     case 'weekReview':
       return weekReview(+a || 0);
     case 'makeCard':
@@ -11491,8 +12256,32 @@ function dispatch(action) {
           true
         );
       return;
-    case 'install':
-      return installMobile();
+    case 'updates':return updatesDialog();
+    case 'checkUpdates':return checkUpdates(true);
+    case 'applyWeb':return applyWeb();
+    case 'releasePage':if(desktop)window.chrome.webview.postMessage('show-release');return;
+    case 'restoreLogin':
+      close();
+      return restoreLogin();
+    case 'guestNow':
+      close();
+      retryDevice = '';
+      return afterStartup();
+    case 'noLogin': {
+      const current = retryDevice;
+      retryDevice = '';
+      close();
+      return forgetHere(current).then(afterStartup);
+    }
+    case 'laterInstall':
+      return dismissInvite();
+    case 'install': {
+      const first=!!$('#invite');
+      if(first)dismissInvite();
+      installMobile();
+      if(first && isAndroidBrowser() && installEvent)return requestInstallation();
+      return;
+    }
     case 'installOS':
       return installationSteps(a);
     case 'installPrompt':
@@ -11522,6 +12311,7 @@ function dispatch(action) {
           menu('note', 'file', 'Bilješka') +
           menu('exam', 'calendar', 'Ispit') +
           menu('todo', 'list', 'Zadatak') +
+          menu('schedule','timetable','Raspored sati') +
           menu('editSub', 'plus', 'Predmet') +
           menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF, Excel, CSV, tekst ili sigurnosna kopija') +
           (db.demo
@@ -11883,8 +12673,12 @@ wide.addEventListener('change', () => {
   if (page === 'grades') render();
 });
 sys.addEventListener('change', appearance);
-let shownDay = today();
+let shownDay = today(), lastMinute = 0;
 function heartbeat() {
+  if ($('#nextClass') && Math.floor(Date.now()/60000)!==lastMinute) {
+    lastMinute=Math.floor(Date.now()/60000);
+    $('#nextClass').innerHTML=lessonPreview();
+  }
   if (shownDay !== today() && !modal.open && !$('#pasteForm') && !$('#goalForm')) {
     shownDay = today();
     render();
@@ -11922,10 +12716,18 @@ $('#guideCard').addEventListener('keydown', (e) => {
 });
 installIcons();
 mobileSupport();
+scheduleUpdates();
 render();
 connectLogin();
-welcome();
-openInstallationLink();
+if (!modal.open && deviceMarker()) restoreLogin();
+else afterStartup();
+window.addEventListener('storage', e => {
+  if (e.key === deviceStore || e.key === null) crossTabLogin();
+});
+window.addEventListener('online', maintainLogin);
+window.addEventListener('pageshow', maintainLogin);
+document.addEventListener('visibilitychange', maintainLogin);
+setInterval(maintainLogin, 60000);
 window.addEventListener('beforeunload', (event) => {
   if (saving || account?.dirty || account?.deleting || (account?.key && account.failed)) {
     event.preventDefault();
