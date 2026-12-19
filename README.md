@@ -1,14 +1,19 @@
 # MojDnevnik
 
-**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.3?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.3)
+**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.4?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.4)
 
 Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi na mobitelu i računalu, bez obvezne registracije.
 
-<p><img alt="Pregled ocjena na računalu" src=".github/izdanja/pregled-1.3.png" width="74%"> <img alt="Pregled ocjena na mobitelu" src=".github/izdanja/mobitel-1.3.png" width="22%"></p>
+## Što je novo?
+
+- **Račun** — prijavi se e-poštom ili Googleom i nastavi s istim dnevnikom na mobitelu i računalu.
+- **Kartice** — napravi zbirke pitanja i odgovora ili zalijepi popis u obliku `pitanje | odgovor`. Okreni karticu, označi znaš li odgovor i vrati se kad dođe vrijeme za ponavljanje.
+- **Tjedan** — usporedi prosjek ocjena u zadnjih sedam dana s prethodnim tjednom i provjeri koliko si učio.
+- **Izgled** — odaberi između 24 boje, stilova Obzor, Klasik i Sažeto te četiri načina prikaza. Animacije možeš smanjiti u Postavkama.
 
 ## Kako krenuti?
 
-1. Dodirni **Krenimo**. Odaberi ciljani prosjek, trajanje učenja i izgled aplikacije.
+1. Za prijavu dodirni **Prijava e-poštom ili Googleom**. Za početak bez računa dodirni **Krenimo**. Odaberi ciljani prosjek, trajanje učenja i izgled aplikacije.
 2. Uvezi ocjene, odaberi **Nastavi bez ocjena** ili **Isprobaj na primjeru**.
 3. Prođi kratki vodič ili dodirni **Preskoči vodič**. Poslije ga možeš otvoriti u **Postavkama → Vodič kroz aplikaciju**.
 
@@ -44,4 +49,22 @@ Redoslijed stupaca možeš mijenjati. Element vrednovanja i bilješka nisu obvez
 
 MojDnevnik je neslužbeni alat. Zaključne ocjene u simulatoru samo su procjene. Ocjene se obrađuju na tvom uređaju. Web izdanje preuzima PDF čitač s interneta, a izdanje za Windows ima ugrađen čitač. Uvoz iz e-Dnevnika je ručan. MojDnevnik ne traži tvoju školsku lozinku.
 
-Možeš nastaviti kao gost ili odabrati **Prijava → Novi račun**. Lokalni račun vrijedi samo na uređaju i u pregledniku u kojem je izrađen. Web i Windows imaju odvojenu pohranu. Prije promjene uređaja ili brisanja podataka preglednika spremi kopiju kroz **Postavke → Izvezi JSON** i čuvaj je na sigurnom. Uvoz JSON kopije zamjenjuje podatke i postavke aktivnog profila.
+Ako koristiš aplikaciju kao gost, dnevnik ostaje u trenutnom pregledniku ili Windows aplikaciji. Prije promjene uređaja spremi kopiju kroz **Postavke → Izvezi JSON** i čuvaj je na sigurnom. Uvoz kopije nakon potvrde zamjenjuje podatke i postavke aktivnog profila.
+
+## Prijava e-poštom ili Googleom
+
+Otvori **Prijava** na vrhu zaslona ili u **Postavkama**.
+
+- Za **Google** odaberi **Nastavi s Googleom**. Na Windowsu dovrši prijavu u pregledniku i vrati se u program.
+- Za **e-poštu** odaberi **Novi račun**, upiši adresu i zasebnu lozinku za MojDnevnik. Potvrdi adresu poveznicom u poruci pa se prijavi. Ako poruka ne stigne, provjeri neželjenu poštu ili odaberi **Ponovno pošalji poveznicu**.
+- Ako zaboraviš lozinku, odaberi **Zaboravljena lozinka?** i otvori poveznicu iz nove poruke.
+
+Pri prvoj prijavi možeš otvoriti prazan dnevnik ili odabrati **Kopiraj podatke na račun**. Izvorna kopija ostaje na uređaju. Ako koristiš stari lokalni račun, prvo ga otključaj kroz **Prijava → Otvori stari lokalni račun**.
+
+Kad si prijavljen, MojDnevnik sprema ocjene, bilješke, profil učenika, zadatke, ispite, kartice, vrijeme učenja i postavke na Supabase. Izvorni PDF ostaje na tvojem uređaju. Za nastavak na drugom uređaju prijavi se istim računom. Ako je dnevnik već otvoren, odaberi **Moj račun → Provjeri promjene**.
+
+Prije zatvaranja pričekaj oznaku **Sinkronizirano**. Prijava vrijedi do odjave, osvježavanja ili zatvaranja stranice. Ako spremanje ne uspije, pokušaj ponovno ili izvezi JSON kopiju. Ako si mijenjao isti dnevnik na dva uređaja, možeš usporediti kopije prije odabira.
+
+**Izbriši mrežni dnevnik** nakon ponovne potvrde prijave uklanja sadržaj dnevnika iz oblaka. I dalje se možeš prijaviti i početi ispočetka. Lokalni podaci ostaju na uređaju.
+
+[Upute za vlastitu instalaciju](supabase/README.md)
