@@ -2,12 +2,13 @@
 // Predmemorija sadrži samo datoteke aplikacije iz ove mape.
 const scope = self.registration.scope;
 const prefix = 'mojdnevnik-web:' + scope + ':';
-const cacheName = prefix + '9f59b7773c552673';
+const cacheName = prefix + 'ad5ad09a2e7901b5';
 const local = file => new URL(file, scope).href;
 const shell = local('index.html');
 const resources = new Set([
   'manifest.webmanifest', 'md-app/icon-180.png', 'md-app/icon-192.png',
   'md-app/icon-512.png', 'md-app/maskable-512.png', 'md-app/instalacija.png',
+  'md-app/ocr.js', 'md-app/ocr-core.js', 'md-app/ocr-worker.js', 'md-app/hrv.traineddata.gz',
   'md-app/pdf.js', 'md-app/pdf.worker.js'
 ].map(local));
 

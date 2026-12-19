@@ -1,6 +1,6 @@
 # MojDnevnik
 
-**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.5?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.5)
+**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.6?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.6)
 
 Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi na mobitelu i računalu, bez obvezne registracije.
 
@@ -15,7 +15,41 @@ Prvi put otvori MojDnevnik preko nove ikone dok imaš internet. Nakon što se da
 
 Ako već imaš ocjene kao gost, prije instalacije spremi kopiju u **Postavke → Izvezi JSON**. Ako se aplikacija otvori s praznim dnevnikom, u njoj odaberi **Uvezi JSON** i učitaj spremljenu kopiju. Ako koristiš mrežni račun, pričekaj da se završi sinkronizacija pa se u aplikaciji prijavi istim računom.
 
-## Što je novo u 1.5?
+## Što je novo u 1.6?
+
+Na vrhu **Pregleda** nalaze se tri prečaca. Isprobaj ih i s primjerom dnevnika.
+
+- **Danas** prikazuje sate, učionice, rokove za zadaće i ispite. Odaberi drugi dan ili dodirni datum za skok na određeni dan. Zadaću možeš označiti dovršenom izravno u tom prikazu.
+- **Analiza** uspoređuje polugodišta, zadnjih 30 dana s prethodnih 30 i prosjeke po danima u tjednu. Pod **Predmeti** otvori graf, pomakni oznaku po ocjenama i vidi kako se mijenjao prosjek. Pod **Učenje** dodirni bilo koji dan u kalendaru za minute fokusa. Za pregled godine u pet slika odaberi **Moja godina · School Wrapped**.
+- **Gradivo** pretvara fotografiju, PDF, bilješku iz dnevnika ili zalijepljeni tekst u sažetak i pitanja. Možeš zalijepiti i parove poput `ab ovo | od početka`, svaki u svojem retku. Pregledaj i ispravi rješenja pa odaberi **Kviz**, **Usmeno** ili spremi kartice. Za kviz trebaju barem dva različita odgovora.
+
+### Što da učim danas?
+
+Otvori **Plan za danas**. Preostalo vrijeme ovisi o tvojem dnevnom cilju i dovršenim intervalima fokusa. Prijedlozi ovise o rokovima, ocjenama i elementima vrednovanja. Dodirni broj minuta uz predmet za pokretanje fokusa. **AI pomoćnika** možeš pitati „Koji su mi najslabiji elementi iz matematike?” pa nastaviti s „A iz fizike?”.
+
+Pomoćnik lokalno prepoznaje vrste pitanja o tvom dnevniku. Sažetak izdvaja važne rečenice, a pitanja nastaju iz definicija, parova pojmova i dopunjavanja rečenica. Provjeri pročitani tekst i odgovore, pogotovo kod nejasnih fotografija ili rukopisa. Podržane su datoteke do 26 MB, PDF do 35 stranica i do 10 stranica za prepoznavanje slike. Gradivo može imati do 70 000 znakova.
+
+Za čitanje pitanja trebaš instaliran hrvatski glas. Odgovor možeš izgovoriti i samostalno provjeriti ili ga upisati. Diktiranje je opcionalno i ovisi o pregledniku. Ako ga uključiš, preglednik može poslati zvuk svojoj usluzi za prepoznavanje govora.
+
+### Kako se računa procjena?
+
+Upisana zaključna ocjena ima prednost. Inače se za procjenu novih ocjena kombinira prosjek svih ocjena iz predmeta u odabranoj godini (65 %) s prosjekom do četiriju najnovijih (35 %). Za manje od tri ocjene koristi se postojeći prosjek. Dosadašnji tempo ocjenjivanja i vrijeme do kraja nastave određuju procijenjeni broj preostalih ocjena. Nakon izračuna projekcije za svaki predmet aplikacija računa prosjek unesenih i procijenjenih zaključnih ocjena. Konačnu ocjenu određuje nastavnik.
+
+### Raspored, praznici i zadaće
+
+1. U **Vremeniku → Raspored sati → Postavke** odaberi koji je tjedan sada, A ili B. Mijenja se svakog ponedjeljka, uključujući praznike. Za dodavanje predmeta odaberi **Dodaj sat** ili **Učitaj raspored**. Provjeri dane i vrijeme prije spremanja. Bez satnice aplikacija predlaže vremena prema prvom satu, trajanju sata i odmoru. Postojeći sati iz 1.5 vrijede za oba tjedna.
+2. U **Školskom kalendaru** odaberi završni razred srednje škole ili upiši vlastiti datum završetka. Ugrađeni su hrvatski kalendari za [2025./26.](https://narodne-novine.nn.hr/clanci/sluzbeni/2025_06_88_1222.html) i [2026./27.](https://narodne-novine.nn.hr/clanci/sluzbeni/2026_06_58_724.html). Ako ipak imaš nastavu na označeni slobodan dan, u **Danas** izaberi taj datum i **Ipak imam nastavu**.
+3. U **Danas → Zadaća** dodaj predmet, zadatak i rok. U **Domaćim zadaćama** filtriraj po predmetima i provjeri što je gotovo. Za tjedne s tri ili više ispita dobivaš upozorenje u aplikaciji. Prag možeš promijeniti u **Školskom kalendaru**.
+
+### Kako povezati Google kalendar?
+
+Prijavi se u svoj mrežni dnevnik i otvori **Vremenik → Google kalendar**. Odaberi skupine obveza, dodirni **Poveži Google račun**, potvrdi isti račun i zatim odaberi **Sinkroniziraj sada**. Aplikacija stvara zaseban Google kalendar pod nazivom **MojDnevnik**.
+
+Prijenos ide iz dnevnika u Google kad ga pokreneš. Ispiti i nedovršene zadaće obuhvaćaju sljedećih 90 dana, a nastava po izboru 14 dana. Prenose se predmet i datum te za nastavu vrijeme i učionica. Ocjene, bilješke i sadržaj zadaća ostaju izvan Google kalendara. Pri sljedećem prijenosu ažuriraju se samo označene skupine. Aplikacija uklanja svoje buduće događaje koji više ne postoje u tom razdoblju. Ručno dodani događaji ostaju.
+
+Googleov pristupni token za kalendar ostaje u memoriji tijekom kratke sesije. **Odspoji na ovom uređaju** uklanja ga iz aplikacije. Za jednokratnu kopiju bez povezivanja računa odaberi **Preuzmi obveze kao .ics** i uvezi datoteku u odabrani kalendar.
+
+## Iz verzije 1.5
 
 - **Spremljena prijava.** Uz uključenu opciju **Ostani prijavljen na ovom uređaju**, aplikacija nakon ažuriranja ili zatvaranja ponovno otvara tvoj mrežni dnevnik.
 - **Raspored sati.** Dodaj predmete, vrijeme nastave i učionice. Aplikacija provjerava preklapanja i na Pregledu prikazuje trenutačni ili sljedeći sat.
@@ -29,7 +63,7 @@ Otvori **Alati → Još alata** na mobitelu ili **Još alata** u bočnoj traci n
 
 Na webu i preko ikone na mobitelu sljedeći put otvori aplikaciju uz internetsku vezu. Ako želiš odmah provjeriti ima li novosti, otvori **Postavke → Ažuriranja → Provjeri sada**. Aplikacija neće sama prekinuti unos.
 
-Na Windowsu zatvori staru verziju i jednom zamijeni datoteku [MojDnevnik.exe](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) u mapi u koju možeš spremati. Od 1.5 nadalje program uz internet provjerava nova izdanja pri pokretanju i tijekom rada. Nakon preuzimanja provjerava podrijetlo izdanja i pokreće ga pri sljedećem otvaranju. Ako želiš ažurirati ručno, isključi **Automatski preuzmi ažuriranja** u **Postavkama → Ažuriranja**.
+Ako koristiš Windows verziju 1.4 ili stariju, zatvori je i jednom zamijeni datoteku [MojDnevnik.exe](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) u mapi u koju možeš spremati. Od 1.5 nadalje program uz internet provjerava nova izdanja pri pokretanju i tijekom rada. Nakon preuzimanja provjerava podrijetlo izdanja i pokreće ga pri sljedećem otvaranju. Ako želiš ažurirati ručno, isključi **Automatski preuzmi ažuriranja** u **Postavkama → Ažuriranja**.
 
 Za prijelaz s verzije 1.4 treba se još jednom prijaviti jer ta verzija nije pamtila prijavu. Ne briši podatke preglednika ili mapu profila na Windowsu.
 
@@ -74,7 +108,7 @@ Redoslijed stupaca možeš mijenjati. Element vrednovanja i bilješka nisu obvez
 
 ## Privatnost i sigurnosne kopije
 
-MojDnevnik je neslužbeni alat. Zaključne ocjene u simulatoru samo su procjene. Ocjene se obrađuju na tvom uređaju. Za rad bez interneta preglednik u predmemoriju aplikacije sprema samo javne datoteke, uključujući PDF čitač. Brisanjem podataka web mjesta možeš izgubiti lokalni dnevnik. Uvoz iz e-Dnevnika je ručan. MojDnevnik ne traži tvoju školsku lozinku.
+MojDnevnik je neslužbeni alat. Zaključne ocjene u simulatoru samo su procjene. Ocjene se obrađuju na tvom uređaju. Za rad bez interneta preglednik u predmemoriju aplikacije sprema samo javne datoteke, uključujući čitače PDF-a i fotografija. Brisanjem podataka web mjesta možeš izgubiti lokalni dnevnik. Uvoz iz e-Dnevnika je ručan. MojDnevnik ne traži tvoju školsku lozinku.
 
 Ako koristiš aplikaciju kao gost, dnevnik ostaje u trenutnom pregledniku ili Windows aplikaciji. Prije promjene uređaja spremi kopiju kroz **Postavke → Izvezi JSON** i čuvaj je na sigurnom. Uvoz kopije nakon potvrde zamjenjuje podatke i postavke aktivnog profila.
 
@@ -88,7 +122,7 @@ Otvori **Prijava** na vrhu zaslona ili u **Postavkama**.
 
 Pri prvoj prijavi možeš otvoriti prazan dnevnik ili odabrati **Kopiraj podatke na račun**. Izvorna kopija ostaje na uređaju. Ako koristiš stari lokalni račun, prvo ga otključaj kroz **Prijava → Otvori stari lokalni račun**.
 
-Kad si prijavljen, MojDnevnik sprema ocjene, bilješke, profil učenika, zadatke, ispite, kartice, rezultate kvizova, raspored, popis za torbu, vrijeme učenja i postavke na Supabase. Izvorni PDF ostaje na tvojem uređaju. Za nastavak na drugom uređaju prijavi se istim računom. Ako je dnevnik već otvoren, odaberi **Moj račun → Provjeri promjene**.
+Kad si prijavljen, MojDnevnik sprema ocjene, bilješke, profil učenika, zadatke, zadaće, ispite, kartice, rezultate kvizova, raspored, popis za torbu, vrijeme učenja i postavke na Supabase. Ako si povezao kalendar, dnevnik sadrži i njegov identifikator. Izvorni PDF i fotografije ostaju na tvojem uređaju. Tekst spremljenih kartica postaje dio dnevnika. Za nastavak na drugom uređaju prijavi se istim računom. Ako je dnevnik već otvoren, odaberi **Moj račun → Provjeri promjene**.
 
 Prije zatvaranja pričekaj oznaku **Sinkronizirano**. Ako spremanje ne uspije, pokušaj ponovno ili izvezi JSON kopiju. Ako si mijenjao isti dnevnik na dva uređaja, možeš usporediti kopije prije odabira.
 

@@ -1,8 +1,8 @@
-# Supabase za MojDnevnik 1.5
+# Supabase za MojDnevnik 1.6
 
 Objavljena aplikacija koristi Supabase Auth i jednu tablicu za mrežne dnevnike. Ako koristiš službeno izdanje, samo otvori **Prijava** u aplikaciji. Ove su upute za postavljanje vlastite instance.
 
-Za nadogradnju s 1.4 ne mijenjaš tablice, pravila pristupa ili povratne adrese. Raspored, popis za torbu, rezultati kviza i pragovi ocjena dio su istog dokumenta.
+Za nadogradnju s 1.4 ili 1.5 ne mijenjaš tablice, pravila pristupa ili povratne adrese. Tjedni A i B, zadaće, školski kalendar, identifikator Google kalendara i kartice dio su istog dokumenta.
 
 ## Prijava
 
@@ -11,6 +11,15 @@ Za nadogradnju s 1.4 ne mijenjaš tablice, pravila pristupa ili povratne adrese.
 3. U **Authentication → URL Configuration** postavi **Site URL** na adresu web aplikacije sa završnom kosom crtom. Dodaj tu adresu i povratnu adresu za Windows među dopuštene **Redirect URLs**. Za službeno izdanje to su `https://sm0laa.github.io/e-dnevnik-organizator/` i `http://127.0.0.1:53682/finish`. Lokalna adresa služi samo jednokratnom povratku u program.
 4. U novom projektu jednom primijeni [SQL za dnevnike](20261218231158_mojdnevnik_v14_private_diaries.sql). Shema `mojdnevnik_private` mora ostati izvan popisa izloženih shema. Web klijent koristi samo tablicu `public.mojdnevnik_dnevnici` preko Data API-ja.
 5. U `index.html` zamijeni sadržaj metaoznaka `md-project` i `md-public` vlastitom oznakom projekta i javnim ključem koji počinje sa `sb_publishable_`. Ažuriraj i konstantu `published` te adresu GitHub Pagesa u funkciji `authReturn`. Za Windows ponovno izgradi program s istim postavkama. Ne stavljaj administrativne ključeve u program ili GitHub.
+
+## Dodatna mogućnost za Google kalendar
+
+1. U istom Google Cloud projektu koji koristiš za prijavu u Supabase uključi [Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com). U **Google Auth Platform → Data Access** dodaj opseg `https://www.googleapis.com/auth/calendar.app.created`. Provjeri publiku i dopuštene testne korisnike kad je klijent u načinu testiranja. Zadrži postojeću povratnu adresu za Supabase.
+2. Redovna prijava traži samo pristup računu. Gumb **Poveži Google račun** u Vremeniku pokreće zaseban OAuth postupak uz PKCE. Aplikacija uspoređuje korisnika s već otvorenim računom i koristi Googleov `provider_token` samo u memoriji. Nakon zatvaranja ili isteka potrebno je ponoviti povezivanje kalendara. Za tu radnju ne treba novi ključ u HTML-u.
+3. U probnom dnevniku dodaj zadaću i odaberi **Sinkroniziraj sada**. Ponovi prijenos i provjeri da postoji samo jedan događaj u kalendaru MojDnevnik. Promijeni rok i ponovi prijenos. Zatim dovrši zadaću i ponovi prijenos. Provjeri da ručno dodani događaji ostaju. Ako API ili korisnički pristanak nisu dostupni, korisnik i dalje može izvesti `.ics`.
+4. Promjene idu iz dnevnika u Google samo na korisnikov zahtjev. Za potpuni opoziv ranije dodijeljenog pristupa korisnik može otvoriti [veze s aplikacijama na Google računu](https://myaccount.google.com/connections). Također može izbrisati stvoreni kalendar u Googleu.
+
+[Googleova dokumentacija o uključivanju API-ja](https://developers.google.com/workspace/calendar/api/quickstart/js) · [Dopuštenja za kalendar](https://developers.google.com/workspace/calendar/api/auth) · [Supabase Google Auth](https://supabase.com/docs/guides/auth/social-login/auth-google)
 
 ## Podaci i provjere
 

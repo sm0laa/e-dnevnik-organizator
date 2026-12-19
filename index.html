@@ -14,9 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MojDnevnik">
 <meta name="referrer" content="no-referrer">
-<meta name="md-build" content="9f59b7773c552673">
-<meta name="application-version" content="1.5">
-<title>MojDnevnik 1.5</title>
+<meta name="md-build" content="ad5ad09a2e7901b5">
+<meta name="application-version" content="1.6">
+<title>MojDnevnik 1.6</title>
 <style>
 /* Osnove i palete */
 :root {
@@ -4368,7 +4368,7 @@ dialog:has(#query) {
   }
 }
 
-/* MojDnevnik 1.5 */
+/* MojDnevnik 1.6 */
 :root[data-look='horizon'] {
   --card: #fff;
   --bg: #fff;
@@ -5327,7 +5327,7 @@ dialog:has(#query) {
   .installList { margin-top: 14px; gap: 12px; }
   .installList li { font-size: 14px; gap: 11px; }
 }
-/* MojDnevnik 1.5 */
+/* MojDnevnik 1.6 */
 .staySigned { align-items:center; min-height:44px; cursor:pointer; padding:2px 0; }
 .staySigned small { display:block; font-size:12px; line-height:1.35; color:var(--dim); }
 .staySigned input[type=checkbox] { align-self:center; accent-color:var(--solid); }
@@ -5420,6 +5420,130 @@ dialog:has(#query) {
   .periodBanner > svg {display:none;}
 }
 
+/* MojDnevnik 1.6 */
+.v16,.v16 .form,.v16 > *,.studyBlock,.homeworkRow .grow,.coachSheet,.v16 label,.v16 .grid>* {min-width:0}
+.v16 {overflow-wrap:anywhere;line-height:1.45}
+.v16 h3 {line-height:1.35;letter-spacing:-.02em}
+.v16 input[type=checkbox]{accent-color:var(--solid);width:19px;height:19px;flex-shrink:0}
+.v16 label.row {font-size:14px;cursor:pointer;line-height:1.45;min-height:34px}
+.v16 select,.v16 input,.v16 textarea {max-width:100%}
+.v16 select {width:100%;text-overflow:ellipsis}
+.v16 .shortSelect {width:135px;font-size:14px;min-height:40px}
+.v16 input[type=time],.v16 input[type=number]{display:block;width:100%;min-width:0}
+.v16 .btn,.coachShortcuts button{white-space:normal;text-align:center}
+.v16 .form,.v16.form {gap:15px}
+.v16 .menuline {padding-inline:0;min-height:54px}
+.v16 .menuline span {white-space:normal;overflow-wrap:anywhere}
+.v16 .err:empty,#oralMessage:empty,#lessonReview:empty,#syncFeedback:empty {display:none}
+.v16 summary {cursor:pointer;color:var(--a);font-size:14px;line-height:1.4;padding-block:6px}
+.v16 details p {margin-block:10px}
+.v16 .link {min-height:36px}
+.v16 .hint,.v16 .sub,.chatTape {font-size:13px;line-height:1.48}
+.v16 .blueNote {background:linear-gradient(115deg,var(--tint),var(--soft));padding:16px;border:1px solid color-mix(in srgb,var(--a) 18%,var(--line));border-radius:16px;color:var(--ink2);font-size:14px}
+.v16 .blueNote h2 {font-size:33px;letter-spacing:-.045em;line-height:1.1;color:var(--ink);margin:7px 0}
+.v16 .blueNote h3 {font-size:19px;line-height:1.4;margin:4px 0;color:var(--ink)}
+.v16 .blueNote p {font-size:13px;line-height:1.5;margin:6px 0 0;color:var(--ink2)}
+.v16 .blueNote button {padding:2px 0;margin-top:8px}
+.schoolShelf,.coachShortcuts{display:flex;align-items:center;gap:8px}
+.schoolShelf {margin-bottom:var(--gap)}
+.schoolShelf button {display:flex;gap:7px;align-items:center;justify-content:center;min-height:41px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink2);background:var(--card);font-size:14px;font-weight:550}
+.schoolShelf button svg {color:var(--a);flex-shrink:0}
+.taskStack .miniTools {margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.taskStack .miniTools button {padding:5px 3px;gap:5px;font-size:12px;min-height:40px}
+.taskStack .miniTools button svg {width:15px}
+.taskStack .miniTools b {padding:2px 3px;min-width:0}
+.schoolInfo,.busyWeek{display:flex;width:100%;gap:12px;align-items:center;text-align:left;border-radius:15px;padding:14px 15px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.schoolInfo>span:first-child{width:37px;height:37px;display:grid;place-items:center;flex-shrink:0;border-radius:12px;background:var(--tint);color:var(--a)}
+.busyWeek {color:var(--orange,var(--a));background:color-mix(in srgb, #f29524 7%,var(--card));border-color:#f295244a}
+.busyWeek strong {color:var(--ink)}
+.busyWeek svg:first-child {color:#dc8422}
+.schoolInfo small,.busyWeek small,.statRow small{display:block;color:var(--dim);line-height:1.4;margin-top:3px;font-size:12.5px}
+.workspace>.busyWeek,.workspace>.schoolInfo,.hwStrip {margin-bottom:var(--gap)}
+.bellBanner .bellText {margin-top:11px;font-size:12px;line-height:1.4;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.bellText b {color:var(--a);font-variant-numeric:tabular-nums;font-weight:570}
+.homeworkRow {display:flex;align-items:center;gap:9px;padding:9px 3px}
+.card .homeworkRow {padding-inline:12px}
+.homeworkRow+.homeworkRow {border-top:1px solid var(--line)}
+.homeworkRow button.grow {text-align:left;overflow-wrap:anywhere;line-height:1.4;padding:4px;white-space:normal}
+.homeworkRow .sub {margin-block:4px;white-space:pre-wrap}
+.tickHw {display:grid;place-items:center;min-height:44px;width:34px;color:var(--dim);flex-shrink:0}
+.tickHw[aria-pressed=true]{color:var(--green)}
+.tickHw[aria-pressed=true]+button .sub{text-decoration:line-through}
+.day.holiday:not(.active) {background:var(--soft);color:var(--dim)}
+.dayPicker label {position:relative;font-size:16px;text-align:center;flex:1}
+.dayPicker input {opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+.dayPicker input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.dayPicker label:focus-within{outline:2px solid var(--a);border-radius:8px}
+.v16 .dayTabs button {line-height:1.5}
+.calendarTerms>div {display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px;border-top:1px solid var(--line);padding:10px 0}
+.calendarTerms span {text-align:right;color:var(--dim)}
+.v16 .studyBlock {display:grid;gap:12px}
+.v16 .studyBlock+.studyBlock{padding-top:17px;border-top:1px solid var(--line)}
+.compGrid {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.compGrid>div {padding:14px;background:var(--soft);border:1px solid var(--line);border-radius:14px;display:grid;gap:3px}
+.compGrid b {font-weight:620;font-size:25px;letter-spacing:-.05em;line-height:1.3}
+.compGrid span,.compGrid small,.trendGraph .between,.heatBlock,.statRow {font-size:13px;color:var(--dim)}
+.trendGraph svg,.academicRadar>svg{display:block;width:100%;height:auto;margin:0 auto 10px}
+.academicRadar>svg{max-width:310px}
+.trendGraph text,.academicRadar text {font-family:inherit;font-weight:550;fill:var(--dim);font-size:11px}
+.academicRadar text {fill:var(--ink);font-size:12px}
+.trendGraph input[type=range]{margin:0;width:100%;padding:0;height:32px;accent-color:var(--solid)}
+.statRow{display:flex;gap:10px;width:100%;align-items:center;text-align:left;min-height:45px;padding:9px 0;color:var(--ink);font-size:14px}
+.statRow+.statRow{border-top:1px solid var(--split)}
+.statRow .idx {display:grid;place-items:center;width:25px;height:25px;background:var(--tint);color:var(--a);font-size:13px;border-radius:7px}
+.statRow>svg {color:var(--dim)}
+.statRow .grow {overflow-wrap:anywhere}
+.statBar {flex:0 0 22%;background:var(--soft);height:6px;border-radius:5px}
+.statBar i,.planTrack i {display:block;height:100%;background:var(--solid);border-radius:inherit}
+.planTrack {height:6px;margin-top:14px;border-radius:7px;background:var(--line)}
+.heatGrid {display:grid;grid-template-rows:repeat(7,1fr);grid-template-columns:15px repeat(16,1fr);grid-auto-flow:column;gap:4px;margin:12px 0}
+.heatGrid>div {grid-row:span 7;display:flex;flex-direction:column;justify-content:space-between;font-size:10px}
+.heatGrid button,.heatScale i {padding:0;aspect-ratio:1;border-radius:4px;background:var(--soft);border:1px solid var(--line)}
+.heatGrid button:focus-visible,.heatGrid button:focus{outline:1.5px solid var(--a);outline-offset:1px}
+.heatGrid button:disabled{opacity:.15}
+.heatBlock [data-level="1"]{background:color-mix(in srgb,var(--a) 22%,var(--soft))}
+.heatBlock [data-level="2"]{background:color-mix(in srgb,var(--a) 45%,var(--soft))}
+.heatBlock [data-level="3"]{background:color-mix(in srgb,var(--a) 74%,var(--soft))}
+.heatBlock [data-level="4"]{background:var(--a)}
+.heatBlock .between:last-child {font-size:11px;gap:6px;flex-wrap:wrap}
+.heatScale {display:flex;gap:3px;align-items:center}
+.heatScale i {width:10px;border-radius:3px}
+.story {--story:#173874;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:15px;background:var(--story);color:white;border-radius:22px;padding:22px;min-height:min(480px,58dvh);font-size:13px}
+.story1{--story:#125748}.story2{--story:#8d3e2e}.story3{--story:#1f4a58}.story4{--story:#23262e}
+.storyBars{display:flex;gap:5px}
+.storyBars span{flex:1;background:#ffffff42;border-radius:3px;height:3px}
+.storyBars .read{background:white}
+.storyCurve{position:absolute;inset:22% 0 auto;z-index:-1;opacity:.42}
+.storyCurve svg {width:100%}
+.storyMain{margin:auto 0 4px;line-height:1.15}
+.storyMain h2,.storyMain h3 {color:white}
+.storyMain b {font-size:clamp(57px,16vw,86px);letter-spacing:-.065em;font-weight:650;display:block;margin:10px 0}
+.storyMain p {margin-top:14px;line-height:1.5}
+.keyTags {display:flex;flex-wrap:wrap;gap:6px}
+.keyTags span {background:var(--tint);color:var(--a);padding:5px 9px;border-radius:10px;font-size:12px}
+.mainThings {padding-left:20px;margin-block:0;line-height:1.55;font-size:14px}
+.mainThings li+li{margin-top:8px}
+.ocrReview,.generatedCard {border-radius:14px;border:1px solid var(--line);background:var(--soft);padding:13px;display:grid;gap:10px;margin:0;min-inline-size:0}
+.generatedCard summary {color:var(--ink);cursor:pointer;padding:0;list-style:none}
+.generatedCard summary::-webkit-details-marker{display:none}
+.generatedCard summary span{color:var(--a);margin-right:5px;font-weight:600}
+.generatedCard summary:after{content:' +';color:var(--a)}
+.generatedCard[open] summary:after{content:' −'}
+.generatedCard[open] .form{padding-top:10px}
+.v16 .pickLocal{position:relative;cursor:pointer;overflow:hidden}
+.pickLocal input[type=file]{opacity:0;position:absolute;inset:0;cursor:pointer;width:100%;height:100%}
+.pickLocal:focus-within{outline:2px solid var(--a)}
+.chatTape{max-height:135px;overflow:auto;overscroll-behavior:contain;color:var(--dim);padding-inline:3px;overflow-wrap:anywhere}
+.chatTape strong{display:block;margin:6px 0;color:var(--ink);font-weight:550;text-align:right}
+.chatTape p{line-height:1.5;margin:8px 0;white-space:pre-line}
+.coachShortcuts button{flex:1;min-width:0;min-height:38px;gap:4px;padding-inline:4px;font-size:13px}
+@media(min-width:745px){dialog:has(.v16){width:min(545px,92vw)}.schoolShelf{max-width:470px}}
+@media(max-width:744px){.schoolShelf button{flex:1;min-width:0;font-size:13px;padding:6px 3px;min-height:40px}}
+@media(max-width:380px){.schoolShelf{gap:5px}.schoolShelf button{gap:4px}.coachShortcuts button{font-size:12px}.coachShortcuts svg{display:none}.v16 .grid{gap:9px}.heatGrid{gap:2px}.story{padding:16px}.v16 .btn{font-size:14px}.compGrid>div{padding:10px}.taskStack .miniTools button{gap:3px}.v16 .dayTabs button{font-size:11.5px}}
+@media (prefers-reduced-motion:no-preference){.storyMain{animation:appear .38s ease-out}.heatGrid button{transition:transform .18s ease-out}.heatGrid button:active{transform:scale(1.25)}}
+@media (hover:hover){.statRow:hover,.schoolShelf button:hover,.busyWeek:hover,.schoolInfo:hover{background:var(--hover)}}
+
+
 </style>
 </head>
 <body>
@@ -5441,6 +5565,10 @@ dialog:has(#query) {
 const $ = (s) => document.querySelector(s),
   $$ = (s) => Array.from(document.querySelectorAll(s));
 const icons = {
+  circle:'<circle cx="12" cy="12" r="9"/>',
+  mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/>',
+  sound:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8m3-11q7 7 0 14',
+  scan:'M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M5 12h14M8 8h8M8 16h8',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1a6 6 0 016-6h3a6 6 0 016 6v1"/>',
   users:
     '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a6 6 0 016-6h2a6 6 0 016 6m0-15a3.5 3.5 0 010 7m2 3a5 5 0 014 5"/>',
@@ -5833,7 +5961,7 @@ function installMobile() {
   const os = isAndroidBrowser() ? 'android' : 'ios';
   const showCode = !isAppleBrowser() && !isAndroidBrowser() && !matchMedia('(max-width: 600px)').matches;
   const saved = !db.demo && (db.subjects.length || db.todos.length || db.exams.length ||
-    db.focus.length || db.lessons.length || db.quizLog.length || db.cards?.length || db.meta.name);
+    db.focus.length || db.lessons.length || db.homework.length || db.quizLog.length || db.cards?.length || db.meta.name);
   const backup = !homeMode() && !account?.cloud && saved
     ? `<div class="installBackup">Spremi kopiju dnevnika prije instalacije. Ako je dnevnik u aplikaciji prazan, odaberi <b>Postavke → Uvezi JSON</b>.<br>${link('export', 'Izvezi JSON', 'download')}</div>` : '';
   const intro = showCode
@@ -6847,13 +6975,13 @@ function firstOnline(a) {
       db.todos.length ||
       db.exams.length ||
       db.focus.length ||
-      db.cards?.length || db.lessons.length || db.quizLog.length ||
+      db.cards?.length || db.lessons.length || db.homework.length || db.quizLog.length ||
       db.meta.name
     );
   show(
     'Novi dnevnik',
     `<div class="form">${authArt('shield', 'Adresa je potvrđena', a.name)}
- <p class="hint">Na Supabase se spremaju ocjene, bilješke, profil učenika, zadaci, kartice, ispiti, raspored, popis za torbu, rezultati kvizova, vrijeme učenja i postavke. Na drugim uređajima prijavi se istom adresom.</p>
+ <p class="hint">Na Supabase se spremaju ocjene, bilješke, profil učenika, zadaci, kartice, ispiti, zadaće, školski kalendar, raspored, popis za torbu, rezultati kvizova, vrijeme učenja i postavke. Na drugim uređajima prijavi se istom adresom.</p>
  ${canCopy ? `<div class="calc"><h3>Na ovom uređaju</h3><p class="sub">${nSub(db.subjects.length)} · ${nGr(db.rows.filter((r) => r.val).length)}</p><p class="hint mt">Kopiraj samo svoje podatke. Izvorna kopija ostaje na ovom uređaju.</p></div><button id="copyToCloud" class="btn primary">Kopiraj podatke na račun</button>` : ''}
  <button id="startOnline" class="btn ${canCopy ? 'outlined' : 'primary'}">Počni s praznim dnevnikom</button>
  <div role="alert" class="err"></div>${btn('close', 'Odustani', 'quiet')}</div>`
@@ -7269,6 +7397,7 @@ function storeDb() {
   return true;
 }
 function activate(a, data) {
+  stopVoice();clearCalendarSession();activeYear=0;shownWeek='';hwFilter='';hwComplete=false;
   if (tour) endGuide();
   if (onboarding) {
     onboarding = null;
@@ -7315,7 +7444,7 @@ function accountType() {
 function accountEntry() {
   return `<button type="button" class="profileEntry row" data-do="account">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><span class="sub ellipsis" ${account?.cloud ? 'data-sync-text' : ''}>${esc(accountType())}</span></span>${I('right', 17, 'dim')}</button>`;
 }
-const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.5';
+const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.6';
 const buildLabel = document.querySelector('meta[name=md-build]')?.content || '';
 const windowsPrefKey = 'mojdnevnik.automatski';
 let updateMode = 'idle', remoteVersion = '', lastChecked = 0, updateCount = 0;
@@ -7441,13 +7570,13 @@ async function applyWeb(confirmed=false) {
 
 function downloadEntry() {
   return desktop
-    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.5 · PDF radi i bez interneta</span></span></div>`
-    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.5 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
+    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.6 · PDF radi i bez interneta</span></span></div>`
+    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.6 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
 }
 function downloadWindows() {
   show(
     'Aplikacija za Windows',
-    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.5</h3><span class="sub">Windows 10 i 11 · x64 · oko 23 MB</span></div></div><p>Ako imaš stariji program, zatvori ga i zamijeni novom datotekom. Od verzije 1.5 program sam provjerava ažuriranja. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.5/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
+    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.6</h3><span class="sub">Windows 10 i 11 · x64 · oko 29 MB</span></div></div><p>U verziji 1.5 provjeri ažuriranja u Postavkama. Ako koristiš starije izdanje, zatvori ga i zamijeni program preuzetom datotekom. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.6/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
   );
 }
 function accountDialog() {
@@ -7606,7 +7735,7 @@ async function beginOAuth(provider, action = '') {
       desktopJob = { state, config, version, attempt, action };
       $('#authWait').textContent = 'Dovrši prijavu u svojem pregledniku. Ovaj prozor ostavi otvoren.';
       window.chrome.webview.postMessage(
-        JSON.stringify({ provider, project: config.project, challenge, attempt })
+        JSON.stringify({ provider, project: config.project, challenge, attempt,...(action==='calendar'?{calendar:true}:{}) })
       );
       return;
     }
@@ -7617,6 +7746,7 @@ async function beginOAuth(provider, action = '') {
       code_challenge_method: 's256',
       prompt: 'select_account',
     });
+    if(action==='calendar'){params.set('scopes','openid email profile '+calendarScope);params.set('prompt','consent select_account')}
     const target = config.base + '/authorize?' + params;
     if (popupJob) {
       $('#authWait').textContent = 'Dovrši prijavu u novom prozoru pa se vrati ovamo.';
@@ -7659,6 +7789,7 @@ async function redeem(code, state, config, version, action = '') {
       auth_code: code,
       code_verifier: state.verifier,
     });
+    if(action==='calendar')return await calendarAuthorized(config,data,guard);
     await finishLogin(config, data, 'google', guard, action, state.remember === true);
   } catch (e) {
     if (guard.isConnected && version === loginId) authFailure(mailError(e));
@@ -7749,7 +7880,7 @@ let onboarding = null,
   firstVisit = false;
 const sessionLengths = [15, 25, 45, 60],
   dayCounts = [1, 2, 3, 4],
-  visitKey = 'mojdnevnik.welcome.15';
+  visitKey = 'mojdnevnik.welcome.16';
 const sessionMin = (o = db) => (sessionLengths.includes(o.sessionMin) ? o.sessionMin : 25);
 const dayCount = (o = db) => (dayCounts.includes(o.dayCount) ? o.dayCount : 2);
 function idleTimer(o = db, sid = '') {
@@ -7807,7 +7938,7 @@ function welcome() {
   try {
     if (localStorage.getItem(visitKey) === 'done') return;
     firstVisit =
-      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14');
+      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14') && !localStorage.getItem('mojdnevnik.welcome.15');
     if (firstVisit) startSetup(true);
     else {
       upgradeVisible = true;
@@ -7819,7 +7950,7 @@ function welcome() {
 }
 function welcomeRow() {
   if (!upgradeVisible || tour) return '';
-  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.5</strong><p class="sub">Isprobaj raspored sati, kviz iz kartica i kalkulator bodova.</p></div><div class="row">${btn('section:extras', 'Novi alati', 'pale small')}${btn('go:settings', 'Postavke', 'outlined small', 'settings')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
+  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.6</strong><p class="sub">Pogledaj svoju godinu, izradi kviz iz fotografije ili složi A/B raspored.</p></div><div class="row">${btn('section:extras', 'Novi alati', 'pale small')}${btn('wrapped:0', 'Moja godina', 'outlined small', 'cap')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
 }
 function motionToggle(inside = false) {
   const on = !!(inside ? onboarding.prefs : db).reduceMotion;
@@ -8241,6 +8372,977 @@ function moveGuide(n) {
 }
 
 const datePattern = /\b(\d{1,2})\s*\.\s*(\d{1,2})(?:\s*\.\s*(\d{4}|\d{2})\b)?\s*\.?(?!\d)/g;
+
+const academicDates={
+  2025:{first:'2025-09-08',second:'2026-01-12',last:'2026-06-12',senior:'2026-05-22',breaks:[['2025-12-24','2026-01-11','Zimski praznici'],['2026-03-30','2026-04-06','Proljetni praznici']]},
+  2026:{first:'2026-09-07',second:'2027-01-07',last:'2027-06-15',senior:'2027-05-21',breaks:[['2026-12-24','2027-01-05','Zimski praznici'],['2027-02-22','2027-02-28','Drugi dio zimskih praznika'],['2027-03-25','2027-04-04','Proljetni praznici']]}
+};
+function schoolYear(date=today()){return +date.slice(0,4)-(+date.slice(5,7)<9?1:0)}
+function monday(date=today()){return shift(-((asDate(date).getDay()+6)%7),date)}
+function schoolDefaults(){return {anchor:monday(),holidays:true,senior:false,last:'',load:3,exceptions:[]}}
+function checkSchool(o,ok,id,ids){
+  if(o.school===undefined)o.school=schoolDefaults();
+  if(o.homework===undefined)o.homework=[];
+  const s=o.school;
+  ok(s&&valid(s.anchor)&&asDate(s.anchor).getDay()===1&&typeof s.senior==='boolean'&&typeof s.holidays==='boolean'&&(s.last===''||valid(s.last))&&Number.isInteger(s.load)&&s.load>=2&&s.load<=10);
+  ok(Array.isArray(s.exceptions)&&s.exceptions.length<=90&&s.exceptions.every(valid));
+  ok(Array.isArray(o.homework)&&o.homework.length<=750);
+  for(const hw of o.homework){
+    ok(hw&&id(hw.id)&&!ids.has(hw.id)&&typeof hw.name==='string'&&clean(hw.name)&&hw.name.length<=100&&valid(hw.date)&&typeof hw.text==='string'&&clean(hw.text)&&hw.text.length<=600&&typeof hw.done==='boolean');
+    ids.add(hw.id);
+  }
+  for(const l of o.lessons){if(l.week===undefined)l.week='*';ok(['A','B','*'].includes(l.week))}
+}
+function endOfTerm(year=schoolYear()){
+  const s=db.school, y=academicDates[year];
+  return s.last&&schoolYear(s.last)===year?s.last:y?(s.senior?y.senior:y.last):'';
+}
+function weekLetter(d=today()){
+  return Math.abs(Math.floor(days(d,db.school.anchor)/7))%2?'B':'A'
+}
+function easterSunday(y){
+  const floor=Math.floor,a=y%19,b=floor(y/100),c=y%100,d=floor(b/4),e=b%4,f=floor((b+8)/25),g=floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=floor((a+11*h+22*l)/451),v=h+l-7*m+114;
+  return iso(new Date(y,floor(v/31)-1,v%31+1,12))
+}
+function offDay(d){
+  if(!db.school.holidays||db.school.exceptions.includes(d))return '';
+  const y=schoolYear(d), sy=academicDates[y],end=endOfTerm(y);
+  if(sy && d<sy.first || end && d>end)return 'Ljetni praznici';
+  const hd={'01-01':'Nova godina','01-06':'Sveta tri kralja','05-01':'Praznik rada','05-30':'Dan državnosti','06-22':'Dan antifašističke borbe','08-05':'Dan pobjede i domovinske zahvalnosti i Dan hrvatskih branitelja','08-15':'Velika Gospa','11-01':'Svi sveti','11-18':'Dan sjećanja','12-25':'Božić','12-26':'Sveti Stjepan'}[d.slice(5)];
+  if(hd)return hd;
+  const delta=days(d,easterSunday(+d.slice(0,4)));
+  return ({0:'Uskrs',1:'Uskrsni ponedjeljak',60:'Tijelovo'})[delta]||sy?.breaks.find(([a,b])=>d>=a&&d<=b)?.[2]||'';
+}
+function schoolInfo(){
+  const y=schoolYear(),end=endOfTerm(),left=end?days(end):0, off=offDay(today());
+  return `<button class="schoolInfo" data-do="school"><span>${I('cap',20)}</span><span class="grow"><strong>${off?esc(off):'Tjedan '+weekLetter()+' · '+yearLabel()}</strong><small>${end?left>0?'Do kraja nastave još '+left+' '+word(left,'dan','dana','dana'):!left?'Danas završava nastava':'Nastava je završila':'Postavi završetak nastave'}${off?' · Tjedan '+weekLetter():''}</small></span>${I('right',16,'dim')}</button>`;
+}
+function schoolDialog(){
+  const y=schoolYear(),sy=academicDates[y], s=db.school,end=endOfTerm(), first=weekLetter();
+  show('Školski kalendar',`<form class="form v16" id="schoolForm">
+    <div class="blueNote">${esc(yearLabel())}<h3>${end?fmt(end):'Odaberi datum'}</h3><span>${end&&days(end)>0?'Do završetka nastave još '+days(end)+' '+word(days(end),'dan','dana','dana'):'Završetak nastave'}</span></div>
+    <div class="grid"><label class="field">Ovaj tjedan<select name="week"><option ${first==='A'?'selected':''}>A</option><option ${first==='B'?'selected':''}>B</option></select></label>${field('Prag upozorenja','load',s.load,'type="number" min="2" max="10" required')}</div>
+    <p class="hint">A i B izmjenjuju se svakog ponedjeljka, uključujući praznike. Prag je broj ispita u tjednu pri kojem želiš upozorenje.</p>
+    <label class="row"><input type="checkbox" name="holidays" ${s.holidays?'checked':''}>Preskoči praznike i blagdane u rasporedu</label>
+    <label class="row"><input type="checkbox" name="senior" ${s.senior?'checked':''}>Završni razred srednje škole</label>
+    ${dateField('Vlastiti zadnji dan nastave (po želji)','last',s.last)}
+    <div class="hint" id="endHint"></div>
+    ${sy?`<div class="calendarTerms">${sy.breaks.map(([a,b,n])=>`<div><b>${n}</b><span>${fmt(a,'axis')} – ${fmt(b,'axis')}</span></div>`).join('')}</div>`:'<p class="hint">Za ovu godinu još nema ugrađenih datuma školskih odmora. Upiši vlastiti datum završetka nastave.</p>'}
+    <p class="hint">Ugrađeni su hrvatski školski kalendari za 2025./26. i 2026./27. Datumi uključuju slobodne vikende prije povratka u školu. Škole mogu imati iznimke.</p>
+    <div class="err" role="alert"></div><button type="submit" class="btn primary">Spremi postavke</button>${btn('agenda','Otvori sve obveze','quiet','calendar')}</form>`);
+  const f=$('#schoolForm'),note=()=>$('#endHint').textContent=sy?'Zadani završetak nastave je '+fmt(f.elements.senior.checked?sy.senior:sy.last):'';
+  f.elements.senior.onchange=note;note();
+  f.onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();
+    const fd=new FormData(f),last=fd.get('last'), load=+fd.get('load');
+    if(last&&(!valid(last)||schoolYear(last)!==y))return errorForm('Odaberi datum u ovoj školskoj godini.');
+    if(!Number.isInteger(load)||load<2||load>10)return errorForm('Unesi broj od 2 do 10.');
+    db.school={...s,anchor:shift(fd.get('week')==='A'?0:-7,monday()),senior:fd.has('senior'),holidays:fd.has('holidays'),last,load};
+    shownWeek='';changed('Školski kalendar je spremljen.');
+  };
+}
+let shownWeek='';
+function lessonsFor(day,week){return db.lessons.filter(l=>l.day===day&&(!week||!l.week||l.week==='*'||l.week===week)).sort((a,b)=>a.from-b.from)}
+function lessonsOn(date){return offDay(date)?[]:lessonsFor(dow(date),weekLetter(date))}
+function overlaps(a,b){return a.id!==b.id&&a.day===b.day&&(a.week==='*'||b.week==='*'||!a.week||!b.week||a.week===b.week)&&a.from<b.to&&a.to>b.from}
+function nextLesson(skipToday=false){
+  if(!db.lessons.length)return null;
+  const minute=nowMinutes();
+  for(let n=skipToday?1:0;n<=380;n++){
+    const date=shift(n),l=lessonsOn(date).find(x=>n>0||x.to>minute);
+    if(l)return {...l,date,n,active:!n&&l.from<=minute};
+  }
+  return null;
+}
+function lessonCountdown(){
+  const now=new Date(),ms=now.getTime();
+  for(const el of $$('[data-bell]')){
+    const remaining=Math.max(0,Math.ceil((+el.dataset.bell-ms)/1000));
+    el.textContent=(el.dataset.active==='1'?'Do kraja ':'Do početka ')+(remaining>=3600?Math.floor(remaining/3600)+':':'')+pad(Math.floor(remaining%3600/60))+':'+pad(remaining%60);
+  }
+}
+function lessonPreview(){
+  const l=nextLesson();
+  if(!l)return '';
+  const end=asDate(l.date);end.setHours(0,l.active?l.to:l.from,0,0);
+  const title=l.active?'U tijeku':!l.n?'Sljedeći sat':l.n===1?'Sutra':l.n<7?classWeekdays[l.day]:fmt(l.date,'axis')+'.';
+  const next=lessonsOn(l.date).find(x=>x.from>=l.to);
+  const rest=next?next.from-l.to:0;
+  return `<button type="button" class="periodBanner full bellBanner" data-do="schedule:${l.day}:${weekLetter(l.date)}">
+  <span class="row">${avatar(l.name)}<span class="grow"><strong class="periodName">${esc(l.name)}</strong><span class="sub">${timeText(l.from)} – ${timeText(l.to)}${l.room?' · '+esc(l.room):''}</span></span><span class="lessonEta">${title}</span></span>
+  <span class="between bellText"><b ${!l.n?`data-bell="${end.getTime()}" data-active="${+l.active}"`:''}>${!l.n?'Vrijeme do zvona':fmt(l.date,'long')}</b><span>${l.active&&rest>0?'Odmor '+rest+' min':l.active&&!next?'Zadnji sat':'Tjedan '+weekLetter(l.date)}</span></span></button>`
+}
+function dueWork(d){return db.homework.filter(h=>!h.done&&(!d||h.date===d)).sort((a,b)=>a.date.localeCompare(b.date))}
+function hwLine(h){
+  return `<div class="homeworkRow"><button class="tickHw" type="button" aria-pressed="${h.done}" aria-label="${h.done?'Vrati zadaću':'Označi dovršenom'}" data-do="hwDone:${h.id}">${I(h.done?'checkCircle':'circle',22)}</button><button class="grow" data-do="hwEdit:${h.id}"><strong>${esc(h.name)}</strong><span class="sub">${esc(h.text)}</span><small class="${!h.done&&h.date<today()?'red':'accent'}">${h.done?'Gotovo · ':h.date<today()?'Kasni · ':''}${fmt(h.date,'rel')}</small></button>${I('right',15,'dim')}</div>`
+}
+let hwFilter='',hwComplete=false;
+function homework(reset=false){
+  if(reset){hwFilter='';hwComplete=false}
+  const names=[...new Set(db.homework.map(h=>h.name))].sort((a,b)=>a.localeCompare(b,'hr'));
+  if(!names.includes(hwFilter))hwFilter='';
+  const items=db.homework.filter(h=>!hwFilter||h.name===hwFilter).sort((a,b)=>a.date.localeCompare(b.date));
+  show('Domaće zadaće',`<div class="form v16">
+    ${btn('hwEdit','Nova zadaća','primary full','plus')}
+    ${names.length?`<select id="hwSubject" aria-label="Filtriraj po predmetu"><option value="">Svi predmeti</option>${names.map(n=>`<option ${hwFilter===n?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}
+    ${segments([['hwList:open','Za predaju ('+items.filter(h=>!h.done).length+')'],['hwList:done','Gotovo ('+items.filter(h=>h.done).length+')']],hwComplete?'hwList:done':'hwList:open')}
+    <div>${items.filter(h=>h.done===hwComplete).map(hwLine).join('')||empty(hwComplete?'Još nema dovršenih zadaća':'Sve je riješeno','', '', 'checkCircle')}</div>
+    ${btn('agenda','Sve obveze','quiet','calendar')}</div>`);
+  if($('#hwSubject'))$('#hwSubject').onchange=e=>{hwFilter=e.target.value;homework()};
+}
+function homeworkEdit(id,date){
+  const h=db.homework.find(h=>h.id===id);
+  if(id&&!h)return;
+  const names=[...new Set([...db.subjects,...db.lessons,...db.homework].map(s=>s.name))];
+  show(h?'Uredi zadaću':'Nova zadaća',`<form class="form v16" id="hwForm">
+   ${field('Predmet','subject',h?.name||hwFilter,'list="hwNames" maxlength="100" required placeholder="Npr. Matematika"')}<datalist id="hwNames">${names.map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist>
+   ${dateField('Rok predaje','date',h?.date||(valid(date)?date:shift(1)),'required')}
+   <label class="field">Zadaća<textarea name="text" rows="3" maxlength="600" required placeholder="Stranica 34, zadaci 2 – 5">${esc(h?.text||'')}</textarea></label>
+   <div class="err" role="alert"></div><button type="submit" class="btn primary">Spremi zadaću</button>
+   ${h?btn('hwDelete:'+id,'Izbriši zadaću','quiet danger','trash'):''}${btn('homework','Sve zadaće','quiet')}</form>`);
+  const f=$('#hwForm');f.onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();
+    const fd=new FormData(f),name=clean(fd.get('subject')),text=clean(fd.get('text')),date=fd.get('date');
+    if(!name||!text||!valid(date)||name.length>100)return errorForm('Provjeri predmet, rok i opis zadaće.');
+    if(!h&&db.homework.length>=750)return errorForm('Dosegnut je broj od 750 zadaća.');
+    snapshot();
+    if(h)Object.assign(h,{name,text,date});else db.homework.push({id:uid(),name,text,date,done:false});
+    hwFilter='';hwComplete=h?.done||false;save(true);render();homework();
+  };
+}
+function toggleHomework(id){
+  const h=db.homework.find(v=>v.id===id);if(!h)return;
+  const insideAgenda=$('#agendaDate'), wasHome=$('#hwSubject');
+  snapshot();h.done=!h.done;save(true);render();
+  if(insideAgenda)agenda(insideAgenda.value);else if(wasHome)homework();else if($('#todayPlan'))dayPlanDialog();else notify(h.done?'Zadaća je dovršena.':'Zadaća je vraćena.',true);
+}
+function loads(){
+  const weeks=new Map();
+  for(const e of db.exams.filter(e=>valid(e.date)&&!e.hidden)){
+    const first=monday(e.date);
+    if(first<monday()||first>shift(56))continue;
+    if(!weeks.has(first))weeks.set(first,[]);
+    weeks.get(first).push(e);
+  }
+  return [...weeks].filter(([d,list])=>list.length>=db.school.load&&list.some(e=>!e.done&&e.date>=today())).sort((a,b)=>a[0].localeCompare(b[0]));
+}
+function loadWarning(all=false){
+  return loads().slice(0,all?9:1).map(([d,list])=>`<button class="busyWeek" data-do="agenda:${d}">${I('calendar',19)}<span class="grow"><strong>${nEx(list.length)} u jednom tjednu</strong><small>${fmt(d,'axis')} – ${fmt(shift(6,d),'axis')} · Rasporedi učenje unaprijed</small></span>${I('right',15)}</button>`).join('')
+}
+function toggleSchoolException(d){
+  if(!valid(d)||!db.school.holidays)return;
+  const list=db.school.exceptions;
+  if(!list.includes(d)&&list.length>=90)return notify('Možeš dodati do 90 iznimaka. Ukloni staru iznimku pa pokušaj ponovno.');
+  snapshot();
+  db.school.exceptions=list.includes(d)?list.filter(x=>x!==d):[...list,d];
+  save(true);render();agenda(d);
+}
+function agenda(d=today()){
+  if(!valid(d))d=today();
+  const off=offDay(d), lessons=lessonsOn(d),exams=db.exams.filter(e=>!e.hidden&&e.date===d),work=db.homework.filter(h=>h.date===d), st=summarize();
+  const week=monday(d);
+  show('Sve obveze',`<div class="form v16"><div class="between dayPicker">${ic('agenda:'+shift(-1,d),'back','Prethodni dan','sm')}<label><strong>${fmt(d,'long')}</strong><input id="agendaDate" aria-label="Odaberi dan" type="date" value="${d}"></label>${ic('agenda:'+shift(1,d),'right','Sljedeći dan','sm')}</div>
+   <div class="dayTabs">${dayNames.map((name,i)=>{const a=shift(i,week),n=db.exams.filter(e=>e.date===a&&!e.hidden).length+dueWork(a).length;return `<button class="${n?'hasClass':''}" aria-pressed="${a===d}" data-do="agenda:${a}">${name}<br><b>${+a.slice(8)}</b></button>`}).join('')}</div>
+   <div class="between"><strong>Tjedan ${weekLetter(d)}</strong>${link('agenda:'+today(),'Danas','calendar')}</div>
+   ${off?`<div class="blueNote">${esc(off)}${lessonsFor(dow(d),weekLetter(d)).length?`<p>${link('schoolException:'+d,'Ipak imam nastavu','timetable')}</p>`:''}</div>`:db.school.holidays&&db.school.exceptions.includes(d)?link('schoolException:'+d,'Vrati slobodan dan','calendar'):''}
+   ${exams.length?`<div><h3>Ispiti</h3>${exams.map(e=>examLine(e,st)).join('')}</div>`:''}
+   ${work.length?`<div><h3>Domaće zadaće</h3>${work.sort((a,b)=>+a.done-+b.done).map(hwLine).join('')}</div>`:''}
+   ${lessons.length?`<div><h3>Nastava</h3>${lessons.map(l=>menu('lesson:'+l.day+':'+l.id,'timetable',l.name,timeText(l.from)+' – '+timeText(l.to)+(l.room?' · '+l.room:''))).join('')}</div>`:''}
+   ${!lessons.length&&!exams.length&&!work.length?'<p class="hint">Za taj dan nema upisanih obveza.</p>':''}
+   ${d===today()&&db.todos.some(t=>!t.done)?menu('section:todos','checkCircle','Zadaci bez roka',db.todos.filter(t=>!t.done).length+' otvoreno'):''}
+   <div class="grid">${btn('hwEdit::'+d,'Zadaća','pale','plus')}${btn('examOn:'+d,'Ispit','pale','plus')}</div>
+   ${btn('schedule:'+dow(d)+':'+weekLetter(d),'Otvori raspored','outlined','timetable')}${btn('calendarSync','Google kalendar','quiet','calendar')}</div>`);
+  $('#agendaDate').onchange=e=>{if(valid(e.target.value))agenda(e.target.value)};
+}
+function overviewSchool(){
+  const hw=dueWork();
+  return `<div class="schoolShelf">
+    <button data-do="agenda">${I('calendar',17)}<span>Danas</span></button>
+    <button data-do="analysis">${I('chart',17)}<span>Analiza</span></button>
+    <button data-do="material">${I('book',17)}<span>Gradivo</span></button>
+    </div>${loadWarning()}${hw.length?`<div class="card hwStrip">${menu('homework','checkCircle','Zadaće za predaju · '+hw.length,hw[0].name+' · '+fmt(hw[0].date,'rel'))}</div>`:''}
+    ${offDay(today())?schoolInfo():''}`
+}
+
+
+
+function planToday(){
+  const target=dayCount()*sessionMin(), learned=studyStats().now;
+  const left=Math.max(0,target-learned);
+  return {target,learned,left,plan:studyPlan(summarize(),Math.min(240,left))};
+}
+function dayPlanDialog(){
+  const p=planToday(),h=dueWork().filter(x=>x.date<=shift(1));
+  show('Plan za danas',`<div id="todayPlan" class="form v16"><div class="blueNote">
+  <div class="between"><b>${fmt(today(),'long')}</b>${link('daily','Cilj','tune')}</div><h2>${p.learned} / ${p.target} min</h2><p>${p.left?'Preostalo je '+p.left+' min učenja.':'Današnji cilj je ostvaren.'}</p>
+  <div class="planTrack"><i style="width:${Math.min(100,p.learned/p.target*100)}%"></i></div></div>
+  ${h.length?`<div><h3>Zadaće do sutra</h3>${h.map(hwLine).join('')}</div>`:''}
+  ${p.left?coachPlan(p.plan,{min:p.left}):'<p class="hint">Uzmi pauzu. Za dodatno ponavljanje otvori kartice ili isprobaj usmeno ispitivanje.</p>'}
+  <p class="hint">Plan se prilagođava rokovima, najslabijim elementima i današnjem fokusu. Nakon svakog dovršenog intervala računamo ga ponovno.</p>
+  ${btn('coach','Prilagodi plan','outlined','coach')}${btn('oral','Usmeno ispitivanje','quiet','mic')}</div>`);
+  if($('#keepPlan'))$('#keepPlan').onclick=()=>addStudyTasks(p.plan)
+}
+function dayPlanLine(st){
+  const n=Math.max(0,sessionMin()*dayCount()-studyStats().now),s=studyPlan(st,Math.min(n,240))[0]?.s;
+  return menu('dailyPlan','coach','Plan za danas',n?(s?s.name+' · još '+n+' min':'Dodaj predmete za osobni plan'):'Cilj je ostvaren')
+}
+function chatIntention(req,prev){
+  const q=norm(req.query);
+  if(!q)return;
+  if(/zadac|domaci|domac[aeiu]/.test(q)) req.mode='homework';
+  else if(/prazni|kad (je|su) (odmor|blagdan)|kraj (skole|godin|nastav)|zavrsava (skola|nastav)/.test(q))req.mode='holidays';
+  else if(/raspored|koj.* sat|sljedec.* sat|imam (sutra|danas).*nastav|kada zvoni/.test(q)) req.mode='classes';
+  else if(/slab|najlos|ne ide|podbac|najgor|popraviti|najtez/.test(q))req.mode='weak';
+  else if(/zakljuc|progno|predvid|opci uspjeh|na kraju godin/.test(q))req.mode='forecast';
+  else if(/sazmi|sazetak|kviz|generiraj|ispituj|ispitaj me/.test(q))req.mode='material';
+  else if(/30 dana|mjesec dana|zadnj.* mjesec/.test(q))req.mode='month';
+  else if(/^\s*(a |i )?(sutra|danas|prekosutra)\??$/.test(q)&&['tests','classes','homework'].includes(prev.mode))req.mode=prev.mode;
+  else if(/^a (iz |za )?/.test(q)&&req.sid&&!req.goal&&!req.grade&&!/(ispit|ucit|prosjek|ocjen|fokus)/.test(q)&&['marks','weak','tests','forecast','homework'].includes(prev.mode)){
+    req.mode=prev.mode;req.goal=prev.goal;req.grade=prev.grade;
+  }
+}
+function extraAnswer(req,st){
+  const s=st.find(s=>s.id===req.sid),date=shift(req.horizon??0);
+  if(req.mode==='homework'){
+    const rows=dueWork().filter(h=>(!s||norm(h.name)===norm(s.name))&&(req.horizon==null||h.date===date));
+    return (rows.length?rows.slice(0,6).map(h=>menu('hwEdit:'+h.id,'book',h.name+' · '+fmt(h.date,'rel'),h.text)).join(''):'<p>Za taj upit nema nedovršenih zadaća.</p>')+btn('homework','Otvori zadaće','pale','book');
+  }
+  if(req.mode==='holidays'){
+    const end=endOfTerm(),holiday=academicDates[schoolYear()]?.breaks.find(([a,b])=>b>=today());
+    return `<p>${holiday?`${holiday[2]} · ${fmt(holiday[0])} – ${fmt(holiday[1])}`:'Ove školske godine nema više upisanih praznika.'}</p><p>${end?'Završetak nastave je '+fmt(end):'Postavi kraj nastave u školskom kalendaru.'}</p>${btn('school','Školski kalendar','pale','calendar')}`;
+  }
+  if(req.mode==='classes'){
+    const list=lessonsOn(date).filter(l=>date!==today()||l.to>nowMinutes());
+    return `<h3>${fmt(date,'long')} · ${weekLetter(date)}</h3>${list.length?list.map(l=>menu('lesson:'+l.day+':'+l.id,'timetable',l.name,timeText(l.from)+' – '+timeText(l.to)+' · '+(l.room||'Bez učionice'))).join(''):`<p>${esc(offDay(date)||'Nema preostalih sati za taj dan.')}</p>`}${btn('agenda:'+date,'Sve obveze','pale','calendar')}`;
+  }
+  if(req.mode==='material')return `<p>Dodaj tekst, PDF ili fotografiju lekcije za sažetak i pitanja. Usmeno možeš vježbati i iz svojih kartica.</p>${btn('material','Dodaj gradivo','primary','book')}${btn('oral','Ispitaj me','pale','mic')}`;
+  if(req.mode==='weak'){
+    const weak=st.filter(x=>(!s||x===s)&&x.grades.length).map(x=>[x,weaker(x)[0]]).sort((a,b)=>a[1].avg-b[1].avg).slice(0,3);
+    return weak.length?'<p>Prvo ponovi ova područja prema dosadašnjim ocjenama.</p>'+weak.map(([v,g])=>menu('gradeTrend:'+v.id,'book',v.name+' · '+g.tag,'Prosjek '+num(g.avg)+' · '+nGr(g.rows.length))).join('')+btn('dailyPlan','Plan za danas','pale','coach'):'<p>Dodaj ocjene s elementima vrednovanja za procjenu.</p>';
+  }
+  if(req.mode==='forecast'){
+    const data=achYear(),item=data.stats.find(x=>s&&x.id===s.id), v=item&&projection(item);
+    const msg=s?v.final?`${s.name} · ${v.fixed?'Zaključena ocjena':'Procjena zaključne ocjene'} ${v.final}.`:'Za ovaj predmet nedostaju ocjene.':data.future?`Procijenjeni opći uspjeh je ${num(data.future)}. Tvoj cilj je ${num(db.goal)}.`:'Za procjenu dodaj barem jednu ocjenu.';
+    return `<p>${esc(msg)}</p><p class="hint">Računam prema dosadašnjem prosjeku, novijim ocjenama i preostalom vremenu. Zaključuje nastavnik.</p>${btn(s?'gradeTrend:'+s.id:'analysis:subjects','Prikaži izračun','pale','chart')}`;
+  }
+  if(req.mode==='month'){
+    const v=change30(s?.id);return `<p>${esc(s?.name||'Svi predmeti')} · ${esc(v.label)}</p>${pairs(v.prev,v.now,'Prethodnih 30','Zadnjih 30')}${btn('analysis','Otvori analizu','pale','chart')}`
+  }
+  return '';
+}
+
+
+
+function scored(rows){return mean(rows.map(x=>x.val))}
+function achYear(y=schoolYear()){
+  const inYear=r=>schoolYear(r.date)===y&&r.date<=today();
+  const stats=summarize().map(s=>{
+    const grades=s.grades.filter(inYear), avg=scored(grades), hasAll=grades.length===s.grades.length;
+    return {...s,grades,avg,final:(hasAll&&grades.length||!s.grades.length&&y===schoolYear())?s.final:0,mark:avg==null?0:Math.round(avg)}
+  });
+  const graded=stats.filter(s=>s.grades.length);
+  const all=graded.flatMap(s=>s.grades).sort((a,b)=>a.date.localeCompare(b.date));
+  const focus=db.focus.filter(inYear);
+  const est=stats.map(s=>projection(s,y)).filter(v=>v.final);
+  const terms=academicDates[y], split=terms?.second||`${y+1}-01-01`;
+  return {y,inYear,stats,graded,all,focus,est,split,first:all.filter(r=>r.date<split),second:all.filter(r=>r.date>=split),future:mean(est.map(v=>v.final))};
+}
+function projection(s,y=schoolYear()){
+  const avg=scored(s.grades),n=s.grades.length;
+  if(s.final)return {final:s.final,avg,projected:avg,remaining:0,fixed:true};
+  if(!n)return {final:0,avg:null,projected:null,remaining:0};
+  const recent=scored(s.grades.slice(0,4)),end=endOfTerm(y),start=academicDates[y]?.first||`${y}-09-01`;
+  const elapsed=Math.max(30,days(today(),start)+1),remaining=end?Math.max(0,days(end)):0;
+  const count=Math.max(0,Math.min(24,Math.round(n*remaining/elapsed)));
+  const expected=n>=3 ? .65*avg+.35*recent : avg;
+  const projected=(avg*n+expected*count)/(n+count);
+  return {final:Math.round(projected),avg,projected,remaining:count,fixed:false};
+}
+function weaker(s){
+  const values=new Map();
+  for(const g of s.grades){
+    const tag=elementText(g.el||'')||'Ostalo';
+    if(!values.has(tag))values.set(tag,[]);
+    values.get(tag).push(g);
+  }
+  return [...values].map(([tag,rows])=>({tag,rows,avg:scored(rows),priority:(5-scored(rows))*Math.sqrt(Math.min(4,rows.length))+(rows[0].val<=2 ? .9 : 0)})).sort((a,b)=>a.avg-b.avg||b.priority-a.priority);
+}
+function change30(sid=''){
+  const rows=db.rows.filter(r=>r.val&&r.date<=today()&&(!sid||r.sid===sid));
+  const now=rows.filter(r=>r.date>=shift(-29)),prev=rows.filter(r=>r.date>=shift(-59)&&r.date<shift(-29));
+  const gap=now.length&&prev.length?scored(now)-scored(prev):null;
+  return {now,prev,gap,label:gap==null?'Nema dovoljno podataka':(gap>.004?'+':'')+num(gap)};
+}
+function statsChart(grades){
+  const ordered=grades.slice().reverse().sort((a,b)=>a.date.localeCompare(b.date));
+  if(!ordered.length)return '<p class="hint">Za graf dodaj ocjene.</p>';
+  const pts=[],n=ordered.length;
+  let sum=0;
+  for(let i=0;i<n;i++){
+    const r=ordered[i],v=(sum+=r.val)/(i+1),x=n===1?162:26+278*i/(n-1),y=11+(5-v)*27;
+    pts.push({x,y,v,date:r.date,val:r.val});
+  }
+  const points=pts.map(p=>p.x.toFixed(2)+','+p.y.toFixed(2)).join(' ');
+  return `<div class="trendGraph"><svg viewBox="0 0 318 140" role="img" aria-label="Kretanje prosjeka nakon svake ocjene">
+   ${[5,4,3,2,1].map((v,i)=>`<text x="6" y="${15+i*27}">${v}</text><path d="M24 ${11+i*27}H307" stroke="var(--line)" stroke-dasharray="3 4"/>`).join('')}
+   ${n>1?`<polygon points="26,119 ${points} 304,119" fill="var(--tint)"/><polyline fill="none" stroke="var(--a)" stroke-width="2.4" points="${points}" stroke-linejoin="round"/>`:''}
+   ${pts.map((p,i)=>n<=35||i===n-1||i===0?`<circle cx="${p.x}" cy="${p.y}" r="3.6" stroke="var(--card)" stroke-width="1.4" fill="var(--a)"><title>${fmt(p.date)} · ${num(p.v)}</title></circle>`:'').join('')}
+   <g id="currentDot" transform="translate(${pts.at(-1).x} ${pts.at(-1).y})"><circle r="8" fill="var(--a)" opacity=".18"/><circle r="4.3" stroke="var(--card)" stroke-width="1.8" fill="var(--a)"/></g>
+   <text x="23" y="136">${fmt(pts[0].date,'axis')}</text><text x="307" y="136" text-anchor="end">${n>1?fmt(pts.at(-1).date,'axis'):''}</text></svg>
+   <div class="between"><span id="pointAt">${fmt(pts.at(-1).date)} · Ocjena ${pts.at(-1).val}</span><b class="accent" id="avgAt">${num(pts.at(-1).v)}</b></div>
+   ${n>1?`<input type="range" min="1" max="${n}" value="${n}" aria-label="Odaberi ocjenu na grafikonu" id="gradeRange">`:''}</div>`;
+}
+function heatGraphic(focus,last=today()){
+  const dates=new Map();
+  for(const f of focus)dates.set(f.date,(dates.get(f.date)||0)+f.min);
+  const begin=shift(-15*7,monday(last));
+  const dayList=Array.from({length:112},(_,i)=>shift(i,begin));
+  const n=dayList.filter(d=>dates.has(d)&&d<=last).length;
+  return `<div class="heatBlock"><div class="between"><b>${n} ${word(n,'dan','dana','dana')} učenja</b><span>16 tjedana</span></div>
+   <div class="heatGrid"><div><span>P</span><span>S</span><span>P</span><span>N</span></div>${dayList.map(d=>{
+    const m=dates.get(d)||0;
+    return `<button type="button" ${d>last?'disabled':''} title="${fmt(d,'long')} · ${m} min" data-heat="${d}" data-level="${m>=90?4:m>=45?3:m>=15?2:m?1:0}" aria-label="${fmt(d)} ${m} min"></button>`;
+   }).join('')}</div>
+   <div class="between"><span id="heatRead">${fmt(begin,'axis')} – ${fmt(last,'axis')}</span><span class="heatScale">0 ${[0,1,2,3,4].map(v=>`<i data-level="${v}"></i>`).join('')} 90+ min</span></div></div>`;
+}
+function radar(graded,offset=0){
+  if(graded.length<3)return '<p class="hint">Radar se otvara nakon prve ocjene iz barem tri predmeta.</p>';
+  const total=Math.ceil(graded.length/7),per=Math.ceil(graded.length/total);
+  const items=graded.slice(offset*per,(offset+1)*per);
+  if(items.length<3)items.unshift(...graded.slice(Math.max(0,offset*per-3+items.length),offset*per));
+  const point=(i,r)=>{
+    const a=2*Math.PI*i/items.length-Math.PI/2;
+    return [(132+r*Math.cos(a)).toFixed(2),(113+r*Math.sin(a)).toFixed(2)]
+  };
+  const poly=r=>items.map((s,i)=>point(i,r||s.avg*17).join(',')).join(' ');
+  return `<div class="academicRadar"><svg viewBox="0 0 264 226" role="img" aria-label="Prosjek ocjena po predmetu na ljestvici od jedan do pet">
+   ${[1,2,3,4,5].map(k=>`<polygon points="${poly(k*17)}" fill="none" stroke="var(--line)"/>`).join('')}
+   ${items.map((s,i)=>`<path d="M132,113 L${point(i,85).join(',')}" stroke="var(--line)"/>`).join('')}
+   <polygon points="${poly()}" fill="var(--tint)" stroke="var(--a)" stroke-width="2"/>
+   ${items.map((s,i)=>`<circle cx="${point(i,s.avg*17)[0]}" cy="${point(i,s.avg*17)[1]}" r="3.5" fill="var(--a)"/><text x="${point(i,102)[0]}" y="${+point(i,102)[1]+4}" text-anchor="middle">${i+1}</text>`).join('')}</svg>
+   ${items.map((s,i)=>`<button data-do="insight:${s.id}" class="statRow"><span class="idx">${i+1}</span><span class="grow">${esc(s.name)}</span><b>${num(s.avg)}</b>${I('right',14)}</button>`).join('')}
+   ${total>1?`<div class="between">${ic('radar:'+((offset+total-1)%total),'back','Prethodni predmeti','sm')}<span>${offset+1} / ${total}</span>${ic('radar:'+((offset+1)%total),'right','Sljedeći predmeti','sm')}</div>`:''}</div>`;
+}
+function dailyGrades(rows){
+  const list=classWeekdays.map((name,i)=>{const a=rows.filter(r=>dow(r.date)===i);return {name,n:a.length,avg:scored(a)}}).filter(x=>x.n);
+  if(list.length<2)return '<p class="hint">Za usporedbu trebaju ocjene upisane različitim danima u tjednu.</p>';
+  const high=Math.max(...list.map(x=>x.avg)),low=Math.min(...list.map(x=>x.avg));
+  return list.map(x=>`<div class="statRow"><span class="grow">${x.name}<small>${nGr(x.n)}${high!==low&&x.avg===high?' · Najviši prosjek':high!==low&&x.avg===low?' · Najniži prosjek':''}</small></span><i class="statBar"><i style="width:${20*x.avg}%"></i></i><b>${num(x.avg)}</b></div>`).join('')+'<p class="hint">Računamo po datumu upisa. Jedna ocjena nije pouzdan obrazac.</p>';
+}
+function pairs(a,b,la,lb){
+  return `<div class="compGrid">${[a,b].map((r,i)=>`<div><span>${i?lb:la}</span><b>${num(scored(r))}</b><small>${nGr(r.length)}</small></div>`).join('')}</div>`;
+}
+function metricBlock(title,inside,detail=''){return `<section class="studyBlock"><h3>${title}</h3>${inside}${detail?`<p class="hint">${detail}</p>`:''}</section>`}
+let activeYear=0;
+function analysisTab(part='year',offset=0,year=0){
+  activeYear=+year||activeYear||schoolYear();
+  const a=achYear(activeYear), v=change30();
+  const ys=[...new Set([schoolYear(),...db.rows.map(r=>schoolYear(r.date)),...db.focus.map(f=>schoolYear(f.date))])].filter(y=>y<=schoolYear()).sort((a,b)=>b-a);
+  const tabs=segments([['analysis:year','Pregled'],['analysis:subjects','Predmeti'],['analysis:study','Učenje']],'analysis:'+part);
+  const low=a.graded.map(s=>({s,g:weaker(s)[0]})).sort((x,y)=>x.g.avg-y.g.avg).slice(0,5);
+  const details=part==='year'?`${btn('wrapped:0','Moja godina · School Wrapped','primary full','cap')}
+    ${metricBlock('Usporedba polugodišta',pairs(a.first,a.second,'Prvo polugodište','Drugo polugodište'),'Prosjek pojedinačnih ocjena. Drugo polugodište računamo od '+fmt(a.split)+(academicDates[activeYear]?'':' Koristimo okvirnu podjelu.'))}
+    ${activeYear===schoolYear()?metricBlock('Napredak u 30 dana',pairs(v.prev,v.now,'Prethodnih 30','Zadnjih 30')+`<div class="calc">Promjena · ${esc(v.label)}</div>`):''}
+    ${metricBlock('Ocjene po danima',dailyGrades(a.all))}`:
+    part==='study'?`${metricBlock('Kalendar učenja',heatGraphic(a.focus,activeYear===schoolYear()?today():`${activeYear+1}-08-31`),'Dodirni kvadratić za minute dovršenog fokusa.')}
+    ${metricBlock('Što treba ponoviti?',low.map(({s,g})=>menu('insight:'+s.id,'book',s.name,g.tag+' · '+num(g.avg)+' · '+nGr(g.rows.length))).join('')||'<p class="hint">Prvo upiši nekoliko ocjena.</p>','Prikazujemo najslabije ocijenjene elemente svakog predmeta.')}
+    ${btn('dailyPlan','Složi plan za danas','pale','coach')}`:
+    `${metricBlock('Akademski radar',radar(a.graded,offset))}
+    ${metricBlock('Zaključne ocjene',a.stats.filter(s=>s.grades.length||s.final).map(s=>{
+      const v=projection(s,a.y);
+      return `<button class="statRow" data-do="insight:${s.id}">${avatar(s.name)}<span class="grow">${esc(s.name)}<small>${v.fixed?'Zaključeno':'Procjena'} · ${nGr(s.grades.length)}</small></span>${badge(v.final)}${I('right',15)}</button>`
+    }).join('')||'<p class="hint">Nema ocjena.</p>','Dodirni predmet za graf prosjeka i objašnjenje procjene.')}`;
+  show('Analiza',`<div class="form v16"><div class="between"><strong>Školska godina</strong><select class="shortSelect" id="schoolSelect" aria-label="Školska godina">${ys.map(y=>`<option value="${y}" ${y===activeYear?'selected':''}>${y}./${y+1}.</option>`).join('')}</select></div>${tabs}
+    ${part!=='study'?`<div class="blueNote"><div class="between"><div>Procjena općeg uspjeha<h2>${num(a.future)}</h2></div>${I('trend',34)}</div><p>Prosjek unesenih i procijenjenih zaključnih ocjena iz ${a.est.length} ${word(a.est.length,'predmeta','predmeta','predmeta')}. Konačne ocjene određuju nastavnici.</p></div>`:''}${details}</div>`);
+  $('#schoolSelect').onchange=e=>analysisTab(part,0,+e.target.value);
+  for(const el of $$('[data-heat]'))el.onfocus=el.onclick=()=>$('#heatRead').textContent=el.title;
+}
+function subjectAnalysis(id,fromGrade=false){
+  if(fromGrade)activeYear=schoolYear();
+  let y=activeYear||schoolYear();
+  let s=achYear(y).stats.find(v=>v.id===id);
+  if(!s)return;
+  if(!s.grades.length&&fromGrade){
+    const last=summarize().find(v=>v.id===id)?.grades[0];
+    if(last){y=activeYear=schoolYear(last.date);s=achYear(y).stats.find(v=>v.id===id)}
+  }
+  const v=projection(s,y), weakness=weaker(s), grades=s.grades.slice().reverse().sort((a,b)=>a.date.localeCompare(b.date));
+  show('Analiza predmeta',`<div class="form v16">
+   <div class="row">${avatar(s.name)}<div class="grow"><h3>${esc(s.name)}</h3><span class="sub">${y}./${y+1}. · ${nGr(s.grades.length)}</span></div>${v.final?badge(v.final):''}</div>
+   ${metricBlock('Prosjek nakon svake ocjene',statsChart(s.grades))}
+   <div class="blueNote"><strong>${v.fixed?'Zaključeno':v.final?'Procijenjena zaključna ocjena':'Još nema procjene'}${v.final?' · '+v.final:''}</strong><p>${v.fixed?'Koristi se ručno upisana zaključna ocjena.':v.final?`Procijenjeni prosjek na kraju nastave je ${num(v.projected)}. ${v.remaining?'Očekivani broj dodatnih ocjena prema dosadašnjem ritmu je '+v.remaining+'.':'Procjena se temelji na dosadašnjim ocjenama.'}`:'Upiši ocjenu za početak.'}</p></div>
+   ${!v.fixed?'<p class="hint">Projekcija spaja prosjek svih ocjena (65 %) i zadnje četiri (35 %) za očekivane nove ocjene. Za manje od tri ocjene koristimo samo prosjek. Procjena je orijentacijska.</p>':''}
+   ${weakness.length?metricBlock('Elementi od najslabijeg',weakness.map(g=>`<div class="statRow"><div class="grow">${esc(g.tag)}<small>${nGr(g.rows.length)}</small></div><b>${num(g.avg)}</b></div>`).join('')):''}
+   ${btn('coach:plan:'+s.id,'Plan za ovaj predmet','primary','coach')}${btn('analysis:subjects','Svi predmeti','quiet')}</div>`);
+  if($('#gradeRange'))$('#gradeRange').oninput=e=>{
+    const n=+e.target.value,r=grades[n-1];$('#pointAt').textContent=fmt(r.date)+' · Ocjena '+r.val;
+    const avg=scored(grades.slice(0,n));
+    $('#avgAt').textContent=num(avg);
+    $('#currentDot').setAttribute('transform',`translate(${26+278*(n-1)/(grades.length-1)} ${11+(5-avg)*27})`);
+  };
+}
+function wrapped(step=0){
+  const a=achYear(activeYear||schoolYear()),minutes=a.focus.reduce((v,f)=>v+f.min,0);
+  const best=a.graded.slice().sort((x,y)=>y.avg-x.avg||y.grades.length-x.grades.length)[0];
+  const fives=a.all.filter(g=>g.val===5).length;
+  const focusDays=new Set(a.focus.map(f=>f.date)).size;
+  if(!a.all.length&&!minutes)return show('Moja godina',empty('Tvoja priča tek počinje','Dodaj ocjene ili dovrši prvi fokus za godišnji pregled.',btn('grade','Dodaj ocjenu','primary','plus'),'cap'));
+  const slides=[
+    ['Godina u brojkama',String(a.all.length),'Ukupno upisanih ocjena',nSub(a.graded.length)+' · Prosjek ocjena '+num(scored(a.all))],
+    ['Trenuci za pamćenje',String(fives),'Broj petica',a.all.length?Math.round(100*fives/a.all.length)+' % svih ocjena':'Prva petica tek dolazi'],
+    ['Najbolji prosjek',num(best?.avg),best?.name||'Još nema ocjena',best?nGr(best.grades.length):'Nastavi dodavati ocjene.'],
+    ['Vrijeme za sebe',String(minutes),'Minuta usredotočenog učenja',focusDays+' '+word(focusDays,'dan','dana','dana')+' s dovršenim fokusom'],
+    ['Tvoj zaključak',num(a.future),'Procijenjeni opći uspjeh','Cilj '+num(db.goal)+' · '+(a.future==null?'Nedostaju ocjene':a.future>=db.goal?'Na putu si prema svom cilju.':'Svaki mali pomak vrijedi.')]
+  ];
+  step=Math.min(4,Math.max(0,+step||0));
+  const [label,value,title,detail]=slides[step];
+  show('School Wrapped',`<div class="form v16"><article class="story story${step}">
+    <div class="storyBars">${slides.map((_,i)=>`<span class="${i<=step?'read':''}"></span>`).join('')}</div>
+    <div class="between"><span>MojDnevnik · ${a.y}./${a.y+1}.</span><span>${step+1} / 5</span></div>
+    <div class="storyCurve"><svg viewBox="0 0 340 240">${Array.from({length:17},(_,j)=>`<path d="M-20 ${90+j*8} Q80 ${10-j*5} 175 ${95+j*6} T370 ${65+j*10}" fill="none" stroke="currentColor" opacity="${.2+j/30}"/>`).join('')}</svg></div>
+    <div class="storyMain"><h3>${label}</h3><b>${value}</b><h2>${esc(title)}</h2><p>${esc(detail)}</p></div></article>
+    <div class="between">${step?btn('wrapped:'+(step-1),'Natrag','outlined','back'):btn('analysis:year','Analiza','outlined','chart')}${step<4?btn('wrapped:'+(step+1),'Dalje','primary','arrow'):btn('analysis:year','Završi','primary','check')}</div></div>`);
+  const el=$('.story');let start=0;
+  el.ontouchstart=e=>start=e.touches[0].clientX;
+  el.ontouchend=e=>{const delta=e.changedTouches[0].clientX-start;if(Math.abs(delta)>55)wrapped(step+(delta<0?1:-1))};
+}
+
+
+
+const lightWords=new Set('ali ako samo kako kada sto zato kroz kao vrlo koji koja koje se nije nisu jest jesu izmedu prema mozemo bila bilo biti ima svoj svoja svoje njihov nego tim zatim gdje ovo ova ovaj toga tako zbog nego nakon dok gdje jer nas jos vec ili uvijek cesto njegove moze primjer svaki prvog jedna jedan kao kod tim npr odnosno tijekom zbog preko mogu znaci koja jedan pod prije iznad tada ove taj kod ona koji ovdje nego to jest npr itd te tome ih oni oba oko sve tom one takoder medu pokraj smo bez ima ima li su bio bila bili bismo sam danas si vam putem kojem njezin zato time ima tih prema neko neka neke cuda cijeli ovoga dva tri ili lako novih drugih puno dio prvih nema moze sluzi koje drugom tijekom osnovni prvo'.split(/\s+/));
+function terms(text){
+  return (norm(text).match(/[a-z][a-z0-9-]{2,}|\d{3,4}/g)||[]).filter(w=>!lightWords.has(w));
+}
+function stemWord(w){return w.length>6?w.replace(/(ima|ama|oga|ovi|eve|ija|ije|iju|om|im|an|a|u|i|e|o)$/,''):w}
+function lessonNlp(input){
+  const normalized=input.normalize('NFC').replace(/\r/g,'').replace(/([a-zčćžđš])-\n(?=[a-zčćžđš])/gi,'$1').replace(/^(?![^\n]*[|→:])([^\n]{48,}[a-zčćžđš,])\n(?=[a-zčćžđš]{2})/gm,'$1 ');
+  const raw=normalized.split(/(?:\n+|(?<=[?!;])\s+|(?<=\.)\s+(?=[\p{Lu}\d]))/u).map(l=>clean(l.replace(/^[•*–\s]+/u,''))).filter(l=>l.length>=9||/[|→]/.test(l));
+  const seen=new Set(),sentences=[];
+  for(const s of raw){
+    for(const piece of s.match(/.{1,385}(?:\s+|$)|.{1,385}/gu)||[]){
+      const line=clean(piece);
+      if(line.length<5||seen.has(norm(line)))continue;
+      const keywords=terms(line).map(stemWord);
+      if(!keywords.length&&/[|→]/.test(line))keywords.push(norm(line));
+      if(!keywords.length)continue;
+      sentences.push({line,keywords:new Set(keywords),idx:sentences.length});
+      seen.add(norm(line));
+    }
+  }
+  if(!sentences.length)return {key:[],questions:[],summary:[]};
+  const n=sentences.length,occurrences=new Map();
+  for(const s of sentences)for(const w of s.keywords)occurrences.set(w,(occurrences.get(w)||0)+1);
+  // Rangiranje rečenica po vezama između pojmova. Računamo bodove kao na bipartitnom grafu.
+  let ranks=sentences.map(()=>1/n);
+  for(let k=0;k<10;k++){
+    const weight=new Map();
+    for(const {idx,keywords} of sentences)for(const w of keywords)weight.set(w,(weight.get(w)||0)+ranks[idx]/keywords.size);
+    ranks=sentences.map(({keywords})=>.15/n+.85*[...keywords].reduce((z,w)=>z+weight.get(w)/occurrences.get(w),0));
+  }
+  const rank=sentences.map(s=>({...s,weight:ranks[s.idx]/Math.sqrt(s.keywords.size)*(/ (je|su|naziva|znači|zove) /iu.test(s.line)?1.2:1)})).sort((a,b)=>b.weight-a.weight);
+  const summary=[];
+  for(const s of rank){
+    if(summary.length>=Math.min(7,Math.max(1,Math.ceil(n*.32))))break;
+    if(!summary.some(t=>[...t.keywords].filter(w=>s.keywords.has(w)).length/Math.min(s.keywords.size,t.keywords.size)>.78))summary.push(s);
+  }
+  const questions=[],known=new Set(),answers=new Set(),key=[];
+  for(const s of rank){
+    const material=s.line;
+    const pair=material.match(/^(.{1,85}?)\s*(?:\||→|: | [-–—] )\s*(.{2,})$/u);
+    const def=material.match(/^([\p{L}\d][\p{L}\d, ()-]{1,56}?)\s+(?:je|su|znači|označava|naziva se|predstavlja)\s+(.{7,})$/iu);
+    let q='',a='';
+    if(pair){q=clean(pair[1]);a=clean(pair[2]);if(!/[?]$/.test(q))q='Objasni pojam „'+q+'”.'}
+    else if(def&&!/^(to|on|ona|ovaj|ova|oni|ja|zbog|u |pri |od |kada|za )\b/i.test(norm(def[1]))){
+      a=clean(def[1]);
+      q='Dopuni rečenicu. ____'+material.slice(def[1].length);
+    }else{
+      const candidates=[...material.matchAll(/[\p{L}][\p{L}\d-]{2,}|\d{3,4}/gu)].filter(t=>!lightWords.has(norm(t[0]))&&!answers.has(norm(t[0])));
+      const weight=t=>(occurrences.get(stemWord(norm(t[0])))||0)*2+Math.min(t[0].length,12)/4+(/^\d+$/.test(t[0])?2:0);
+      const token=candidates.sort((x,y)=>weight(y)-weight(x))[0];
+      if(!token||material.length-token[0].length<8)continue;
+      a=token[0];q='Dopuni rečenicu. '+material.replace(new RegExp('(?<![\\p{L}\\d])'+a+'(?![\\p{L}\\d])','giu'),'____');
+    }
+    if(!q||!a||known.has(norm(q))||q.length>420||a.length>1800)continue;
+    const label=pair?pair[1]:a;
+    if(label.length<48&&!key.some(x=>stemWord(norm(x))===stemWord(norm(label))))key.push(label);
+    known.add(norm(q));answers.add(norm(a));questions.push({q,a,deck:'Gradivo'});
+    if(questions.length>=30)break;
+  }
+  return {key:key.slice(0,7),summary:summary.sort((a,b)=>a.idx-b.idx).map(s=>s.line),questions};
+}
+function materialStudio(source='',name=''){
+  const notes=db.rows.filter(r=>r.note?.trim()).sort(desc);
+  show('Uči iz gradiva',`<form class="form v16" id="materialForm">
+    <div class="blueNote"><div class="row">${I('brain',24)}<strong>Sažetak, kviz i usmena vježba</strong></div><p>Označavamo važne rečenice i stvaramo pitanja iz tvojeg teksta. Prije vježbe provjeri odgovore.</p></div>
+    ${picker('Fotografija ili PDF')}
+    ${notes.length?`<select id="noteSource" aria-label="Dodaj iz bilješki"><option value="">Dodaj iz bilješki predmeta…</option>${notes.map((n,i)=>`<option value="${i}">${esc(sname(n.sid))} · ${esc(fmt(n.date,'short'))} · ${esc(n.note.slice(0,52))}</option>`).join('')}</select>`:''}
+    <label class="field">Gradivo<textarea name="source" placeholder="Zalijepi lekciju ili napiši po jedan par pojmova u retku. Na primjer, ab ovo | od početka" rows="7" maxlength="70000" required>${esc(source)}</textarea></label>
+    ${field('Naziv zbirke','deck',name||'Moje gradivo','maxlength="90" required')}
+    <div role="alert" class="err"></div>
+    <button class="btn primary" type="submit">${I('coach',18)} Izradi sažetak i pitanja</button>
+    <p class="hint">Izvornik se ne sprema. Spremaju se samo kartice koje odabereš. Učitaj najviše 35 stranica PDF-a ili 10 skeniranih stranica.</p>
+    </form>`);
+  const f=$('#materialForm');connectReader($('#sourceFile'),f.elements.source,$('#sourceStatus'));
+  if($('#noteSource'))$('#noteSource').onchange=e=>{
+    if(!e.target.value)return;
+    const row=notes[+e.target.value];e.target.value='';
+    const text=[f.elements.source.value,row.note].filter(Boolean).join('\n');
+    if(text.length>70000)return errorForm('Gradivo je predugo.');
+    f.elements.source.value=text;
+    if(f.elements.deck.value==='Moje gradivo')f.elements.deck.value=sname(row.sid).slice(0,90);
+  };
+  f.onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();
+    if($('#sourceFile').disabled)return errorForm('Pričekaj da se završi čitanje.');
+    const text=f.elements.source.value.trim(),deck=clean(f.elements.deck.value);
+    if(!deck||text.length>70000)return errorForm('Provjeri naziv zbirke i duljinu gradiva.');
+    const data=lessonNlp(text);
+    if(!data.summary.length)return errorForm('Upiši nekoliko rečenica ili parova pojmova.');
+    lessonResults(text,deck,data);
+  };
+}
+function lessonResults(source,deck,data){
+  const summary=data.summary.map(l=>'• '+l).join('\n\n');
+  show('Moje gradivo',`<div class="form v16" id="lessonResults"><div class="between"><strong class="wrap">${esc(deck)}</strong><button class="link" id="editMaterial">Uredi tekst</button></div>
+    ${metricBlock('Sažetak',`<div class="keyTags">${data.key.map(k=>`<span>${esc(k)}</span>`).join('')}</div><ul class="mainThings">${data.summary.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><button class="btn outlined full" id="saveSummary">${I('download',16)} Spremi sažetak</button>`)}
+    <div class="between"><h3>Pitanja · ${data.questions.length}</h3><span class="sub">Provjeri prije učenja</span></div>
+    ${data.questions.length?`<div class="grid"><button class="btn primary" id="playAuto">${I('quiz',18)}Kviz</button><button class="btn outlined" id="startOral">${I('mic',18)}Usmeno</button></div><button class="btn pale full" id="saveCards">Spremi odabrane kartice</button>`:'<p class="hint">Za pitanja dodaj definicije, dulje rečenice ili parove pojmova.</p>'}
+    <div class="err" role="alert"></div>
+    ${data.questions.map((v,i)=>`<details class="generatedCard"><summary><span>${i+1}</span> ${esc(v.q)}</summary><div class="form"><label class="row"><input type="checkbox" checked>Uključi pitanje</label><label class="field">Pitanje<textarea rows="2" maxlength="420">${esc(v.q)}</textarea></label><label class="field">Odgovor<textarea rows="2" maxlength="1800">${esc(v.a)}</textarea></label></div></details>`).join('')}
+    </div>`);
+  $('#saveSummary').onclick=()=>download('Sazetak.txt','text/plain;charset=utf-8',deck+'\n\n'+summary);
+  $('#editMaterial').onclick=()=>materialStudio(source,deck);
+  if(!data.questions.length)return;
+  function collect(){
+    const items=[], seen=new Map();
+    for(const el of $$('.generatedCard')){
+      if(!el.querySelector('input').checked)continue;
+      const [q,a]=[...el.querySelectorAll('textarea')].map(t=>t.value.trim());
+      if(!q||!a)return errorForm('Upiši odgovor i pitanje za svaku odabranu karticu.');
+      if(seen.has(norm(q))){if(norm(a)!==seen.get(norm(q)))return errorForm('Isto pitanje ima dva odgovora. Ispravi ga prije nastavka.');continue}
+      seen.set(norm(q),norm(a));
+      items.push({q,a,deck});
+    }
+    if(!items.length)return errorForm('Odaberi barem jednu karticu.');
+    return items;
+  }
+  $('#playAuto').onclick=()=>{
+    const items=collect();if(!items)return;
+    const pool=[...new Map(items.map(c=>[norm(c.a),c.a])).values()];
+    if(pool.length<2)return errorForm('Za kviz trebaju barem dva različita odgovora. Pokušaj usmenu vježbu.');
+    quizRound(shuffleCopy(items),pool,deck);
+  };
+  $('#startOral').onclick=()=>{const items=collect();if(items)oralRound(items)};
+  $('#saveCards').onclick=()=>{
+    const items=collect();if(!items)return;
+    const unique=items.filter(v=>!db.cards.some(c=>norm(c.deck)===norm(v.deck)&&norm(c.q)===norm(v.q)&&norm(c.a)===norm(v.a)));
+    if(!unique.length)return errorForm('Sve odabrane kartice već su spremljene.');
+    if(db.cards.length+unique.length>1000)return errorForm('U dnevniku možeš imati do 1 000 kartica.');
+    snapshot();db.cards.push(...unique.map(c=>({...c,id:uid(),due:today(),stage:0})));
+    if(save(true)){render();notify('Broj spremljenih kartica · '+unique.length,true);$('#saveCards').disabled=true;$('#saveCards').textContent='Kartice su spremljene'}
+  };
+}
+let recognizer=null,spoken=false;
+function stopVoice(){
+  if(recognizer){const r=recognizer;recognizer=null;try{r.abort()}catch{}}
+  if(spoken){globalThis.speechSynthesis?.cancel();spoken=false}
+}
+function oralSetup(){
+  const decks=[...new Set(db.cards.map(c=>c.deck))];
+  if(!decks.length)return show('Usmeno ispitivanje',empty('Odakle da te ispitam?','Dodaj gradivo ili napravi prvu karticu.',btn('material','Dodaj gradivo','primary','book')+btn('makeCard','Nova kartica','pale','plus'),'mic'));
+  show('Usmeno ispitivanje',`<form class="form v16" id="oralSetup"><label class="field">Zbirka<select name="deck"><option value="">Sve zbirke</option>${decks.map((v,i)=>`<option value="${i}">${esc(v)}</option>`).join('')}</select></label>
+  <p class="hint">Odgovori naglas pa usporedi odgovor s rješenjem. Pitanje možeš poslušati ako na uređaju postoji hrvatski glas.</p><button class="btn primary" type="submit">Započni ispitivanje</button>${btn('material','Novo gradivo','quiet')}</form>`);
+  $('#oralSetup').onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();const k=e.target.elements.deck.value;
+    oralRound(db.cards.filter(c=>k===''||c.deck===decks[+k]));
+  };
+}
+function oralRound(source){
+  const items=shuffleCopy(source).slice(0,30),bad=[];let i=0;
+  function ask(){
+    if(i>=items.length){
+      show('Usmena vježba',`<div class="form v16"><div class="blueNote"><h2>${items.length-bad.length} od ${items.length}</h2><p>Prema tvojoj samoprocjeni · ${bad.length?'Ponovi što još ne znaš.':'Sve je riješeno.'}</p></div>
+        ${bad.length?'<button class="btn primary" id="againOral">Ponovi samo nepoznato</button>':''}${btn('oral','Nova vježba','pale')}${btn('close','Završi','quiet')}</div>`);
+      if($('#againOral'))$('#againOral').onclick=()=>oralRound(bad);
+      return;
+    }
+    const card=items[i],recognition=globalThis.SpeechRecognition||globalThis.webkitSpeechRecognition;
+    show('Usmeno ispitivanje',`<div id="oralRound" class="form v16"><div class="between"><span class="sub wrap">${esc(card.deck)}</span><b>${i+1} / ${items.length}</b></div>
+      <div class="blueNote"><h3>${esc(card.q)}</h3><button class="link" id="speak">${I('sound',17)} Poslušaj pitanje</button></div>
+      <label class="field">Odgovori naglas ili upiši odgovor<textarea rows="3" maxlength="2000" id="myReply" placeholder="Odgovor je neobvezan"></textarea></label>
+      ${recognition?`<details><summary>Odgovori mikrofonom</summary><p class="hint">Preglednik može poslati zvuk svojoj usluzi za prepoznavanje govora. Koristi samo ako to želiš. MojDnevnik ne sprema zvuk.</p><button class="btn outlined full" id="dictate">${I('mic',17)} Uključi mikrofon</button></details>`:''}
+      <p class="hint" id="oralMessage" role="status"></p><button class="btn primary" id="reveal">Provjeri odgovor</button><div id="modelAnswer"></div></div>`);
+    const status=$('#oralMessage'), reply=$('#myReply'),speak=$('#speak'),mic=$('#dictate');
+    if(globalThis.speechSynthesis)globalThis.speechSynthesis.getVoices();
+    speak.onclick=()=>{
+      stopVoice();const voices=globalThis.speechSynthesis?.getVoices()||[],voice=voices.find(v=>/^hr\b/i.test(v.lang)&&v.localService);
+      if(!voice)return status.textContent='Na uređaju nema lokalnog hrvatskog glasa. Možeš čitati pitanje i odgovoriti naglas.';
+      const u=new SpeechSynthesisUtterance(card.q.replaceAll('____','prazno mjesto'));u.lang='hr-HR';u.voice=voice;u.rate=.95;
+      u.onerror=()=>{if(status.isConnected)status.textContent='Čitanje nije dostupno.'};spoken=true;
+      globalThis.speechSynthesis.speak(u);
+    };
+    if(mic)mic.onclick=()=>{
+      if(recognizer){recognizer.stop();return}
+      stopVoice();const r=recognizer=new recognition();r.lang='hr-HR';r.continuous=false;
+      const failed=()=>status.textContent='Mikrofon nije dostupan ili govor nije prepoznat. Možeš upisati odgovor.';
+      r.onresult=e=>{if(recognizer===r&&reply.isConnected)reply.value=e.results[0][0].transcript};
+      r.onend=()=>{if(recognizer===r)recognizer=null;mic.textContent='Uključi mikrofon'};
+      r.onerror=failed;try{r.start();mic.textContent='Zaustavi snimanje';status.textContent=''}catch{recognizer=null;failed()}
+    };
+    $('#reveal').onclick=()=>{
+      stopVoice();$('#reveal').hidden=true;if(mic)mic.disabled=true;
+      const ans=norm(reply.value), ref=norm(card.a), hits=[...new Set(terms(card.a))].filter(w=>terms(ans).map(stemWord).includes(stemWord(w)));
+      $('#modelAnswer').innerHTML=`<div class="form"><div class="calc wrap"><strong>Točan odgovor</strong><p>${esc(card.a)}</p></div>
+        <p class="hint">${ans?(ref===ans?'Odgovori se podudaraju.':hits.length?'Zajednički pojmovi · '+esc(hits.slice(0,8).join(', '))+'. Provjeri i smisao.':'Usporedi svoj odgovor s rješenjem.'):'Kako je prošlo?'}</p><div class="grid"><button class="btn outlined" id="notYet">Ponovi</button><button class="btn primary" id="knew">Znam</button></div></div>`;
+      $('#knew').onclick=()=>{i++;ask()};$('#notYet').onclick=()=>{bad.push(card);i++;ask()};
+      $('#modelAnswer').scrollIntoView({block:'nearest'});
+    };
+  }
+  ask();
+}
+
+
+
+async function readLearningFile(file,el,table=false){
+  if(!file||file.size>26*1024*1024)throw Error('Odaberi datoteku do 26 MB.');
+  let worker=null,doc=null;
+  const alive=()=>el.isConnected&&modal.open;
+  const message=t=>{if(!alive())throw Error('Odustajanje');el.textContent=t};
+  const base=new URL(desktop?'./':'./md-app/',location.href).href;
+  const limited=async(op,ms=90000)=>{
+    let timer;
+    const timeout=new Promise((_,fail)=>{timer=setTimeout(()=>fail(Error('Sadržaj je prezahtjevan za ovaj uređaj. Odaberi manju sliku ili zalijepi tekst.')),ms)});
+    try{return await Promise.race([op,timeout])}finally{clearTimeout(timer)}
+  };
+  const recognize=async canvas=>{
+    message('Pokrećem čitač hrvatskog teksta…');
+    if(!worker){
+      const ocr=(await import(base+'ocr.js')).default;
+      const loading=ocr.createWorker('hrv',1,{workerPath:base+'ocr-worker.js',corePath:base+'ocr-core.js',langPath:base,cacheMethod:'none',workerBlobURL:false,logger:x=>{
+        if(x.status==='recognizing text'&&alive())el.textContent='Čitam tekst · '+Math.round(x.progress*100)+' %';
+      }});
+      try{worker=await limited(loading,45000)}catch(e){
+        loading.then(w=>w.terminate()).catch(()=>{});throw e;
+      }
+      if(!alive())throw Error('Odustajanje');
+      await worker.setParameters({tessedit_pageseg_mode:table?'6':'3',preserve_interword_spaces:table?'1':'0'});
+    }
+    message('Čitam tekst…');
+    const data=(await limited(worker.recognize(canvas,{}, {text:true,blocks:table}))).data;
+    return table?gridTranscript(data):data.text;
+  };
+  const makeCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);return c};
+  try{
+    if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){
+      message('Otvaram PDF…');
+      const lib=await import(base+'pdf.js');lib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.js';
+      const loading=lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,useSystemFonts:true});
+      doc=await loading.promise;
+      if(doc.numPages>35)throw Error('PDF je predug. Odaberi do 35 stranica.');
+      const parts=[];let scans=0;
+      for(let page=1;page<=doc.numPages;page++){
+        message('Stranica '+page+' od '+doc.numPages);
+        const pg=await doc.getPage(page), content=await pg.getTextContent();
+        let text=content.items.map(i=>(i.str||'')+(i.hasEOL?'\n':' ')).join('').replace(/-\s*\n\s*(?=\p{Ll})/gu,'');
+        if(text.trim().length<15||table){
+          if(++scans>10)throw Error('Skenirani PDF može imati najviše 10 slikovnih stranica.');
+          const b=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(3,2150/Math.max(b.width,b.height))}),c=makeCanvas(v.width,v.height);
+          await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+          text=await recognize(c);c.width=1;
+        }
+        parts.push(text);pg.cleanup();
+        if(parts.join('').length>70000)throw Error('Odaberi kraće gradivo, do 70 000 znakova.');
+      }
+      return parts.join('\n\n').trim();
+    }
+    if(!file.type.startsWith('image/')&&!/\.(png|jpe?g|webp|heic)$/i.test(file.name))throw Error('Odaberi sliku ili PDF.');
+    message('Otvaram fotografiju…');
+    const url=URL.createObjectURL(file),img=new Image();
+    try{
+      img.src=url;await img.decode();
+      const scale=Math.min(2.6,2400/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=makeCanvas(img.naturalWidth*scale,img.naturalHeight*scale),g=c.getContext('2d',{willReadFrequently:true});
+      g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      const text=await recognize(c);c.width=1;return text.trim();
+    }finally{URL.revokeObjectURL(url)}
+  } finally {if(worker)await worker.terminate().catch(()=>{});if(doc)await doc.destroy().catch(()=>{})}
+}
+function connectReader(input,out,status,table=false){
+  input.onchange=async()=>{
+    const file=input.files[0];if(!file)return;
+    const initial=out.value;
+    input.disabled=true;
+    try{
+      const data=await readLearningFile(file,status,table);
+      if(!status.isConnected)return;
+      if(!data)throw Error('Nisam prepoznao tekst. Pokušaj s oštrijom fotografijom ili zalijepi tekst.');
+      if(data.length+out.value.length>out.maxLength-2)throw Error('Sadržaj je predug. Odaberi manji dio.');
+      out.value=[out.value,data].filter(Boolean).join('\n\n');
+      out.dispatchEvent(new Event('input'));
+      status.textContent=(initial?'Tekst je dodan. ':'')+'Prije nastavka provjeri pročitani tekst.';
+    }catch(e){if(status.isConnected)status.textContent=/^(Odaberi|PDF je|Skenirani|Nisam|Sadržaj)/.test(e.message)?e.message:'Čitanje nije uspjelo. Provjeri datoteku ili zalijepi tekst.'}
+    finally{input.disabled=false;input.value=''}
+  };
+}
+function picker(text){
+  return `<label class="btn outlined pickLocal">${I('upload',18)}${text}<input type="file" id="sourceFile" accept="image/*,application/pdf,.pdf" aria-label="${text}"></label>
+  <div id="sourceStatus" role="status" class="hint">Obrada je na ovom uređaju. Najbolje radi s jasnim tiskanim tekstom.</div>`;
+}
+function dayIndex(raw){
+  const key=norm(raw).replace(/[^a-z]/g,'').slice(0,3);
+  return ['pon','uto','sri','cet','pet','sub','ned'].indexOf(key);
+}
+function gridTranscript(data){
+  const words=(data.blocks||[]).flatMap(b=>(b.paragraphs||[]).flatMap(p=>(p.lines||[]).flatMap(l=>l.words||[]))).filter(w=>w.bbox&&clean(w.text)).map(w=>({t:w.text,x:(w.bbox.x0+w.bbox.x1)/2,y:(w.bbox.y0+w.bbox.y1)/2,h:w.bbox.y1-w.bbox.y0})).sort((a,b)=>a.y-b.y);
+  if(!words.length)return data.text;
+  const bands=[];
+  for(const w of words){
+    const row=bands.at(-1);
+    if(!row||w.y-row.y>Math.max(7,.63*Math.max(row.h,w.h)))bands.push({y:w.y,h:w.h,words:[w]});else row.words.push(w)
+  }
+  for(const row of bands)row.words.sort((a,b)=>a.x-b.x);
+  const headings=bands.find(r=>new Set(r.words.map(w=>dayIndex(w.t)).filter(d=>d>=0)).size>=3);
+  if(!headings)return data.text;
+  const heads=headings.words.map(w=>({...w,day:dayIndex(w.t)})).filter(w=>w.day>=0);
+  const lines=[];
+  for(const r of bands.filter(r=>r.y>headings.y)){
+    const before=heads[0].x-(heads[1].x-heads[0].x)*.58;
+    const time=r.words.filter(w=>w.x<before).map(w=>w.t).join(' ').match(/\d{1,2}[:.]\d\d/g);
+    const cells=heads.map(()=>[]);
+    for(const w of r.words){
+      if(w.x<before||/^[\d|:.,–—-]+$/.test(w.t))continue;
+      const i=heads.reduce((best,c,i)=>Math.abs(w.x-c.x)<Math.abs(w.x-heads[best].x)?i:best,0);
+      cells[i].push(w.t);
+    }
+    cells.forEach((v,i)=>{if(v.length)lines.push(`${classWeekdays[heads[i].day]} ${time?.join(' - ')||'#'+(bands.indexOf(r)-bands.indexOf(headings))} ${v.join(' ')}`)});
+  }
+  return lines.length?lines.join('\n'):data.text;
+}
+function parseTimetable(text,first=480,duration=45,rest=5){
+  const items=[],skips=[],counts=Array(7).fill(0);
+  let current=-1;
+  for(const row of text.split(/\n/).map(x=>clean(x)).filter(Boolean)){
+    const match=row.match(/^(pon(?:edjeljak)?|uto(?:rak)?|sri(?:jeda)?|[čc]et(?:vrtak)?|pet(?:ak)?|sub(?:ota)?|ned(?:jelja)?)\b[.:, -]*/iu);
+    if(match)current=dayIndex(match[1]);
+    let raw=match?row.slice(match[0].length):row;
+    if(!raw)continue;
+    if(current<0){skips.push(row);continue}
+    const slot=raw.match(/^#?(\d{1,2})(?:\.\s+|\s+)(?![-–])/);
+    if(slot)raw=raw.slice(slot[0].length);
+    const spans=[...raw.matchAll(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/g)].slice(0,2);
+    const minute=m=>Number(m[1])*60+Number(m[2]);
+    const from=spans.length?minute(spans[0]):first+(slot?Math.max(0,+slot[1]-1):counts[current])*(duration+rest);
+    const to=spans.length>1?minute(spans[1]):from+duration;
+    raw=clean(raw.replace(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/g,'').replace(/^[ |,.;:–—-]+|[ |,.;:–—-]+$/g,''));
+    const [name,room='']=raw.split(/\s*(?:\||;)\s*/);
+    if(!name||!/\p{L}/u.test(name)||name.length>100||room.length>45||to<=from||to>=1440||from<0){skips.push(row);continue}
+    items.push({name,room,day:current,from,to,guess:spans.length<2});
+    counts[current]++;
+  }
+  return {items,skips}
+}
+function importSchedule(){
+  show('Učitaj raspored',`<form class="form v16" id="schedulePhoto">${picker('Odaberi fotografiju ili PDF')}
+    <label class="field">Prepoznati ili zalijepljeni tekst<textarea name="source" rows="6" maxlength="16000" placeholder="Pon 08:00 – 08:45 Matematika | 12&#10;Uto 09:00 – 09:45 Povijest"></textarea></label>
+    <p class="hint">Upiši predmet po retku, s danom ili ispod naziva dana. Bez vremena računamo po sljedećim postavkama.</p>
+    <div class="grid">${field('Prvi sat','start','08:00','type="time" required')}${weekSelect(shownWeek||'*')}</div>
+    <div class="grid">${field('Trajanje (min)','duration',45,'type="number" min="10" max="120" required')}${field('Odmor (min)','rest',5,'type="number" min="0" max="60" required')}</div>
+    <div class="err" role="alert"></div><button class="btn primary" type="submit">Provjeri raspored</button><div id="lessonReview" class="form"></div></form>`);
+  const f=$('#schedulePhoto'), out=$('#lessonReview');
+  connectReader($('#sourceFile'),f.elements.source,$('#sourceStatus'),true);
+  f.oninput=e=>{if(!out.contains(e.target))out.innerHTML=''};
+  f.onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();f.querySelector('.err').textContent='';
+    if($('#sourceFile').disabled)return errorForm('Pričekaj da završimo čitanje.');
+    const fd=new FormData(f),{items,skips}=parseTimetable(fd.get('source'),timeNumber(fd.get('start')),+fd.get('duration'),+fd.get('rest'));
+    if(!items.length||items.length>150)return errorForm('Provjeri dane i predmete. U jednom uvozu možeš dodati do 150 sati.');
+    out.innerHTML=`<h3>Provjeri svaki sat</h3>${skips.length?`<p class="hint">${skips.length} neprepoznatih redaka · ${esc(skips.slice(0,3).join(' · '))}</p>`:''}${items.map((l,i)=>`<fieldset class="ocrReview"><label class="row"><input type="checkbox" checked name="take${i}"> ${classWeekdays[l.day]}${l.guess?' · procijenjeno vrijeme':''}</label>
+    <div class="grid">${field('Početak','from'+i,timeText(l.from),'type="time"')}${field('Kraj','to'+i,timeText(l.to),'type="time"')}</div>
+    ${field('Predmet','nm'+i,l.name,'maxlength="100"')}${field('Učionica','rm'+i,l.room,'maxlength="45"')}</fieldset>`).join('')}
+    <p class="hint" id="scanErr" role="alert"></p><button class="btn primary" id="addScanned" type="button">Dodaj odabrane sate</button>`;
+    out.scrollIntoView({block:'start'});
+    $('#addScanned').onclick=()=>{
+      const values=new FormData(f),add=[],fail=t=>$('#scanErr').textContent=t;
+      for(const [i,l] of items.entries()){
+        if(!values.has('take'+i))continue;
+        const v={day:l.day,name:clean(values.get('nm'+i)),room:clean(values.get('rm'+i)),from:timeNumber(values.get('from'+i)),to:timeNumber(values.get('to'+i)),week:fd.get('week'),id:uid()};
+        if(!v.name||v.from<0||v.to<=v.from)return fail('Provjeri sat u retku '+(i+1)+'.');
+        if([...db.lessons,...add].some(w=>overlaps(w,v)))return fail('Preklapanje u retku '+(i+1)+' · '+v.name+'. Ispravi vrijeme ili ukloni oznaku.');
+        add.push(v);
+      }
+      if(!add.length||add.length+db.lessons.length>150)return fail('Odaberi barem jedan sat. Ukupno je moguće imati 150 sati.');
+      snapshot();db.lessons.push(...add);changed('Broj dodanih sati · '+add.length,true);shownWeek=add[0].week==='*'?weekLetter():add[0].week;timetable(add[0].day);
+    };
+  }
+}
+function weekSelect(w='*'){
+  return `<label class="field">Ponavljanje<select name="week">${[['*','Svaki tjedan'],['A','Tjedan A'],['B','Tjedan B']].map(([v,n])=>`<option value="${v}" ${v===w?'selected':''}>${n}</option>`).join('')}</select></label>`;
+}
+
+
+
+const calendarScope='https://www.googleapis.com/auth/calendar.app.created';
+let gAccess=null,gRunning=false,gLast='',gPrefs={exams:true,homework:true,schedule:false};
+function clearCalendarSession(){gAccess=null;gLast='';gPrefs={exams:true,homework:true,schedule:false}}
+function offerCalendar(){
+  const allowed=account?.cloud&&!db.demo;
+  const connected=allowed&&gAccess?.owner===account.id&&gAccess.expires>Date.now();
+  show('Google kalendar',`<div class="form v16" id="googleSync">
+    <div class="blueNote"><div class="row">${I('calendar',22)}<b>MojDnevnik → Google</b></div><p>Sinkronizacija je jednosmjerna, na tvoj zahtjev. Koristimo zaseban kalendar MojDnevnik. Promjene u Googleu ne uređuju dnevnik.</p></div>
+    ${allowed?`<p class="hint">Potvrdi Google račun povezan s prijavljenom adresom. Dopuštenje za kalendar vrijedi tijekom ove sesije. Ne šaljemo ocjene, bilješke ni sadržaj zadaća.</p>
+    ${Object.entries({exams:'Ispiti · predmet i datum, 90 dana',homework:'Zadaće · predmet i rok, 90 dana',schedule:'Nastava · predmet, vrijeme i učionica, 14 dana'}).map(([k,t])=>`<label class="row"><input type="checkbox" name="${k}" ${gPrefs[k]?'checked':''}>${t}</label>`).join('')}
+    <small class="hint">Ažuriraju se samo označene skupine. Za njih se iz našeg kalendara uklanjaju buduće stavke koje više nisu u dnevniku. Ručno dodane događaje ne diramo.</small>
+    <p class="hint" id="syncFeedback" role="status">${esc(gLast)}</p>
+    <button class="btn primary" id="connectG" ${gRunning?'disabled':''}>${connected?'Sinkroniziraj sada':'Poveži Google račun'}</button>
+    ${connected?btn('leaveCalendar','Odspoji na ovom uređaju','quiet'):''}`:
+      `<p class="hint">${db.demo?'Za sinkronizaciju prvo otvori svoj dnevnik.':'Prijavi se u MojDnevnik Google računom koji želiš koristiti za kalendar.'}</p>${btn('account','Moj račun','primary','user')}`}
+    ${btn('exportSchool','Preuzmi obveze kao .ics','outlined','download')}
+    <p class="hint">Ako veza s Googleom nije dostupna, uvezi .ics datoteku u odabrani kalendar. To je jednokratna kopija.</p>
+  </div>`);
+  const button=$('#connectG');
+  if(button)button.onclick=()=>{
+    for(const k in gPrefs)gPrefs[k]=$('#googleSync [name="'+k+'"]').checked;
+    if(!Object.values(gPrefs).some(Boolean))return $('#syncFeedback').textContent='Odaberi barem jednu skupinu događaja.';
+    if(connected)return syncGoogle();
+    return beginOAuth('google','calendar');
+  };
+}
+async function calendarAuthorized(config,data,guard){
+  const before=account;
+  try{
+    const a=await sessionFor(config,data,'google');
+    if(!guard.isConnected||account!==before)return;
+    if(!before?.cloud||a.id!==before.id)throw Error('MISMATCH');
+    if(!data.provider_token)throw Error('NOGOOGLE');
+    gAccess={owner:a.id,token:data.provider_token,expires:Date.now()+50*60000};
+    gLast='Račun je povezan. Provjeri odabir pa pokreni sinkronizaciju.';
+  }catch(e){
+    gAccess=null;
+    gLast=e.message==='MISMATCH'?'Odaberi isti Google račun kojim se prijavljuješ u MojDnevnik.':'Google nije odobrio pristup kalendaru. Pokušaj ponovno ili preuzmi .ics.';
+  }finally{
+    if(data.access_token&&data.access_token!==before?.token)revokeToken(config,data.access_token);
+  }
+  if(guard.isConnected&&account===before)offerCalendar();
+}
+function schoolEvents(prefs={exams:true,homework:true,schedule:true}){
+  const list=[],add=(kind,id,summary,date,from=null,to=null,room='')=>{
+    if(!valid(date)||date<today()||days(date)>=(kind==='schedule'?14:90))return;
+    list.push({kind,key:kind+'_'+id,date,from,to,room,summary:clean(summary).slice(0,200)});
+  };
+  if(prefs.exams)for(const e of upcoming())add('exams',e.id,'Ispit · '+sname(e.sid),e.date);
+  if(prefs.homework)for(const h of dueWork())add('homework',h.id,'Zadaća · '+h.name,h.date);
+  if(prefs.schedule)for(let i=0;i<14;i++){
+    const date=shift(i);
+    for(const l of lessonsOn(date))add('schedule',l.id+'_'+date,l.name,date,l.from,l.to,l.room);
+  }
+  return list;
+}
+function googlePayload(x){
+  const at=t=>({dateTime:x.date+'T'+timeText(t)+':00',timeZone:'Europe/Zagreb'});
+  return {summary:x.summary,location:x.room||'',start:x.from==null?{date:x.date}:at(x.from),end:x.to==null?{date:shift(1,x.date)}:at(x.to),
+    extendedProperties:{private:{source:'mojdnevnik16',mdKey:x.key,mdKind:x.kind}}};
+}
+function syncDiff(events,wanted,enabled){
+  const incoming=new Map(wanted.map(x=>[x.key,googlePayload(x)])),changes=[];
+  const stamp=t=>t?.date||asLocal(t?.dateTime);
+  function asLocal(raw){
+    const d=new Date(raw);if(!Number.isFinite(d.getTime()))return raw||'';
+    if(!/Z$|[+-]\d\d:\d\d$/.test(raw))return raw.slice(0,16);
+    const parts=Object.fromEntries(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zagreb',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(p=>[p.type,p.value]));
+    return parts.year+'-'+parts.month+'-'+parts.day+'T'+parts.hour+':'+parts.minute;
+  }
+  for(const old of events){
+    const p=old.extendedProperties?.private;
+    if(!old.id||p?.source!=='mojdnevnik16'||!Object.hasOwn(enabled,p.mdKind)||!enabled[p.mdKind]||!p.mdKey?.startsWith(p.mdKind+'_')||old.status==='cancelled')continue;
+    const date=stamp(old.start).slice(0,10);
+    if(!valid(date)||date<today()||days(date)>=(p.mdKind==='schedule'?14:90))continue;
+    const v=incoming.get(p.mdKey);
+    if(!v){changes.push({method:'DELETE',id:old.id,tag:old.etag});continue}
+    incoming.delete(p.mdKey);
+    if(v.summary!==old.summary||v.location!==(old.location||'')||stamp(v.start)!==stamp(old.start)||stamp(v.end)!==stamp(old.end))
+      changes.push({method:'PATCH',id:old.id,body:v,tag:old.etag});
+  }
+  for(const v of incoming.values())changes.push({method:'POST',body:v});
+  return changes;
+}
+async function syncGoogle(){
+  if(gRunning)return;
+  if(!account?.cloud||gAccess?.owner!==account.id||!gAccess?.token||gAccess.expires<=Date.now()||db.demo)return offerCalendar();
+  const a=account,access=gAccess,source=db, feedback=$('#syncFeedback'), prefs={...gPrefs};
+  if(!feedback)return;
+  const active=()=>a===account&&source===db&&access===gAccess&&feedback.isConnected;
+  const tell=t=>{if(active()){feedback.textContent=t;gLast=t}};
+  const request=async(path,method='GET',body,tag)=>{
+    if(!active())throw Error('STOP');
+    const headers={Authorization:'Bearer '+access.token};
+    if(tag)headers['If-Match']=tag;
+    if(body)headers['Content-Type']='application/json';
+    const result=await fetch('https://www.googleapis.com/calendar/v3/'+path,{method,headers,body:body?JSON.stringify(body):undefined,referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(18000)});
+    if(!result.ok)throw Error(String(result.status));
+    return result.status===204?{}:result.json();
+  };
+  gRunning=true;
+  const button=$('#connectG');button.disabled=true;
+  try{
+    tell('Provjeravam dnevnik i Google kalendar…');
+    if(a.failed||a.conflict||!await writeCloud(a)||!active())throw Error('SYNC');
+    const current=await cloudDoc(a);
+    if(!active()||!current||current.updateTime!==a.rev)throw Error('SYNC');
+    const wanted=schoolEvents(prefs);
+    let calendar=db.school.calendar;
+    if(!calendar){
+      if(!wanted.length){tell('U tom razdoblju nema odabranih obveza.');return}
+      const created=await request('calendars','POST',{summary:'MojDnevnik',timeZone:'Europe/Zagreb',description:'Školske obveze iz MojDnevnika'});
+      if(!active()||!validCalendarId(created.id))throw Error('ID');
+      calendar=db.school.calendar=created.id;
+      save();
+      if(!await writeCloud(a))throw Error('SYNC');
+    }
+    const base='calendars/'+encodeURIComponent(calendar)+'/events',events=[];
+    let pageToken='';
+    for(let i=0;i<20;i++){
+      const params=new URLSearchParams({maxResults:'1000',privateExtendedProperty:'source=mojdnevnik16',timeMin:shift(-1)+'T00:00:00Z',timeMax:shift(91)+'T00:00:00Z',fields:'items(id,etag,summary,start,end,status,location,extendedProperties),nextPageToken'});
+      if(pageToken)params.set('pageToken',pageToken);
+      const data=await request(base+'?'+params);events.push(...(data.items||[]));pageToken=data.nextPageToken||'';
+      if(!pageToken)break;
+    }
+    if(pageToken)throw Error('TOO_MANY');
+    const ops=syncDiff(events,wanted,prefs);
+    for(const [i,op] of ops.entries()){
+      tell('Spremam promjene · '+(i+1)+' od '+ops.length);
+      await request(base+(op.id?'/'+encodeURIComponent(op.id):''),op.method,op.body,op.tag);
+    }
+    tell(ops.length?'Sinkronizirano · '+ops.length+' '+word(ops.length,'promjena','promjene','promjena')+'.':'Kalendar je ažuran.');
+  }catch(e){
+    if(!active())return;
+    const messages={'401':'Isteklo je dopuštenje. Ponovno poveži Google račun.','403':'Pristup je odbijen. Provjeri dopuštenje za kalendar i je li Google Calendar API uključen. Možeš preuzeti .ics.','404':'Kalendar više nije dostupan. Provjeri Google račun ili pokreni stvaranje novog kalendara.','412':'Događaj se promijenio tijekom prijenosa. Ponovi sinkronizaciju.','429':'Google je privremeno ograničio prijenos. Pokušaj poslije.',SYNC:'Prvo otvori Moj račun i provjeri promjene u dnevniku.'};
+    tell(messages[e.message]||'Prijenos je prekinut. Provjeri vezu pa ponovno sinkroniziraj obveze.');
+    if(e.message==='401'||e.message==='403'){gAccess=null;offerCalendar()}
+    if(e.message==='404')feedback.insertAdjacentHTML('afterend',btn('newCalendar','Pripremi novi kalendar','outlined'));
+  }finally{
+    gRunning=false;if(button.isConnected)button.disabled=false;
+    const next=$('#connectG');if(next)next.disabled=false;
+  }
+}
+function validCalendarId(v){return typeof v==='string'&&/^[a-zA-Z0-9._-]{5,180}@group\.calendar\.google\.com$/.test(v)}
+function agendaFile(){
+  const entries=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MojDnevnik//Skola//HR','CALSCALE:GREGORIAN','X-WR-CALNAME:MojDnevnik','X-WR-TIMEZONE:Europe/Zagreb'];
+  const plain=s=>clean(s).replace(/([\\;,])/g,'\\$1'), day=d=>d.replaceAll('-','');
+  for(const x of schoolEvents()){
+    const at=m=>day(x.date)+'T'+timeText(m).replace(':','')+'00';
+    entries.push('BEGIN:VEVENT','UID:'+x.key+'@mojdnevnik.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+    x.from==null?'DTSTART;VALUE=DATE:'+day(x.date):'DTSTART;TZID=Europe/Zagreb:'+at(x.from),
+    x.to==null?'DTEND;VALUE=DATE:'+day(shift(1,x.date)):'DTEND;TZID=Europe/Zagreb:'+at(x.to),'SUMMARY:'+plain(x.summary));
+    if(x.room)entries.push('LOCATION:'+plain(x.room));
+    entries.push('END:VEVENT');
+  }
+  if(entries.length===6)return notify('Nema obveza u sljedećem razdoblju.');
+  entries.push('END:VCALENDAR');
+  const fold=s=>{let b=0,t='';for(const c of s){const n=bytes(c).length;if(b+n>74){t+='\r\n ';b=1}t+=c;b+=n}return t};
+  download('MojDnevnik.ics','text/calendar;charset=utf-8',entries.map(fold).join('\r\n')+'\r\n');
+}
+
+
 function fresh() {
   return {
     version: 1,
@@ -8259,6 +9361,7 @@ function fresh() {
     focus: [],
     cards: [],
     lessons: [],
+    school:schoolDefaults(), homework:[],
     packed: {date:'',ids:[]},
     limits: [50,65,80,90],
     quizLog: [],
@@ -8418,6 +9521,8 @@ function validate(o) {
     ids.add(c.id);
   }
   validateExtras(o,ok,id,ids);
+  checkSchool(o,ok,id,ids);
+  ok(o.school.calendar===undefined || validCalendarId(o.school.calendar));
   let t = o.timer;
   ok(
     t &&
@@ -8483,6 +9588,7 @@ function save(keepUndo = false) {
   return storeDb();
 }
 function close() {
+  stopVoice();
   clearStaged();
   if ($('#authWait')) cancelAuth();
   if (modal.open) modal.close();
@@ -8685,9 +9791,9 @@ function nav() {
     <button class="quick" data-do="search" aria-label="Pretraži" title="Pretraži">${I('search', 17)}<span>Pretraži</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></button>
     <nav aria-label="Glavna navigacija">
     <div class="navGroup"><div class="navCaption">Dnevnik</div>
-    ${item('go:home', 'home', 'Pregled')}${item('go:grades', 'book', 'Ocjene')}${item('go:calendar', 'calendar', 'Vremenik', n)}${item('section:todos', 'checkCircle', 'Zadaci', tasks)}</div>
+    ${item('go:home', 'home', 'Pregled')}${item('go:grades', 'book', 'Ocjene')}${item('go:calendar', 'calendar', 'Vremenik', n)}${item('section:todos', 'checkCircle', 'Zadaci', tasks)}${item('analysis','chart','Analiza')}${item('homework','book','Zadaće')}</div>
     <div class="navGroup"><div class="navCaption">Učenje</div>
-    ${item('coach', 'coach', 'AI pomoćnik')}${item('section:focus', 'timer', 'Fokus')}${item('section:cards', 'cards', 'Kartice')}${item('section:plan', 'goal', 'Planer uspjeha')}${item('section:measures', 'notebook', 'Evidencija')}${item('section:extras','tools','Još alata')}</div>
+    ${item('coach', 'coach', 'AI pomoćnik')}${item('material','brain','Gradivo')}${item('section:focus', 'timer', 'Fokus')}${item('section:cards', 'cards', 'Kartice')}${item('section:plan', 'goal', 'Planer uspjeha')}${item('section:measures', 'notebook', 'Evidencija')}${item('section:extras','tools','Još alata')}</div>
     </nav>
     <div class="sidefoot">${webInstall() ? item('install', 'mobilePhone', 'Za mobitel') : ''}${desktop ? '' : item('windows', 'windows', 'Za Windows')}${item('go:upload', 'upload', 'Učitaj podatke')}${item('go:settings', 'settings', 'Postavke')}
     <button class="identity row" data-do="account" title="${esc(accountTitle())}">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><small class="ellipsis" ${account?.cloud ? 'data-sync-text' : ''}>${esc(accountType())}</small></span>${I('chevrons', 16, 'dim')}</button></div>`;
@@ -8706,7 +9812,7 @@ function render() {
   const st = summarize(),
     home = page === 'home',
     title = page === 'tools' ? toolNames[tool] || 'Alati' : routes[page][0];
-  document.title = title + ' · MojDnevnik 1.5';
+  document.title = title + ' · MojDnevnik 1.6';
   const date = fmt(today(), 'long');
   const label = db.demo
     ? `<button class="demoTag" data-do="go:upload" title="Otvori uvoz podataka">Primjer ${I('down', 12)}</button>`
@@ -8744,6 +9850,7 @@ function render() {
   lastScreen = screen;
   if (account?.cloud) syncPaint(account);
   if (tour) adjustGuide();
+  lessonCountdown();
   if ($('#plot')) drawChart();
   if ($('#sim') && simSubject === selected && simGrades.length) simulate('restore');
   tick();
@@ -8964,8 +10071,8 @@ const dayNames = ['Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub', 'Ned'];
 function dayCell(d, counts, compact = false) {
   const selected = chosenDay === d && !compact,
     now = d === today(),
-    count = counts.get(d);
-  return `<button data-do="${compact ? 'jumpDay' : 'day'}:${d}" class="day${now ? ' now' : ''}${selected ? ' active' : ''}${count ? ' hasEvent' : ''}" aria-label="${fmt(d, 'long') + (count ? ', ' + nEx(count) : '')}" ${now ? 'aria-current="date"' : ''} ${compact ? '' : `aria-pressed="${selected}"`}>${compact ? `<span>${dayNames[(asDate(d).getDay() + 6) % 7]}</span>` : ''}<b>${asDate(d).getDate()}</b>${count ? ' <i></i>' : ''}</button>`;
+    count = counts.get(d),holiday=!compact&&offDay(d);
+  return `<button data-do="${compact ? 'jumpDay' : 'day'}:${d}" class="day${holiday?' holiday':''}${now ? ' now' : ''}${selected ? ' active' : ''}${count ? ' hasEvent' : ''}" aria-label="${fmt(d, 'long') + (count ? ', ' + (compact?nEx(count):'obveze '+count) : '') + (holiday?', '+esc(holiday):'')}" ${now ? 'aria-current="date"' : ''} ${compact ? '' : `aria-pressed="${selected}"`}>${compact ? `<span>${dayNames[(asDate(d).getDay() + 6) % 7]}</span>` : ''}<b>${asDate(d).getDate()}</b>${count ? ' <i></i>' : ''}</button>`;
 }
 function eventCount(list) {
   const days = new Map();
@@ -8980,7 +10087,7 @@ function dashboard(st) {
       .sort(desc);
   const week = eventCount(up);
   const strip = `<div class="week">${Array.from({ length: 7 }, (_, i) => dayCell(shift(i), week, true)).join('')}</div>`;
-  return `${quickStats()}<div id="nextClass">${lessonPreview()}</div><div class="dash">
+  return `${overviewSchool()}<div id="nextClass">${lessonPreview()}</div><div class="dash">
  ${hero(st)}${timerPanel(true)}
  ${section(
    'Sljedeći ispiti',
@@ -8994,7 +10101,7 @@ function dashboard(st) {
    link('go:calendar', 'Vidi sve')
  )}
  ${section('Zadnje ocjene', last.slice(0, 5).map(recentLine).join('') || empty('Još nema ocjena', '', btn('grade', 'Dodaj ocjenu', 'small pale', 'plus')), 'latest', link('allgrades', 'Vidi sve'))}
- <div class="taskStack">${section('Zadaci', todoList(4), 'tasks', link('todos', 'Vidi sve'))}${db.focus.length ? `<section class="panel activity"><button class="row full" data-do="progress">${I('timer', 17, 'dim')}<h3 class="grow">Vrijeme učenja</h3><span class="sub">Zadnjih 7 dana</span>${I('right', 15, 'dim')}</button><div class="mt">${weeklyChart('', true)}</div></section>` : ''}</div><div class="summaryStack">${advice(st)}${st.length ? coachCard(st) : ''}</div></div>`;
+ <div class="taskStack">${quickStats()}<div class="card">${dayPlanLine(st)}</div>${section('Zadaci' , todoList(4), 'tasks', link('todos', 'Vidi sve'))}${db.focus.length ? `<section class="panel activity"><button class="row full" data-do="progress">${I('timer', 17, 'dim')}<h3 class="grow">Vrijeme učenja</h3><span class="sub">Zadnjih 7 dana</span>${I('right', 15, 'dim')}</button><div class="mt">${weeklyChart('', true)}</div></section>` : ''}</div><div class="summaryStack">${advice(st)}${st.length ? coachCard(st) : ''}</div></div>`;
 }
 function calendarPage(st) {
   const next = upcoming(),
@@ -9006,7 +10113,7 @@ function calendarPage(st) {
     d = asDate(first),
     n = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(),
     offset = (d.getDay() + 6) % 7;
-  const counts = eventCount([...next, ...old]);
+  const counts = eventCount([...next, ...old,...db.homework]);
   const month = [
     'Siječanj',
     'Veljača',
@@ -9023,8 +10130,13 @@ function calendarPage(st) {
   ];
   const grid = `<section class="panel month">
   <div class="between"><h2>${month[d.getMonth()]} ${d.getFullYear()}.</h2><div class="row tight">${ic('month:-1', 'back', 'Prethodni mjesec', 'sm quiet')}${btn('month:0', 'Danas', 'outlined small')}${ic('month:1', 'right', 'Sljedeći mjesec', 'sm quiet')}</div></div>
-  <div class="monthGrid">${dayNames.map((x) => `<span>${x}</span>`).join('')}${'<i></i>'.repeat(offset)}${Array.from({ length: n }, (_, i) => dayCell(shift(i, first), counts)).join('')}</div><div class="monthFoot">${chosenDay ? link('day:clear', 'Ukloni filtar', 'close') : '<span><i></i> Ispit</span>'}${link('exam', 'Dodaj ispit', 'plus')}</div></section>`;
-  return `<div class="calendarLayout">${grid}<div class="stack">${segments(
+  <div class="monthGrid">${dayNames.map((x) => `<span>${x}</span>`).join('')}${'<i></i>'.repeat(offset)}${Array.from({ length: n }, (_, i) => dayCell(shift(i, first), counts)).join('')}</div><div class="monthFoot">${chosenDay ? link('day:clear', 'Ukloni filtar', 'close') : '<span><i></i> Ispit ili zadaća</span>'}${link('exam', 'Dodaj ispit', 'plus')}</div></section>`;
+  return `<div class="calendarLayout"><div class="stack">${grid}
+    <div class="card">${menu('agenda:'+(chosenDay||today()),'calendar',chosenDay?fmt(chosenDay,'long'):'Sve obveze',chosenDay?(offDay(chosenDay)||('Nastava · '+lessonsOn(chosenDay).length)):'Raspored, zadaće i ispiti po danima')}
+    ${chosenDay?db.homework.filter(h=>h.date===chosenDay).map(hwLine).join(''):''}
+    ${menu('homework','checkCircle','Domaće zadaće','Za predaju · '+dueWork().length)}
+    ${menu('schedule','timetable','Raspored sati','Tjedan '+weekLetter())}
+    ${menu('calendarSync','calendar','Google kalendar','Sinkronizacija i izvoz obveza')}</div>${schoolInfo()}${loadWarning(true)}</div><div class="stack">${segments(
     [
       ['arch:0', 'Nadolazeći (' + next.length + ')'],
       ['arch:1', 'Arhiva (' + old.length + ')'],
@@ -9286,7 +10398,7 @@ function studyRank(st) {
       const deadline =
         left === 0 ? 175 : left === 1 ? 150 : left <= 3 ? 95 : left <= 7 ? 55 : left <= 14 ? 20 : 0;
       const score =
-        deadline +
+        deadline + (dueWork().some(h=>norm(h.name)===norm(s.name)&&days(h.date)<=1)?65:0) +
         (low ? 92 : 0) +
         (s.border ? 21 : 0) +
         (s.ones ? 10 : 0) +
@@ -9294,6 +10406,8 @@ function studyRank(st) {
         (s.avg !== null ? (5 - s.avg) * 5 : 0) -
         Math.min(150, learned * 3.4);
       let reasons = [];
+      const hw=dueWork().find(h=>norm(h.name)===norm(s.name)&&days(h.date)<=1);
+      if(hw)reasons.push('Zadaća · '+fmt(hw.date,'rel'));
       if (left <= 14) reasons.push(countdown(exam.date) + ' · ' + exam.title);
       if (s.final === 1) reasons.push('Zaključena jedinica');
       else if (low) reasons.push('Prosjek ' + num(s.avg));
@@ -9309,7 +10423,7 @@ function studyRank(st) {
         topic,
         learned,
         why: reasons.join(' · ') || 'Kratko ponavljanje',
-        ready: Boolean(exam || s.grades.length || s.final === 1),
+        hw, ready: Boolean(hw || exam || s.grades.length || s.final === 1),
       };
     })
     .sort((a, b) => b.score - a.score || a.left - b.left || a.name.localeCompare(b.name, 'hr'));
@@ -9411,6 +10525,7 @@ function coachMarks(st, request) {
     <p class="sub">Procjena se temelji na jednakoj težini ocjena i zaokruživanju prosjeka. Nastavnik odlučuje o zaključnoj ocjeni.</p></div>`;
 }
 function studyTopic(s) {
+  if(s.hw&&s.left>1)return 'Zadaća · '+s.hw.text.slice(0,100);
   if (s.exam && s.left <= 14) {
     const text = clean(s.exam.note);
     if (!s.exam.source && text && text.length <= 90) return text;
@@ -9482,12 +10597,14 @@ function openCoach(mode = 'plan', sid = '') {
       <input type="text" name="question" autocomplete="off" placeholder="Što da učim sljedeće?" aria-label="Pitaj pomoćnika" maxlength="180" required enterkeyhint="send">
       <button type="submit" class="icon primary" aria-label="Pošalji pitanje">${I('send', 20)}</button>
     </form>
-    <div id="coachModes" class="seg"></div>
+    <div class="chatTape" hidden id="chatTape"></div><div id="coachModes" class="seg"></div>
+   <div class="coachShortcuts">${btn('dailyPlan','Danas','pale small','timer')}${btn('material','Gradivo','pale small','book')}${btn('oral','Usmeno','pale small','mic')}</div>
     ${st.length ? `<select aria-label="Odaberi predmet" id="coachSid"><option value="">Svi predmeti</option>${options(sid)}</select>` : ''}
     <div id="coachResponse" class="form" aria-live="polite"></div>
     <details class="coachHelp"><summary>Kako radi pomoćnik?</summary><p class="hint">Mali lokalni model uspoređuje pitanja s primjerima na hrvatskom. Plan se računa iz datuma ispita, ocjena i današnjih minuta fokusa. Daje prednost bliskim ispitima i slabijim ocjenama. Pitanja obrađuje samo ovaj uređaj. Promjene koje spremiš na račun sinkroniziraju se s mrežom.</p><p class="hint">Pokušaj pitati „Imam 45 minuta, što da učim?”, „Koliko petica mi treba za 4?” ili „Što pišem sutra?”</p></details>
   </div>`
   );
+  const tape=[];
   const form = $('#askForm'),
     sel = $('#coachSid'),
     response = $('#coachResponse'),
@@ -9551,7 +10668,11 @@ function openCoach(mode = 'plan', sid = '') {
           : `<p class="hint mt">Nema upisanih ispita za odabrani prikaz.</p>`
       }</div>${btn('go:calendar', 'Otvori vremenik', 'pale', 'calendar')}`;
     }
-    response.innerHTML = html;
+    response.innerHTML = html+extraAnswer(req,st);
+    const history=$('#chatTape');
+    history.hidden=!tape.length;
+    history.innerHTML=tape.map(x=>`<div><strong>${esc(x.question)}</strong><p>${esc(x.reply)}</p></div>`).join('');
+    history.scrollTop=history.scrollHeight;
     if ($('#keepPlan')) $('#keepPlan').onclick = () => addStudyTasks(plan);
     modal.scrollTop = 0;
   }
@@ -9585,7 +10706,14 @@ function openCoach(mode = 'plan', sid = '') {
     e.stopPropagation();
     const q = clean(form.elements.question.value);
     if (!q) return;
+    if(req.query){
+      const answer=clean(response.innerText.replace(req.query,''));
+      tape.push({question:req.query,reply:answer.slice(0,420)+(answer.length>420?'…':'')});
+      if(tape.length>10)tape.shift();
+    }
+    const previous=req;
     req = studyRequest(q, st, req.sid);
+    chatIntention(req,previous);
     form.reset();
     form.elements.question.blur();
     paint();
@@ -9711,6 +10839,7 @@ function gradesPage(st) {
   let detail = `<div class="stack"><div class="panel">${wide.matches ? '' : `<button data-do="go:grades" class="link mb">${I('back', 17)} Svi predmeti</button>`}<div class="row">${avatar(s.name)}<h2 class="grow">${esc(s.name)}</h2>${ic('editSub:' + s.id, 'pen', 'Uredi predmet', 'sm flat')}</div>
  <div class="grid mt"><div><p class="sub">Prosjek predmeta</p><div class="metric">${num(s.avg)}</div></div><div><p class="sub">${s.final ? 'Zaključena ocjena' : 'Procjena zaključne'}</p><div class="metric">${s.mark || '—'}</div></div></div>${nextGrade(s)}
  <div class="grid mt">${btn('grade', 'Dodaj ocjenu', 'primary', 'plus')}${btn('focus:' + s.id, 'Uči', 'pale', 'timer')}</div></div>
+ <button data-do="gradeTrend:${s.id}" class="btn pale full">${I('trend',18)} Graf prosjeka i procjena</button>
  <section class="panel">${heading('Što ako dobijem…', link('simreset', 'Očisti', ''))}<div class="choice">${[1, 2, 3, 4, 5].map((n) => `<button data-do="sim:${n}">${n}</button>`).join('')}</div><div id="sim" class="mt"><p class="hint">Dodirni jednu ili više ocjena za simulaciju. Ocjene se ne spremaju.</p></div></section>
  ${
    items.length
@@ -9942,31 +11071,17 @@ function validateExtras(o,ok,id,ids) {
     ok(r && valid(r.date) && typeof r.name==='string' && r.name.length<=90 && Number.isInteger(r.total) && r.total>0 && r.total<=100 &&
         Number.isInteger(r.right) && r.right>=0 && r.right<=r.total);
 }
-function nextLesson(skipToday=false) {
-  if (!db.lessons.length) return null;
-  const minute=nowMinutes();
-  for(let n=skipToday?1:0;n<=7;n++){
-    const date=shift(n), l=onDay(dow(date)).find(x=>n>0 || x.to>minute);
-    if(l) return {...l,date,n,active:!n && l.from<=minute};
-  }
-  return null;
-}
-function lessonPreview() {
-  const l = nextLesson();
-  if (!l) return '';
-  const label = l.active ? 'U tijeku' : 'Sljedeći sat';
-  const eta = l.active ? 'Još '+(l.to-nowMinutes())+' min' : !l.n ? 'Za '+(l.from-nowMinutes())+' min' : l.n===1 ? 'Sutra' : classWeekdays[l.day];
-  return `<button type="button" class="row periodBanner full" data-do="schedule:${l.day}">${avatar(l.name)}<span class="grow">
-    <strong class="periodName">${esc(l.name)}</strong><span class="sub"><span class="periodLabel">${label} · </span><span class="nobreak">${timeText(l.from)} – ${timeText(l.to)}</span>${l.room?' · '+esc(l.room):''}</span>
-    </span><span class="lessonEta" aria-label="${label} · ${eta}">${eta}</span>${I('right',16,'dim')}</button>`;
-}
 function moreTools() {
   const q = db.quizLog.at(-1), l=nextLesson();
   return `<div class="moreTools">
+    <div class="card">${dayPlanLine(summarize())}${menu('material','brain','Uči iz gradiva','Sažetak i kviz iz fotografije, PDF-a ili teksta')}${menu('oral','mic','Usmeno ispitivanje','Odgovori naglas ili upiši odgovor')}</div>
+    <div class="card">${menu('analysis','chart','Analiza ocjena','Radar, polugodišta i procjene')}${menu('analysis:study','timer','Kalendar učenja','Fokus i područja za ponavljanje')}${menu('wrapped:0','cap','School Wrapped','Moja godina u pet priča')}</div>
     <section class="weekHero kitHero">${landscape()}<div><span>Tjedni raspored</span>
     <b>${l?esc(l.name):'Raspored sati'}</b><p>${l?classWeekdays[l.day]+' · '+timeText(l.from)+' – '+timeText(l.to)+(l.room?' · '+esc(l.room):''):'Dodaj sate i učionice za svaki dan.'}</p>
     ${btn('schedule','Otvori raspored','primary','timetable')}</div></section>
-    <div class="card">${menu('quiz','quiz','Brzi kviz',q?'Zadnji rezultat · '+q.right+' od '+q.total:'Provjeri znanje iz svojih kartica')}
+    <div class="card">${menu('agenda','calendar','Sve obveze','Nastava, zadaće i ispiti')}${menu('homework','checkCircle','Domaće zadaće','Za predaju · '+dueWork().length)}${menu('scanSchedule','scan','Skeniraj raspored','Fotografija, PDF ili tekst')}${menu('calendarSync','calendar','Google kalendar','Povezivanje i izvoz obveza')}</div>
+    ${schoolInfo()}
+    <div class="card">${menu('quiz','quiz' ,'Brzi kviz',q?'Zadnji rezultat · '+q.right+' od '+q.total:'Provjeri znanje iz svojih kartica')}
     ${menu('points','score','Kalkulator bodova','Procijeni ocjenu prema svojim pragovima')}
     ${menu('packBag','bag','Spremi torbu','Popis predmeta za sljedeći školski dan')}</div>
     ${db.quizLog.length ? section('Rezultati kvizova',db.quizLog.slice(-5).reverse().map(q=>`<div class="menuline"><span class="grow"><strong>${esc(q.name)}</strong><span class="sub">${fmt(q.date,'rel')} · ${q.right} od ${q.total}</span></span><strong class="accent">${Math.round(q.right/q.total*100)} %</strong></div>`).join('')):''}
@@ -9974,26 +11089,29 @@ function moreTools() {
 }
 function timetable(chosen) {
   const day=chosen!=='' && chosen!=null && +chosen>=0 && +chosen<=6 ? +chosen : nextLesson()?.day ?? Math.min(dow(today()),4);
-  const items=onDay(day), minute=nowMinutes();
-  const current=dow(today())===day;
+  if(!['A','B'].includes(shownWeek))shownWeek=chosen===undefined||chosen===''?weekLetter(nextLesson()?.date||today()):weekLetter();
+  const items=lessonsFor(day,shownWeek), minute=nowMinutes();
+  const current=dow(today())===day&&weekLetter()===shownWeek&&!offDay(today());
   const rows=items.map(l=>{
     const cur = current && l.from<=minute && minute<l.to;
     return `<button class="lessonLine${cur?' current':''}" type="button" data-do="lesson:${day}:${l.id}">
       <span class="times">${timeText(l.from)}<small>${timeText(l.to)}</small></span>${avatar(l.name)}
-      <span class="grow"><strong>${esc(l.name)}</strong><span class="sub">${cur?'U tijeku · ':''}${esc(l.room||'Bez učionice')}</span></span>${I('right',16,'dim')}</button>`;
+      <span class="grow"><strong>${esc(l.name)}</strong><span class="sub">${cur?'U tijeku · ':''}${esc(l.room||'Bez učionice')} · ${l.week==='*'?'Svaki tjedan':l.week}</span></span>${I('right',16,'dim')}</button>`;
   }).join('');
   show('Raspored sati',`<div class="form timetable">
     ${db.demo ? '<p class="hint">Uređuješ primjer dnevnika. Za svoj raspored prvo odaberi '+link('clear','Kreni bez primjera')+'.</p>' : ''}
-    <div class="dayTabs">${classWeekdays.map((x,i)=>`<button type="button" title="${x}" aria-label="${x}" class="${onDay(i).length?'hasClass':''}" aria-pressed="${i===day}" data-do="schedule:${i}">${['Pon','Uto','Sri','Čet','Pet','Sub','Ned'][i]}</button>`).join('')}</div>
+    ${segments([['weekTab:A:'+day,'Tjedan A'],['weekTab:B:'+day,'Tjedan B']],'weekTab:'+shownWeek+':'+day)}
+    <div class="between"><span class="hint">Sada je tjedan ${weekLetter()}</span>${link('school','Postavke','tune')}</div>
+    <div class="dayTabs">${classWeekdays.map((x,i)=>`<button type="button" title="${x}" aria-label="${x}" class="${lessonsFor(i,shownWeek).length?'hasClass':''}" aria-pressed="${i===day}" data-do="schedule:${i}:${shownWeek}">${['Pon','Uto','Sri','Čet','Pet','Sub','Ned'][i]}</button>`).join('')}</div>
     <div class="between"><h3>${classWeekdays[day]}${current?' · danas':''}</h3>${ic('lesson:'+day,'plus','Dodaj sat','sm pale')}</div>
-    ${rows?`<div>${rows}</div>`:`<div class="empty"><div class="avatar">${I('timetable')}</div><h3>Nema upisanih sati</h3><p>Sati se ponavljaju svaki tjedan.</p></div>`}
-    ${btn('lesson:'+day,'Dodaj sat','primary','plus')}
+    ${rows?`<div>${rows}</div>`:`<div class="empty"><div class="avatar">${I('timetable')}</div><h3>Nema upisanih sati</h3><p>Odaberi ponavljanje za oba tjedna ili samo za A ili B.</p></div>`}
+    ${btn('lesson:'+day,'Dodaj sat','primary','plus')}${btn('scanSchedule','Učitaj raspored','pale','scan')}
     ${db.lessons.length?btn('packBag','Spremi torbu','outlined','bag'):''}</div>`);
 }
 function editLesson(day,id) {
   const d=Number(day), old=db.lessons.find(l=>l.id===id);
   if (!Number.isInteger(d)||d<0||d>6||(id&&!old)) return;
-  const list=onDay(d), start=old?.from ?? Math.min(1380,(list.at(-1)?.to??475)+5);
+  const list=lessonsFor(d,shownWeek||weekLetter()), start=old?.from ?? Math.min(1380,(list.at(-1)?.to??475)+5);
   const names=[...new Set([...db.subjects.map(s=>s.name),...db.lessons.map(l=>l.name)])].filter(x=>x.length<=100);
   show(old?'Uredi sat':'Novi sat',`<form class="form" id="lessonForm">
     <label class="field">Dan<select name="day">${classWeekdays.map((n,i)=>`<option value="${i}" ${i===d?'selected':''}>${n}</option>`).join('')}</select></label>
@@ -10001,9 +11119,9 @@ function editLesson(day,id) {
     <datalist id="classNames">${names.map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist>
     <div class="grid">${field('Početak','from',timeText(start),'type="time" required')}${field('Završetak','to',timeText(old?.to??(start+45)),'type="time" required')}</div>
     ${field('Učionica','room',old?.room||'','maxlength="45" placeholder="Nije obvezno"')}
-    <p class="hint">Sat će se ponavljati svaki tjedan.</p><div class="err" role="alert"></div>
+    ${weekSelect(old?.week||(db.lessons.some(l=>l.week!=='*')?shownWeek:'')||'*')}<div class="err" role="alert"></div>
     <button class="btn primary" type="submit">Spremi sat</button>
-    <div class="between">${link('schedule:'+d,'Natrag','back')}${old?btn('dropLesson:'+old.id,'Izbriši sat','quiet danger','trash'):''}</div></form>`);
+    <div class="between">${link('schedule:'+d+':'+shownWeek,'Natrag','back')}${old?btn('dropLesson:'+old.id,'Izbriši sat','quiet danger','trash'):''}</div></form>`);
   const form=$('#lessonForm');
   form.elements.from.onchange=()=>{
     const n=timeNumber(form.elements.from.value);
@@ -10012,15 +11130,16 @@ function editLesson(day,id) {
   form.onsubmit=e=>{
     e.preventDefault();e.stopPropagation();
     const fd=new FormData(form);
-    const item={id:old?.id||uid(),day:+fd.get('day'),name:clean(fd.get('name')),room:clean(fd.get('room')),
+    const item={id:old?.id||uid(),week:fd.get('week'),day:+fd.get('day'),name:clean(fd.get('name')),room:clean(fd.get('room')),
       from:timeNumber(fd.get('from')),to:timeNumber(fd.get('to'))};
     if (!item.name || item.from<0 || item.to<=item.from) return errorForm('Upiši predmet i vrijeme završetka nakon početka sata.');
     if (!old && db.lessons.length>=150)return errorForm('Raspored može sadržavati do 150 sati.');
-    if (onDay(item.day).some(l=>l.id!==item.id && l.from<item.to && l.to>item.from)) return errorForm('U to vrijeme već imaš sat. Provjeri početak i završetak.');
+    if (db.lessons.some(l=>overlaps(l,item))) return errorForm('U to vrijeme već imaš sat. Provjeri početak i završetak.');
     snapshot();
     if(old)Object.assign(old,item);else db.lessons.push(item);
     db.packed.ids=db.packed.ids.filter(i=>i!==item.id);
     changed('',true);
+    if(item.week!=='*')shownWeek=item.week;
     timetable(item.day);
   };
 }
@@ -10037,14 +11156,14 @@ function deleteLesson(id) {
 function schoolBag() {
   const next=nextLesson(true);
   if (!next) return show('Spremi torbu',empty('Prvo dodaj raspored','Iz rasporeda ćemo složiti popis predmeta za sljedeći školski dan.',btn('schedule','Otvori raspored','primary'),'bag'));
-  const seen=new Set(), items=onDay(next.day).filter(l=>{
+  const seen=new Set(), items=lessonsOn(next.date).filter(l=>{
     const key=norm(l.name);
     if(seen.has(key)) return false;
     seen.add(key);return true;
   });
   const marked=()=>db.packed.date===next.date ? db.packed.ids:[];
   show('Spremi torbu',`<div class="form"><h3>${fmt(next.date,'long')}</h3><p class="hint">Označi predmete za koje su knjige i pribor spremni. Popis se temelji na tjednom rasporedu.</p>
-    <div id="packing"></div><p class="accent" role="status" id="packState"></p>${btn('schedule:'+next.day,'Pogledaj raspored','outlined','timetable')}</div>`);
+    <div id="packing"></div><p class="accent" role="status" id="packState"></p>${btn('schedule:'+next.day+':'+weekLetter(next.date),'Pogledaj raspored','outlined','timetable')}</div>`);
   function paint() {
     const ids=marked();
     $('#packing').innerHTML=items.map(l=>`<button type="button" class="menuline" data-pack="${l.id}" aria-pressed="${ids.includes(l.id)}">
@@ -10211,7 +11330,7 @@ function toolsPage(st) {
     tool === 'cards'
       ? cardStudio()
       : tool === 'focus'
-        ? `<div class="two">${timerPanel()}<div class="stack">${coachCard(st)}<section class="panel form">${heading('Moj napredak', link('progress', 'Detalji'))}${weeklyChart()}</section>${section('Za danas', todoList(4), '', link('todo', 'Dodaj', 'plus'))}${section(
+        ? `<div class="two">${timerPanel()}<div class="stack"><div class="card">${dayPlanLine(st)}</div>${coachCard(st)}<section class="panel form">${heading('Moj napredak', link('progress', 'Detalji'))}${weeklyChart()}</section>${section('Za danas', todoList(4), '', link('todo', 'Dodaj', 'plus'))}${section(
             'Vrijeme učenja',
             st
               .map((s) => [s, db.focus.filter((f) => f.sid === s.id).reduce((a, f) => a + f.min, 0)])
@@ -10754,7 +11873,7 @@ function undatedExams() {
     : '';
 }
 function settingsPage() {
-  return `<div class="two"><div class="stack">${accountEntry()}<div class="card">${menu('setup', 'tune', 'Postavi dnevnik', 'Cilj, učenje, izgled i uvoz ocjena')}${menu('guide', 'guide', 'Vodič kroz aplikaciju', 'Upoznaj glavne funkcije u šest koraka')}${menu('daily', 'timer', 'Ritam učenja', sessionMin() + ' min po intervalu · ' + dayCount() * sessionMin() + ' min dnevno')}</div><div class="card">${installEntry()}${downloadEntry()}${updateEntry()}</div><section class="panel">${heading('Izgled')}${segments(
+  return `<div class="two"><div class="stack">${accountEntry()}<div class="card">${menu('school','cap','Školski kalendar','Praznici, završetak nastave i A/B tjedni')}${menu('calendarSync','calendar','Google kalendar','Poveži i sinkroniziraj obveze')}</div><div class="card">${menu('setup', 'tune', 'Postavi dnevnik', 'Cilj, učenje, izgled i uvoz ocjena')}${menu('guide', 'guide', 'Vodič kroz aplikaciju', 'Upoznaj glavne funkcije u šest koraka')}${menu('daily', 'timer', 'Ritam učenja', sessionMin() + ' min po intervalu · ' + dayCount() * sessionMin() + ' min dnevno')}</div><div class="card">${installEntry()}${downloadEntry()}${updateEntry()}</div><section class="panel">${heading('Izgled')}${segments(
     [
       ['mode:graphite', 'Grafit'],
       ['mode:white', 'Bijeli'],
@@ -10765,7 +11884,7 @@ function settingsPage() {
   )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div><h3 class="lookLabel">Stil prikaza</h3>${lookPicker(db)}${motionToggle()}</section><div class="panel">${goals()}</div></div>
  <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF, Excel, CSV, TSV i tekst') + menu('csvExport', 'table', 'Izvezi ocjene u CSV', 'Ocjene i bilješke za tablični prikaz'))}
  ${undatedExams()}${section('Sigurnosna kopija', menu('export', 'download', 'Izvezi JSON') + menu('restore', 'file', 'Uvezi JSON') + menu('reset', 'reset', 'Vrati početne postavke', 'Briše sve podatke i postavke.'))}
- <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.5</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
+ <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.6</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
 }
 // Datumi se računaju prema danu zapisa kako stara najava ne bi postala novi ispit.
 
@@ -11591,7 +12710,7 @@ function commitImport(fd) {
     if (newGuestConflict()) return;
     snapshot();
     if (replace) {
-      const tools = db.demo ? {} : {cards:db.cards, lessons:db.lessons, packed:db.packed, limits:db.limits, quizLog:db.quizLog};
+      const tools = db.demo ? {} : {school:db.school,homework:db.homework,cards:db.cards, lessons:db.lessons, packed:db.packed, limits:db.limits, quizLog:db.quizLog};
       db = Object.assign(cleanState(), tools);
     }
     let key = (r) => [r.sid, r.date, r.val, norm(r.el), norm(r.note)].join('\u001e'),
@@ -11628,7 +12747,7 @@ function commitImport(fd) {
   if (replace && !db.demo)
     confirmBox(
       'Zamijeniti podatke?',
-      'Uklonit će se postojeće ocjene, ispiti, zadaci i vrijeme učenja. Kartice, kvizovi, raspored, popis za torbu i pragovi za ocjene ostaju spremljeni.',
+      'Uklonit će se postojeće ocjene, ispiti, zadaci i vrijeme učenja. Kartice, kvizovi, zadaće, raspored, popis za torbu i pragovi za ocjene ostaju spremljeni.',
       'Zamijeni',
       perform,
       true
@@ -11666,7 +12785,7 @@ const field = (label, key, value = '', attrs = '') =>
 function dateField(label, key, value = '', attrs = '') {
   return `<div class="field"><label for="loc-${key}">${label}</label><div class="dateinput"><span class="datevalue between">${value ? fmt(value) : 'Odaberi datum'}${I('calendar', 19, 'accent')}</span><input aria-label="${label}" id="loc-${key}" type="date" name="${key}" value="${valid(value) ? value : ''}" ${attrs}>${attrs.includes('required') ? '' : ic('unset:' + key, 'close', 'Ukloni datum', 'sm flat')}</div></div>`;
 }
-function edit(type, id = '', noteOnly = false) {
+function edit(type, id = '', noteOnly = false, initialDate='') {
   let list = db[type],
     r = list.find((x) => x.id === id),
     data = r || {},
@@ -11706,7 +12825,7 @@ function edit(type, id = '', noteOnly = false) {
       dateField(
         'Datum ispita',
         'date',
-        data.date ?? ((page === 'calendar' && chosenDay) || shift(1)),
+        data.date ?? (initialDate || (page === 'calendar' && chosenDay) || shift(1)),
         'required'
       ) +
       `<label class="row"><input type="checkbox" name="done" ${data.done ? 'checked' : ''}>Završeno · premjesti u arhivu</label>`;
@@ -11891,6 +13010,10 @@ function search() {
       ['grade', 'plusCircle', 'Dodaj ocjenu'],
       ['updates','reset','Ažuriranja aplikacije'],
       ['schedule','timetable','Raspored sati'],
+      ['agenda','calendar','Kalendar svih obveza'],['homework','checkCircle','Domaće zadaće'],
+      ['wrapped:0','cap','School Wrapped · Moja godina'],['analysis','chart','Analiza ocjena i radar'],['analysis:study','timer','Kalendar učenja i slaba područja'],
+      ['dailyPlan','coach','Dnevni plan učenja'],['material','brain','Gradivo · sažetak i kviz iz PDF-a ili slike'],['oral','mic','Usmeno ispitivanje'],
+      ['scanSchedule','scan','Skeniraj raspored'],['calendarSync','calendar','Google kalendar'],['school','cap','Školski praznici i završetak nastave'],
       ['quiz','quiz','Brzi kviz iz kartica'],
       ['points','score','Kalkulator bodova i postotaka'],
       ['packBag','bag','Spremi torbu'],
@@ -12054,7 +13177,30 @@ function dispatch(action) {
       render();
       save();
       return;
-    case 'schedule':return timetable(a);
+    case 'schedule':shownWeek=b||'';return timetable(a);
+    case 'weekTab':shownWeek=a;return timetable(+b);
+    case 'analysis':if(!a)activeYear=schoolYear();return analysisTab(a||'year');
+    case 'insight':return subjectAnalysis(a);
+    case 'gradeTrend':return subjectAnalysis(a,true);
+    case 'radar':return analysisTab('subjects',+a);
+    case 'wrapped':return wrapped(+a||0);
+    case 'dailyPlan':return dayPlanDialog();
+    case 'school':return schoolDialog();
+    case 'schoolException':return toggleSchoolException(a);
+    case 'agenda':return agenda(a);
+    case 'hwList':hwComplete=a==='done';return homework();
+    case 'homework':return homework(true);
+    case 'hwEdit':return homeworkEdit(a,b);
+    case 'hwDone':return toggleHomework(a);
+    case 'hwDelete':return confirmBox('Izbrisati zadaću?',db.homework.find(v=>v.id===a)?.text||'','Izbriši',()=>{snapshot();db.homework=db.homework.filter(v=>v.id!==a);changed('Zadaća je izbrisana.',true)},true);
+    case 'examOn':return edit('exams','',false,a);
+    case 'material':return materialStudio();
+    case 'oral':return oralSetup();
+    case 'scanSchedule':return importSchedule();
+    case 'calendarSync':return offerCalendar();
+    case 'leaveCalendar':clearCalendarSession();return offerCalendar();
+    case 'newCalendar':return confirmBox('Pripremiti novi kalendar?','Stari kalendar ostaje na Googleu. Pri idućoj sinkronizaciji izradit ćemo novi.','Pripremi',()=>{delete db.school.calendar;save();gLast='';offerCalendar()});
+    case 'exportSchool':return agendaFile();
     case 'lesson':return editLesson(a,b);
     case 'dropLesson':return deleteLesson(a);
     case 'packBag':return schoolBag();
@@ -12311,6 +13457,7 @@ function dispatch(action) {
           menu('note', 'file', 'Bilješka') +
           menu('exam', 'calendar', 'Ispit') +
           menu('todo', 'list', 'Zadatak') +
+          menu('hwEdit','checkCircle','Domaća zadaća') +
           menu('schedule','timetable','Raspored sati') +
           menu('editSub', 'plus', 'Predmet') +
           menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF, Excel, CSV, tekst ili sigurnosna kopija') +
@@ -12372,7 +13519,7 @@ function dispatch(action) {
       render();
       return;
     case 'coach':
-      return openCoach('plan', a);
+      return openCoach('plan', a==='plan'?b:a);
     case 'workTask': {
       const item = db.todos.find((x) => x.id === a);
       if (item && !item.done) return beginStudy(item.studySid, item.studyMin, item.id);
@@ -12675,6 +13822,7 @@ wide.addEventListener('change', () => {
 sys.addEventListener('change', appearance);
 let shownDay = today(), lastMinute = 0;
 function heartbeat() {
+  lessonCountdown();
   if ($('#nextClass') && Math.floor(Date.now()/60000)!==lastMinute) {
     lastMinute=Math.floor(Date.now()/60000);
     $('#nextClass').innerHTML=lessonPreview();
