@@ -1,8 +1,19 @@
 # MojDnevnik
 
-**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.4?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.4)
+**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.4?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.4)
 
 Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi na mobitelu i računalu, bez obvezne registracije.
+
+## Kako instalirati MojDnevnik na mobitel?
+
+Otvori [upute za instalaciju](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) na mobitelu. Na računalu možeš skenirati QR kod kamerom mobitela. Upute su dostupne i u aplikaciji na uvodnom zaslonu ili u **Postavkama → Instaliraj aplikaciju**.
+
+- **iPhone** — u Safariju dodirni **Dijeli → Dodaj na početni zaslon**. Uključi **Otvaranje kao web aplikacije** ako se prikaže pa dodirni **Dodaj**.
+- **Android** — u Chromeu dodirni **Instaliraj na Android** kad se pojavi gumb. Možeš i otvoriti izbornik s tri točkice pa odabrati **Instaliraj i izradi prečac** ili **Dodaj na početni zaslon** te potvrditi instalaciju.
+
+Prvi put otvori MojDnevnik preko nove ikone dok imaš internet. Nakon što se datoteke aplikacije spreme na uređaj, kao gost možeš pregledavati ocjene, uvoziti PDF, rješavati kartice i koristiti tajmer bez interneta. Za prijavu i sinkronizaciju potrebna je internetska veza.
+
+Ako već imaš ocjene kao gost, prije instalacije spremi kopiju u **Postavke → Izvezi JSON**. Ako se aplikacija otvori s praznim dnevnikom, u njoj odaberi **Uvezi JSON** i učitaj spremljenu kopiju. Ako koristiš mrežni račun, pričekaj da se završi sinkronizacija pa se u aplikaciji prijavi istim računom.
 
 ## Što je novo?
 
@@ -41,13 +52,11 @@ Redoslijed stupaca možeš mijenjati. Element vrednovanja i bilješka nisu obvez
 - Na **Pregledu** prati prosjek i pokreni fokus. Dodirni dnevni cilj za promjenu ritma učenja. Pitaj **AI pomoćnika** što učiti u sljedećih 25 minuta.
 - Na mobitelu potraži planer i zadatke u **Alatima**. Na računalu ih otvori iz bočne trake ili pomoću prečaca **Ctrl K** ili **⌘ K**.
 
-**Savjet za mobitel** — u izborniku preglednika odaberi **Dodaj na početni zaslon** za brži pristup.
-
 **Za Windows 10 i 11 x64** preuzmi MojDnevnik.exe. Potreban je Microsoft Edge WebView2 Runtime. Program nema digitalni potpis izdavača.
 
 ## Privatnost i sigurnosne kopije
 
-MojDnevnik je neslužbeni alat. Zaključne ocjene u simulatoru samo su procjene. Ocjene se obrađuju na tvom uređaju. Web izdanje preuzima PDF čitač s interneta, a izdanje za Windows ima ugrađen čitač. Uvoz iz e-Dnevnika je ručan. MojDnevnik ne traži tvoju školsku lozinku.
+MojDnevnik je neslužbeni alat. Zaključne ocjene u simulatoru samo su procjene. Ocjene se obrađuju na tvom uređaju. Za rad bez interneta preglednik u predmemoriju aplikacije sprema samo javne datoteke, uključujući PDF čitač. Brisanjem podataka web mjesta možeš izgubiti lokalni dnevnik. Uvoz iz e-Dnevnika je ručan. MojDnevnik ne traži tvoju školsku lozinku.
 
 Ako koristiš aplikaciju kao gost, dnevnik ostaje u trenutnom pregledniku ili Windows aplikaciji. Prije promjene uređaja spremi kopiju kroz **Postavke → Izvezi JSON** i čuvaj je na sigurnom. Uvoz kopije nakon potvrde zamjenjuje podatke i postavke aktivnog profila.
 
