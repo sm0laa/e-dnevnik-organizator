@@ -1,0 +1,36 @@
+name: Provjeri Windows program za MojDnevnik 1.5
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/izdanja/MojDnevnik-1.5.exe.gz'
+permissions:
+  contents: write
+jobs:
+  priprema:
+    if: github.repository == 'sm0laa/e-dnevnik-organizator' && github.event.head_commit.message == 'Pripremi Windows program za MojDnevnik 1.5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Raspakiraj i provjeri izvornu Windows datoteku
+        shell: bash
+        run: |
+          set -euo pipefail
+          gzip -dc .github/izdanja/MojDnevnik-1.5.exe.gz > "$RUNNER_TEMP/MojDnevnik.exe"
+          cd "$RUNNER_TEMP"
+          echo '094aaa88d972f3e957ffe2b0fe96b6075ec1d474aeecae3e01d48a2d124ff02e  MojDnevnik.exe' | sha256sum --check
+          test "$(git hash-object MojDnevnik.exe)" = '5f8b15232c7956608da907fd1482d7a85e161764'
+      - name: Spremi provjerenu datoteku u isti repozitorij bez promjene grane
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          base64 -w0 MojDnevnik.exe > program.b64
+          jq -n --rawfile content program.b64 '{content:$content,encoding:"base64"}' > program.json
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input program.json --jq .sha | tee provjera.txt
+          grep -Fx '5f8b15232c7956608da907fd1482d7a85e161764' provjera.txt
