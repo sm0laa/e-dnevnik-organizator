@@ -14,9 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MojDnevnik">
 <meta name="referrer" content="no-referrer">
-<meta name="md-build" content="ad5ad09a2e7901b5">
-<meta name="application-version" content="1.6">
-<title>MojDnevnik 1.6</title>
+<meta name="md-build" content="fbd41f3a2b22ba5e">
+<meta name="application-version" content="1.7">
+<title>MojDnevnik 1.7</title>
 <style>
 /* Osnove i palete */
 :root {
@@ -4368,7 +4368,7 @@ dialog:has(#query) {
   }
 }
 
-/* MojDnevnik 1.6 */
+/* MojDnevnik 1.7 */
 :root[data-look='horizon'] {
   --card: #fff;
   --bg: #fff;
@@ -5327,7 +5327,7 @@ dialog:has(#query) {
   .installList { margin-top: 14px; gap: 12px; }
   .installList li { font-size: 14px; gap: 11px; }
 }
-/* MojDnevnik 1.6 */
+/* MojDnevnik 1.7 */
 .staySigned { align-items:center; min-height:44px; cursor:pointer; padding:2px 0; }
 .staySigned small { display:block; font-size:12px; line-height:1.35; color:var(--dim); }
 .staySigned input[type=checkbox] { align-self:center; accent-color:var(--solid); }
@@ -5420,7 +5420,7 @@ dialog:has(#query) {
   .periodBanner > svg {display:none;}
 }
 
-/* MojDnevnik 1.6 */
+/* MojDnevnik 1.7 */
 .v16,.v16 .form,.v16 > *,.studyBlock,.homeworkRow .grow,.coachSheet,.v16 label,.v16 .grid>* {min-width:0}
 .v16 {overflow-wrap:anywhere;line-height:1.45}
 .v16 h3 {line-height:1.35;letter-spacing:-.02em}
@@ -5544,9 +5544,269 @@ dialog:has(#query) {
 @media (hover:hover){.statRow:hover,.schoolShelf button:hover,.busyWeek:hover,.schoolInfo:hover{background:var(--hover)}}
 
 
+
+/* MojDnevnik 1.7 · početni zaslon i personalizacija */
+#paperLayer7{position:fixed;inset:0;pointer-events:none;z-index:-1;background:var(--back7,transparent) center/cover no-repeat}
+body{isolation:isolate}
+:root[data-look=glass][data-wall=none]:not(.hasWall7,.oled){--back7:radial-gradient(ellipse at 2% 12%,color-mix(in srgb,var(--sw) 18%,transparent),transparent 51%),radial-gradient(ellipse at 80% 58%,#42bbbc26,transparent 58%),var(--bg)}
+:root[data-look=glass]{--radius:21px;--gcard:color-mix(in srgb,var(--card) 77%,transparent);--gline:color-mix(in srgb,var(--ink) 10%,transparent)}
+:root[data-look=glass].dark{--gcard:color-mix(in srgb,var(--card) 74%,transparent);--gline:#ffffff1a}
+[data-look=glass] .workspace :is(.panel,.card,.profileEntry,.periodBanner,.schoolInfo,.growth7,.schoolShelf button,.miniTools button,.master,.searchBtn),
+[data-look=glass] dialog[open]{
+  background:linear-gradient(130deg,#ffffff0b,transparent 45%),var(--gcard);
+  border:1px solid var(--gline);
+  box-shadow:inset 0 1px 0 #ffffff28,inset 0 -1px 0 #ffffff08,0 6px 20px #111f3d09;
+  -webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%)
+}
+[data-look=glass] dialog[open]{background:color-mix(in srgb,var(--card) 94%,transparent)}
+[data-look=glass] :is(#side,.appbar,.dock){background:color-mix(in srgb,var(--side) 71%,transparent);-webkit-backdrop-filter:blur(32px) saturate(155%);backdrop-filter:blur(32px) saturate(155%)}
+[data-look=glass] .appbar{border-color:var(--gline)}
+[data-look=glass] .btn,[data-look=glass] .icon{border-radius:16px}
+[data-look=glass] .btn.primary{box-shadow:inset 0 1px 2px #ffffff42,0 3px 10px color-mix(in srgb,var(--sw) 18%,transparent)}
+[data-look=glass] .seg{border-radius:15px}
+[data-look=glass] .seg button{border-radius:12px}
+.lookPicker,.styleChoices .lookPicker{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.viewPick.view3 .lookMini{background:radial-gradient(ellipse 66% 135% at 75% 30%,#58b2cf48,transparent),var(--tint);box-shadow:inset 1px 1px 0 #fff4}
+.view3 .lookMini i{background:color-mix(in srgb,var(--a) 18%,var(--card));border:1px solid #fff4}
+.viewPick b{overflow-wrap:normal;line-height:1.25}
+.viewPick{align-content:start}
+:root[data-gift7=sun],.gift7[data-skin=sun]{--land7:#cc7630;--sky7:#ffda8b}
+:root[data-gift7=aurora],.gift7[data-skin=aurora]{--land7:#057174;--sky7:#86f8cf}
+:root[data-gift7=night],.gift7[data-skin=night]{--land7:#385290;--sky7:#95c7ff}
+:root[data-gift7=blossom],.gift7[data-skin=blossom]{--land7:#ab3c52;--sky7:#ffc1ac}
+:root.hasWall7[data-wall=none]{--back7:radial-gradient(ellipse at 17% 10%,color-mix(in srgb,var(--sky7) 31%,transparent),transparent 50%),linear-gradient(160deg,var(--bg) 17%,color-mix(in srgb,var(--land7) 17%,var(--bg)))}
+:root[data-wall=sea],.paper7[data-wall=sea]{--back7:radial-gradient(ellipse 110% 50% at 20% 5%,#d1eff8 22%,transparent 99%),radial-gradient(ellipse 120% 50% at 75% 40%,#62bbba 44%,transparent 45%),linear-gradient(175deg,#59aac8 64%,#27648e 64.5%,#142e65)}
+:root[data-wall=stone],.paper7[data-wall=stone]{--back7:linear-gradient(143deg,#b8c5c6 26%,#859698 26.1%,#869694 39%,#6f8084 39.2%,#354349 72%,#283e46 72.2%)}
+:root[data-wall=dawn],.paper7[data-wall=dawn]{--back7:radial-gradient(circle at 75% 31%,#ffecb3 6%,transparent 6.2%),linear-gradient(156deg,transparent 58%,#d28169 58.2%,#944d49 79%,#743646 79.3%),linear-gradient(30deg,#e59f65 44%,#ffc492 44.2%,#ecdcc7)}
+:root[data-wall=pine],.paper7[data-wall=pine]{--back7:linear-gradient(160deg,transparent 67%,#255047 67.1%),linear-gradient(35deg,#437265 41%,transparent 41.1%),linear-gradient(150deg,#ebf9ec 24%,#9fbeb1 24.2%,#668f83 74%,#52746c 74.4%)}
+:root.hasWall7[data-wall=own]{--back7:var(--my-photo)}
+:root.hasWall7:not([data-wall=none]) #paperLayer7:after{content:'';position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 72%,transparent)}
+:root.hasWall7[data-look=glass]:not([data-wall=none]) #paperLayer7:after{background:color-mix(in srgb,var(--bg) 58%,transparent)}
+:root.hasWall7:not([data-look=glass]) .workspace :is(.panel,.card,.growth7,.schoolInfo,.periodBanner){background-color:color-mix(in srgb,var(--card) 94%,transparent)}
+.dash.board7{grid-template-areas:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.dash.board7 .module7{grid-area:auto;display:flex;flex-direction:column;gap:var(--gap);margin:0;min-width:0}
+.board7 :is(.module7[data-block=shortcuts],.module7[data-block=news],.module7[data-block=bell],.edit7){grid-column:1/-1}
+.dash.board7 .module7:has(>#nextClass:empty){display:none}
+.module7 > :is(.panel,.card,.section,.growth7){flex:1;margin:0}
+.module7 :is(.schoolShelf,.periodBanner,.hwStrip,.miniTools){margin:0}
+.module7 .miniTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.module7 .miniTools button{min-height:44px;font-size:12px;padding:5px;gap:5px}
+.module7 .miniTools b{min-width:0;padding:2px 4px}
+.module7 .miniTools button svg{width:15px}
+.module7 .schoolShelf{max-width:none}
+.module7 .schoolShelf button{flex:1}
+.edit7{justify-self:center;display:flex;align-items:center;gap:7px;border-radius:20px;font-size:13px;font-weight:550;padding:12px 19px;margin-top:3px;color:var(--dim)}
+.module7:empty{display:none!important}
+:root .header7{gap:12px;align-items:center;isolation:isolate;position:relative}
+.identity7,.headingActions7{display:flex;align-items:center;gap:12px}
+.identity7 h1{font-size:clamp(23px,3vw,31px);letter-spacing:-.043em;line-height:1.12;overflow-wrap:anywhere}
+.header7 .dateHint{font-size:13px;line-height:1.3}
+.header7 .dateHint>.mobile{line-height:1}
+.header7 .pageTitle{gap:4px}
+.headingActions7{gap:7px;flex-shrink:0}
+.headingActions7 .icon{border-radius:12px;background:var(--card);border:1px solid var(--line);height:38px;min-height:38px;width:38px}
+.header7 .aiBtn{min-height:38px;border-radius:12px}
+.header7.cover7{border-radius:var(--radius);padding:19px;min-height:135px;color:white;overflow:hidden}
+.header7 .banner7,.header7.cover7:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.header7.cover7:before{z-index:-1;content:'';background:linear-gradient(90deg,#061227d6,#0918266b)}
+.cover7 :is(.dateHint,.demoTag){color:#fff}
+.cover7 .headingActions7 :is(.btn,.icon){background:#10141e90;color:white;border:1px solid #ffffff47}
+.cover7 .aiBtn svg{color:white}
+.portrait7{width:54px;height:54px;flex-shrink:0;border-radius:50%;box-shadow:0 0 0 2px var(--card);background:var(--card)}
+.portrait7 .withImage7{width:100%;height:100%;border-radius:inherit}
+.withImage7 img,.profilePreview7 img,.paper7 img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.profilePreview7{overflow:hidden;background:var(--soft);border:1px solid var(--line);border-radius:18px}
+#coverPreview7{height:113px;position:relative;overflow:hidden;background:linear-gradient(30deg,var(--tint),var(--card));color:var(--a)}
+#coverPreview7 .hills,.land7 .hills{display:block;position:absolute;inset:auto 0 0;width:100%;height:100%}
+.profilePreview7 .row{padding:10px 17px 14px;gap:14px}
+#portraitPreview7{position:relative;margin-top:-32px;height:68px;width:68px;display:grid;place-items:center;flex-shrink:0;border:3px solid var(--soft);border-radius:50%;background:var(--tint);color:var(--a);overflow:hidden}
+#aliasPreview7,.reminder7 strong,.reminder7 small,.growth7 small,.growth7 strong{overflow-wrap:anywhere}
+.mediaCard7>.row{padding:10px 0;gap:8px;font-size:14px}
+.mediaCard7>.row+.row,.noticeRow7+.noticeRow7,.boardRow7+.boardRow7,.challenge7+.challenge7{border-top:1px solid var(--split)}
+#paperGrid7,.graphs7,.icons7{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#paperGrid7 button{display:grid;gap:6px;justify-items:stretch;color:var(--dim)}
+#paperGrid7 button[aria-pressed=true]{color:var(--a)}
+.paper7{height:64px;background:var(--back7,var(--soft)) center/cover no-repeat;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);position:relative}
+.paper7[data-wall=none],.paper7[data-wall=own]{background:var(--soft)}
+.paper7>img{position:absolute;inset:0}
+.paper7>svg{position:relative;fill:var(--solid);color:white;border-radius:50%}
+[aria-pressed=true] .paper7{box-shadow:0 0 0 2px var(--sw)}
+.icons7{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.icons7 button,.graphs7 button{display:grid;place-items:center;min-height:42px;border-radius:12px;background:var(--soft);color:var(--dim);border:1.5px solid transparent}
+.icons7 [aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--card);border-color:var(--a);background:var(--tint);color:var(--a)}
+#ownColor7{width:42px;min-height:32px;height:32px;padding:1px;cursor:pointer}
+.colors7 button{background:var(--custom);border:0;border-radius:50%;width:30px;height:30px;min-height:30px;justify-self:center}
+.colors7 button[aria-pressed=true]{background:var(--custom);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--custom);color:white}
+.colors7 button[aria-pressed=false] svg{visibility:hidden}
+.colors7{row-gap:14px;margin:6px 0}
+#iconPreview7{width:52px;height:52px;border-radius:15px}
+.graphs7{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.graphs7 button{font-size:12px;gap:5px;padding:7px 3px;font-weight:550}
+.graphs7 svg{width:85%;max-width:70px}
+.graphs7 button[aria-pressed=true]{background:var(--tint);border-color:var(--a);color:var(--a)}
+.alert7{position:relative}
+.alert7 b{position:absolute;top:0;right:0;font:650 10px/16px -apple-system,BlinkMacSystemFont,sans-serif;min-width:16px;padding:0 3px;color:white;background:#d9334a;border-radius:10px;box-shadow:0 0 0 2px var(--bg)}
+.unread7{display:block;width:8px;height:8px;border-radius:50%;background:var(--sw);flex-shrink:0}
+.reminder7 .avatar{color:var(--a);background:var(--tint)}
+.reminder7 small,.noticeRow7 small,.growth7 small,.medal7 small,.score7 small,.gift7 small{display:block;color:var(--dim);font-size:12.5px;line-height:1.4;margin-top:3px}
+.noticeRow7{padding-block:14px;font-size:14px}
+.noticeRow7 .row{gap:15px}
+.remindWhen7{margin-top:8px;gap:8px}
+.remindWhen7 :is([type=time],select){margin:0;padding:6px 8px;max-width:100%;min-height:38px;width:auto;font-size:14px}
+.noticeRow7:has(input:not(:checked)[type=checkbox]) .remindWhen7{display:none}
+#deliveryLabel{color:var(--a);font-size:13px}
+#noticeHelp:empty{display:none}
+input[type=checkbox].switch7{appearance:none;-webkit-appearance:none;display:block;margin:0;padding:0;flex-shrink:0;width:40px;height:24px;min-height:24px;border:0;border-radius:25px;background:color-mix(in srgb,var(--dim) 32%,var(--soft));cursor:pointer;transition:background .16s}
+input[type=checkbox].switch7:after{content:'';display:block;border-radius:50%;height:20px;width:20px;margin:2px;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .19s}
+input[type=checkbox].switch7:checked{background:var(--solid)}
+input[type=checkbox].switch7:checked:after{transform:translateX(16px)}
+#boardList7{padding:0 10px}
+.boardRow7{display:flex;align-items:center;min-height:54px;padding:5px 0;gap:4px;font-size:14px}
+.boardRow7 button{flex-shrink:0;width:32px;height:39px;display:grid;place-items:center;border-radius:9px;color:var(--dim)}
+.boardRow7 button:disabled{opacity:.22}
+.boardRow7 .grip7{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.boardRow7:has(input:not(:checked)) .grow{color:var(--dim)}
+.boardRow7.picked7{position:relative;z-index:5;box-shadow:0 10px 24px #0003,0 0 0 1px var(--a);border-radius:11px;cursor:grabbing;background:var(--raised);pointer-events:none}
+.sticky7{position:sticky;bottom:0;padding:8px 0 max(6px,var(--bottom));background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(12px);z-index:2}
+
+
+.growth7,.score7,.gift7{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+.growth7 strong{font-size:15px;letter-spacing:-.02em}
+.growth7 small{margin-top:2px;font-size:12px}
+.growth7 strong span{color:var(--dim);font-size:13px;font-weight:500;white-space:nowrap}
+.growth7>svg{flex-shrink:0}
+.ring7{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:conic-gradient(var(--sw) var(--progress),var(--tint) 0)}
+.ring7 b{font-style:normal;background:var(--card);border-radius:50%;width:35px;height:35px;display:grid;place-items:center;color:var(--a);font-size:17px}
+.streak7{display:inline-flex;gap:4px;align-items:center;flex-shrink:0;color:var(--orange);font-size:12px;font-weight:620;white-space:nowrap}
+.streak7 svg{fill:color-mix(in srgb,var(--orange) 12%,transparent)}
+.score7{background:linear-gradient(112deg,var(--tint),var(--soft));padding:20px;gap:16px}
+.score7>span:first-child{padding:10px;border-radius:15px;background:var(--card);color:var(--a);box-shadow:var(--shadow);display:grid;place-items:center}
+.rewards7 progress{appearance:none;-webkit-appearance:none;display:block;height:6px;border-radius:7px;overflow:hidden;background:color-mix(in srgb,var(--dim) 18%,transparent);border:none;accent-color:var(--sw);flex:1}
+.rewards7 progress::-webkit-progress-bar{background:transparent}
+.rewards7 progress::-webkit-progress-value{background:var(--sw);border-radius:7px}
+.rewards7 progress::-moz-progress-bar{background:var(--sw)}
+.score7 progress{width:100%;margin:12px 0 7px}
+.score7 strong{color:var(--a);font-size:14px}
+.dots7{display:flex;justify-content:space-between;margin:13px 0 6px}
+.dots7 span{display:grid;place-items:center;gap:6px;font-size:11px;color:var(--dim)}
+.dots7 span i{width:30px;height:30px;display:grid;place-items:center;font-size:12px;font-style:normal;color:var(--ink2);border-radius:50%;background:var(--card)}
+.dots7 span.today7{font-weight:680;color:var(--a)}
+.dots7 .today7 i{box-shadow:0 0 0 1.5px var(--sw)}
+.dots7 span i.won7{background:var(--solid);color:white}
+.challenge7{display:grid;gap:9px;padding:13px 0;width:100%;font-size:14px;text-align:left}
+.challenge7 .row{gap:12px}
+.challenge7 .row>span{display:flex;align-items:center;color:var(--a);gap:5px;font-weight:600;white-space:nowrap;font-size:12px}
+.challenge7 .row .won7{color:var(--green)}
+.challenge7 small,.rewards7 .between small{color:var(--dim);white-space:nowrap;font-size:12px}
+.challenge7:last-child{padding-bottom:0}
+.medals7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.medal7{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;gap:7px;border-radius:16px;background:var(--soft);border:1px solid var(--line);padding:16px 8px;text-align:center}
+.medal7 span{display:grid;place-items:center;width:47px;height:47px;border:1px solid var(--line);border-radius:50%;color:var(--dim);background:var(--card)}
+.medal7.earned7 span{color:#8f5311;background:linear-gradient(140deg,#ffe4a0,#f6bc53);box-shadow:inset 0 0 0 3px #ffffff40,0 4px 12px #cd882422;border-color:#ffc962}
+.medal7.earned7 strong{color:var(--green)}
+.medal7 b{font-size:14.5px}
+.medal7 small{margin:0;max-width:170px;font-size:12px}
+.medal7 strong{font-size:12px;color:var(--dim)}
+.gift7{padding:9px 14px 9px 9px}
+.land7{position:relative;display:block;flex-shrink:0;width:90px;height:61px;color:var(--land7);overflow:hidden;background:linear-gradient(145deg,var(--sky7),color-mix(in srgb,var(--land7) 50%,var(--sky7)));border-radius:12px}
+.land7 .hills{opacity:1;color:var(--land7);z-index:0}
+.pointInfo7 summary{font-size:14px;font-weight:570;color:var(--a)}
+.pointInfo7 .hint{margin-top:10px}
+.pinned7 .frame{margin:0!important;padding:0!important;min-height:0}
+.pinned7 #side,.pinned7 #dock,.pinned7 #mini{display:none!important}
+.pinned7 .main{padding:0!important;margin:0!important;min-height:0}
+.tiny7{display:grid;align-content:space-between;gap:6px;max-width:440px;margin:auto;padding:13px 16px 17px;min-height:100dvh}
+.tiny7 .link,.tiny7 .between{font-size:14px}
+.tiny7 .focusclock{width:min(54vh,60vw,224px);height:auto;aspect-ratio:1;justify-self:center;display:grid;place-items:center}
+.tiny7 .clocktext b{font-size:clamp(23px,9vw,38px)}
+.tiny7 .clocktext span{font-size:12px}
+.tiny7 .picker,.tiny7>small{justify-self:center;margin:0;text-align:center}
+.tiny7 .picker select{font-size:14px}
+.tiny7 .row .btn{font-size:14px;min-height:41px;padding:8px 11px}
+@media (max-width:885px){
+ .dash.board7{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:744px){
+ .appbar>.action.mobile{gap:4px}
+ .appbar .action.mobile .icon:not(.primary){width:34px}
+ .header7 .pageTitle{gap:5px}
+ .header7 .dateHint{font-size:12px;gap:3px}
+ .identity7{gap:9px}
+ .portrait7{width:39px;height:39px}
+ .header7 .aiBtn span{display:none}
+ .header7 .aiBtn,.header7 .icon{min-height:35px;width:35px;height:35px;padding:0;border-radius:11px;display:grid;place-items:center}
+ .header7.cover7{min-height:113px;padding:14px 12px}
+ .identity7 h1{font-size:23px}
+ .header7 .headingActions7{gap:5px}
+ .header7 .icon svg{width:17px;height:17px}
+ .growth7{padding:11px 13px;gap:10px}
+ .ring7{width:38px;height:38px}
+ .ring7 b{width:32px;height:32px;font-size:15px}
+ .growth7 small{font-size:12px}
+ #app .timerTitle:has([data-do=pin7]) .icon:not([data-do=pin7]){display:none}
+}
+@media(max-width:415px){
+ .viewPick b{font-size:11px}
+ .styleChoices .lookPicker,.lookPicker{gap:5px}
+ .viewPick .lookMini{min-height:48px}
+ .boardRow7 button{width:27px}
+ .boardRow7{font-size:13.5px;gap:2px}
+ .mediaCard7 .btn{font-size:12px;padding:5px 9px}
+ .graphs7 button{font-size:11.5px}
+ .header7 .dateHint{flex-wrap:wrap}
+}
+@media(max-width:363px){
+ .appbar .brand strong{font-size:14px}
+ .appbar .brand,.appbar>.action.mobile{gap:2px}
+ .appbar .brand .logo{width:22px;height:22px}
+ .appbar .guestLogin{font-size:13px;padding:0 3px}
+ .identity7 h1{font-size:21px}
+ .pageHead.header7{gap:6px}
+ .header7:has(.portrait7) .dateHint .demoTag{display:none}
+ .growth7 .streak7{font-size:11px}
+ .growth7>svg{display:none}
+ .icons7{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .colors7{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .colors7 button{width:26px;height:26px;min-height:26px}
+ .mediaCard7 .btn svg{display:none}
+ .boardRow7 button{width:25px}
+ .dots7 span i{width:25px;height:25px}
+ .land7{width:66px}
+ .score7{gap:10px;padding:14px}
+}
+@media(hover:hover){
+ .edit7:hover,.grip7:hover,.move7:enabled:hover,.icons7:not(.colors7) button:hover,.growth7:hover,.gift7:enabled:hover{background:var(--hover)}
+}
+#celebration7{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
+#celebration7 i{position:absolute;width:7px;height:12px;border-radius:2px;top:-16px;animation:confetti7 1.5s cubic-bezier(.27,.29,.62,.97) forwards}
+@keyframes confetti7{0%{transform:translate(0,-14px) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translate(var(--dx),105dvh) rotate(var(--rotation))}}
+@keyframes enter7{from{opacity:.13;transform:translateX(var(--shift7))}to{opacity:1;transform:none}}
+@keyframes dissolve7{from{opacity:0}to{opacity:1}}
+@keyframes scale7{from{opacity:0;transform:scale(.976)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ :root:not(.still)[data-motion7=glide] .sceneIn{animation:enter7 .26s cubic-bezier(.2,.72,.24,1)}
+ :root:not(.still)[data-motion7=fade] .sceneIn{animation:dissolve7 .27s ease-out}
+ :root:not(.still)[data-motion7=zoom] .sceneIn{animation:scale7 .27s cubic-bezier(.2,.72,.24,1);transform-origin:50% 6%}
+}
+:root[data-motion7=none] .sceneIn{animation:none}
+:root.still #celebration7{display:none}
+@media(prefers-reduced-motion:reduce){#celebration7{display:none}}
+
+
+#noticeSettings7 .remindWhen7 {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px}
+#noticeSettings7 .remindWhen7 label{min-width:0}
+#noticeSettings7 .remindWhen7 input[type=time],#noticeSettings7 .remindWhen7 select{width:100%;min-width:0;max-width:100%;padding-inline:6px;min-height:40px}
+#noticeSettings7 .noticeRow7:has(input[type=checkbox]:not(:checked)) .remindWhen7{display:none}
+@media(max-width:415px){#noticeSettings7 .remindWhen7{grid-template-columns:minmax(0,1fr) 125px}#noticeSettings7 .remindWhen7 select{padding-inline:4px;font-size:13px}}
+@media(max-width:365px){#noticeSettings7 .remindWhen7:has(select){grid-template-columns:minmax(0,1fr)}}
+.mediaCard7 label.pickLocal input[type=file]{font-size:0;min-width:0;max-width:100%;cursor:pointer;padding:0;border:0}
+.mediaCard7 .pickLocal input::file-selector-button{width:100%;height:100%;margin:0;padding:0;border:0;font-size:0}
+html,.main{overflow-x:clip}
+
 </style>
 </head>
 <body>
+<div id="paperLayer7" aria-hidden="true"></div>
 <aside id="side"></aside>
 <div class="frame"><main class="main" id="app"></main></div>
 <nav id="dock" class="dock" aria-label="Glavna navigacija"></nav>
@@ -6605,12 +6865,17 @@ async function writeCloud(a) {
 }
 function cloudReady(a, data, rev) {
   if (stagedSession === a) stagedSession = null;
+  let existingVisit=false;
+  try{existingVisit=!localStorage.getItem(visitKey)&&!!localStorage.getItem('mojdnevnik.welcome.16')}catch{}
   noteVisit();
   a.rev = rev || '';
   a.seq = 0;
   a.dirty = a.failed = a.conflict = false;
   a.reason = '';
   activate(a, data);
+  if(existingVisit&&db.personal.notices.release){
+    const s=alertState();s.installed=versionLabel;s.on=today();persistAlerts();upgradeVisible=true;render();
+  }
   syncPaint(a);
   if (a.noStorage) setTimeout(() => {if (a === account) noteStorage(a)}, 500);
 }
@@ -7123,12 +7388,12 @@ Object.assign(icons, {
   mountain: '<path d="M3 19 10.5 5a1 1 0 0 1 1.8 0L21 19Z M7 12l3 2 2-3 5 2"/>',
 });
 
-const looks = ['Obzor', 'Klasik', 'Sažeto'];
+const looks = ['Obzor', 'Klasik', 'Sažeto', 'Liquid Glass'];
 function lookPicker(p, setup = false) {
   return `<div class="lookPicker" role="group" aria-label="Raspored i stil prikaza">${looks.map((title, i) => `<button type="button" class="viewPick view${i}" data-do="${setup ? 'prefLook' : 'look'}:${i}" aria-pressed="${(p.look || 0) === i}"><span class="lookMini"><i></i><i></i><i></i>${p.look === i || (!p.look && !i) ? I('check', 13) : ''}</span><b>${title}</b></button>`).join('')}</div>`;
 }
 function layoutName(o) {
-  return ['horizon', 'classic', 'dense'][o.look] || 'horizon';
+  return ['horizon', 'classic', 'dense','glass'][o.look] || 'horizon';
 }
 function landscape() {
   return `<svg class="hills" viewBox="0 0 360 128" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -7397,6 +7662,8 @@ function storeDb() {
   return true;
 }
 function activate(a, data) {
+  alertStoreKey='';alertMinute='';
+  if(miniMode&&a!==account)miniRequest(false);
   stopVoice();clearCalendarSession();activeYear=0;shownWeek='';hwFilter='';hwComplete=false;
   if (tour) endGuide();
   if (onboarding) {
@@ -7431,6 +7698,7 @@ function guestData() {
   return raw ? validate(JSON.parse(raw)) : demo();
 }
 function accountMark() {
+  if(db.personal.portrait)return `<span class="accountMark withImage7" ${account?.cloud ? 'data-sync-icon' : ''}><img src="${db.personal.portrait}" alt=""></span>`;
   return account
     ? `<span class="accountMark" ${account.cloud ? 'data-sync-icon' : ''}>${esc(Array.from(account.name)[0]?.toLocaleUpperCase('hr') || 'M')}</span>`
     : `<span class="accountMark">${I('user', 21)}</span>`;
@@ -7444,7 +7712,7 @@ function accountType() {
 function accountEntry() {
   return `<button type="button" class="profileEntry row" data-do="account">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><span class="sub ellipsis" ${account?.cloud ? 'data-sync-text' : ''}>${esc(accountType())}</span></span>${I('right', 17, 'dim')}</button>`;
 }
-const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.6';
+const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.7';
 const buildLabel = document.querySelector('meta[name=md-build]')?.content || '';
 const windowsPrefKey = 'mojdnevnik.automatski';
 let updateMode = 'idle', remoteVersion = '', lastChecked = 0, updateCount = 0;
@@ -7474,10 +7742,11 @@ function updateEntry(){
   return menu('updates','reset','Ažuriranja',updateLabel());
 }
 function updateBanner() {
-  if (updateMode!=='ready' || tour) return '';
+  if (updateMode!=='ready' || tour || !db.personal.notices.release) return '';
   return `<aside class="whatsNew"><span class="avatar">${I('download',20)}</span><div class="grow"><strong>${esc(updateLabel())}</strong></div>${btn('updates','Detalji','pale small')}</aside>`;
 }
 function updatePaint(){
+  if(updateMode==='ready')deliverAlerts(true);
   for (const el of $$('[data-do="updates"] .sub, #versionState')) el.textContent = updateLabel();
   const slot = $('#versionNotice');
   if (slot) slot.innerHTML=updateBanner();
@@ -7548,7 +7817,7 @@ function scheduleUpdates() {
     updateMode=e.detail.status;
     if(releaseNumber(e.detail.version)>0)remoteVersion=e.detail.version;
     updatePaint();
-    if(updateMode==='ready' && !modal.open && !onboarding && !tour)notify(updateLabel(),false,5500);
+    if(updateMode==='ready' && db.personal.notices.release && !modal.open && !onboarding && !tour)notify(updateLabel(),false,5500);
   });
   const automatic=()=>checkUpdates();
   if(!desktop&&'serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>{
@@ -7570,13 +7839,13 @@ async function applyWeb(confirmed=false) {
 
 function downloadEntry() {
   return desktop
-    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.6 · PDF radi i bez interneta</span></span></div>`
-    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.6 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
+    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.7 · PDF radi i bez interneta</span></span></div>`
+    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.7 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
 }
 function downloadWindows() {
   show(
     'Aplikacija za Windows',
-    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.6</h3><span class="sub">Windows 10 i 11 · x64 · oko 29 MB</span></div></div><p>U verziji 1.5 provjeri ažuriranja u Postavkama. Ako koristiš starije izdanje, zatvori ga i zamijeni program preuzetom datotekom. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.6/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
+    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.7</h3><span class="sub">Windows 10 i 11 · x64 · oko 29 MB</span></div></div><p>U verziji 1.5 provjeri ažuriranja u Postavkama. Ako koristiš starije izdanje, zatvori ga i zamijeni program preuzetom datotekom. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.7/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
   );
 }
 function accountDialog() {
@@ -7880,7 +8149,7 @@ let onboarding = null,
   firstVisit = false;
 const sessionLengths = [15, 25, 45, 60],
   dayCounts = [1, 2, 3, 4],
-  visitKey = 'mojdnevnik.welcome.16';
+  visitKey = 'mojdnevnik.welcome.17';
 const sessionMin = (o = db) => (sessionLengths.includes(o.sessionMin) ? o.sessionMin : 25);
 const dayCount = (o = db) => (dayCounts.includes(o.dayCount) ? o.dayCount : 2);
 function idleTimer(o = db, sid = '') {
@@ -7895,7 +8164,7 @@ function prefs(o) {
     sessionMin: sessionMin(o),
     dayCount: dayCount(o),
     reduceMotion: o.reduceMotion === true,
-    look: [1, 2].includes(o.look) ? o.look : 0,
+    look: [1, 2, 3].includes(o.look) ? o.look : 0,
   };
 }
 function setPrefs(o, values) {
@@ -7938,10 +8207,12 @@ function welcome() {
   try {
     if (localStorage.getItem(visitKey) === 'done') return;
     firstVisit =
-      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14') && !localStorage.getItem('mojdnevnik.welcome.15');
+      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14') && !localStorage.getItem('mojdnevnik.welcome.15') && !localStorage.getItem('mojdnevnik.welcome.16');
     if (firstVisit) startSetup(true);
     else {
-      upgradeVisible = true;
+      const status7=alertState();
+      if(status7.installed!==versionLabel){status7.installed=versionLabel;status7.on=today();persistAlerts()}
+      upgradeVisible = db.personal.notices.release;
       render();
     }
   } catch (e) {
@@ -7949,8 +8220,8 @@ function welcome() {
   }
 }
 function welcomeRow() {
-  if (!upgradeVisible || tour) return '';
-  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.6</strong><p class="sub">Pogledaj svoju godinu, izradi kviz iz fotografije ili složi A/B raspored.</p></div><div class="row">${btn('section:extras', 'Novi alati', 'pale small')}${btn('wrapped:0', 'Moja godina', 'outlined small', 'cap')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
+  if (!upgradeVisible || tour || !db.personal.notices.release) return '';
+  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.7</strong><p class="sub">Složi svoj početni zaslon, postavi podsjetnike i otključaj teme učenjem.</p></div><div class="row">${btn('custom7', 'Prilagodi', 'pale small')}${btn('rewards', 'Izazovi', 'outlined small', 'medal7')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
 }
 function motionToggle(inside = false) {
   const on = !!(inside ? onboarding.prefs : db).reduceMotion;
@@ -8513,8 +8784,8 @@ function homeworkEdit(id,date){
 function toggleHomework(id){
   const h=db.homework.find(v=>v.id===id);if(!h)return;
   const insideAgenda=$('#agendaDate'), wasHome=$('#hwSubject');
-  snapshot();h.done=!h.done;save(true);render();
-  if(insideAgenda)agenda(insideAgenda.value);else if(wasHome)homework();else if($('#todayPlan'))dayPlanDialog();else notify(h.done?'Zadaća je dovršena.':'Zadaća je vraćena.',true);
+  const was=scoreBook();snapshot();setDone(h,!h.done);const stored=save(true);render();
+  if(insideAgenda)agenda(insideAgenda.value);else if(wasHome)homework();else if($('#todayPlan'))dayPlanDialog();if(stored)notify(h.done?'Zadaća je dovršena. '+rewardText(was):'Zadaća je vraćena.',!insideAgenda&&!wasHome&&!$('#todayPlan'));
 }
 function loads(){
   const weeks=new Map();
@@ -8554,18 +8825,6 @@ function agenda(d=today()){
    ${btn('schedule:'+dow(d)+':'+weekLetter(d),'Otvori raspored','outlined','timetable')}${btn('calendarSync','Google kalendar','quiet','calendar')}</div>`);
   $('#agendaDate').onchange=e=>{if(valid(e.target.value))agenda(e.target.value)};
 }
-function overviewSchool(){
-  const hw=dueWork();
-  return `<div class="schoolShelf">
-    <button data-do="agenda">${I('calendar',17)}<span>Danas</span></button>
-    <button data-do="analysis">${I('chart',17)}<span>Analiza</span></button>
-    <button data-do="material">${I('book',17)}<span>Gradivo</span></button>
-    </div>${loadWarning()}${hw.length?`<div class="card hwStrip">${menu('homework','checkCircle','Zadaće za predaju · '+hw.length,hw[0].name+' · '+fmt(hw[0].date,'rel'))}</div>`:''}
-    ${offDay(today())?schoolInfo():''}`
-}
-
-
-
 function planToday(){
   const target=dayCount()*sessionMin(), learned=studyStats().now;
   const left=Math.max(0,target-learned);
@@ -8685,7 +8944,7 @@ function statsChart(grades){
   const points=pts.map(p=>p.x.toFixed(2)+','+p.y.toFixed(2)).join(' ');
   return `<div class="trendGraph"><svg viewBox="0 0 318 140" role="img" aria-label="Kretanje prosjeka nakon svake ocjene">
    ${[5,4,3,2,1].map((v,i)=>`<text x="6" y="${15+i*27}">${v}</text><path d="M24 ${11+i*27}H307" stroke="var(--line)" stroke-dasharray="3 4"/>`).join('')}
-   ${n>1?`<polygon points="26,119 ${points} 304,119" fill="var(--tint)"/><polyline fill="none" stroke="var(--a)" stroke-width="2.4" points="${points}" stroke-linejoin="round"/>`:''}
+   ${n>1?graphInk(pts.map(p=>[p.x,p.y]),119,'var(--a)','var(--tint)'):''}
    ${pts.map((p,i)=>n<=35||i===n-1||i===0?`<circle cx="${p.x}" cy="${p.y}" r="3.6" stroke="var(--card)" stroke-width="1.4" fill="var(--a)"><title>${fmt(p.date)} · ${num(p.v)}</title></circle>`:'').join('')}
    <g id="currentDot" transform="translate(${pts.at(-1).x} ${pts.at(-1).y})"><circle r="8" fill="var(--a)" opacity=".18"/><circle r="4.3" stroke="var(--card)" stroke-width="1.8" fill="var(--a)"/></g>
    <text x="23" y="136">${fmt(pts[0].date,'axis')}</text><text x="307" y="136" text-anchor="end">${n>1?fmt(pts.at(-1).date,'axis'):''}</text></svg>
@@ -9343,6 +9602,568 @@ function agendaFile(){
 }
 
 
+const boardItems={
+  shortcuts:['Brzi pristup','home'], news:['Najave i rokovi','bell7'], bell:['Sljedeći sat','timetable'],
+  score:['Opći prosjek','chart'], focus:['Fokus','timer'], growth:['Razine i izazovi','medal7'], plan:['Plan za danas','coach'],
+  tests:['Sljedeći ispiti','calendar'], grades:['Zadnje ocjene','book'], shortStats:['Tjedan, kartice i zadaci','cards'],
+  tasks:['Zadaci','checkCircle'], time:['Vrijeme učenja','timer'], advice:['Savjeti','idea'], coach:['AI pomoćnik','brain'],
+  year:['Školski kalendar','cap'], bag:['Spremi torbu','bag'], repeat:['Ponavljanje kartica','cards']
+};
+const topicIcons={book:'Knjiga',math:'Matematika',atom:'Atom',flask:'Kemija',globe:'Globus',leaf:'List',music:'Glazba',language:'Jezik',monitor:'Računalo',brain:'Mozak',scroll:'Svitak',history:'Povijest',ball:'Sport',palette:'Paleta',balance:'Vaga',idea:'Ideja',users:'Ljudi',tools:'Alati',chart:'Graf',cap:'Obrazovanje',pen:'Olovka',mountain:'Planine',medal7:'Medalja',goal:'Cilj'};
+const mediaLimits={portrait:24000,cover:67000,paper:120000};
+const paperNames={none:'Bez slike',sea:'More',stone:'Kamen',dawn:'Zora',pine:'Borovi',own:'Moja slika'};
+const graphNames={area:'Ispuna',line:'Linija',steps:'Stube',bars:'Stupci'};
+const transitionNames={glide:'Klizanje',fade:'Pretapanje',zoom:'Približavanje',none:'Isključeno'};
+const noticeNames={tomorrow:'Ispit sutra',start:'Početak pripreme za ispit',morning:'Jutarnji raspored',bag:'Spremanje torbe',goal:'Pad ispod ciljanog prosjeka',release:'Nova verzija aplikacije'};
+const gifts=[
+ ['Zlatni sat','#e89d47','#a45614',100,'sun'],
+ ['Sjeverno svjetlo','#15b3a5','#02756f',300,'aurora'],
+ ['Plava noć','#618dff','#3d5eb5',600,'night'],
+ ['Trešnjin cvijet','#ed7696','#b43158',1000,'blossom']
+];
+const firstBoard=()=>({order:Object.keys(boardItems),hidden:['year','bag','repeat'],greet:true});
+function personalSettings(){
+  return {...firstBoard(),nickname:'',paper:'none',portrait:'',cover:'',wall:'',graph:'area',motion:'glide',celebrate:true,gift:-1,
+    notices:{tomorrow:true,start:true,morning:true,bag:true,goal:true,release:true,
+     morningAt:405,bagAt:1200,startAt:960,tomorrowAt:1080,lead:3}};
+}
+function validatePersonal(o,ok){
+  const init=personalSettings();
+  if(o.personal===undefined)o.personal=init;
+  const p=o.personal;
+  ok(p&&typeof p==='object'&&!Array.isArray(p));
+  const order=Object.keys(boardItems);
+  for(const key of ['order','hidden']){
+    ok(Array.isArray(p[key])&&p[key].length<=order.length&&new Set(p[key]).size===p[key].length&&p[key].every(k=>order.includes(k)));
+  }
+  for(const k of order)if(!p.order.includes(k))p.order.push(k);
+  ok(p.hidden.length<order.length&&typeof p.greet==='boolean'&&typeof p.celebrate==='boolean'&&typeof p.nickname==='string'&&p.nickname.length<=40);
+  ok([paperNames,graphNames,transitionNames].every((v,i)=>typeof p[['paper','graph','motion'][i]]==='string'&&Object.hasOwn(v,p[['paper','graph','motion'][i]])));
+  ok(Number.isInteger(p.gift)&&p.gift>=-1&&p.gift<gifts.length);
+  for(const key of Object.keys(mediaLimits)){
+    const data=p[key==='paper'?'wall':key];
+    ok(typeof data==='string'&&data.length<=mediaLimits[key]&&(!data||/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+={0,2}$/.test(data)));
+  }
+  ok(p.paper!=='own'||!!p.wall);
+  const a=p.notices;
+  ok(a&&Object.keys(noticeNames).every(k=>typeof a[k]==='boolean'));
+  for(const k of ['morningAt','bagAt','startAt','tomorrowAt'])ok(Number.isInteger(a[k])&&a[k]>=0&&a[k]<1440);
+  ok(Number.isInteger(a.lead)&&a.lead>=2&&a.lead<=7);
+  for(const s of o.subjects)if(s.icon7!==undefined||s.tint7!==undefined)ok(typeof s.icon7==='string'&&Object.hasOwn(topicIcons,s.icon7)&&typeof s.tint7==='string'&&/^#[a-f0-9]{6}$/i.test(s.tint7));
+  for (const x of [...o.todos,...o.homework])if(x.doneOn!==undefined)ok(x.doneOn===''||valid(x.doneOn));
+}
+Object.assign(icons,{
+  bell7:'M18 9a6 6 0 0 0-12 0c0 5-2 5-2 8h16c0-3-2-3-2-8M10 20a2.5 2.5 0 0 0 4 0M12 2v1',
+  medal7:'<circle cx="12" cy="15" r="6.3"/><path d="M6.7 11 2.7 3h6.2L12 8.7 15.1 3h6.2l-4 8M12 12.2v5.6m-2.8-2.8h5.6"/>',
+  fire7:'M12 2c1.6 6-7.5 7.3-7.5 13A7.5 7.5 0 0 0 19.5 15c0-3.1-1.6-5.8-3.4-7.5.2 2.2-.5 3.8-2.1 4.7.7-5.3-2-10.2-2-10.2ZM10 21c-1.9-3.3.8-4.9 2.2-6.2 2 2.4 3.5 4 1.8 6.2',
+  grip7:'<path stroke-width="3.1" d="M9 5.5v.1m0 6.4v.1m0 6.4v.1M15 5.5v.1m0 6.4v.1m0 6.4v.1"/>',
+  board7:'<rect x="3" y="3" width="7" height="9" rx="1.8"/><rect x="14" y="3" width="7" height="5" rx="1.6"/><rect x="3" y="16" width="7" height="5" rx="1.6"/><rect x="14" y="12" width="7" height="9" rx="1.8"/>',
+  up7:'m6 15 6-6 6 6',down7:'m6 9 6 6 6-6',
+  mini7:'<rect x="2.5" y="4" width="19" height="16" rx="2.7"/><rect x="11" y="11" width="7.5" height="6" rx="1.2"/><path d="m6 7 3 3m0-3v3H6"/>',
+  photo7:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.8"/><path d="m4 18 5-5 3 3 4-5 5 5"/>',
+  sparkle7:'M10 4 8 11 2 13l6 2 2 6 2-6 6-2-6-2-2-7ZM18 2v6m-3-3h6',
+  flag7:'M5 22V4c5-5 9 4 15 0v10c-6 4-10-5-15 0',
+  eye7:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'
+});
+function noMotion(){
+  return db.reduceMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function setDone(x,value,date=today()){
+  if(value&&!x.done)x.doneOn=date;
+  if(!value)delete x.doneOn;
+  x.done=value;
+}
+function scoreBook(o=db,day=today()){
+  const byDay=new Map(),byWeek=new Map();
+  let total=0,done=0,practice=0,dailyBonus=0,weeklyBonus=0;
+  const record=(d,m,n)=>{
+    const r=byDay.get(d)||{minutes:0,tasks:0};
+    r.minutes+=m;r.tasks+=n;byDay.set(d,r);
+  };
+  for(const f of o.focus)if(f.date<=day){record(f.date,Math.round(f.min),0);total+=Math.round(f.min)}
+  for(const list of [o.todos,o.homework])for(const x of list)if(x.done){done++;if(x.doneOn&&x.doneOn<=day)record(x.doneOn,0,1)}
+  for(const x of o.quizLog)if(x.date<=day)practice++;
+  for(const [d,r] of byDay){
+    const w=monday(d),week=byWeek.get(w)||{days:0,tasks:0,minutes:0};
+    week.tasks+=r.tasks;week.minutes+=r.minutes;
+    if(r.minutes)week.days++;
+    byWeek.set(w,week);
+    if(r.minutes>=20)dailyBonus+=15;
+    if(r.tasks>=2)dailyBonus+=10;
+  }
+  for(const a of byWeek.values()){
+    if(a.days>=3)weeklyBonus+=40;
+    if(a.minutes>=120)weeklyBonus+=50;
+  }
+  const todayData=byDay.get(day)||{minutes:0,tasks:0};
+  const weekData=byWeek.get(monday(day))||{days:0,tasks:0,minutes:0};
+  const dates=[...byDay.keys()].filter(d=>byDay.get(d).minutes).sort();
+  let best=0,streak=0,previous='';
+  for(const d of dates){
+    streak=previous&&days(d,previous)===1?streak+1:1;
+    best=Math.max(best,streak);previous=d;
+  }
+  if(!previous||days(day,previous)>1)streak=0;
+  const xp=total*2+10*done+dailyBonus+weeklyBonus;
+  return {xp,level:Math.floor(xp/100)+1,remainder:xp%100,total,done,practice,streak,best,todayData,weekData,dailyBonus,weeklyBonus,byDay};
+}
+function activeGift(){
+  const item=gifts[db.personal.gift];
+  return item&&scoreBook().xp>=item[3]?item:null;
+}
+function levelRow(g=scoreBook()){
+  return `<button type="button" class="growth7" data-do="rewards">
+    <i class="ring7" style="--progress:${g.remainder*3.6}deg" aria-hidden="true"><b>${g.level}</b></i>
+    <span class="grow"><strong>Razina ${g.level} <span>· ${g.xp} XP</span></strong><small>${100-g.remainder} XP do iduće razine</small></span>
+    <span class="streak7">${I('fire7',17)}${g.streak} ${word(g.streak,'dan','dana','dana')}</span>${I('right',15,'dim')}</button>`;
+}
+function rewards(tab='plan'){
+  const g=scoreBook(),t=g.todayData,w=g.weekData;
+  const milestones=[
+    ['timer','Prvi korak','Dovrši prvi fokus',g.total,1,'min'],
+    ['checkCircle','Riješeno','Dovrši pet zadataka ili zadaća',g.done,5,''],
+    ['fire7','U ritmu','Uči tri dana zaredom',g.best,3,'dana'],
+    ['cards','Kviz majstor','Riješi pet kvizova',g.practice,5,''],
+    ['medal7','Puni tjedan','Uči sedam dana zaredom',g.best,7,'dana'],
+    ['cap','Deset sati','Skupi 600 minuta fokusa',g.total,600,'min'],
+    ['flag7','Maraton','Skupi 1 000 XP',g.xp,1000,'XP'],
+    ['sparkle7','Cijeli mjesec','Uči 30 dana zaredom',g.best,30,'dana']
+  ];
+  const count=milestones.filter(v=>v[3]>=v[4]).length;
+  const progress=(title,v,max,xp,action,unit='')=>`<button class="challenge7" data-do="${action}">
+    <span class="row"><strong class="grow">${esc(title)}</strong><span class="${v>=max?'won7':''}">${v>=max?I('checkCircle',16):''}+${xp} XP</span></span>
+    <span class="row"><progress value="${Math.min(max,v)}" max="${max}"></progress><small>${v} / ${max} ${unit}</small></span></button>`;
+  const weekDots=Array.from({length:7},(_,i)=>{
+    const d=shift(i,monday()),v=g.byDay.get(d)?.minutes||0;
+    return `<span class="${today()===d?'today7':''}" title="${fmt(d)} · ${v} min">${dayNames[i]}<i class="${v?'won7':''}">${v?I('check',15):+d.slice(8)}</i></span>`;
+  }).join('');
+  const plan=`<section class="studyBlock"><div class="between"><strong class="row">${I('fire7',19)} Niz učenja · ${g.streak} ${word(g.streak,'dan','dana','dana')}</strong><small>Rekord · ${g.best}</small></div>
+    <div class="dots7">${weekDots}</div><p class="hint">${t.minutes?'Danas si zabilježio '+t.minutes+' min fokusa.':g.streak?'Dovrši fokus danas za nastavak niza.':'Dovrši prvi fokus za početak niza.'}</p></section>
+    <section class="studyBlock"><div class="between"><h3>Danas</h3>${link('dailyPlan','Plan za danas','coach')}</div>
+    ${progress('20 minuta učenja',t.minutes,20,15,'section:focus','min')}${progress('Dva zadatka ili zadaće',t.tasks,2,10,'section:todos')}</section>
+    <section class="studyBlock"><div class="between"><h3>Ovaj tjedan</h3><span class="sub">Do ${fmt(shift(6,monday()),'axis')}</span></div>
+    ${progress('Uči tri različita dana',w.days,3,40,'section:focus')}${progress('Dva sata fokusa',w.minutes,120,50,'section:focus','min')}</section>
+    <details class="pointInfo7"><summary>Kako se računaju bodovi?</summary><p class="hint">Svaka minuta dovršenog fokusa donosi 2 XP, a dovršen zadatak ili zadaća 10 XP. Bonus za ostvareni izazov računa se jednom po danu ili tjednu. Razina raste svakih 100 XP.</p><p class="hint">Bodove računamo iz spremljenih aktivnosti. Brisanje ili ponovno otvaranje zadatka može smanjiti zbroj. Stare zadatke bez datuma računamo samo u ukupne bodove. Pauze se ne računaju. Novi tjedan počinje u ponedjeljak.</p></details>`;
+  const medals=`<div class="between"><h3>Osvojene medalje</h3><strong>${count} / ${milestones.length}</strong></div><div class="medals7">${milestones.map(([icon,name,desc,value,max,unit])=>`<div class="medal7 ${value>=max?'earned7':''}"><span>${I(icon,26)}</span><b>${name}</b><small>${desc}</small><strong>${value>=max?'Osvojeno':value+' / '+max+' '+unit}</strong></div>`).join('')}</div>`;
+  const palettes=`<p class="hint">Otključaj nove boje i pozadine učenjem. Ostale boje uvijek su dostupne u Postavkama.</p>${gifts.map(([n,c,shade,at,style],i)=>`<button data-do="gift:${i}" class="gift7" data-skin="${style}" ${g.xp<at?'disabled':''}>
+    <span class="land7">${landscape()}</span><span class="grow"><strong>${n}</strong><small>${g.xp<at?'Još '+(at-g.xp)+' XP':activeGift()?.[0]===n?'Odabrano':'Primijeni temu'}</small></span>${g.xp<at?I('lock',18):I(activeGift()?.[0]===n?'checkCircle':'right',18)}</button>`).join('')}${btn('gift:-1','Vrati redovnu temu','outlined')}`;
+  show('Moj napredak',`<div class="form v16 rewards7"><div class="score7"><span>${I('medal7',28)}</span><div class="grow"><div class="between"><h3>Razina ${g.level}</h3><strong>${g.xp} XP</strong></div><progress max="100" value="${g.remainder}"></progress><small>Još ${100-g.remainder} XP do sljedeće razine</small></div></div>
+    ${segments([['rewards:plan','Izazovi'],['rewards:medals','Medalje'],['rewards:gifts','Teme']],'rewards:'+tab)}
+    ${tab==='medals'?medals:tab==='gifts'?palettes:plan}</div>`);
+}
+function chooseGift(i){
+  if(i!==-1&&(!gifts[i]||scoreBook().xp<gifts[i][3]))return;
+  db.personal.gift=i;save();render();rewards('gifts')
+}
+function celebrateGrade(){
+  if(!db.personal.celebrate||noMotion()||!globalThis.window||!document.body||onboarding)return;
+  $('#celebration7')?.remove();
+  const layer=document.createElement('div');
+  layer.id='celebration7';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
+  const colors=['var(--sw)','#38c19a','#f7bd4c','#ed7259','#759ced'];
+  for(let i=0;i<58;i++){
+    const bit=document.createElement('i');
+    bit.style.cssText=`left:${Math.random()*100}%;background:${colors[i%colors.length]};--dx:${Math.random()*200-100}px;--rotation:${(Math.random()-.5)*1400}deg;animation-delay:${Math.random()*.37}s;animation-duration:${1.05+Math.random()*.82}s`;
+    layer.append(bit);
+  }
+  setTimeout(()=>layer.remove(),2400);
+}
+
+
+function rewardText(before) {
+  const after=scoreBook();
+  if(after.xp<=before.xp)return '';
+  const theme=gifts.find(t=>before.xp<t[3]&&after.xp>=t[3]);
+  const extra=theme?'Otključana tema „'+theme[0]+'“':after.level>before.level?'Nova razina · '+after.level:'';
+  return '+'+(after.xp-before.xp)+' XP'+(extra?' · '+extra:'');
+}
+const noticeIcons={morning:'timetable',bag:'bag',goal:'goal',start:'timer',tomorrow:'calendar',release:'download'};
+let alertStoreKey='',alertCache={},alertMinute='',lastWelcomeDate='';
+function localAlertKey(){
+  return 'mojdnevnik.alerts.17.'+(account?.id||account?.slot||'guest')+(db.demo?'.demo':'');
+}
+function alertState(){
+  const slot=localAlertKey();
+  if(slot!==alertStoreKey){
+    alertStoreKey=slot;alertCache={};
+    try{const item=JSON.parse(localStorage.getItem(slot));if(item&&typeof item==='object'&&!Array.isArray(item))alertCache=item}catch{}
+  }
+  return alertCache;
+}
+function persistAlerts(){
+  try{localStorage.setItem(alertStoreKey,JSON.stringify(alertCache));return true}catch{return false}
+}
+function scheduledReminders(day=today()){
+  const a=db.personal.notices,out=[],tomorrow=shift(1,day);
+  function add(kind,title,note,act,key='',code=''){
+    const minute=a[kind+'At'];
+    out.push({kind,minute,day,title,note,act,id:kind+'_'+day+'_'+key,code:code||key});
+  }
+  if(a.morning){
+    const l=lessonsOn(day),n=dueWork(day).length,e=upcoming().filter(x=>x.date===day).length;
+    if(l.length||n||e)add('morning',l.length?'Danas imaš '+l.length+' '+word(l.length,'sat','sata','sati'):'Tvoje današnje obveze',
+      [l.length?timeText(l[0].from)+' · '+l[0].name+(l[0].room?' · '+l[0].room:''):'',e?nEx(e):'',n?'Zadaće za predaju · '+n:''].filter(Boolean).join(' · '),'agenda:'+day);
+  }
+  if(a.bag){
+    const seen=new Set(),pending=lessonsOn(tomorrow).filter(l=>{
+      const tag=norm(l.name);if(seen.has(tag))return false;
+      seen.add(tag);return db.packed.date!==tomorrow||!db.packed.ids.includes(l.id);
+    });
+    if(pending.length)add('bag','Spremi torbu za sutra',pending.map(l=>l.name).slice(0,4).join(', ')+(pending.length>4?' i još '+(pending.length-4):''),'packBag');
+  }
+  const prepDate=shift(a.lead,day);
+  for(const x of upcoming()){
+    if(a.tomorrow&&x.date===tomorrow)add('tomorrow','Sutra je ispit · '+sname(x.sid),x.title+' · '+fmt(tomorrow,'axis'),'agenda:'+tomorrow,x.id);
+    if(a.start&&x.date===prepDate)add('start','Počni učiti · '+sname(x.sid),x.title+' · za '+a.lead+' dana','coach:plan:'+x.sid,x.id);
+  }
+  return out.sort((x,y)=>x.minute-y.minute);
+}
+function getAlerts(passive=false){
+  const state=alertState(),day=today(),now=nowMinutes(),a=db.personal.notices;
+  const list=scheduledReminders(day);
+  if(a.goal){
+    const avg=overall(summarize());
+    if(avg!=null&&avg+1e-8<db.goal){
+      if(!state.below&&!passive){state.below=Date.now().toString(36);persistAlerts()}
+      list.push({kind:'goal',id:'below_'+state.below,day,title:'Prosjek je ispod cilja',note:'Trenutačno '+num(avg)+' · cilj '+num(db.goal),act:'plan',minute:-1});
+    }else if(state.below&&!passive){delete state.below;persistAlerts()}
+  }
+  if(a.release&&updateMode==='ready'){
+    list.push({kind:'release',day,id:'update_'+(remoteVersion||versionLabel)+'_'+buildLabel,title:'Dostupno je ažuriranje',note:updateLabel(),act:'updates',minute:-1});
+  }
+  if(a.release&&state.installed===versionLabel&&state.on===day&&updateMode!=='ready')
+    list.push({kind:'release',day,id:'installed_'+versionLabel,title:'MojDnevnik '+versionLabel+' je spreman',note:'Pogledaj novosti u ovom izdanju.',act:'updates',minute:-1});
+  const due=list.filter(r=>r.minute<=now).reverse();
+  return {due,later:list.filter(r=>r.minute>now),unread:due.filter(r=>!state.read?.[r.id])};
+}
+function alertBadge(n){
+  for(const b of $$('[data-bell-counter]')){
+    b.hidden=!n;b.textContent=n>9?'9+':n||'';
+    b.parentNode.setAttribute('aria-label','Obavijesti'+(n?' · nepročitano '+n:''));
+  }
+}
+function alertButton(){
+  return `<button type="button" class="icon quiet alert7" data-do="inbox" aria-label="Obavijesti">${I('bell7',20)}<b data-bell-counter hidden></b></button>`;
+}
+function notificationsSupported(){
+  return !!(globalThis.isSecureContext&&globalThis.Notification&&typeof Notification.requestPermission==='function');
+}
+function hasDelivery(){
+  return alertState().system===true&&(desktop||notificationsSupported()&&Notification.permission==='granted')
+}
+async function systemNote(item,test=false){
+  const title='MojDnevnik',body=test?'Obavijesti su uključene na ovom uređaju.':item.kind==='release'?'Dostupne su novosti za aplikaciju.':'Imaš podsjetnik u školskom dnevniku.';
+  const tag='mojdnevnik-'+(test?'test':item.kind);
+  if(desktop){window.chrome.webview.postMessage(test?'test-reminder':'school-reminder');return}
+  if(!notificationsSupported()||Notification.permission!=='granted')throw Error('PERMISSION');
+  const reg=await navigator.serviceWorker?.getRegistration('./').catch(()=>null);
+  const options={tag,body,icon:new URL('./md-app/icon-192.png',location.href).href,data:{mojdnevnik:true}};
+  if(reg?.active&&reg.showNotification){
+    try{await reg.showNotification(title,options);return}catch{}
+  }
+  const n=new Notification(title,options);
+  n.onclick=()=>{window.focus();n.close();openReminderLink()};
+}
+function deliverAlerts(force=false){
+  if(!globalThis.window||!globalThis.document?.body||onboarding||tour||$('#restoring'))return;
+  const current=today()+':'+nowMinutes();
+  if(!force&&current===alertMinute)return;
+  alertMinute=current;
+  const state=alertState(),a=getAlerts();
+  alertBadge(a.unread.length);
+  if($('#inbox7')&&!force)inbox();
+  const greeting=$('#hello7');if(greeting)greeting.textContent=greetingText();
+  if(!hasDelivery()||db.demo||(!account&&deviceMarker()))return;
+  const stamp=Date.now();
+  const pending=a.unread.filter(x=>!state.sent?.[x.id]);
+  if(!pending.length)return;
+  for(const k of ['sent','read']){
+    state[k]=Object.fromEntries(Object.entries(state[k]||{}).filter(([,n])=>Number.isFinite(n)&&stamp-n<86400000*45).slice(-200));
+  }
+  for(const x of pending)state.sent[x.id]=stamp;
+  persistAlerts();
+  systemNote(pending[0]).catch(()=>{
+    if(state!==alertCache)return;
+    state.system=false;
+    state.deliveryError=true;
+    persistAlerts();
+  });
+}
+function inbox(){
+  const state=alertState(),{due,later,unread}=getAlerts();
+  const group=(list,isDue)=>list.map(x=>`<button type="button" class="menuline reminder7" data-alert="${esc(x.id)}">
+    <span class="avatar">${I(noticeIcons[x.kind],20)}</span><span class="grow"><strong>${esc(x.title)}</strong><small>${x.minute>=0?timeText(x.minute)+' · ':''}${esc(x.note)}</small></span>
+    ${isDue&&!state.read?.[x.id]?'<i class="unread7" aria-label="Nepročitano"></i>':I('right',16,'dim')}</button>`).join('');
+  show('Obavijesti',`<div id="inbox7" class="form v16">
+    <div class="between"><b>Danas</b>${link('noticeSettings','Postavke','tune')}</div>
+    ${unread.length?btn('readAll','Označi sve kao pročitano','quiet small','check'):''}
+    ${due.length?`<div class="card">${group(due,true)}</div>`:empty('Nema novih podsjetnika','Ovdje ćeš vidjeti obavijesti za svoj dnevnik.','','bell7')}
+    ${later.length?'<h3>Kasnije danas</h3><div class="card">'+group(later,false)+'</div>':''}
+    <p class="hint">${db.demo?'Gledaš primjer dnevnika. Sustavske obavijesti za primjer se ne šalju.':hasDelivery()?'Obavijesti uređaja su uključene.':'Podsjetnici su dostupni u aplikaciji.'} Za podsjetnike nakon zatvaranja preuzmi alarme za kalendar.</p>
+    ${btn('exportAlarms','Preuzmi podsjetnike (.ics)','outlined','calendar')}
+  </div>`);
+  for(const b of $$('[data-alert]'))b.onclick=()=>{
+    const x=[...due,...later].find(x=>x.id===b.dataset.alert);if(!x)return;
+    if(due.includes(x))markRead([x]);
+    close();dispatch(x.act);
+  };
+}
+function markRead(entries){
+  const state=alertState();
+  state.read=Object.fromEntries([...Object.entries(state.read||{}),...entries.map(x=>[x.id,Date.now()])].slice(-240));
+  persistAlerts();alertBadge(getAlerts().unread.length);
+}
+function noticeSettings(){
+  const a=db.personal.notices, on=hasDelivery(),available=desktop||notificationsSupported();
+  const blocked=!desktop&&available&&Notification.permission==='denied';
+  const hints={tomorrow:'Dan prije svakog najavljenog ispita',start:'Odaberi koliko dana ranije želiš krenuti.',morning:'Prvi sat, učionica, zadaće i ispiti',bag:'Samo ako sutra imaš nastavu i torba nije spremna',goal:'Kad je opći prosjek niži od ciljanog',release:'Kad je novo izdanje dostupno ili upravo učitano'};
+  const rows=Object.entries(noticeNames).map(([k,label])=>`<div class="noticeRow7">
+    <label class="row"><span class="grow"><strong>${label}</strong><small>${hints[k]}</small></span><input type="checkbox" class="switch7" name="${k}" ${a[k]?'checked':''}></label>
+    ${k+'At' in a?`<div class="between remindWhen7">${k==='start'?`<label class="row"><select name="lead" aria-label="Broj dana za pripremu">${[2,3,4,5,6,7].map(n=>`<option value="${n}" ${a.lead===n?'selected':''}>${n} dana prije</option>`).join('')}</select></label>`:'<small>Vrijeme</small>'}<input aria-label="${label} · vrijeme" type="time" required name="${k}At" value="${timeText(a[k+'At'])}"></div>`:''}</div>`).join('');
+  show('Postavke obavijesti',`<form class="form v16" id="noticeSettings7">
+    <div class="blueNote"><div class="row"><b class="grow">Obavijesti na uređaju</b><span id="deliveryLabel">${on?'Uključene':'Isključene'}</span></div>
+    <p>Podsjetnike provjeravamo dok aplikacija radi i pri povratku. Na zaključanom zaslonu skrivamo podatke o školi. Za alarme nakon zatvaranja uvezi datoteku u kalendar.</p>
+    ${available&&!blocked?`<button class="btn outlined full" type="button" id="request7">${on?'Isključi na ovom uređaju':'Uključi na ovom uređaju'}</button>`:''}
+    <p id="noticeHelp" role="status">${blocked?'U postavkama preglednika dopusti obavijesti za ovu stranicu.':!available?'Ovaj preglednik ne podržava obavijesti uređaja. Pokušaj iz aplikacije na početnom zaslonu.':alertState().deliveryError?'Uređaj nije prikazao obavijest. Pokušaj ponovno.':''}</p></div>
+    <div class="card">${rows}</div><div class="err" role="alert"></div><button type="submit" class="btn primary">Spremi podsjetnike</button>
+    ${btn('inbox','Povratak na obavijesti','quiet')}</form>`);
+  const f=$('#noticeSettings7'),button=$('#request7'),help=$('#noticeHelp');
+  if(button)button.onclick=async()=>{
+    const s=alertState(),before=hasDelivery();
+    button.disabled=true;
+    try{
+      if(!before){
+        if(!desktop&&await Notification.requestPermission()!=='granted')throw Error('DENIED');
+        if(!button.isConnected||s!==alertCache)return;
+        await systemNote({},true);
+      }
+      if(!button.isConnected||s!==alertCache)return;
+      s.system=!before;s.deliveryError=false;
+      if(s.system){s.sent={...s.sent};for(const x of getAlerts().due)s.sent[x.id]=Date.now()}
+      help.textContent=persistAlerts()?'':'Postavka vrijedi samo dok je ova stranica otvorena.';
+      $('#deliveryLabel').textContent=s.system?'Uključene':'Isključene';
+      button.textContent=s.system?'Isključi na ovom uređaju':'Uključi na ovom uređaju';
+    }catch{help.textContent='Nije moguće prikazati obavijest. Provjeri dopuštenje uređaja i preglednika.'}
+    finally{button.disabled=false}
+  };
+  f.onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();
+    const fd=new FormData(f),values={...a,lead:+fd.get('lead')};
+    for(const k of Object.keys(noticeNames)){
+      values[k]=fd.has(k);
+      if(k+'At' in a){
+        const m=timeNumber(fd.get(k+'At'));if(m<0)return errorForm('Upiši vrijeme za svaki podsjetnik.');
+        values[k+'At']=m;
+      }
+    }
+    db.personal.notices=values;
+    save();render();inbox();
+  };
+}
+function exportAlarms(){
+  const stamp=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MojDnevnik//Podsjetnici//HR','CALSCALE:GREGORIAN','X-WR-CALNAME:MojDnevnik - podsjetnici'];
+  const now=new Date();
+  for(let n=0;n<31;n++){
+    const d=shift(n);
+    for(const a of scheduledReminders(d)){
+      const at=asDate(d);at.setHours(0,a.minute,0,0);
+      if(at<=now)continue;
+      const title=noticeNames[a.kind],description='Otvori MojDnevnik i provjeri današnje obveze.';
+      lines.push('BEGIN:VEVENT','UID:md7-'+a.id+'@mojdnevnik.local','DTSTAMP:'+stamp(now),'DTSTART:'+stamp(at),'DTEND:'+stamp(new Date(+at+300000)),'TRANSP:TRANSPARENT','SUMMARY:'+title,'DESCRIPTION:'+description,'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT');
+    }
+  }
+  if(lines.length===5)return notify('U sljedećih 31 dan nema zakazanih podsjetnika.');
+  lines.push('END:VCALENDAR');
+  const fold=s=>{let b=0,t='';for(const c of s){const n=bytes(c).length;if(b+n>74){t+='\r\n ';b=1}t+=c;b+=n}return t};
+  download('MojDnevnik-podsjetnici.ics','text/calendar;charset=utf-8',lines.map(fold).join('\r\n')+'\r\n');
+  notify('Uvezi datoteku u kalendar. To je jednokratna kopija za 31 dan.',false,5000);
+}
+function openReminderLink(){
+  if(!modal.open&&!tour&&!onboarding&&!miniMode)inbox();
+  else notify('Otvori Obavijesti za svoje podsjetnike.');
+}
+const previewColors=['#237ceb','#5454c8','#13888b','#248157','#72942a','#a77625','#e67f30','#cc4551','#c3488f','#8c51cf','#80654d','#5f6e86'];
+function subjectStyle(s,name){
+  const [,i,c]=styles.find(([re])=>re.test(norm(name)))||[0,'book','#2275c3'];
+  return [s?.icon7||i,s?.tint7||c]
+}
+function subjectDesigns(){
+  show('Izgled predmeta',`<div class="form v16">${db.subjects.length?`<div class="card">${[...db.subjects].sort((a,b)=>a.name.localeCompare(b.name,'hr')).map(s=>`<button data-do="styleSub7:${s.id}" class="menuline">${avatar(s.name)}<span class="grow">${esc(s.name)}</span>${I('right',16,'dim')}</button>`).join('')}</div>`:empty('Nema predmeta','Dodaj predmet za odabir ikone i boje.',btn('editSub','Dodaj predmet','pale','plus'))}${btn('custom7','Izgled i personalizacija','quiet')}</div>`)
+}
+function designSubject(id){
+  const s=subject(id);if(!s)return;
+  let [icon,c]=subjectStyle(s,s.name);
+  show('Ikona i boja',`<div class="form v16">
+    <div class="row"><span id="iconPreview7" class="avatar"></span><h3 class="grow">${esc(s.name)}</h3></div>
+    <div class="icons7">${Object.entries(topicIcons).map(([v,n])=>`<button type="button" aria-label="${n}" title="${n}" data-symbol="${v}">${I(v,22)}</button>`).join('')}</div>
+    <div class="between"><b>Boja predmeta</b><label class="row"><span class="sub">Odaberi svoju</span><input id="ownColor7" type="color" value="${c}"></label></div>
+    <div class="icons7 colors7">${previewColors.map(v=>`<button aria-label="Boja ${v}" style="--custom:${v}" data-tint="${v}">${I('check',16)}</button>`).join('')}</div>
+    <button class="btn primary" id="saveIcon7">Spremi izgled</button><button class="btn quiet" id="resetIcon7">Vrati izvornu ikonu i boju</button>
+    ${btn('subjects7','Svi predmeti','quiet')}</div>`);
+  const update=()=>{
+    $('#ownColor7').value=c;
+    for(const el of $$('[data-symbol]')){
+      el.setAttribute('aria-pressed',el.dataset.symbol===icon);
+      el.style.setProperty('--custom',c)
+    }
+    for(const el of $$('[data-tint]'))el.setAttribute('aria-pressed',el.dataset.tint===c);
+    const preview=$('#iconPreview7');preview.style.setProperty('--c',c);preview.innerHTML=I(icon,23);
+  };
+  for(const el of $$('[data-symbol]'))el.onclick=()=>{icon=el.dataset.symbol;update()};
+  for(const el of $$('[data-tint]'))el.onclick=()=>{c=el.dataset.tint;update()};
+  $('#ownColor7').oninput=e=>{c=e.target.value;update()};
+  $('#saveIcon7').onclick=()=>{snapshot();s.icon7=icon;s.tint7=c;changed('Izgled predmeta je spremljen.',true)};
+  $('#resetIcon7').onclick=()=>{snapshot();delete s.icon7;delete s.tint7;changed('Vraćen je izvorni izgled.',true)};
+  update();
+}
+async function fitPhoto(file,kind){
+  if(!file?.size||file.size>20*1024*1024||!/^image\/(?:jpeg|png|webp|heic|heif|avif)$/i.test(file.type))throw Error('FORMAT');
+  const img=new Image(),url=URL.createObjectURL(file);
+  try{
+    img.src=url;await img.decode();
+    let [w,h]=kind==='portrait'?[280,280]:kind==='cover'?[1100,360]:[960,1440];
+    const iw=img.naturalWidth,ih=img.naturalHeight;
+    if(!iw||!ih||iw*ih>72000000)throw Error('SIZE');
+    if(kind==='paper'&&iw>ih)[w,h]=[1440,960];
+    const target=Math.min(w/iw,h/ih,1);
+    if(kind!=='paper'){
+      const zoom=Math.min(1,Math.max(iw/w,ih/h));w*=zoom;h*=zoom;
+    }else{w=iw*target;h=ih*target}
+    const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+    for(let i=0;i<9;i++){
+      canvas.width=Math.max(1,Math.round(w));canvas.height=Math.max(1,Math.round(h));
+      const scale=Math.max(canvas.width/iw,canvas.height/ih);
+      ctx.fillStyle='#eee';ctx.fillRect(0,0,w,h);ctx.imageSmoothingQuality='high';
+      ctx.drawImage(img,(canvas.width-iw*scale)/2,(canvas.height-ih*scale)/2,iw*scale,ih*scale);
+      const data=canvas.toDataURL('image/jpeg',Math.max(.56,.85-.05*i));
+      if(data.startsWith('data:image/jpeg;base64,/9j/')&&data.length<=mediaLimits[kind])return data;
+      w*=.84;h*=.84
+    }
+    throw Error('SIZE');
+  }finally{URL.revokeObjectURL(url)}
+}
+function editImages(){
+  const p={...db.personal},keys={portrait:'Profilna slika',cover:'Naslovna slika',paper:'Slika pozadine'};
+  show('Moje slike i pozdrav',`<form class="form v16" id="images7">
+    <div class="profilePreview7"><div id="coverPreview7"></div><div class="row"><span id="portraitPreview7"></span><b class="grow" id="aliasPreview7"></b></div></div>
+    ${field('Kako da te oslovim?','nickname',p.nickname,'maxlength="40" placeholder="Ime ili nadimak"')}
+    <label class="row"><span class="grow">Personalizirani pozdrav</span><input type="checkbox" class="switch7" id="welcome7" ${p.greet?'checked':''}></label>
+    <div class="card mediaCard7">${Object.entries(keys).map(([k,label])=>`<div class="row"><strong class="grow">${label}</strong>
+      <label class="pickLocal btn pale small">${I('photo7',16)} Odaberi<input aria-label="${label}" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" data-image7="${k}"></label>
+      <button type="button" aria-label="Ukloni · ${label}" data-remove7="${k}" class="icon quiet sm">${I('trash',17)}</button></div>`).join('')}</div>
+    <strong>Pozadina aplikacije</strong><div id="paperGrid7"></div>
+    <p class="hint">Slike se na uređaju smanjuju i spremaju kao dio dnevnika i JSON kopije. ${account?.cloud?'Spremanjem potvrđuješ prijenos slika u svoj mrežni dnevnik.':'Kad preneseš dnevnik na mrežni račun, prenijet će se i spremljene slike.'} Ako uključiš pozadinu, vidjet će se i u OLED prikazu.</p>
+    <div id="imageHelp7" role="status" class="hint"></div><div class="err" role="alert"></div><button class="btn primary" id="saveMedia7">Spremi promjene</button>
+  </form>`);
+  const f=$('#images7'),saveButton=$('#saveMedia7'),status=$('#imageHelp7');
+  const key=k=>k==='paper'?'wall':k;
+  const refresh=()=>{
+    $('#coverPreview7').innerHTML=p.cover?`<img alt="" src="${p.cover}">`:landscape();
+    $('#portraitPreview7').innerHTML=p.portrait?`<img alt="" src="${p.portrait}">`:I('user',22);
+    $('#aliasPreview7').textContent=clean(f.elements.nickname.value)||db.meta.name||'Moj profil';
+    for(const el of $$('[data-remove7]'))el.disabled=!p[key(el.dataset.remove7)];
+    $('#paperGrid7').innerHTML=Object.entries(paperNames).filter(([k])=>k!=='own'||p.wall).map(([k,name])=>`<button aria-pressed="${p.paper===k}" type="button" data-paper-pick="${k}"><span class="paper7" data-wall="${k}">${k==='own'?`<img src="${p.wall}" alt="">`:''}${p.paper===k?I('checkCircle',19):''}</span><small>${name}</small></button>`).join('');
+    for(const el of $$('[data-paper-pick]'))el.onclick=()=>{p.paper=el.dataset.paperPick;refresh()};
+  };
+  for(const el of $$('[data-image7]'))el.onchange=async()=>{
+    const k=el.dataset.image7,file=el.files?.[0];if(!file)return;
+    for(const e of f.querySelectorAll('input,button'))e.disabled=true;
+    status.textContent='Pripremam sliku…';
+    try{
+      const data=await fitPhoto(file,k);
+      p[key(k)]=data;
+      if(k==='paper')p.paper='own';
+      status.textContent='Provjeri prikaz i spremi promjene.';
+    }catch{status.textContent='Ne mogu otvoriti sliku. Pokušaj s JPG ili PNG slikom do 20 MB.'}
+    finally{
+      el.value='';
+      if(f.isConnected){for(const e of f.querySelectorAll('input,button'))e.disabled=false;refresh()}
+    }
+  };
+  for(const el of $$('[data-remove7]'))el.onclick=()=>{
+    const k=el.dataset.remove7;p[key(k)]='';if(k==='paper'&&p.paper==='own')p.paper='none';refresh()
+  };
+  f.elements.nickname.oninput=()=>$('#aliasPreview7').textContent=clean(f.elements.nickname.value)||db.meta.name||'Moj profil';
+  f.onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();if(saveButton.disabled)return;
+    p.nickname=clean(f.elements.nickname.value).slice(0,40);p.greet=$('#welcome7').checked;
+    const updated={...db,personal:p};
+    const size=bytes(JSON.stringify(updated)).length;
+    if(size>950000&&size>=bytes(JSON.stringify(db)).length)return errorForm('Nema dovoljno prostora za slike u dnevniku. Ukloni sliku ili odaberi manju.');
+    const old=db.personal;db.personal=p;
+    if(!save()){db.personal=old;return errorForm('Spremanje nije uspjelo. Provjeri prostor na uređaju.')}
+    close();render();notify('Spremljen je novi izgled profila.');
+  };
+  refresh();
+}
+function applyPersonal(root,settings){
+  const p=db.personal,custom=!onboarding&&activeGift();
+  root.dataset.motion7=p.motion;
+  root.dataset.gift7=custom?custom[4]:'';
+  root.dataset.wall=p.paper;
+  if(p.paper==='own'&&p.wall)root.style.setProperty('--my-photo',`url("${p.wall}")`);else root.style.removeProperty('--my-photo');
+  const moon=settings.mode==='black';
+  root.classList.toggle('hasWall7',p.paper!=='none'||!!custom&&!moon);
+  const el=$('#paperLayer7');
+  if(el)el.setAttribute('aria-hidden','true');
+}
+let miniMode=false,miniPending=0,beforeMini=0;
+function miniRequest(enable){
+  if(!desktop||miniPending)return;
+  if(enable)beforeMini=window.scrollY;
+  window.chrome.webview.postMessage(enable?'mini-on':'mini-off');
+  miniPending=setTimeout(()=>{miniPending=0;notify('Windows nije odgovorio. Provjeri verziju programa.')},3500);
+}
+function miniView(){
+  const t=db.timer,active=t.end||t.left<t.min*60,sid=t.sid||db.subjects[0]?.id;
+  $('#app').innerHTML=`<div class="tiny7">
+   <div class="between"><b class="row">${I('mini7',17,'accent')} ${t.rest?'Predah':'Fokus'}</b><button type="button" class="link" data-do="unpin7">${I('expand',16)} Vrati prozor</button></div>
+   ${clockFace()}
+   ${db.subjects.length?`<label class="picker">${I('book',15)}<select id="timerSub" aria-label="Predmet za fokus" ${active?'disabled':''}>${options(sid)}</select></label>`:`<small>${t.rest?'Vrijeme za predah':'Samostalno učenje'}</small>`}
+   <div class="row">
+    ${ic('restart','reset','Ispočetka','outlined')}
+    <button class="btn primary grow" data-do="run">${I(t.end?'pause':'play',16)}${t.end?'Zaustavi':active?'Nastavi':'Pokreni'}</button>
+    <button class="btn outlined" data-do="stage:${+!t.rest}">${t.rest?'Fokus':'Pauza'}</button></div>
+   </div>`;
+  tick();
+}
+function launchExtras(){
+  if(desktop){
+    window.addEventListener('md-mini',e=>{
+      clearTimeout(miniPending);miniPending=0;
+      if(typeof e.detail!=='boolean')return notify('Nije moguće promijeniti veličinu prozora.');
+      miniMode=e.detail;
+      document.documentElement.classList.toggle('pinned7',miniMode);
+      close();render();window.scrollTo(0,miniMode?0:beforeMini);
+      if(miniMode)$('[data-do="unpin7"]')?.focus({preventScroll:true});
+    });
+    window.addEventListener('md-open-reminders',openReminderLink);
+    window.addEventListener('md-notice-failed',()=>{
+      const s=alertState();s.system=false;s.deliveryError=true;persistAlerts();
+      notify('Windows nije prikazao obavijest. Provjeri postavke obavijesti.');
+    });
+    window.addEventListener('keydown',e=>{
+      if(!miniMode||modal.open)return;
+      if(e.key==='Escape'){e.preventDefault();miniRequest(false)}
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();e.stopImmediatePropagation()}
+    },true);
+  }else if('serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('message',e=>{
+      if(e.data==='md-reminders'&&e.source===navigator.serviceWorker.controller)openReminderLink();
+    });
+  }
+  window.addEventListener('storage',e=>{if(e.key===alertStoreKey){alertStoreKey='';alertBadge(getAlerts(true).unread.length)}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){alertStoreKey='';deliverAlerts(true)}});
+  setTimeout(function openOnLaunch(){
+    if(location.search==='?podsjetnik=1'){
+      if($('#restoring'))return setTimeout(openOnLaunch,500);
+      try{history.replaceState(null,'',location.pathname)}catch{}
+      openReminderLink();
+    }
+    deliverAlerts(true)
+  },1200);
+}
 function fresh() {
   return {
     version: 1,
@@ -9361,7 +10182,7 @@ function fresh() {
     focus: [],
     cards: [],
     lessons: [],
-    school:schoolDefaults(), homework:[],
+    school:schoolDefaults(), homework:[], personal:personalSettings(),
     packed: {date:'',ids:[]},
     limits: [50,65,80,90],
     quizLog: [],
@@ -9522,6 +10343,7 @@ function validate(o) {
   }
   validateExtras(o,ok,id,ids);
   checkSchool(o,ok,id,ids);
+  validatePersonal(o,ok);
   ok(o.school.calendar===undefined || validCalendarId(o.school.calendar));
   let t = o.timer;
   ok(
@@ -9664,7 +10486,7 @@ function priorities(st) {
   return studyRank(st).filter((s) => s.ready);
 }
 function avatar(name) {
-  let [, i, c] = styles.find(([re]) => re.test(norm(name))) || [0, 'book', '#2275c3'];
+  const [i,c]=subjectStyle(db.subjects.find(s=>norm(s.name)===norm(name)),name);
   return `<span class="avatar" style="--c:${c}">${I(i, 23)}</span>`;
 }
 function badge(n) {
@@ -9730,13 +10552,13 @@ function appearance() {
   const root = document.documentElement,
     dark = userTheme();
   root.dataset.look = layoutName(settings);
+  applyPersonal(root,settings);
   root.classList.toggle('dark', dark);
   root.classList.toggle('oled', settings.mode === 'black');
   root.classList.toggle('compact', sidebarMini);
-  const [, sw, solid] = themes[settings.theme],
-    basic = settings.theme === 0,
-    dim = [1, 9, 10].includes(settings.theme);
-  const primary = basic ? '#356be4' : dark && settings.theme === 1 ? '#38393d' : solid;
+  const gift=!onboarding&&activeGift(),[,sw,solid]=gift||themes[settings.theme],
+    basic=!gift&&settings.theme===0,dim=!gift&&[1,9,10].includes(settings.theme);
+  const primary = basic ? '#356be4' : dark && !gift && settings.theme === 1 ? '#38393d' : solid;
   const accent = basic
     ? dark
       ? '#82acff'
@@ -9807,12 +10629,13 @@ function nav() {
 }
 function render() {
   appearance();
+  if(miniMode)return miniView();
   nav();
   chartData = null;
   const st = summarize(),
     home = page === 'home',
     title = page === 'tools' ? toolNames[tool] || 'Alati' : routes[page][0];
-  document.title = title + ' · MojDnevnik 1.6';
+  document.title = title + ' · MojDnevnik 1.7';
   const date = fmt(today(), 'long');
   const label = db.demo
     ? `<button class="demoTag" data-do="go:upload" title="Otvori uvoz podataka">Primjer ${I('down', 12)}</button>`
@@ -9820,8 +10643,8 @@ function render() {
   const bar = `<header class="appbar">
     <div class="barLeft desktop">${ic('collapse', 'cabinet', sidebarMini ? 'Proširi navigaciju' : 'Sažmi navigaciju', 'quiet')}<span class="separator"></span>${I('cap', 18)}<span class="ellipsis">${esc(db.meta.year || yearLabel())}</span>${label}</div>
     <div class="barLeft mobile"><button class="brand" data-do="go:home"><span class="logo">${logo}</span><strong>MojDnevnik</strong></button></div>
-    <div class="action desktop">${ic('contrast', userTheme() ? 'sun' : 'moon', userTheme() ? 'Uključi bijeli prikaz' : 'Uključi tamni prikaz', 'quiet')}<span class="separator"></span>${btn('go:upload', 'Učitaj', 'outlined', 'upload')}${btn('add', 'Dodaj', 'primary', 'plus')}</div>
-    <div class="action mobile">${account ? `<button class="who" data-do="account" aria-label="Moj račun">${accountMark()}</button>` : `<button class="guestLogin" data-do="account">Prijava</button>`}${ic('search', 'search', 'Pretraži', 'quiet')}${ic('add', 'plus', 'Dodaj', 'primary')}</div>
+    <div class="action desktop">${alertButton()}${ic('contrast', userTheme() ? 'sun' : 'moon', userTheme() ? 'Uključi bijeli prikaz' : 'Uključi tamni prikaz', 'quiet')}<span class="separator"></span>${btn('go:upload', 'Učitaj', 'outlined', 'upload')}${btn('add', 'Dodaj', 'primary', 'plus')}</div>
+    <div class="action mobile">${alertButton()}${account ? `<button class="who" data-do="account" aria-label="Moj račun">${accountMark()}</button>` : `<button class="guestLogin" data-do="account">Prijava</button>`}${ic('search', 'search', 'Pretraži', 'quiet')}${ic('add', 'plus', 'Dodaj', 'primary')}</div>
   </header>`;
   const action = home
     ? `<button data-do="coach" class="btn outlined aiBtn">${I('coach', 17)} AI pomoćnik</button>`
@@ -9832,7 +10655,7 @@ function render() {
         : page === 'tools'
           ? btn('coach', 'AI pomoćnik', 'outlined aiBtn', 'coach')
           : '';
-  const head = `<div class="pageHead"><div class="pageTitle"><div class="titleLine"><h1>${esc(title)}</h1>${home && db.demo ? `<span class="mobile">${label}</span>` : ''}</div>${home ? `<div class="dateHint">${I('calendar', 15, 'desktop')}${date}</div>` : ''}</div>${action}</div>`;
+  const head = home ? homeHeader(date,label) : `<div class="pageHead"><div class="pageTitle"><div class="titleLine"><h1>${esc(title)}</h1>${home && db.demo ? `<span class="mobile">${label}</span>` : ''}</div>${home ? `<div class="dateHint">${I('calendar', 15, 'desktop')}${date}</div>` : ''}</div>${action}</div>`;
   const body = {
     home: dashboard,
     grades: gradesPage,
@@ -9844,12 +10667,17 @@ function render() {
   $('#app').innerHTML =
     bar + `<div class="workspace page-${page}">${head}${home ? '<div id="versionNotice">'+updateBanner()+'</div>'+welcomeRow() : ''}${body}</div>`;
   const screen = page + (page === 'tools' ? tool : page === 'grades' ? pane + selected : '');
-  if (!tour && screen !== lastScreen) $('.workspace').classList.add('sceneIn');
+  if (!tour && screen !== lastScreen) {
+    const order=Object.keys(routes),to=order.indexOf(page),from=order.findIndex(k=>lastScreen.startsWith(k));
+    $('.workspace').classList.add('sceneIn');
+    $('.workspace').style.setProperty('--shift7',!lastScreen?'0px':from>to?'-16px':'16px')
+  }
   if (!tour && page === 'home' && screen !== lastScreen) animateValue();
   if (!tour && screen !== lastScreen && lastScreen) animateDock(lastScreen);
   lastScreen = screen;
   if (account?.cloud) syncPaint(account);
   if (tour) adjustGuide();
+  deliverAlerts(true);
   lessonCountdown();
   if ($('#plot')) drawChart();
   if ($('#sim') && simSubject === selected && simGrades.length) simulate('restore');
@@ -9987,10 +10815,9 @@ function drawChart() {
     const y = bottom - (i * (bottom - top)) / 3;
     return `<text x="0" y="${y + 4}">${num(min + step * i)}</text><path d="M${start} ${y}H${end}" stroke="var(--plotline)" stroke-dasharray="3 4"/>`;
   }).join('');
-  let path = curve(xy),
-    [x, y] = xy.at(-1),
+  let [x, y] = xy.at(-1),
     cursor = xy.length - 1;
-  p.innerHTML = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--sw)" stop-opacity=".29"/><stop offset="1" stop-color="var(--sw)" stop-opacity=".012"/></linearGradient></defs>${grid}${labels}<path fill="url(#fade)" d="${path} L${x} ${bottom + 3} L${start} ${bottom + 3}Z"/><path d="${path}" stroke="var(--sw)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.55" fill="none"/><circle cx="${x}" cy="${y}" r="9" fill="var(--sw)" opacity=".2"/><circle cx="${x}" cy="${y}" r="4.3" stroke="var(--card)" stroke-width="1.5" fill="var(--sw)"/></svg><div class="pointer" hidden><i></i></div><div class="tooltip" hidden></div>`;
+  p.innerHTML = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--sw)" stop-opacity=".29"/><stop offset="1" stop-color="var(--sw)" stop-opacity=".012"/></linearGradient></defs>${grid}${labels}${graphInk(xy,bottom,'var(--sw)','url(#fade)')}<circle cx="${x}" cy="${y}" r="9" fill="var(--sw)" opacity=".2"/><circle cx="${x}" cy="${y}" r="4.3" stroke="var(--card)" stroke-width="1.5" fill="var(--sw)"/></svg><div class="pointer" hidden><i></i></div><div class="tooltip" hidden></div>`;
   function showPoint(j) {
     cursor = j;
     const q = p.querySelector('.pointer'),
@@ -10058,8 +10885,8 @@ function timerPanel(mini = false) {
   const play = t.end ? 'Zaustavi' : t.left === t.min * 60 ? 'Pokreni' : 'Nastavi';
   const actions = `<div class="timerActions"><button class="btn primary" aria-label="${play}" data-do="run">${I(t.end ? 'pause' : 'play', 16)}<span>${play}</span></button>${ic('restart', 'reset', 'Ispočetka', 'outlined')}</div>`;
   if (mini)
-    return `<section class="panel timerCard">${layoutName(db) === 'horizon' ? landscape() : ''}<div class="timerTitle">${I('timer', 18)}<h2>${t.rest ? 'Pauza' : 'Fokus'}</h2>${dailyBadge()}${ic('section:focus', 'expand', 'Otvori fokus', 'sm quiet')}</div><button aria-label="Otvori postavke fokusa" class="clockOpen" type="button" data-do="section:focus">${clockFace()}</button>${subjectPicker}${actions}</section>`;
-  return `<section class="panel timerFull">${layoutName(db) === 'horizon' ? landscape() : ''}${heading('Pomodoro', dailyBadge())}${segments(
+    return `<section class="panel timerCard">${layoutName(db) === 'horizon' ? landscape() : ''}<div class="timerTitle">${I('timer', 18)}<h2>${t.rest ? 'Pauza' : 'Fokus'}</h2>${dailyBadge()}${desktop?ic('pin7','mini7','Otvori mini prozor','sm quiet'):''}${ic('section:focus', 'expand', 'Otvori fokus', 'sm quiet')}</div><button aria-label="Otvori postavke fokusa" class="clockOpen" type="button" data-do="section:focus">${clockFace()}</button>${subjectPicker}${actions}</section>`;
+  return `<section class="panel timerFull">${layoutName(db) === 'horizon' ? landscape() : ''}${heading('Pomodoro', dailyBadge())}${desktop?btn('pin7','Otvori mini prozor','pale small','mini7'):''}${segments(
     [
       ['stage:0', 'Fokus'],
       ['stage:1', 'Pauza'],
@@ -10079,29 +10906,144 @@ function eventCount(list) {
   for (const e of list) days.set(e.date, (days.get(e.date) || 0) + 1);
   return days;
 }
-function dashboard(st) {
-  const up = upcoming(),
-    last = db.rows
-      .filter((r) => r.val)
-      .reverse()
-      .sort(desc);
-  const week = eventCount(up);
-  const strip = `<div class="week">${Array.from({ length: 7 }, (_, i) => dayCell(shift(i), week, true)).join('')}</div>`;
-  return `${overviewSchool()}<div id="nextClass">${lessonPreview()}</div><div class="dash">
- ${hero(st)}${timerPanel(true)}
- ${section(
-   'Sljedeći ispiti',
-   strip +
-     (up
-       .slice(0, 3)
-       .map((e) => examLine(e, st, true))
-       .join('') ||
-       empty('Nema najavljenih ispita', '', btn('exam', 'Dodaj ispit', 'small pale', 'plus'), 'calendar')),
-   'up',
-   link('go:calendar', 'Vidi sve')
- )}
- ${section('Zadnje ocjene', last.slice(0, 5).map(recentLine).join('') || empty('Još nema ocjena', '', btn('grade', 'Dodaj ocjenu', 'small pale', 'plus')), 'latest', link('allgrades', 'Vidi sve'))}
- <div class="taskStack">${quickStats()}<div class="card">${dayPlanLine(st)}</div>${section('Zadaci' , todoList(4), 'tasks', link('todos', 'Vidi sve'))}${db.focus.length ? `<section class="panel activity"><button class="row full" data-do="progress">${I('timer', 17, 'dim')}<h3 class="grow">Vrijeme učenja</h3><span class="sub">Zadnjih 7 dana</span>${I('right', 15, 'dim')}</button><div class="mt">${weeklyChart('', true)}</div></section>` : ''}</div><div class="summaryStack">${advice(st)}${st.length ? coachCard(st) : ''}</div></div>`;
+function greetingText(h=new Date().getHours()){
+  const p=db.personal;
+  if(!p.greet)return 'Pregled';
+  const fallback=clean((db.meta.name||'').split(/[ ,]+/)[0]||'');
+  const first=p.nickname||(!db.demo&&!fallback.includes('@')&&fallback.length<=22?fallback:'');
+  return (h>=5&&h<11?'Dobro jutro':h>=11&&h<18?'Dobar dan':h>=18?'Dobra večer':'Laku noć')+(first?', '+first:'');
+}
+function homeHeader(date,label){
+  const p=db.personal;
+  return `<div class="pageHead header7 ${p.cover?'cover7':''}">
+  ${p.cover?`<img class="banner7" src="${p.cover}" alt="">`:''}
+  <div class="identity7">${p.portrait?`<button class="portrait7" aria-label="Uredi profilnu sliku" data-do="media7">${accountMark()}</button>`:''}
+    <div class="pageTitle"><div class="dateHint">${date}${db.demo?`<span class="mobile">${label}</span>`:''}</div>
+    <h1 id="hello7">${esc(greetingText())}</h1></div></div>
+    <div class="row headingActions7"><button data-do="coach" aria-label="AI pomoćnik" class="btn outlined aiBtn">${I('coach',17)}<span>AI pomoćnik</span></button>${ic('layout7','tune','Uredi početni zaslon','outlined')}</div></div>`;
+}
+function dashboard(st){
+  const up=upcoming(),last=db.rows.filter(r=>r.val).reverse().sort(desc),week=eventCount(up);
+  const strip=`<div class="week">${Array.from({length:7},(_,i)=>dayCell(shift(i),week,true)).join('')}</div>`;
+  const hw=dueWork(),due=db.cards.filter(c=>c.due<=today()).length;
+  const blocks={
+    shortcuts:()=>`<div class="schoolShelf">
+      <button data-do="agenda">${I('calendar',17)}<span>Danas</span></button>
+      <button data-do="analysis">${I('chart',17)}<span>Analiza</span></button>
+      <button data-do="material">${I('book',17)}<span>Gradivo</span></button></div>`,
+    news:()=>loadWarning()+(hw.length?`<div class="card hwStrip">${menu('homework','checkCircle','Zadaće za predaju · '+hw.length,hw[0].name+' · '+fmt(hw[0].date,'rel'))}</div>`:'')+(offDay(today())&&db.personal.hidden.includes('year')?schoolInfo():''),
+    bell:()=>`<div id="nextClass">${lessonPreview()}</div>`,
+    score:()=>hero(st),
+    focus:()=>timerPanel(true),
+    growth:()=>levelRow(),
+    plan:()=>`<div class="card">${dayPlanLine(st)}</div>`,
+    tests:()=>section('Sljedeći ispiti',strip+(up.slice(0,3).map(e=>examLine(e,st,true)).join('')||empty('Nema najavljenih ispita','',btn('exam','Dodaj ispit','small pale','plus'),'calendar')),'up',link('go:calendar','Vidi sve')),
+    grades:()=>section('Zadnje ocjene',last.slice(0,5).map(recentLine).join('')||empty('Još nema ocjena','',btn('grade','Dodaj ocjenu','small pale','plus')),'latest',link('allgrades','Vidi sve')),
+    shortStats:()=>quickStats(),
+    tasks:()=>section('Zadaci',todoList(4),'tasks',link('todos','Vidi sve')),
+    time:()=>db.focus.length?`<section class="panel activity"><button class="row full" data-do="progress">${I('timer',17,'dim')}<h3 class="grow">Vrijeme učenja</h3><span class="sub">Zadnjih 7 dana</span>${I('right',15,'dim')}</button><div class="mt">${weeklyChart('',true)}</div></section>`:'',
+    advice:()=>advice(st),
+    coach:()=>coachCard(st),
+    year:()=>schoolInfo(),
+    bag:()=>`<div class="card">${menu('packBag','bag','Spremi torbu','Popis za sljedeći dan nastave')}</div>`,
+    repeat:()=>`<div class="card">${menu('section:cards','cards','Ponavljanje kartica',due?'Za ponavljanje · '+due:'Nema kartica na redu')}</div>`
+  };
+  const b=tour?firstBoard():db.personal;
+  return `<div class="dash board7">${b.order.filter(k=>!b.hidden.includes(k)).map(k=>{
+    const html=blocks[k]();
+    return html?`<div class="module7 ${k==='coach'||k==='advice'?'summaryStack':''}" data-block="${k}">${html}</div>`:'';
+  }).join('')}<button class="edit7" data-do="layout7">${I('board7',16)} Uredi početni zaslon</button></div>`;
+}
+function editBoard(){
+  const p=db.personal,hidden=new Set(p.hidden);
+  let order=[...p.order],drag=null,frame=0;
+  show('Uredi početni zaslon',`<div class="form v16" id="boardEdit7"><p class="hint">Povuci ručicu za novi redoslijed. Prekidačem sakrij karticu. Raspored, najave i vrijeme učenja vide se kad imaš podatke.</p>
+    <label class="row"><strong class="grow">Pozdrav ovisno o dobu dana</strong><input type="checkbox" class="switch7" id="greet7" ${p.greet?'checked':''}></label>
+    <div id="boardList7" class="card"></div>
+    <div class="err" role="alert"></div><button id="default7" class="btn outlined">Zadani raspored</button>
+    <div class="sticky7"><button class="btn primary full" id="layoutSave">Spremi raspored</button></div></div>`);
+  const l=$('#boardList7');
+  const orderFromDom=()=>[...l.children].map(c=>c.dataset.item);
+  function paint(){
+    l.innerHTML=order.map((k,i)=>`<div class="boardRow7" data-item="${k}">
+      <button class="grip7" aria-label="Premjesti karticu ${boardItems[k][0]}" type="button" title="Povuci ili koristi strelice">${I('grip7',18)}</button>
+      <span class="grow">${boardItems[k][0]}</span>
+      <button class="move7" data-move="-1" aria-label="Pomakni gore · ${boardItems[k][0]}" ${!i?'disabled':''}>${I('up7',16)}</button><button class="move7" data-move="1" aria-label="Pomakni dolje · ${boardItems[k][0]}" ${i===order.length-1?'disabled':''}>${I('down7',16)}</button>
+      <input type="checkbox" aria-label="Prikaži · ${boardItems[k][0]}" class="switch7" ${hidden.has(k)?'':'checked'}></div>`).join('');
+  }
+  function move(item,delta){
+    const from=order.indexOf(item),to=from+delta;
+    if(to<0||to>=order.length)return;
+    order.splice(to,0,order.splice(from,1)[0]);paint();
+    const h=l.querySelector(`[data-item="${item}"] .grip7`);h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'});
+  }
+  l.onchange=e=>{const k=e.target.closest('[data-item]').dataset.item;if(e.target.checked)hidden.delete(k);else hidden.add(k)};
+  l.onclick=e=>{const b=e.target.closest('[data-move]');if(b)move(b.closest('[data-item]').dataset.item,+b.dataset.move)};
+  l.onkeydown=e=>{
+    if(!e.target.closest('.grip7')||!['ArrowUp','ArrowDown'].includes(e.key))return;
+    e.preventDefault();move(e.target.closest('[data-item]').dataset.item,e.key==='ArrowDown'?1:-1);
+  };
+  function dragMove(){
+    if(!drag||!l.isConnected)return;
+    const {row,y}=drag,rect=modal.getBoundingClientRect();
+    const top=rect.top+90,bt=rect.bottom-80;
+    if(y<top||y>bt)modal.scrollTop+=y<top?-9:9;
+    const rows=[...l.children].filter(c=>c!==row);
+    const before=rows.find(c=>{const r=c.getBoundingClientRect();return y<r.top+r.height/2});
+    if(row.nextElementSibling!==(before||null))l.insertBefore(row,before||null);
+    row.style.translate='';const b=row.getBoundingClientRect();
+    row.style.translate='0 '+Math.round(y-b.top-drag.offset)+'px';
+    frame=requestAnimationFrame(dragMove);
+  }
+  l.onpointerdown=e=>{
+    const handle=e.target.closest('.grip7');
+    if(!handle||e.button!==0||drag)return;
+    e.preventDefault();
+    const row=handle.closest('[data-item]');
+    l.setPointerCapture(e.pointerId);
+    drag={row,y:e.clientY,offset:e.clientY-row.getBoundingClientRect().top,id:e.pointerId};
+    row.classList.add('picked7');frame=requestAnimationFrame(dragMove)
+  };
+  l.onpointermove=e=>{if(drag?.id===e.pointerId)drag.y=e.clientY};
+  l.onpointerup=l.onpointercancel=l.onlostpointercapture=e=>{
+    if(drag?.id!==e.pointerId)return;
+    cancelAnimationFrame(frame);
+    if(e.type==='pointerup'){
+      drag.y=e.clientY;dragMove();cancelAnimationFrame(frame);order=orderFromDom();
+    }
+    drag=null;paint()
+  };
+  $('#default7').onclick=()=>{order=firstBoard().order;hidden.clear();for(const k of firstBoard().hidden)hidden.add(k);$('#greet7').checked=true;paint()};
+  $('#layoutSave').onclick=()=>{
+    if(!order.some(k=>!hidden.has(k)&&!['news','bell','time','advice'].includes(k)))return errorForm('Ostavi barem jednu karticu koja je uvijek dostupna.');
+    Object.assign(p,{order,hidden:[...hidden],greet:$('#greet7').checked});changed('Početni zaslon je spremljen.');
+  };
+  paint();
+}
+function graphButtons(){
+  return Object.entries(graphNames).map(([k,label])=>`<button type="button" data-do="graph7:${k}" aria-pressed="${db.personal.graph===k}">
+    <svg viewBox="0 0 64 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${
+      k==='bars'?'<path d="M7 29V17M19 29V10M31 29V21M43 29V12M55 29V5" stroke-width="7"/>':
+      k==='steps'?'<path d="M2 25h13V14h12v7h12V10h12V4h10"/>':
+      (k==='area'?'<path d="M3 25 15 13 29 21 41 13 53 15 61 4V32H3Z" fill="currentColor" opacity=".16" stroke="none"/>':'')+'<path d="M3 25 15 13 29 21 41 13 53 15 61 4"/>'}</svg>${label}</button>`).join('')
+}
+function graphInk(xy,bottom,color,fill){
+  const style=db.personal.graph,n=xy.length,first=xy[0],last=xy.at(-1);
+  if(style==='bars'){
+    const width=Math.max(1,Math.min(17,(last[0]-first[0])/n*.58));
+    return `<g fill="${color}">${xy.map(([x,y],i)=>`<rect x="${x-width/2}" y="${y}" width="${width}" height="${Math.max(1,bottom-y)}" rx="${width*.26}" opacity="${i===n-1?1:.62}"/>`).join('')}</g>`
+  }
+  const path=style==='area'&&fill!=='var(--tint)'?curve(xy):xy.map(([x,y],i)=>i?style==='steps'?`H${x}V${y}`:`L${x} ${y}`:`M${x} ${y}`).join(' ');
+  return (style==='area'?`<path fill="${fill}" d="${path} L${last[0]} ${bottom} L${first[0]} ${bottom}Z"/>`:'')+`<path d="${path}" stroke="${color}" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.45" fill="none"/>`;
+}
+function customization(){
+  show('Izgled i personalizacija',`<div class="form v16">
+    <div class="card">${menu('layout7','board7','Početni zaslon','Vidljivost i redoslijed kartica')}${menu('media7','photo7','Moje slike i pozdrav','Profilna slika, naslovna slika i pozadina')}${menu('subjects7','palette','Izgled predmeta','Ikone i boje predmeta')}${menu('rewards:gifts','medal7','Posebne teme','Otključaj ih učenjem')}</div>
+    <div class="studyBlock"><h3>Grafovi prosjeka</h3><div class="graphs7">${graphButtons()}</div></div>
+    <div class="studyBlock"><label class="field">Prijelaz među stranicama<select id="transition7">${Object.entries(transitionNames).map(([k,label])=>`<option value="${k}" ${db.personal.motion===k?'selected':''}>${label}</option>`).join('')}</select></label>
+    <label class="row"><span class="grow">Konfeti za peticu</span><input id="confetti7" type="checkbox" class="switch7" ${db.personal.celebrate?'checked':''}></label><p class="hint">Postavka za smanjeno kretanje na uređaju ili u aplikaciji ima prednost.</p></div></div>`);
+  $('#transition7').onchange=e=>{db.personal.motion=e.target.value;save();appearance()};
+  $('#confetti7').onchange=e=>{db.personal.celebrate=e.target.checked;save()};
 }
 function calendarPage(st) {
   const next = upcoming(),
@@ -10839,6 +11781,7 @@ function gradesPage(st) {
   let detail = `<div class="stack"><div class="panel">${wide.matches ? '' : `<button data-do="go:grades" class="link mb">${I('back', 17)} Svi predmeti</button>`}<div class="row">${avatar(s.name)}<h2 class="grow">${esc(s.name)}</h2>${ic('editSub:' + s.id, 'pen', 'Uredi predmet', 'sm flat')}</div>
  <div class="grid mt"><div><p class="sub">Prosjek predmeta</p><div class="metric">${num(s.avg)}</div></div><div><p class="sub">${s.final ? 'Zaključena ocjena' : 'Procjena zaključne'}</p><div class="metric">${s.mark || '—'}</div></div></div>${nextGrade(s)}
  <div class="grid mt">${btn('grade', 'Dodaj ocjenu', 'primary', 'plus')}${btn('focus:' + s.id, 'Uči', 'pale', 'timer')}</div></div>
+ <button data-do="styleSub7:${s.id}" class="link full">${I('palette',16)} Ikona i boja</button>
  <button data-do="gradeTrend:${s.id}" class="btn pale full">${I('trend',18)} Graf prosjeka i procjena</button>
  <section class="panel">${heading('Što ako dobijem…', link('simreset', 'Očisti', ''))}<div class="choice">${[1, 2, 3, 4, 5].map((n) => `<button data-do="sim:${n}">${n}</button>`).join('')}</div><div id="sim" class="mt"><p class="hint">Dodirni jednu ili više ocjena za simulaciju. Ocjene se ne spremaju.</p></div></section>
  ${
@@ -10942,7 +11885,8 @@ function tick() {
       !rest &&
       t.taskId &&
       db.todos.find((x) => x.id === t.taskId && x.studySid === t.sid && x.studyMin === t.min);
-    if (task) task.done = true;
+    const was=scoreBook();
+    if (task) setDone(task,true,iso(new Date(t.end)));
     if (!rest) db.focus.push({ id: uid(), date: iso(new Date(t.end)), sid: t.sid, min: t.min });
     db.timer = rest ? idleTimer(db, t.sid) : { sid: t.sid, rest: true, min: 5, left: 300, end: 0 };
     if (save())
@@ -10950,8 +11894,8 @@ function tick() {
         rest
           ? 'Pauza je završila. Vrijeme je za fokus.'
           : task
-            ? 'Zadatak je dovršen. Vrijeme je za pauzu!'
-            : 'Bravo, vrijeme je za pauzu!',
+            ? 'Zadatak je dovršen. '+rewardText(was)
+            : 'Bravo, vrijeme je za pauzu! '+rewardText(was),
         false,
         6000
       );
@@ -11079,7 +12023,7 @@ function moreTools() {
     <section class="weekHero kitHero">${landscape()}<div><span>Tjedni raspored</span>
     <b>${l?esc(l.name):'Raspored sati'}</b><p>${l?classWeekdays[l.day]+' · '+timeText(l.from)+' – '+timeText(l.to)+(l.room?' · '+esc(l.room):''):'Dodaj sate i učionice za svaki dan.'}</p>
     ${btn('schedule','Otvori raspored','primary','timetable')}</div></section>
-    <div class="card">${menu('agenda','calendar','Sve obveze','Nastava, zadaće i ispiti')}${menu('homework','checkCircle','Domaće zadaće','Za predaju · '+dueWork().length)}${menu('scanSchedule','scan','Skeniraj raspored','Fotografija, PDF ili tekst')}${menu('calendarSync','calendar','Google kalendar','Povezivanje i izvoz obveza')}</div>
+    <div class="card">${menu('rewards','medal7','Moj napredak','Izazovi, medalje i posebne teme')}${menu('inbox','bell7','Obavijesti','Podsjetnici i postavke')}${menu('agenda','calendar','Sve obveze','Nastava, zadaće i ispiti')}${menu('homework','checkCircle','Domaće zadaće','Za predaju · '+dueWork().length)}${menu('scanSchedule','scan','Skeniraj raspored','Fotografija, PDF ili tekst')}${menu('calendarSync','calendar','Google kalendar','Povezivanje i izvoz obveza')}</div>
     ${schoolInfo()}
     <div class="card">${menu('quiz','quiz' ,'Brzi kviz',q?'Zadnji rezultat · '+q.right+' od '+q.total:'Provjeri znanje iz svojih kartica')}
     ${menu('points','score','Kalkulator bodova','Procijeni ocjenu prema svojim pragovima')}
@@ -11873,7 +12817,9 @@ function undatedExams() {
     : '';
 }
 function settingsPage() {
-  return `<div class="two"><div class="stack">${accountEntry()}<div class="card">${menu('school','cap','Školski kalendar','Praznici, završetak nastave i A/B tjedni')}${menu('calendarSync','calendar','Google kalendar','Poveži i sinkroniziraj obveze')}</div><div class="card">${menu('setup', 'tune', 'Postavi dnevnik', 'Cilj, učenje, izgled i uvoz ocjena')}${menu('guide', 'guide', 'Vodič kroz aplikaciju', 'Upoznaj glavne funkcije u šest koraka')}${menu('daily', 'timer', 'Ritam učenja', sessionMin() + ' min po intervalu · ' + dayCount() * sessionMin() + ' min dnevno')}</div><div class="card">${installEntry()}${downloadEntry()}${updateEntry()}</div><section class="panel">${heading('Izgled')}${segments(
+  return `<div class="two"><div class="stack">${accountEntry()}
+    <div class="card settingsNew7">${menu('custom7','palette','Izgled i personalizacija','Slike, ikone, grafovi i prijelazi') }${menu('layout7','board7','Početni zaslon','Premjesti ili sakrij kartice')}${menu('noticeSettings','bell7','Obavijesti i podsjetnici','Vrijeme, ispiti i obavijesti na uređaju')}${menu('rewards','medal7','Moj napredak','Izazovi, medalje i teme')}${desktop?menu('pin7','mini7','Mini prozor','Fokus iznad ostalih prozora'):''}</div>
+    <div class="card">${menu('school','cap','Školski kalendar','Praznici, završetak nastave i A/B tjedni')}${menu('calendarSync','calendar','Google kalendar','Poveži i sinkroniziraj obveze')}</div><div class="card">${menu('setup', 'tune', 'Postavi dnevnik', 'Cilj, učenje, izgled i uvoz ocjena')}${menu('guide', 'guide', 'Vodič kroz aplikaciju', 'Upoznaj glavne funkcije u šest koraka')}${menu('daily', 'timer', 'Ritam učenja', sessionMin() + ' min po intervalu · ' + dayCount() * sessionMin() + ' min dnevno')}</div><div class="card">${installEntry()}${downloadEntry()}${updateEntry()}</div><section class="panel">${heading('Izgled')}${segments(
     [
       ['mode:graphite', 'Grafit'],
       ['mode:white', 'Bijeli'],
@@ -11881,10 +12827,10 @@ function settingsPage() {
       ['mode:system', 'Sustav'],
     ],
     'mode:' + db.mode
-  )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div><h3 class="lookLabel">Stil prikaza</h3>${lookPicker(db)}${motionToggle()}</section><div class="panel">${goals()}</div></div>
+  )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div><h3 class="lookLabel">Stil prikaza</h3>${lookPicker(db)}${motionToggle()}${btn('rewards:gifts',activeGift()?'Posebna tema · '+activeGift()[0]:'Posebne teme','pale full mt','medal7')}</section><div class="panel">${goals()}</div></div>
  <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF, Excel, CSV, TSV i tekst') + menu('csvExport', 'table', 'Izvezi ocjene u CSV', 'Ocjene i bilješke za tablični prikaz'))}
  ${undatedExams()}${section('Sigurnosna kopija', menu('export', 'download', 'Izvezi JSON') + menu('restore', 'file', 'Uvezi JSON') + menu('reset', 'reset', 'Vrati početne postavke', 'Briše sve podatke i postavke.'))}
- <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.6</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
+ <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.7</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
 }
 // Datumi se računaju prema danu zapisa kako stara najava ne bi postala novi ispit.
 
@@ -12710,12 +13656,12 @@ function commitImport(fd) {
     if (newGuestConflict()) return;
     snapshot();
     if (replace) {
-      const tools = db.demo ? {} : {school:db.school,homework:db.homework,cards:db.cards, lessons:db.lessons, packed:db.packed, limits:db.limits, quizLog:db.quizLog};
+      const tools = db.demo ? {personal:db.personal} : {personal:db.personal,school:db.school,homework:db.homework,cards:db.cards, lessons:db.lessons, packed:db.packed, limits:db.limits, quizLog:db.quizLog};
       db = Object.assign(cleanState(), tools);
     }
     let key = (r) => [r.sid, r.date, r.val, norm(r.el), norm(r.note)].join('\u001e'),
       counts = new Map(),
-      numAdded = 0;
+      numAdded = 0,fiveAdded=false;
     for (let r of db.rows) counts.set(key(r), (counts.get(key(r)) || 0) + 1);
     for (let { name, ...r } of chosen) {
       let s = ensureSubject(name);
@@ -12729,6 +13675,7 @@ function commitImport(fd) {
       db.rows.push(r);
       refreshEvents(r);
       numAdded++;
+      if(r.val===5&&r.date===today())fiveAdded=true;
     }
     Object.assign(db.meta, meta);
     draft = null;
@@ -12738,6 +13685,7 @@ function commitImport(fd) {
     taskFilter = 'all';
     page = 'home';
     if (onboarding) return finishSetup('import');
+    if(fiveAdded)celebrateGrade();
     changed(
       numAdded ? 'Spremljeno novih zapisa: ' + numAdded + '.' : 'Nema novih zapisa. Preskočeni su duplikati.',
       true
@@ -12908,6 +13856,7 @@ function edit(type, id = '', noteOnly = false, initialDate='') {
       element = '';
     }
     changed('Spremljeno.');
+    if(type==='rows'&&next.val===5&&r?.val!==5)celebrateGrade();
   };
 }
 function removeItem(type, id) {
@@ -12951,7 +13900,7 @@ function removeItem(type, id) {
 function profile() {
   show(
     'Profil učenika',
-    `<form class="form" id="profile">${[
+    `<form class="form" id="profile">${btn('media7','Moje slike i pozdrav','pale','photo7')}${[
       ['name', 'Ime i prezime'],
       ['className', 'Razred'],
       ['school', 'Škola'],
@@ -13028,6 +13977,16 @@ function search() {
       ['exam', 'calendar', 'Dodaj ispit'],
       ['todo', 'checkCircle', 'Dodaj zadatak'],
       ['editSub', 'book', 'Dodaj predmet'],
+      ['layout7','board7','Uredi početni zaslon'],
+      ['custom7','palette','Izgled i personalizacija'],
+      ['media7','photo7','Profilna slika, pozdrav i pozadina'],
+      ['subjects7','palette','Ikone i boje predmeta'],
+      ['rewards','medal7','XP, razina, niz i izazovi'],
+      ['rewards:medals','medal7','Medalje'],
+      ['rewards:gifts','sparkle7','Posebne teme'],
+      ['inbox','bell7','Obavijesti'],
+      ['noticeSettings','tune','Postavke podsjetnika'],
+      ...(desktop?[['pin7','mini7','Mini prozor']]:[]),
       ['account', 'user', account ? 'Moj račun' : 'Prijava'],
       ['advisor', 'trend', 'Prioriteti za učenje'],
       ['progress', 'timer', 'Napredak u učenju'],
@@ -13142,6 +14101,8 @@ function resetData(k) {
       }
       db = hard ? fresh() : b;
       if (hard) {
+        try{localStorage.removeItem(localAlertKey())}catch{}
+        alertStoreKey='';alertCache={};
         sidebarMini = false;
         try {
           localStorage.removeItem('mojdnevnik.sidebar');
@@ -13169,6 +14130,24 @@ function dispatch(action) {
     s = subject(selected),
     t = db.timer;
   switch (k) {
+    case 'layout7':return editBoard();
+    case 'custom7':return customization();
+    case 'media7':return editImages();
+    case 'subjects7':return subjectDesigns();
+    case 'styleSub7':return designSubject(a);
+    case 'graph7':
+      if(!Object.hasOwn(graphNames,a))return;
+      db.personal.graph=a;save();render();
+      for(const v of $$('.graphs7 [data-do]'))v.setAttribute('aria-pressed',v.dataset.do==='graph7:'+a);
+      return;
+    case 'rewards':return rewards(a||'plan');
+    case 'gift':return chooseGift(+a);
+    case 'inbox':return inbox();
+    case 'readAll':markRead(getAlerts().due);return inbox();
+    case 'noticeSettings':return noticeSettings();
+    case 'exportAlarms':return exportAlarms();
+    case 'pin7':return miniRequest(true);
+    case 'unpin7':return miniRequest(false);
     case 'prefLook':
       onboarding.prefs.look = +a;
       return refreshChoices(action);
@@ -13480,9 +14459,10 @@ function dispatch(action) {
       return removeItem(a, b);
     case 'toggle': {
       let x = db.todos.find((t) => t.id === a);
-      x.done = !x.done;
+      const was=scoreBook();
+      setDone(x,!x.done);
       render();
-      save();
+      if(save()&&x.done)notify(rewardText(was),false,2200);
       return;
     }
     case 'undo':
@@ -13627,6 +14607,7 @@ function dispatch(action) {
       return;
     case 'mode':
     case 'theme':
+      if(k==='theme')db.personal.gift=-1;
       db[k] = k === 'theme' ? +a : a;
       render();
       save();
@@ -13781,7 +14762,7 @@ let depth = 0;
 $('#drag').innerHTML =
   I('cloud', 64) + '<h2>Ispusti datoteku za uvoz</h2><p>PDF · XLSX · CSV · TSV · TXT · JSON</p>';
 window.addEventListener('dragenter', (e) => {
-  if (e.dataTransfer?.types.includes('Files') && !tour && !modal.open) {
+  if (e.dataTransfer?.types.includes('Files') && !tour && !modal.open && !miniMode) {
     if (onboarding) $('#welcome').append($('#drag'));
     e.preventDefault();
     depth++;
@@ -13798,6 +14779,7 @@ window.addEventListener('dragleave', () => {
 });
 window.addEventListener('drop', (e) => {
   e.preventDefault();
+  if(miniMode)return;
   depth = 0;
   $('#drag').hidden = true;
   document.body.append($('#drag'));
@@ -13822,6 +14804,7 @@ wide.addEventListener('change', () => {
 sys.addEventListener('change', appearance);
 let shownDay = today(), lastMinute = 0;
 function heartbeat() {
+  deliverAlerts();
   lessonCountdown();
   if ($('#nextClass') && Math.floor(Date.now()/60000)!==lastMinute) {
     lastMinute=Math.floor(Date.now()/60000);
@@ -13865,6 +14848,7 @@ $('#guideCard').addEventListener('keydown', (e) => {
 installIcons();
 mobileSupport();
 scheduleUpdates();
+launchExtras();
 render();
 connectLogin();
 if (!modal.open && deviceMarker()) restoreLogin();

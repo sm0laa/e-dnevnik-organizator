@@ -1,8 +1,10 @@
-# Supabase za MojDnevnik 1.6
+# Supabase za MojDnevnik 1.7
 
 Objavljena aplikacija koristi Supabase Auth i jednu tablicu za mrežne dnevnike. Ako koristiš službeno izdanje, samo otvori **Prijava** u aplikaciji. Ove su upute za postavljanje vlastite instance.
 
-Za nadogradnju s 1.4 ili 1.5 ne mijenjaš tablice, pravila pristupa ili povratne adrese. Tjedni A i B, zadaće, školski kalendar, identifikator Google kalendara i kartice dio su istog dokumenta.
+Za nadogradnju s 1.4, 1.5 ili 1.6 ne mijenjaš tablice, pravila pristupa ili povratne adrese. Tjedni A i B, zadaće, školski kalendar, identifikator Google kalendara i kartice dio su istog dokumenta.
+
+U 1.7 klijent automatski dopunjava stare zapise zadanim postavkama. Redoslijed kartica, postavke podsjetnika, komprimirane slike i izgled profila dio su dokumenta korisnika. Za mrežni račun slike se prenose nakon spremanja. XP, medalje i niz izračunavaju se iz dnevnika. Dopuštenje uređaja i evidencija prikazanih obavijesti ostaju lokalno. Za podsjetnike se ne registriraju pretplate na poslužitelju.
 
 ## Prijava
 

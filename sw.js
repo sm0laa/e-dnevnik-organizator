@@ -2,7 +2,7 @@
 // Predmemorija sadrži samo datoteke aplikacije iz ove mape.
 const scope = self.registration.scope;
 const prefix = 'mojdnevnik-web:' + scope + ':';
-const cacheName = prefix + 'ad5ad09a2e7901b5';
+const cacheName = prefix + 'fbd41f3a2b22ba5e';
 const local = file => new URL(file, scope).href;
 const shell = local('index.html');
 const resources = new Set([
@@ -64,10 +64,21 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   // Prijava, pozivi mrežnom dnevniku i sve ostale adrese zaobilaze predmemoriju.
   if (req.mode === 'navigate' && (url.origin + url.pathname === scope || url.origin + url.pathname === shell)
-      && (!url.search || url.search === '?instaliraj')) {
+      && (!url.search || url.search === '?instaliraj' || url.search === '?podsjetnik=1')) {
     event.respondWith(navigation());
   } else if (resources.has(req.url)) {
     event.respondWith(caches.open(cacheName).then(cache => cache.match(req.url)).catch(() => null)
       .then(saved => saved || fetch(req)));
   }
+});
+
+self.addEventListener('notificationclick',event=>{
+  if(!event.notification.data?.mojdnevnik)return;
+  event.notification.close();
+  event.waitUntil((async()=>{
+    const tabs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    const tab=tabs.find(t=>t.url===scope||t.url===shell);
+    if(tab){await tab.focus();tab.postMessage('md-reminders')}
+    else if(self.clients.openWindow)await self.clients.openWindow(local('?podsjetnik=1'));
+  })());
 });

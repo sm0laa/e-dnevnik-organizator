@@ -1,6 +1,6 @@
 # MojDnevnik
 
-**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.6?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.6)
+**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.7?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.7)
 
 Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi na mobitelu i računalu, bez obvezne registracije.
 
@@ -15,7 +15,40 @@ Prvi put otvori MojDnevnik preko nove ikone dok imaš internet. Nakon što se da
 
 Ako već imaš ocjene kao gost, prije instalacije spremi kopiju u **Postavke → Izvezi JSON**. Ako se aplikacija otvori s praznim dnevnikom, u njoj odaberi **Uvezi JSON** i učitaj spremljenu kopiju. Ako koristiš mrežni račun, pričekaj da se završi sinkronizacija pa se u aplikaciji prijavi istim računom.
 
-## Što je novo u 1.6?
+## Što je novo u 1.7?
+
+**Složi svoj Pregled.** Dodirni **Uredi početni zaslon** i odaberi koje od 17 kartica želiš vidjeti. Povuci ručicu prstom ili mišem, ili pomakni karticu strelicama. Na kraju odaberi **Spremi raspored**. Ako učiš za ispit, pokušaj staviti **Sljedeće ispite**, **Plan za danas** i **Fokus** na vrh.
+
+**Odaberi izgled.** U **Postavkama** možeš uključiti stil **Liquid Glass**. U dijelu **Izgled i personalizacija** mijenjaš pozadinu, profilnu i naslovnu sliku, nadimak u pozdravu, ikone i boje predmeta. Odaberi jedan od četiri prikaza grafova, podesi prijelaze među stranicama ili isključi konfete za peticu.
+
+### Kako uključiti podsjetnike?
+
+1. Dodirni **zvono → Postavke**. Odaberi za što želiš primati obavijesti i u koje vrijeme. Aplikacija može javiti što te danas čeka, kada spakirati torbu, kad krenuti s pripremom i imaš li sutra ispit. Može te upozoriti i na pad ispod ciljanog prosjeka te novo izdanje aplikacije.
+2. Odaberi **Spremi podsjetnike**. Da bi uređaj prikazivao kratke obavijesti bez podataka o školi, ponovno uđi u postavke zvona i dodirni **Uključi na ovom uređaju**. Na primjeru dnevnika obavijesti ostaju u aplikaciji.
+3. Provjera radi dok je aplikacija pokrenuta i pri povratku u nju. Za alarme nakon zatvaranja odaberi **zvono → Preuzmi podsjetnike (.ics)** pa datoteku uvezi u kalendar koji podržava alarme. Dobit ćeš vremenske podsjetnike za sljedeći 31 dan. Nakon promjene rasporeda zamijeni stari uvoz novim.
+
+### Kako skupljati XP?
+
+Otvori **Postavke → Moj napredak**. Dovršeni fokus donosi 2 XP po minuti, a dovršen zadatak ili zadaća 10 XP. Na svakih 100 XP prelaziš na višu razinu. Za niz učenja svaki dan dovrši barem jedan fokus.
+
+| Izazov | Bonus |
+| --- | ---: |
+| 20 minuta fokusa u danu | 15 XP |
+| Dva zadatka ili zadaće u danu | 10 XP |
+| Tri dana fokusa u istom tjednu | 40 XP |
+| 120 minuta fokusa u istom tjednu | 50 XP |
+
+Početak tjedna je ponedjeljak. Isti se bonus računa jednom po razdoblju. Napredak uključuje i ranije dovršene fokuse i zadatke. Za dnevni izazov potrebno je znati datum dovršetka. Ako ukloniš zapis ili ponovno otvoriš zadatak, preračunavaju se XP, medalje i dostupne teme.
+
+U rubrici **Medalje** čeka te osam ciljeva. U rubrici **Teme** možeš primijeniti Zlatni sat (100 XP), Sjeverno svjetlo (300 XP), Plavu noć (600 XP) i Trešnjin cvijet (1 000 XP).
+
+### Kako učiti uz druge prozore na Windowsu?
+
+U programu za Windows otvori **Postavke → Mini prozor**. Dok radiš u drugoj aplikaciji, iznad nje ostaje tajmer s odabranim predmetom. Za povratak pritisni **Esc** ili **Vrati prozor**. Tajmer nastavlja raditi.
+
+[Sve 22 novosti i datoteke izdanja 1.7](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.7)
+
+## Iz verzije 1.6
 
 Na vrhu **Pregleda** nalaze se tri prečaca. Isprobaj ih i s primjerom dnevnika.
 
@@ -107,6 +140,8 @@ Redoslijed stupaca možeš mijenjati. Element vrednovanja i bilješka nisu obvez
 **Za Windows 10 i 11 x64** preuzmi MojDnevnik.exe. Potreban je Microsoft Edge WebView2 Runtime. Program nema digitalni potpis izdavača.
 
 ## Privatnost i sigurnosne kopije
+
+Vlastite slike se smanjuju na uređaju. Nakon spremanja ulaze u dnevnik i JSON kopiju. Ako koristiš mrežni račun, spremljene slike sinkroniziraju se s tvojim dnevnikom. Dozvola za obavijesti vrijedi za uređaj na kojem je dana. U alarme za kalendar ne uključujemo imena predmeta, ocjene ni bilješke.
 
 MojDnevnik je neslužbeni alat. Zaključne ocjene u simulatoru samo su procjene. Ocjene se obrađuju na tvom uređaju. Za rad bez interneta preglednik u predmemoriju aplikacije sprema samo javne datoteke, uključujući čitače PDF-a i fotografija. Brisanjem podataka web mjesta možeš izgubiti lokalni dnevnik. Uvoz iz e-Dnevnika je ručan. MojDnevnik ne traži tvoju školsku lozinku.
 
