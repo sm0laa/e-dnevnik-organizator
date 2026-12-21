@@ -1,6 +1,6 @@
 # MojDnevnik
 
-**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8.2?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8.2)
+**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8.3?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8.3)
 
 Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi na mobitelu i računalu, bez obvezne registracije.
 
@@ -14,6 +14,20 @@ Pri prvom posjetu dodirni **Da, instaliraj** ili **Možda kasnije**. Ako presko�
 Prvi put otvori MojDnevnik preko nove ikone dok imaš internet. Nakon što se datoteke aplikacije spreme na uređaj, kao gost možeš pregledavati ocjene, uvoziti PDF, rješavati kartice i koristiti tajmer bez interneta. Za prijavu i sinkronizaciju potrebna je internetska veza.
 
 Ako već imaš ocjene kao gost, prije instalacije spremi kopiju u **Postavke → Izvezi JSON**. Ako se aplikacija otvori s praznim dnevnikom, u njoj odaberi **Uvezi JSON** i učitaj spremljenu kopiju. Ako koristiš mrežni račun, pričekaj da se završi sinkronizacija pa se u aplikaciji prijavi istim računom.
+
+## Što je novo u 1.8.3?
+
+Kad otvoriš dnevnik, vidiš sljedeći sat iz rasporeda, opći prosjek, tri najbliže obveze i tri zadnje ocjene. Ispiti i zadaće poredani su po datumu. Ako neka zadaća kasni, ispod popisa vidiš koliko ih još trebaš predati.
+
+- Dodirni **Opći prosjek** za cijeli graf. Odaberi 7, 30 ili 90 dana ili pregledaj sve ocjene.
+- Otvori **Prečace** za raspored, fokus, analizu, ekipu i ostale alate. Na računalu su planer i evidencija u izborniku **Još alata**.
+- Novosti nakon nadogradnje pronaći ćeš pod zvonom i u **Postavkama → Što je novo?**. Prozor s novostima više se ne otvara sam.
+
+### Kako vratiti sve kartice?
+
+Na dnu Pregleda odaberi **Uredi početni zaslon → Po izboru**. Uključi kartice koje želiš i odaberi **Spremi raspored**.
+
+Ako si prije nadogradnje već promijenio redoslijed ili vidljivost kartica, zadržat ćeš svoj raspored. Za novi prikaz odaberi **Uredi početni zaslon → Jednostavno → Spremi raspored**. Svoj raspored možeš ponovno uključiti kad god želiš.
 
 ## Što je novo u 1.8.2?
 
@@ -42,7 +56,7 @@ Ako je razred jedan redak u tablici, čitač očekuje 5 do 14 mjesta po danu. Br
 
 ### Kako učiti s prijateljima?
 
-1. Na Pregledu dodirni **Ekipa**. Prijavi se, odaberi nadimak i pošalji svoj kod prijatelju. U odjeljku **Prijatelji** prihvati njegov zahtjev. Za stvaranje novog koda dodirni **Novi kod**.
+1. U jednostavnom prikazu otvori **Prečaci → Ekipa**. U vlastitom rasporedu možeš dodirnuti **Ekipa** izravno na Pregledu. Prijavi se, odaberi nadimak i pošalji svoj kod prijatelju. U odjeljku **Prijatelji** prihvati njegov zahtjev. Za stvaranje novog koda dodirni **Novi kod**.
 2. U **Sobe → Nova soba** upiši naziv, odaberi **Pozovi** i dodaj prijatelja. Voditelj može pokrenuti zajedničko odbrojavanje i objaviti odabrane sate. U raspored se prenose nazivi, dani, vremena i tjedni A/B. Svatko sam bira koje će objavljene rasporede dodati u svoj dnevnik.
 3. Želiš se natjecati? Dovrši osobni fokus pa u sobi objavi svoj zbroj minuta od ponedjeljka. Rezultat možeš osvježiti ili povući. Za dnevnik s oglednim podacima natjecanje je isključeno.
 4. Iz zbirke kartica ili u **Primljeno → Pošalji** odaberi zadatak, kartice ili kviz. Prije slanja provjeri primatelja i sadržaj. Primljene pošiljke dostupne su 30 dana. **Podijeli rezultat** priprema tekst s odabranim brojem bodova, minuta ili točnih odgovora bez osobnih podataka iz dnevnika.
@@ -61,7 +75,7 @@ Prijatelji vide nadimak i ono što im pošalješ. Članovi sobe vide nadimke, za
 
 Pri ponovnom uvozu PDF-a u **Učitaj** pregledaj nove ocjene i moguće promjene. Već spremljeni retci automatski se preskaču. Uvoz je ručan. Lozinku za školu unosi samo na službenoj stranici [e-Dnevnika](https://ocjene.skole.hr/).
 
-Pod **Izgled i personalizacija** možeš izabrati šest prikaza grafova. Za preuzimanje A4 izvještaja odaberi **PDF**, označi predmete i razdoblje te odluči želiš li prikazati pojedinačne ocjene i vrijeme učenja. Potpis je opcionalan.
+Pod **Izgled i personalizacija** možeš izabrati šest prikaza grafova. Za preuzimanje A4 izvještaja odaberi **Prečaci → PDF izvještaj**, označi predmete i razdoblje te odluči želiš li prikazati pojedinačne ocjene i vrijeme učenja. Potpis je opcionalan.
 
 Za popis novosti otvori **Postavke → Što je novo?**. U **Prijavi problem** pripremi i pregledaj tekst prije otvaranja GitHuba. Prijava je javna kad je objaviš. Izostavi osobne podatke.
 
@@ -69,7 +83,7 @@ Za popis novosti otvori **Postavke → Što je novo?**. U **Prijavi problem** pr
 
 ## Iz verzije 1.7
 
-**Složi svoj Pregled.** Dodirni **Uredi početni zaslon** i odaberi koje od 17 kartica želiš vidjeti. Povuci ručicu prstom ili mišem, ili pomakni karticu strelicama. Na kraju odaberi **Spremi raspored**. Ako učiš za ispit, pokušaj staviti **Sljedeće ispite**, **Plan za danas** i **Fokus** na vrh.
+**Složi svoj Pregled.** Dodirni **Uredi početni zaslon → Po izboru** i odaberi koje kartice želiš vidjeti. Povuci ručicu prstom ili mišem, ili pomakni karticu strelicama. Na kraju odaberi **Spremi raspored**. Ako učiš za ispit, pokušaj staviti **Sljedeće ispite**, **Plan za danas** i **Fokus** na vrh.
 
 **Odaberi izgled.** U **Postavkama** možeš uključiti stil **Liquid Glass**. U dijelu **Izgled i personalizacija** mijenjaš pozadinu, profilnu i naslovnu sliku, nadimak u pozdravu, ikone i boje predmeta. Odaberi jedan od četiri prikaza grafova, podesi prijelaze među stranicama ili isključi konfete za peticu.
 
@@ -102,7 +116,7 @@ U programu za Windows otvori **Postavke → Mini prozor**. Dok radiš u drugoj a
 
 ## Iz verzije 1.6
 
-Na vrhu **Pregleda** nalaze se tri prečaca. Isprobaj ih i s primjerom dnevnika.
+Na vrhu jednostavnog **Pregleda** otvori **Prečace**. Isprobaj ih i s primjerom dnevnika.
 
 - **Danas** prikazuje sate, učionice, rokove za zadaće i ispite. Odaberi drugi dan ili dodirni datum za skok na određeni dan. Zadaću možeš označiti dovršenom izravno u tom prikazu.
 - **Analiza** uspoređuje polugodišta, zadnjih 30 dana s prethodnih 30 i prosjeke po danima u tjednu. Pod **Predmeti** otvori graf, pomakni oznaku po ocjenama i vidi kako se mijenjao prosjek. Pod **Učenje** dodirni bilo koji dan u kalendaru za minute fokusa. Za pregled godine u pet slika odaberi **Moja godina · School Wrapped**.
@@ -186,7 +200,7 @@ Redoslijed stupaca možeš mijenjati. Element vrednovanja i bilješka nisu obvez
 
 - U **Ocjenama** odaberi predmet i provjeri kako bi ti sljedeća ocjena promijenila prosjek.
 - U **Vremeniku** pogledaj koliko je dana ostalo do ispita i izvezi termine u svoj kalendar.
-- Na **Pregledu** prati prosjek i pokreni fokus. Dodirni dnevni cilj za promjenu ritma učenja. Pitaj **AI pomoćnika** što učiti u sljedećih 25 minuta.
+- Na **Pregledu** prati prosjek. U **Prečacima** pokreni **Fokus** ili otvori **Plan za danas**. Pitaj **AI pomoćnika** što učiti u sljedećih 25 minuta.
 - Na mobitelu potraži planer i zadatke u **Alatima**. Na računalu ih otvori iz bočne trake ili pomoću prečaca **Ctrl K** ili **⌘ K**.
 
 **Za Windows 10 i 11 x64** preuzmi MojDnevnik.exe. Potreban je Microsoft Edge WebView2 Runtime. Program nema digitalni potpis izdavača.
