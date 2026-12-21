@@ -14,9 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MojDnevnik">
 <meta name="referrer" content="no-referrer">
-<meta name="md-build" content="2cdfc73a083cb12b">
-<meta name="application-version" content="1.8.1">
-<title>MojDnevnik 1.8.1</title>
+<meta name="md-build" content="640058d34ac64fc1">
+<meta name="application-version" content="1.8.2">
+<title>MojDnevnik 1.8.2</title>
 <style>
 /* Osnove i palete */
 :root {
@@ -4368,7 +4368,7 @@ dialog:has(#query) {
   }
 }
 
-/* MojDnevnik 1.8.1 */
+/* MojDnevnik 1.8.2 */
 :root[data-look='horizon'] {
   --card: #fff;
   --bg: #fff;
@@ -5327,7 +5327,7 @@ dialog:has(#query) {
   .installList { margin-top: 14px; gap: 12px; }
   .installList li { font-size: 14px; gap: 11px; }
 }
-/* MojDnevnik 1.8.1 */
+/* MojDnevnik 1.8.2 */
 .staySigned { align-items:center; min-height:44px; cursor:pointer; padding:2px 0; }
 .staySigned small { display:block; font-size:12px; line-height:1.35; color:var(--dim); }
 .staySigned input[type=checkbox] { align-self:center; accent-color:var(--solid); }
@@ -5420,7 +5420,7 @@ dialog:has(#query) {
   .periodBanner > svg {display:none;}
 }
 
-/* MojDnevnik 1.8.1 */
+/* MojDnevnik 1.8.2 */
 .v16,.v16 .form,.v16 > *,.studyBlock,.homeworkRow .grow,.coachSheet,.v16 label,.v16 .grid>* {min-width:0}
 .v16 {overflow-wrap:anywhere;line-height:1.45}
 .v16 h3 {line-height:1.35;letter-spacing:-.02em}
@@ -5545,26 +5545,9 @@ dialog:has(#query) {
 
 
 
-/* MojDnevnik 1.8.1 · početni zaslon i personalizacija */
+/* MojDnevnik 1.8.2 · početni zaslon i personalizacija */
 #paperLayer7{position:fixed;inset:0;pointer-events:none;z-index:-1;background:var(--back7,transparent) center/cover no-repeat}
 body{isolation:isolate}
-:root[data-look=glass][data-wall=none]:not(.hasWall7,.oled){--back7:radial-gradient(ellipse at 2% 12%,color-mix(in srgb,var(--sw) 18%,transparent),transparent 51%),radial-gradient(ellipse at 80% 58%,#42bbbc26,transparent 58%),var(--bg)}
-:root[data-look=glass]{--radius:21px;--gcard:color-mix(in srgb,var(--card) 77%,transparent);--gline:color-mix(in srgb,var(--ink) 10%,transparent)}
-:root[data-look=glass].dark{--gcard:color-mix(in srgb,var(--card) 74%,transparent);--gline:#ffffff1a}
-[data-look=glass] .workspace :is(.panel,.card,.profileEntry,.periodBanner,.schoolInfo,.growth7,.schoolShelf button,.miniTools button,.master,.searchBtn),
-[data-look=glass] dialog[open]{
-  background:linear-gradient(130deg,#ffffff0b,transparent 45%),var(--gcard);
-  border:1px solid var(--gline);
-  box-shadow:inset 0 1px 0 #ffffff28,inset 0 -1px 0 #ffffff08,0 6px 20px #111f3d09;
-  -webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%)
-}
-[data-look=glass] dialog[open]{background:color-mix(in srgb,var(--card) 94%,transparent)}
-[data-look=glass] :is(#side,.appbar,.dock){background:color-mix(in srgb,var(--side) 71%,transparent);-webkit-backdrop-filter:blur(32px) saturate(155%);backdrop-filter:blur(32px) saturate(155%)}
-[data-look=glass] .appbar{border-color:var(--gline)}
-[data-look=glass] .btn,[data-look=glass] .icon{border-radius:16px}
-[data-look=glass] .btn.primary{box-shadow:inset 0 1px 2px #ffffff42,0 3px 10px color-mix(in srgb,var(--sw) 18%,transparent)}
-[data-look=glass] .seg{border-radius:15px}
-[data-look=glass] .seg button{border-radius:12px}
 .lookPicker,.styleChoices .lookPicker{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .viewPick.view3 .lookMini{background:radial-gradient(ellipse 66% 135% at 75% 30%,#58b2cf48,transparent),var(--tint);box-shadow:inset 1px 1px 0 #fff4}
 .view3 .lookMini i{background:color-mix(in srgb,var(--a) 18%,var(--card));border:1px solid #fff4}
@@ -5804,7 +5787,7 @@ input[type=checkbox].switch7:checked:after{transform:translateX(16px)}
 html,.main{overflow-x:clip}
 
 
-/* MojDnevnik 1.8.1 */
+/* MojDnevnik 1.8.2 */
 .studio8{gap:14px;min-width:0}
 .studio8 [hidden],#guard8 [hidden],.strip8 [hidden]{display:none!important}
 .studio8 :is(h3,.grow,.sub,.hint,.menuline .grow,.field,.btn,p,b,span){overflow-wrap:anywhere;min-width:0}
@@ -5942,10 +5925,344 @@ html.locked8 body>*:not(#guard8)::backdrop{background:transparent!important}
 @media(max-width:368px){#periodMap{gap:3px;grid-template-columns:17px repeat(5,minmax(0,1fr))}#periodMap button{font-size:10px}#lessonReview .ocrReview .grid{grid-template-columns:minmax(0,1fr)}#schedulePhoto select{font-size:16px;padding-inline:4px}}
 @media(prefers-reduced-motion:no-preference){html:not(.still) #gridPrep:not(:empty),html:not(.still) #cell81:not([hidden]),html:not(.still) #lessonReview:not(:empty){animation:appear .18s ease-out}}
 
+/* Liquid Glass */
+.tide82 {display:none}
+:root[data-look=glass]{
+ --radius:26px;
+ --sea0:#deeffb;--sea1:#c7e0fa;--sea2:color-mix(in srgb,var(--sw) 38%,#e0f3ff);--sea3:#98e9ee;--sea4:#f6feff;
+ --surface82:rgba(253,254,255,.52);--glass82:rgba(255,255,255,.45);--deep82:rgba(246,250,255,.73);
+ --light82:#ffffffed;--shine82:#ffffffbd;--edge82:#ffffff70;--area82:#dff1ff47;--t82:#183d6921;
+ --gshadow82:0 10px 24px -11px #123c7152,0 2px 6px #0028550a,inset .6px .9px 1.3px #ffffffdf,inset -.6px -.9px 1.3px #ffffff9e;
+ --gleam82:inset 0 1px 1.25px #fffd,inset 0 -1px 1px #fff8,0 2px 6px #042c6812;
+ --ink:#101d31;--ink2:#22334a;--dim:#40516b;--muted:#465977;--faint:#526785;--line:#0f375b23;--split:#173c611d;
+ --plotline:#122e5824;--tick:#55779f;--soft:#f5fbff81;--hover:#ffffff6b;--green:#006741;--red:#af1838;--orange:#914100;
+ --material82:blur(19px) saturate(135%);--film82:linear-gradient(125deg,#ffffff59 0%,transparent 34%,#ffffff18 75%,#ffffff54);
+ --border82:linear-gradient(132deg,var(--light82),var(--edge82) 23%,transparent 36%,transparent 65%,var(--edge82) 77%,var(--shine82));
+ --lgBlue82:color-mix(in srgb,var(--a) 86%,#062d60);
+}
+:root.dark[data-look=glass]{
+ --sea0:#080f20;--sea1:#0e223c;--sea2:color-mix(in srgb,var(--sw) 46%,#071c39);--sea3:#13768a;--sea4:#65b5c5;
+ --surface82:#091c355e;--glass82:#10274473;--deep82:#0a1a33ad;
+ --light82:#ffffff9a;--shine82:#dcf6ff8c;--edge82:#c5e1fc30;--area82:#c3e3ff17;--t82:#fff2;
+ --gshadow82:0 10px 28px -12px #020e25a6,0 2px 5px #0816301c,inset .45px .65px 1.5px #ffffff32,inset -.4px -.5px 1.3px #d4efff1f;
+ --gleam82:inset 0 1px 1px #fff4,inset 0 -1px 1px #fff1,0 2px 6px #030c1c18;
+ --ink:#fbfdff;--ink2:#f0f7ff;--dim:#d2e0f4;--muted:#cad8ec;--faint:#b5c5db;--line:#ebf6ff2b;--split:#ebf6ff23;
+ --plotline:#e4f6ff35;--tick:#a3bdd5;--soft:#c5e0ff19;--hover:#deefff1d;--green:#88f5c2;--red:#ffacb7;--orange:#ffcf94;
+ --film82:linear-gradient(132deg,#f8fcff1f,transparent 37%,#c7eaff03 67%,#daf3ff0e);
+ --lgBlue82:color-mix(in srgb,var(--a) 63%,white);
+}
+:root.oled[data-look=glass]{
+ --surface82:#16181b93;--glass82:#1d21288a;--deep82:#080a0dcc;--dim:#c3c6ce;--muted:#c0c6d1;
+ --film82:linear-gradient(130deg,#ffffff1e,transparent 35%,#ffffff04 72%,#ffffff0c)
+}
+:root[data-look=glass][data-wall=none]:not(.hasWall7,.oled) #paperLayer7 .tide82{display:block;width:100%;height:100%;transform:scale(1.055);filter:blur(7px)}
+:root[data-look=glass].hasWall7:not([data-wall=none]) #paperLayer7:after{background:color-mix(in srgb,var(--bg) 26%,transparent)}
+:root[data-look=glass].hasWall7:not([data-wall=none]){--surface82:#f2f8ffaf;--glass82:#f0f9ffb0;--deep82:#f5fbffd9}
+:root.dark[data-look=glass].hasWall7:not([data-wall=none]){--surface82:#0611279e;--glass82:#0a1735ae;--deep82:#0a152bd9}
+:root[data-look=glass][data-wall=own] #paperLayer7:after{background:color-mix(in srgb,var(--bg) 39%,transparent)}
+:root[data-look=glass] :is(.heading .link,.link:not(.danger),.accent,.dayTabs .hasClass,.tintText,.action .guestLogin){color:var(--lgBlue82)}
+:root[data-look=glass] :is(.workspace,.sheetbody) .menuline .sub:not(.red,.green,.orange,.accent){color:var(--dim)}
+:root[data-look=glass] .pageHead:not(.cover7){text-shadow:0 1px 9px color-mix(in srgb,var(--bg) 23%,transparent)}
+:root[data-look=glass] .workspace :is(.panel,.section,.card,.profileEntry,.periodBanner,.schoolInfo,.growth7,.strip8,.schoolShelf button,.miniTools button,.busyWeek,.searchBtn,.kitHero,.whatsNew,.drop,.toolTabs>.seg,.calendarBox,.statCard){
+ background:var(--film82),var(--surface82);
+ border:1px solid var(--edge82);border-radius:var(--radius);
+ box-shadow:var(--gshadow82);
+ -webkit-backdrop-filter:var(--material82);backdrop-filter:var(--material82);
+ position:relative;
+}
+:root[data-look=glass] .workspace :is(.panel,.section,.card,.profileEntry,.periodBanner,.schoolInfo,.growth7,.strip8,.schoolShelf button,.miniTools button,.busyWeek,.searchBtn,.kitHero,.whatsNew,.drop,.toolTabs>.seg,.calendarBox,.statCard)::after{
+ content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;
+ background:var(--border82);padding:1px;
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+}
+:root[data-look=glass] .workspace :is(.section,.panel,.card)>.card{background:none;box-shadow:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-look=glass] .workspace :is(.section,.panel,.card)>.card::after{display:none}
+:root[data-look=glass] .workspace :is(.schoolShelf button,.miniTools button,.searchBtn,.busyWeek,.toolTabs>.seg){border-radius:19px}
+:root[data-look=glass] .strip8{gap:0;overflow:hidden}
+:root[data-look=glass] .strip8 button{background:transparent}
+:root[data-look=glass] .strip8 button+button{border-left:1px solid var(--split)}
+:root[data-look=glass] .workspace :is(.miniTools button,.schoolShelf button,.strip8 button){color:var(--ink2)}
+:root[data-look=glass] .workspace :is(.miniTools button,.schoolShelf button,.strip8 button,.busyWeek,.timerTitle) svg{color:var(--lgBlue82)}
+:root[data-look=glass] .workspace .busyWeek{background:linear-gradient(118deg,color-mix(in srgb,var(--orange) 12%,transparent),transparent),var(--surface82)}
+:root[data-look=glass] .workspace .busyWeek svg{color:var(--orange)}
+:root[data-look=glass] .workspace .section>.heading{padding:17px 0 8px}
+:root[data-look=glass] .workspace .heading h2{font-size:16px;letter-spacing:-.03em;font-weight:625}
+:root[data-look=glass] .workspace .heading .link{font-weight:550;gap:1px}
+:root[data-look=glass] .workspace .week{padding-bottom:11px;margin:4px 0 1px}
+:root[data-look=glass] .week .day{border-radius:20px;gap:5px}
+:root[data-look=glass] .week .day b{font-size:15px}
+:root[data-look=glass] .monthGrid .day{border-radius:18px}
+:root[data-look=glass] :is(.day.now,.badge,.avatar,.pill,.datebox,.navCount){box-shadow:inset 0 0 0 .7px var(--t82)}
+:root[data-look=glass] .badge,:root[data-look=glass] .avatar{
+ background:color-mix(in srgb,var(--c) 12%,#ffffff48);
+ color:color-mix(in srgb,var(--c) 69%,#00101f);border-radius:13px;
+}
+:root.dark[data-look=glass] :is(.badge,.avatar){
+ background:color-mix(in srgb,var(--c) 25%,#1017225c);
+ color:color-mix(in srgb,var(--c) 43%,white);
+}
+:root[data-look=glass] .badge{border-radius:50%;font-weight:660}
+:root[data-look=glass] .datebox{border-radius:14px;background:var(--soft);color:var(--ink)}
+:root[data-look=glass] .datebox span{color:var(--dim)}
+:root[data-look=glass] .pill{border-radius:24px;padding:5px 9px;background:color-mix(in srgb,currentColor 10%,var(--area82))}
+:root[data-look=glass] .pill.warn{color:var(--orange)}
+:root[data-look=glass] .recent time{color:var(--dim)}
+:root[data-look=glass] :is(.btn,.icon,.seg,.seg button,.nav,.quick,.trial,.demoTag,.dayTabs button){border-radius:22px}
+:root[data-look=glass] :is(.btn.outlined,.headingActions7 .icon,.quick,.icon.pale,.btn.pale,.edit7,.demoTag,.identity,.who .accountMark){background:var(--film82),var(--glass82);border:1px solid var(--edge82);box-shadow:var(--gleam82);color:var(--ink2)}
+:root[data-look=glass] .pageHead :is(.outlined,.icon),:root[data-look=glass] .edit7{-webkit-backdrop-filter:var(--material82);backdrop-filter:var(--material82)}
+:root[data-look=glass] :is(.seg,.periodTabs){background:var(--t82);border:1px solid var(--split);box-shadow:inset 0 1px 4px #04132812}
+:root[data-look=glass] :is(.seg button.on,.nav.on,.dayTabs button[aria-pressed=true]){
+ background:var(--film82),color-mix(in srgb,var(--ink) 9%,var(--glass82));border-color:var(--edge82);box-shadow:var(--gleam82);color:var(--ink)
+}
+:root:not(.dark)[data-look=glass] :is(.seg button.on,.nav.on,.dayTabs button[aria-pressed=true]){background:#fffd}
+:root[data-look=glass] :is(.btn.primary,.icon.primary,.week .day.now,.monthGrid .active,.timerActions .primary) {
+ color:white;border-color:#ffffff30;
+ background:linear-gradient(160deg,#fff3,#ffffff03 58%,#011d6633),var(--solid);
+ box-shadow:inset 0 1px 1.5px #ffffff80,inset .25px -.5px .5px #fff3,0 3px 11px -3px color-mix(in srgb,var(--solid) 50%,transparent);
+}
+:root[data-look=glass] .workspace .hero :is(.seg,.seg button){border-radius:18px}
+:root[data-look=glass] .timerCard .focusclock{background:var(--area82);border-radius:50%}
+:root[data-look=glass] .workspace .timerCard .timerActions .primary{border-radius:24px}
+:root[data-look=glass] :is(.hero .plot,.spark){--plotline:var(--line)}
+:root.dark[data-look=glass] :is(.hero .plot,.spark){--sw:var(--lgBlue82);color:var(--lgBlue82)}
+:root[data-look=glass] .appbar{
+ background:linear-gradient(to bottom,color-mix(in srgb,var(--card) 77%,var(--glass82)),color-mix(in srgb,var(--card) 65%,var(--glass82)));border:0;
+ -webkit-backdrop-filter:blur(27px) saturate(160%);backdrop-filter:blur(27px) saturate(160%);
+ box-shadow:inset 0 -1px var(--edge82);
+}
+:root[data-look=glass] .appbar .brand{letter-spacing:-.035em}
+:root[data-look=glass] .appbar .icon:not(.primary){color:var(--ink2)}
+:root[data-look=glass] .appbar .action.mobile{background:var(--area82);border-radius:30px;padding:3px 3px 3px 6px;gap:5px;box-shadow:inset 0 0 0 .75px var(--edge82),var(--gleam82)}
+:root[data-look=glass] .appbar .action .icon.primary{border-radius:50%}
+:root[data-look=glass] #side{background:var(--film82),var(--glass82);-webkit-backdrop-filter:var(--material82);backdrop-filter:var(--material82);border-color:var(--edge82)}
+:root[data-look=glass] .sidefoot .identity{border-radius:20px}
+:root[data-look=glass] .nav.on svg{color:var(--lgBlue82)}
+:root[data-look=glass] dialog[open]{
+ background:var(--film82),var(--deep82);border:1px solid var(--edge82);
+ border-radius:27px;box-shadow:0 21px 66px #02081947,inset 0 1px var(--shine82);
+ -webkit-backdrop-filter:blur(32px) saturate(145%);backdrop-filter:blur(32px) saturate(145%)
+}
+/* Sačuvaj čitljivost prozora i kad WebKit ne iscrta filtar iza dijaloga. */
+:root[data-look=glass] dialog::backdrop{background:#031a3a38}
+:root[data-look=glass] body:has(> :is(#modal,#welcome)[open]) > :is(.frame,#side,#dock,#mini){filter:blur(9px)}
+:root[data-look=glass] body:has(> #modal[open]) > #welcome[open]{filter:blur(9px)}
+:root[data-look=glass] :is(#modal,#welcome)::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-look=glass] dialog .sheethead{background:linear-gradient(to bottom,color-mix(in srgb,var(--card) 97%,var(--sw)),color-mix(in srgb,var(--card) 91%,var(--sw)));border-color:var(--edge82);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px)}
+:root[data-look=glass] dialog :is(.card,.panel,.section,.ocrReview,.generatedCard,.blueNote,.score7,.noticeRow7,.fields,.peer8){background:var(--area82);border-color:var(--edge82);box-shadow:none}
+:root[data-look=glass] dialog .section>.card{background:transparent}
+:root[data-look=glass] :is(input:not([type=checkbox],[type=radio],[type=file],[type=range],[type=color]),textarea,select):not(.picker select,.swatch){
+ border-radius:15px;background-color:var(--soft);border-color:var(--line);color:var(--ink)
+}
+:root[data-look=glass] select option{background:var(--card);color:var(--ink)}
+:root[data-look=glass] .sheethead .icon{background:var(--soft);box-shadow:var(--gleam82)}
+:root[data-look=glass] .workspace .section .menuline+.menuline{border-color:var(--split)}
+:root[data-look=glass] :is(.workspace .section .menuline,.master .menuline){gap:11px}
+:root[data-look=glass] .menuline strong{font-weight:560}
+:root[data-look=glass] .workspace .menuline .chev{color:var(--muted)}
+:root[data-look=glass] .workspace .miniTools b{background:var(--t82);color:var(--ink)}
+:root[data-look=glass] .workspace .module7 .miniTools button{border-radius:17px}
+:root[data-look=glass] .workspace .module7 .schoolShelf button{border-radius:24px}
+.viewPick.view3 .lookMini{background:linear-gradient(144deg,#8fe0f3 15%,#2863a6 50%,#7dc5e6 52%,#355685);box-shadow:inset 1px 1px 0 #fff8}
+.view3 .lookMini i{background:#f4fcff4f;border:1px solid #fff9;border-radius:30px;box-shadow:0 1px 3px #081e5130}
+@media(min-width:1000px){
+ :root[data-look=glass] #side{inset:10px auto 10px 10px;width:calc(var(--side-w) - 10px);height:auto;border-radius:25px;border:1px solid var(--edge82);box-shadow:var(--gshadow82)}
+ :root[data-look=glass] .appbar{top:10px;margin:10px var(--pad) 0;border-radius:30px;padding-inline:16px 10px;border:1px solid var(--edge82);box-shadow:var(--gshadow82);max-width:1200px}
+ :root[data-look=glass] .workspace{padding-top:22px}
+ :root[data-look=glass] .appbar .action .icon.primary{border-radius:20px}
+}
+@media(min-width:1570px){:root[data-look=glass] .appbar{margin-inline:auto}}
+@media(max-width:999px){
+ :root[data-look=glass]{--bar:60px;--gap:15px}
+ :root[data-look=glass] #dock{
+  width:min(550px,calc(100% - max(11px,env(safe-area-inset-left)) - max(11px,env(safe-area-inset-right))));margin-inline:auto;
+  padding:10px 6px calc(15px + var(--bottom));background:none;border:0;gap:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate;
+ }
+ :root[data-look=glass] #dock::before,:root[data-look=glass] #dock::after{content:'';position:absolute;border-radius:48px;pointer-events:none}
+ :root[data-look=glass] #dock::before{
+  inset:4px 0 calc(9px + var(--bottom));
+  background:var(--film82),var(--glass82);border:1px solid var(--edge82);
+  -webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);
+  box-shadow:var(--gshadow82),inset 0 1px 0 var(--shine82),inset 0 -1px .7px var(--edge82);
+ }
+ :root[data-look=glass] #dock::after{
+  inset:10px auto calc(15px + var(--bottom)) 6px;
+  width:calc((100% - 12px)/5);transform:translateX(calc(var(--spot82,0)*100%));
+  border-radius:35px;background:linear-gradient(135deg,#fff4,transparent 56%),#ffffff28;
+  box-shadow:inset 0 .7px .75px #fff9,inset 0 -1px 1px #b6dcff44,0 2px 6px #0b315025;
+ }
+ :root:not(.dark)[data-look=glass] #dock::after{background:#ffffffbe}
+ :root[data-look=glass] #dock:not(:has(.tab.on))::after{opacity:0}
+ :root[data-look=glass] #dock .tab{position:relative;z-index:1;min-height:53px;gap:4px;border-radius:30px;color:var(--ink2);font-size:10.8px;line-height:1.13}
+ :root[data-look=glass] #dock .tab.on{color:var(--a);font-weight:650}
+ :root.dark[data-look=glass] #dock .tab.on{color:#fff}
+ :root.dark[data-look=glass] #dock .tab.on svg{fill:color-mix(in srgb,var(--a) 38%,transparent)}
+ :root[data-look=glass] .tab .navMark{display:none}
+ :root[data-look=glass] .workspace .section>.heading{padding-top:15px}
+ :root[data-look=glass] .frame .workspace{padding-bottom:14px}
+ :root[data-look=glass] :is(.focusmini,#toast){bottom:calc(87px + var(--bottom))}
+}
+@media(max-width:744px){:root[data-look=glass] dialog[open]{border-radius:29px 29px 0 0;border-bottom:0}}
+@media(max-width:375px){
+ :root[data-look=glass] #dock{width:calc(100% - 12px)}
+ :root[data-look=glass] #dock .tab{font-size:10px;letter-spacing:-.025em}
+ :root[data-look=glass] .workspace :is(.section,.panel,.card){--radius:21px}
+ :root[data-look=glass] .appbar .action.mobile{gap:2px}
+ :root[data-look=glass] .workspace :is(.section,.master) .menuline{gap:8px}
+ :root[data-look=glass] .appbar .brand{gap:5px;font-size:15px}
+}
+@media(max-width:345px){
+ :root[data-look=glass] .appbar .brand{font-size:14px}
+ :root[data-look=glass] .appbar .logo{width:22px;height:22px}
+ :root[data-look=glass] .appbar .action .icon{width:29px;height:31px;min-height:31px}
+ :root[data-look=glass] .appbar .action.mobile{padding-inline:3px}
+ :root[data-look=glass] #dock .tab{font-size:9.5px}
+}
+@media (prefers-reduced-motion:no-preference){
+ :root[data-look=glass]:not(.still,[data-motion7=none]) #dock::after{transition:transform .39s cubic-bezier(.27,1.3,.46,1),opacity .15s ease,scale .23s ease}
+ :root[data-look=glass]:not(.still,[data-motion7=none]) #dock:active::after{scale:1.04 1.07}
+ :root[data-look=glass]:not(.still,[data-motion7=none]) .workspace :is(.schoolShelf button,.miniTools button,.btn,.card .menuline .badge):active{transform:scale(.965)}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ :root[data-look=glass],:root.dark[data-look=glass],:root.hasWall7[data-look=glass]:not([data-wall=none]){--surface82:var(--card);--deep82:var(--card);--glass82:var(--card);--film82:none;--material82:none}
+ :root[data-look=glass] #paperLayer7{display:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :root[data-look=glass],:root.dark[data-look=glass]{--surface82:var(--card);--deep82:var(--card);--glass82:var(--card)}
+}
+
+.glassSelector82{display:none;margin-top:16px;gap:10px}
+:root[data-look=glass] .glassSelector82{display:grid}
+:root[data-look=glass] .glassSelector82 .seg button{min-height:36px;font-size:13px}
+#looks82{display:grid;gap:11px}
+#looks82 .glassSelector82{margin-top:5px}
+:root[data-look=glass] .tide82{pointer-events:none}
+:root[data-look=glass] #paperLayer7{overflow:hidden}
+:root[data-look=glass] .workspace .module7[data-block=team8]{grid-column:1/-1}
+:root[data-look=glass] .workspace .module7 .strip8{width:100%;max-width:none}
+:root[data-look=glass] .workspace .busyWeek>svg:first-child{color:var(--orange)}
+:root[data-look=glass] .workspace :is(.hero .plot svg text,.spark){opacity:1}
+:root[data-look=glass] .workspace .hero .plot svg text{fill:var(--dim)}
+:root[data-look=glass] .sheethead{isolation:isolate}
+:root[data-look=glass] .sheetbody .sheethead{border-bottom-color:var(--line)}
+:root[data-look=glass] .workspace .profileEntry .avatar{border-radius:50%}
+:root[data-look=glass] .workspace .menuline .sub.orange{color:var(--orange)}
+:root[data-look=glass] .workspace .menuline .sub.red{color:var(--red)}
+:root[data-look=glass] .workspace .busyWeek strong{color:var(--ink)}
+:root[data-look=glass] .workspace .pill.warn{color:var(--orange)}
+:root[data-look=glass] .workspace .examItem .datebox{background:var(--soft)}
+:root.dark[data-look=glass] .appbar{background:linear-gradient(180deg,#0c192ded,#0d213bee 60%,#122949c4)}
+:root.oled[data-look=glass] .appbar{background:linear-gradient(180deg,#000000ef,#080a0dee)}
+:root[data-look=glass] .glassSelector82 button.on{font-weight:620}
+:root[data-look=glass] .workspace .reflect82::before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(ellipse 138px 95px at var(--px82) var(--py82),#ffffff36,transparent);
+ animation:glint82 .58s ease-out both;
+}
+@keyframes glint82{0%{opacity:0}18%{opacity:.94}100%{opacity:0}}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root[data-look=glass][data-glass82=clear]:not(.hasWall7){--surface82:#ffffff38;--glass82:#ffffff44;--material82:blur(10px) saturate(143%)}
+  :root.dark[data-look=glass][data-glass82=clear]:not(.hasWall7){--surface82:#06122444;--glass82:#1128444d}
+  :root[data-look=glass][data-glass82=clear].hasWall7:not([data-wall=none]){--surface82:#ffffff8a;--glass82:#ffffff80;--material82:blur(12px) saturate(135%)}
+  :root.dark[data-look=glass][data-glass82=clear].hasWall7:not([data-wall=none]){--surface82:#09152a8a;--glass82:#101f3699}
+  :root[data-look=glass][data-glass82=frost]:is(.hasWall7,:not(.hasWall7)){--surface82:color-mix(in srgb,var(--card) 81%,transparent);--glass82:color-mix(in srgb,var(--card) 77%,transparent);--material82:blur(30px) saturate(122%)}
+}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce){
+ :root[data-look=glass]{--surface82:var(--card)!important;--deep82:var(--card)!important;--glass82:var(--card)!important;--material82:none!important}
+ :root[data-look=glass] .appbar{background:var(--side)!important}
+}
+@media(max-width:744px){:root[data-look=glass] .timerCard .timerActions .primary{border-radius:50%}}
+
+
+/* Pregled školskih zvona */
+.bellShortcut82 .menuline{padding-block:7px;min-height:53px}
+.bellShortcut82 .menuline .sub{font-size:12px}
+#schoolBells82 :is(input:not([type=checkbox]),select),.bell82 :is(input,select),#lessonForm select{width:100%;min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}
+#schoolBells82 input[type=time]{display:block;appearance:none;-webkit-appearance:none;text-align:left;padding-inline:10px}
+#schoolBells82 input::-webkit-date-and-time-value{text-align:left;margin:0}
+#schoolBells82 .grid,.bell82 .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.bell82 .grid .hint{align-self:center;line-height:1.4;margin:0;font-size:12px}
+.bell82 .long82{display:grid;gap:12px;padding-block:14px 0;border-top:1px solid var(--split)}
+.bell82 .long82 strong,.bell82 .preview82 summary{font-size:15px;font-weight:595;letter-spacing:-.02em}
+#pauseCount82{font-size:13px;font-variant-numeric:tabular-nums}
+#pauses82{display:grid;gap:11px}
+#pauses82:empty,.bell82 [hidden],#schoolBells82 [hidden]{display:none!important}
+.bell82 .bellRow82{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.94fr) 40px;gap:9px;align-items:end}
+.bell82 .bellRow82 .field{font-size:13px;gap:5px}
+.bellRow82 :is(input,select){padding-inline:9px;font-size:16px}
+.bell82 .bellRow82 .icon{min-height:44px;width:40px;color:var(--dim);background:var(--soft);border:1px solid var(--line);border-radius:15px}
+.bell82 .long82 .hint{font-size:12.5px;line-height:1.45;margin:0}
+.bell82 #plusPause82{min-height:44px;color:var(--a);font-size:14px}
+.bell82 details.preview82{border-radius:17px;border:1px solid var(--line);padding:0 12px;background:var(--soft)}
+.bell82 details.preview82 summary{list-style:none;padding:13px 0;cursor:pointer;display:flex;gap:9px;align-items:center}
+.bell82 details.preview82 summary::-webkit-details-marker{display:none}
+.preview82 summary svg{color:var(--a)}
+.preview82 summary svg:last-child{margin-inline-start:auto}
+.preview82[open] summary svg:last-child{transform:rotate(180deg)}
+#slots82{max-height:min(350px,43vh);max-height:min(350px,43dvh);overflow-y:auto;scrollbar-width:thin;padding-bottom:5px}
+.range82{display:flex;align-items:center;gap:8px;min-height:39px;padding:8px 0;font-size:13px;border-top:1px solid var(--split);font-variant-numeric:tabular-nums}
+.range82 b{width:23px;text-align:center;color:var(--dim);font-weight:550}
+.range82 span{white-space:nowrap;line-height:1.2;font-size:14px;font-weight:560}
+.range82 em{padding:4px 8px;border-radius:20px;margin-left:auto;background:var(--tint);color:var(--a);font-size:11.5px;font-weight:550;font-style:normal;text-align:center}
+#schoolBells82 .follow82{min-height:42px;font-weight:570;gap:10px}
+#schoolBells82 .follow82 input{min-width:21px;height:21px}
+#schoolBells82 .hint{margin:0;line-height:1.42}
+#shifts82{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:18px}
+#shifts82>div{border-top:1px solid var(--split);display:grid;gap:4px;padding-block:8px;font-size:14px}
+#shifts82>div span{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+:root[data-look=glass] :is(#schedulePhoto .file81,.range82 em,.lessonStack81){background:var(--area82);border:1px solid var(--line);box-shadow:var(--gleam82);color:var(--ink2)}
+:root[data-look=glass] :is(.preview82 summary svg,#plusPause82){color:var(--lgBlue82)}
+@media(max-width:367px){
+ .bell82 .bellRow82{grid-template-columns:minmax(0,1.26fr) minmax(0,.84fr) 36px;gap:6px}
+ .bell82 .bellRow82 .icon{width:36px}
+ .bell82 .bellRow82 .field,.bell82 .grid .field{font-size:12.5px}
+ .bell82 .bellRow82 select{font-size:14px;padding-inline:5px}
+ .range82{gap:4px}.range82 em{font-size:10.5px;padding:4px}
+ .range82 b{width:18px}
+}
+@media(min-width:745px){dialog:has(#schoolBells82){width:min(505px,93vw)}}
+
+.recess82{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:8px 11px;background:var(--tint);color:var(--a);border-radius:14px;font-weight:560}
+.recess82 time{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.recess82 span{text-align:right}
+:root[data-look=glass] .recess82{background:var(--area82);color:var(--lgBlue82);border:1px solid var(--line)}
+@media(max-width:350px){.recess82{font-size:11.5px;padding-inline:8px}}
+
 </style>
 </head>
 <body>
-<div id="paperLayer7" aria-hidden="true"></div>
+<div id="paperLayer7" aria-hidden="true"><svg class="tide82" viewBox="0 0 600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+ <defs>
+  <linearGradient id="lg82base" x1="0" x2="1" y1="0" y2="1">
+   <stop stop-color="var(--sea1)"/><stop offset=".34" stop-color="var(--sea0)"/><stop offset=".65" stop-color="var(--sea2)"/><stop offset="1" stop-color="var(--sea1)"/>
+  </linearGradient>
+  <linearGradient id="lg82edge" x1=".02" x2=".95" y1="0" y2="1">
+   <stop stop-color="var(--sea3)" stop-opacity=".12"/><stop offset=".44" stop-color="var(--sea4)"/><stop offset=".84" stop-color="var(--sea3)" stop-opacity=".32"/><stop offset="1" stop-color="var(--sea2)"/>
+  </linearGradient>
+  <linearGradient id="lg82upper" x1="0" x2=".42" y1=".19" y2="1">
+   <stop stop-color="var(--sea1)"/><stop offset=".48" stop-color="var(--sea2)"/><stop offset=".85" stop-color="var(--sea3)"/><stop offset="1" stop-color="var(--sea4)"/>
+  </linearGradient>
+  <linearGradient id="lg82deep" x1="0" x2=".91" y1=".2" y2=".6">
+   <stop stop-color="var(--sea2)"/><stop offset=".35" stop-color="var(--sea1)"/><stop offset=".79" stop-color="var(--sea0)"/><stop offset="1" stop-color="var(--sea2)"/>
+  </linearGradient>
+  <linearGradient id="lg82low" x1=".36" x2=".56" y1="0" y2="1">
+   <stop stop-color="var(--sea0)"/><stop offset=".48" stop-color="var(--sea2)"/><stop offset=".81" stop-color="var(--sea3)"/><stop offset=".93" stop-color="var(--sea4)"/><stop offset="1" stop-color="var(--sea2)"/>
+  </linearGradient>
+  <linearGradient id="lg82front" x1=".7" x2=".78" y1=".23" y2="1">
+   <stop stop-color="var(--sea2)"/><stop offset=".46" stop-color="var(--sea1)"/><stop offset=".86" stop-color="var(--sea0)"/><stop offset="1" stop-color="var(--sea1)"/>
+  </linearGradient>
+ </defs>
+ <path fill="url(#lg82base)" d="M0 0H600V1000H0Z"/>
+ <path fill="url(#lg82upper)" d="M-50 -40H670C461 26 451 208 242 279C98 328 13 388 -50 472Z"/>
+ <path fill="url(#lg82edge)" d="M-50 455Q26 351 224 278C479 184 434 23 670 -40V15C461 103 521 244 284 300Q55 354 -50 496Z"/>
+ <path fill="url(#lg82deep)" d="M-50 486C166 217 529 418 664 11V593L-50 840Z"/>
+ <path fill="url(#lg82low)" d="M675 250C437 640 164 322 -44 669V1067H652Z"/>
+ <path fill="url(#lg82edge)" d="M-40 904C391 907 496 732 660 394V1050H-40Z"/>
+ <path fill="url(#lg82front)" d="M-50 930C405 898 455 721 650 482L642 1040H-50Z"/>
+</svg>
+</div>
 <aside id="side"></aside>
 <div class="frame"><main class="main" id="app"></main></div>
 <nav id="dock" class="dock" aria-label="Glavna navigacija"></nav>
@@ -7005,7 +7322,7 @@ async function writeCloud(a) {
 function cloudReady(a, data, rev) {
   if (stagedSession === a) stagedSession = null;
   let existingVisit=false;
-  try{existingVisit=!localStorage.getItem(visitKey)&&(!!localStorage.getItem('mojdnevnik.welcome.18')||!!localStorage.getItem('mojdnevnik.welcome.17'))}catch{}
+  try{existingVisit=!localStorage.getItem(visitKey)&&(!!localStorage.getItem('mojdnevnik.welcome.181')||!!localStorage.getItem('mojdnevnik.welcome.18')||!!localStorage.getItem('mojdnevnik.welcome.17'))}catch{}
   noteVisit();
   a.rev = rev || '';
   a.seq = 0;
@@ -7855,7 +8172,7 @@ function accountType() {
 function accountEntry() {
   return `<button type="button" class="profileEntry row" data-do="account">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><span class="sub ellipsis" ${account?.cloud ? 'data-sync-text' : ''}>${esc(accountType())}</span></span>${I('right', 17, 'dim')}</button>`;
 }
-const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.8.1';
+const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.8.2';
 const buildLabel = document.querySelector('meta[name=md-build]')?.content || '';
 const windowsPrefKey = 'mojdnevnik.automatski';
 let updateMode = 'idle', remoteVersion = '', lastChecked = 0, updateCount = 0;
@@ -7982,13 +8299,13 @@ async function applyWeb(confirmed=false) {
 
 function downloadEntry() {
   return desktop
-    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.8.1 · PDF radi i bez interneta</span></span></div>`
-    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.8.1 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
+    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.8.2 · PDF radi i bez interneta</span></span></div>`
+    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.8.2 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
 }
 function downloadWindows() {
   show(
     'Aplikacija za Windows',
-    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.8.1</h3><span class="sub">Windows 10 i 11 · x64 · oko 29 MB</span></div></div><p>U verziji 1.5 provjeri ažuriranja u Postavkama. Ako koristiš starije izdanje, zatvori ga i zamijeni program preuzetom datotekom. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.8.1/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
+    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.8.2</h3><span class="sub">Windows 10 i 11 · x64 · oko 29 MB</span></div></div><p>U verziji 1.5 provjeri ažuriranja u Postavkama. Ako koristiš starije izdanje, zatvori ga i zamijeni program preuzetom datotekom. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.8.2/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
   );
 }
 function accountDialog() {
@@ -8292,7 +8609,7 @@ let onboarding = null,
   firstVisit = false;
 const sessionLengths = [15, 25, 45, 60],
   dayCounts = [1, 2, 3, 4],
-  visitKey = 'mojdnevnik.welcome.181';
+  visitKey = 'mojdnevnik.welcome.182';
 const sessionMin = (o = db) => (sessionLengths.includes(o.sessionMin) ? o.sessionMin : 25);
 const dayCount = (o = db) => (dayCounts.includes(o.dayCount) ? o.dayCount : 2);
 function idleTimer(o = db, sid = '') {
@@ -8350,7 +8667,7 @@ function welcome() {
   try {
     if (localStorage.getItem(visitKey) === 'done') return;
     firstVisit =
-      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14') && !localStorage.getItem('mojdnevnik.welcome.15') && !localStorage.getItem('mojdnevnik.welcome.16') && !localStorage.getItem('mojdnevnik.welcome.17') && !localStorage.getItem('mojdnevnik.welcome.18');
+      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14') && !localStorage.getItem('mojdnevnik.welcome.15') && !localStorage.getItem('mojdnevnik.welcome.16') && !localStorage.getItem('mojdnevnik.welcome.17') && !localStorage.getItem('mojdnevnik.welcome.18') && !localStorage.getItem('mojdnevnik.welcome.181');
     if (firstVisit) startSetup(true);
     else {
       const status7=alertState();
@@ -8365,7 +8682,7 @@ function welcome() {
 }
 function welcomeRow() {
   if (!upgradeVisible || tour || !db.personal.notices.release) return '';
-  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.8.1</strong><p class="sub">Učitaj raspored po razredima i provjeri slobodne sate.</p></div><div class="row">${btn('news8', 'Pogledaj', 'pale small')}${btn('scanSchedule', 'Raspored', 'outlined small', 'timetable')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
+  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.8.2</strong><p class="sub">Isprobaj novi Liquid Glass i namjesti više velikih odmora.</p></div><div class="row">${btn('news8', 'Pogledaj', 'pale small')}${btn('scanSchedule', 'Raspored', 'outlined small', 'timetable')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
 }
 function motionToggle(inside = false) {
   const on = !!(inside ? onboarding.prefs : db).reduceMotion;
@@ -8799,6 +9116,7 @@ function checkSchool(o,ok,id,ids){
   if(o.school===undefined)o.school=schoolDefaults();
   if(o.homework===undefined)o.homework=[];
   const s=o.school;
+  ok(s && (s.bells82===undefined || validBells82(s.bells82)));
   ok(s&&valid(s.anchor)&&asDate(s.anchor).getDay()===1&&typeof s.senior==='boolean'&&typeof s.holidays==='boolean'&&(s.last===''||valid(s.last))&&Number.isInteger(s.load)&&s.load>=2&&s.load<=10);
   ok(Array.isArray(s.exceptions)&&s.exceptions.length<=90&&s.exceptions.every(valid));
   ok(Array.isArray(o.homework)&&o.homework.length<=750);
@@ -8806,7 +9124,9 @@ function checkSchool(o,ok,id,ids){
     ok(hw&&id(hw.id)&&!ids.has(hw.id)&&typeof hw.name==='string'&&clean(hw.name)&&hw.name.length<=100&&valid(hw.date)&&typeof hw.text==='string'&&clean(hw.text)&&hw.text.length<=600&&typeof hw.done==='boolean');
     ids.add(hw.id);
   }
-  for(const l of o.lessons){if(l.week===undefined)l.week='*';ok(['A','B','*'].includes(l.week))}
+  for(const l of o.lessons){
+    ok(l.slot82===undefined||Number.isInteger(l.slot82)&&l.slot82>=0&&l.slot82<=14);
+    if(l.week===undefined)l.week='*';ok(['A','B','*'].includes(l.week))}
 }
 function endOfTerm(year=schoolYear()){
   const s=db.school, y=academicDates[year];
@@ -8880,12 +9200,14 @@ function lessonPreview(){
   const l=nextLesson();
   if(!l)return '';
   const end=asDate(l.date);end.setHours(0,l.active?l.to:l.from,0,0);
-  const title=l.active?'U tijeku':!l.n?'Sljedeći sat':l.n===1?'Sutra':l.n<7?classWeekdays[l.day]:fmt(l.date,'axis')+'.';
+  const previous=lessonsOn(l.date).filter(x=>x.to<=l.from).at(-1);
+  const onBreak=!l.n&&!l.active&&largeBreak82(previous,l)&&nowMinutes()>=previous.to;
+  const title=l.active?'U tijeku':onBreak?'Veliki odmor':!l.n?'Sljedeći sat':l.n===1?'Sutra':l.n<7?classWeekdays[l.day]:fmt(l.date,'axis')+'.';
   const next=lessonsOn(l.date).find(x=>x.from>=l.to);
   const rest=next?next.from-l.to:0;
   return `<button type="button" class="periodBanner full bellBanner" data-do="schedule:${l.day}:${weekLetter(l.date)}">
   <span class="row">${avatar(l.name)}<span class="grow"><strong class="periodName">${esc(l.name)}</strong><span class="sub">${timeText(l.from)} – ${timeText(l.to)}${l.room?' · '+esc(l.room):''}</span></span><span class="lessonEta">${title}</span></span>
-  <span class="between bellText"><b ${!l.n?`data-bell="${end.getTime()}" data-active="${+l.active}"`:''}>${!l.n?'Vrijeme do zvona':fmt(l.date,'long')}</b><span>${l.active&&rest>0?'Odmor '+rest+' min':l.active&&!next?'Zadnji sat':'Tjedan '+weekLetter(l.date)}</span></span></button>`
+  <span class="between bellText"><b ${!l.n?`data-bell="${end.getTime()}" data-active="${+l.active}"`:''}>${!l.n?'Vrijeme do zvona':fmt(l.date,'long')}</b><span>${l.active&&rest>0?(largeBreak82(l,next)?'Veliki odmor ':'Odmor ')+rest+' min':l.active&&!next?'Zadnji sat':'Tjedan '+weekLetter(l.date)}</span></span></button>`
 }
 function dueWork(d){return db.homework.filter(h=>!h.done&&(!d||h.date===d)).sort((a,b)=>a.date.localeCompare(b.date))}
 function hwLine(h){
@@ -9799,7 +10121,162 @@ function schoolCells(plan,box){
 
 
 
-function parseTimetable(text,first=480,duration=45,rest=5,after=0,longRest=15){
+/* Satnica pripada aktivnom školskom profilu. Vremena su u minutama od ponoći. */
+function defaultBells82(){
+  return db.school?.bells82||{first:480,duration:45,rest:5,pauses:[]};
+}
+function validBells82(v){
+  const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+  return !!v&&int(v.first,0,1439)&&int(v.duration,10,120)&&v.first+v.duration<1440&&
+    int(v.rest,0,60)&&Array.isArray(v.pauses)&&v.pauses.length<=13&&
+    v.pauses.every(p=>p&&int(p.after,1,13)&&int(p.minutes,1,90))&&
+    new Set(v.pauses.map(p=>p.after)).size===v.pauses.length;
+}
+function period82(v,n){
+  const from=v.first+(n-1)*(v.duration+v.rest)+v.pauses.reduce((t,p)=>t+(n>p.after?p.minutes-v.rest:0),0);
+  return {from,to:from+v.duration};
+}
+function periods82(v){
+  return Array.from({length:14},(_,i)=>({number:i+1,...period82(v,i+1)})).filter(s=>s.to<1440);
+}
+function range82(v){return timeText(v.from)+' – '+timeText(v.to)}
+function slotFor82(l,v){
+  if(l.slot82!==undefined)return l.slot82;
+  return periods82(v).find(p=>p.from===l.from&&p.to===l.to)?.number||0;
+}
+function bellFields82(importing){
+  const v=defaultBells82();
+  return `<div id="bells81" class="form bell82">
+   <div class="between"><h3>Satnica</h3>${I('bell7',18,'dim')}</div>
+   <div class="grid">${field('Prvi sat','start',timeText(v.first),'type="time" required')}
+    ${importing?weekSelect('*'):field('Trajanje sata (min)','duration',v.duration,'type="number" inputmode="numeric" min="10" max="120" required')}</div>
+   <div class="grid">
+    ${importing?field('Trajanje sata (min)','duration',v.duration,'type="number" inputmode="numeric" min="10" max="120" required'):''}
+    ${field('Mali odmor (min)','rest',v.rest,'type="number" inputmode="numeric" min="0" max="60" required')}
+    ${importing?'':'<p class="hint">Vrijedi nakon svakog sata osim kad odrediš veliki odmor.</p>'}
+   </div>
+   <div class="long82">
+    <div class="between"><strong>Veliki odmori</strong><span class="dim" id="pauseCount82"></span></div>
+    <div id="pauses82"></div>
+    <button type="button" class="btn outlined full" id="plusPause82">${I('plus',17)} Dodaj veliki odmor</button>
+    <p class="hint">Veliki odmor zamjenjuje mali. Upiši ukupno trajanje svakog odmora.</p>
+   </div>
+   <details class="preview82" ${importing?'':'open'}>
+    <summary>${I('timetable',18)}<span>Pregled satnice</span>${I('down',15)}</summary>
+    <div id="slots82"></div>
+   </details>
+   ${importing?'<p class="hint">Za sate bez vremena koristimo ovu satnicu. Spremit ćemo je s rasporedom za buduće unose.</p>':''}
+   </div>`;
+}
+function bindBells82(f,onChange){
+  const el=f.querySelector('#bells81'),rows=el.querySelector('#pauses82'),add=el.querySelector('#plusPause82');
+  const list=()=>Array.from(rows.children);
+  function read(){
+    const v={first:timeNumber(f.elements.start.value),duration:f.elements.duration.valueAsNumber,rest:f.elements.rest.valueAsNumber,
+      pauses:list().map(r=>({after:+r.querySelector('select').value,minutes:r.querySelector('input').valueAsNumber})).sort((a,b)=>a.after-b.after)};
+    return validBells82(v)?v:null;
+  }
+  function paint(notify=true){
+    const used=list().map(r=>+r.querySelector('select').value);
+    list().forEach((row,i)=>{
+      const sel=row.querySelector('select');
+      for(const option of sel.options)option.disabled=used.includes(+option.value)&&sel.value!==option.value;
+      row.querySelector('button').setAttribute('aria-label','Ukloni veliki odmor nakon '+sel.value+'. sata');
+    });
+    add.hidden=used.length===13;
+    el.querySelector('#pauseCount82').textContent=used.length||'';
+    const v=read();
+    const periods=v?periods82(v):[];
+    el.querySelector('#slots82').innerHTML=periods.length?periods.map((s,i)=>{
+      const p=v.pauses.find(p=>p.after===s.number),skip=p&&i<periods.length-1;
+      return `<div class="range82"><b>${s.number}.</b><span>${range82(s)}</span>${skip?`<em>${p.minutes} min odmora</em>`:''}</div>`;
+    }).join(''):'<p class="hint red">Provjeri početak, trajanje sata i odmore.</p>';
+    if(notify)onChange(v);
+  }
+  function row(p){
+    const line=document.createElement('div');
+    line.className='bellRow82';
+    line.innerHTML=`<label class="field">Nakon sata<select name="after">${Array.from({length:13},(_,i)=>`<option value="${i+1}" ${i+1===p.after?'selected':''}>Nakon ${i+1}. sata</option>`).join('')}</select></label>
+       ${field('Traje (min)','long',p.minutes,'type="number" min="1" max="90" required inputmode="numeric"')}
+       <button type="button" class="icon quiet" title="Ukloni odmor">${I('close',17)}</button>`;
+    line.querySelector('button').onclick=()=>{line.remove();paint();add.focus({preventScroll:true})};
+    rows.append(line);
+  }
+  for(const p of defaultBells82().pauses)row(p);
+  add.onclick=()=>{
+    const used=list().map(r=>+r.querySelector('select').value);
+    const after=[2,4,6,8,10,12,1,3,5,7,9,11,13].find(n=>!used.includes(n));
+    if(!after)return;
+    row({after,minutes:15});paint();
+    rows.lastElementChild.scrollIntoView({block:'nearest'});
+  };
+  el.addEventListener('input',()=>paint());
+  el.addEventListener('change',()=>paint());
+  paint(false);
+  return read;
+}
+function bellChanges82(old,v){
+  const change=[],lessons=db.lessons.map(l=>{
+    const slot82=slotFor82(l,old);
+    if(!slot82)return l;
+    const updated={...l,slot82,...period82(v,slot82)};
+    if(l.from!==updated.from||l.to!==updated.to)change.push({l,updated});
+    return updated;
+  });
+  const invalid=change.find(x=>x.updated.to>=1440);
+  const conflict=change.find(x=>lessons.some(w=>overlaps(w,x.updated)));
+  const issue=invalid?'Neki sati završavaju nakon kraja dana. Provjeri početak i odmore.':conflict?
+    classWeekdays[conflict.l.day]+' · '+conflict.l.name+' se preklapa s drugim satom. Provjeri vremena ili isključi promjenu postojećih sati.':'';
+  return {change,lessons,issue};
+}
+function schoolBells82(day){
+  const old=defaultBells82();
+  show('Satnica i odmori',`<form id="schoolBells82" class="form v16">
+    ${bellFields82(false)}
+    ${db.lessons.length?`<label class="row follow82"><input type="checkbox" name="apply"><span>Prilagodi i postojeće sate</span></label>
+      <p class="hint">Promjena vrijedi za oba tjedna. Sati s ručno upisanim vremenom ostaju isti. Za starije zapise predlažemo samo one koji točno odgovaraju prethodnoj satnici.</p>
+      <div id="shifts82" hidden></div>`:''}
+    <p class="hint">Bez promjene postojećih sati satnica vrijedi za buduće unose u ovom školskom profilu.</p>
+    <div class="err" role="alert"></div><button class="btn primary" type="submit">Spremi satnicu</button>
+    ${link('schedule:'+(day??'')+':'+shownWeek,'Raspored sati','back')}
+  </form>`);
+  const f=$('#schoolBells82'),apply=f.elements.apply,summary=$('#shifts82');
+  const preview=v=>{
+    f.querySelector('.err').textContent='';
+    if(!summary)return;
+    summary.hidden=!apply.checked||!v;
+    if(summary.hidden)return;
+    const {change,issue}=bellChanges82(old,v);
+    summary.innerHTML=`<strong>${change.length?'Broj promjena · '+change.length:'Nema promjena postojećih sati.'}</strong>${issue?`<p class="hint red">${esc(issue)}</p>`:''}
+      ${change.map(({l,updated:u})=>`<div><b>${classWeekdays[l.day]} · ${esc(l.name)} ${l.week==='*'?'':' · '+l.week}</b><span>${range82(l)} → ${u.to<1440?range82(u):'Ne stane u dan'}</span></div>`).join('')}`;
+  };
+  const read=bindBells82(f,preview);
+  if(apply)apply.onchange=()=>preview(read());
+  f.onsubmit=e=>{
+    e.preventDefault();e.stopPropagation();
+    const v=read();
+    if(!v)return errorForm('Provjeri satnicu. Za svaki veliki odmor odaberi drugi sat i trajanje do 90 minuta.');
+    const {lessons,issue}=bellChanges82(old,v);
+    if(apply?.checked&&issue)return errorForm(issue);
+    snapshot();
+    if(apply?.checked)db.lessons=lessons;
+    else for(const l of db.lessons)if(l.slot82===undefined)l.slot82=slotFor82(l,old);
+    db.school.bells82=v;
+    changed('Satnica je spremljena.',true);
+    if(day!==undefined)timetable(day);
+  };
+}
+
+function largeBreak82(before,after){
+  if(!before||!after||before.day!==after.day)return null;
+  const v=defaultBells82();
+  return v.pauses.find(p=>period82(v,p.after).to===before.to&&after.from-before.to===p.minutes)||null;
+}
+
+
+
+function parseTimetable(text,first=480,duration=45,rest=5,pauses=[]){
+  const bells={first,duration,rest,pauses};
   const items=[],skips=[],counts=Array(7).fill(0);
   let current=-1;
   for(const row of text.split(/\r?\n/).map(x=>clean(x)).filter(Boolean)){
@@ -9816,14 +10293,14 @@ function parseTimetable(text,first=480,duration=45,rest=5,after=0,longRest=15){
     }
     const spans=[...raw.matchAll(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/g)].slice(0,2);
     const minute=m=>Number(m[1])*60+Number(m[2]);
-    const from=spans.length?minute(spans[0]):first+(number-1)*(duration+rest)+(after>0&&number>after?longRest-rest:0);
+    const from=spans.length?minute(spans[0]):period82(bells,number).from;
     const to=spans.length>1?minute(spans[1]):from+duration;
     raw=clean(raw.replace(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/g,'').replace(/^[ |,.;:–—-]+|[ |,.;:–—-]+$/g,''));
     const [name,room='']=raw.split(/\s*(?:\||;)\s*/);
     if(!name||!/\p{L}/u.test(name)||name.length>100||room.length>45||to<=from||to>=1440||from<0||!Number.isInteger(from)||!Number.isInteger(to)){
       skips.push(row);continue;
     }
-    items.push({name,room,day:current,from,to,guess:spans.length<2,number:spans.length&&!slot?null:number});
+    items.push({name,room,day:current,from,to,slot82:spans.length||number<1||number>14?0:number,guess:spans.length<2,number:spans.length&&!slot?null:number});
     counts[current]=Math.max(counts[current],number);
   }
   return {items,skips}
@@ -9852,16 +10329,13 @@ function importSchedule(){
     <div id="plainArea" class="form">
     <label class="field">Ili zalijepi raspored<textarea name="source" rows="4" maxlength="16000" spellcheck="false" placeholder="Pon 08:00 – 08:45 Hrvatski | 12&#10;Uto #2 Matematika&#10;Uto #3 Matematika"></textarea></label>
     <p class="hint">Svaki sat upiši u novi redak. Ako je prvi slobodan, počni s #2. Broj sata čuva praznine.</p></div>
-    <div id="bells81" class="form"><h3>Satnica</h3>
-    <div class="grid">${field('Prvi sat','start','08:00','type="time" required')}${weekSelect('*')}</div>
-    <div class="grid">${field('Trajanje (min)','duration',45,'type="number" inputmode="numeric" min="10" max="120" required')}${field('Odmor (min)','rest',5,'type="number" inputmode="numeric" min="0" max="60" required')}</div>
-    <div class="grid"><label class="field">Veliki odmor<select name="after"><option value="0">Bez velikog</option>${Array.from({length:10},(_,i)=>`<option value="${i+1}">Nakon ${i+1}. sata</option>`).join('')}</select></label>${field('Traje (min)','long',15,'type="number" inputmode="numeric" min="1" max="90" disabled required')}</div>
-    <p class="hint">Za sate bez upisanog vremena koristimo ove postavke. Provjeri početak smjene i odmore.</p></div>
+    ${bellFields82(true)}
     <div class="err" role="alert"></div><button class="btn primary" type="submit">Provjeri raspored</button><div id="lessonReview" class="form"></div></form>`);
   const f=$('#schedulePhoto'),out=$('#lessonReview'),area=$('#rowArea'),plain=$('#plainArea'),input=$('#sourceFile'),status=$('#sourceStatus'),source=f.elements.source;
   let plan=null,active=-1,box=null,cells=[],selected=-1,aliases={},edits={},backupText='';
   const submit=f.querySelector('button[type=submit]');
   const dirty=()=>{out.replaceChildren();f.querySelector('.err').textContent=''};
+  const readBells=bindBells82(f,dirty);
   const assigned=c=>c.parts.filter(v=>v.code&&v.score>=.74&&classCodes[v.code]).map(v=>v.code).join('/');
   const label=(c,i)=>edits[i]??aliases[assigned(c)]??displaySubject(assigned(c));
   const unresolved=(c,i)=>!(i in edits)&&c.parts.some(p=>!p.code||p.score<.74||p.uncertain);
@@ -10006,7 +10480,6 @@ function importSchedule(){
     }finally{input.disabled=submit.disabled=false;input.value=''}
   };
   f.oninput=e=>{
-    if(e.target===f.elements.after)f.elements.long.disabled=!+f.elements.after.value;
     if(!out.contains(e.target)&&e.target.id!=='allSlots')dirty();
   };
   f.onsubmit=e=>{
@@ -10024,7 +10497,9 @@ function importSchedule(){
       }
       sourceText=cells.map((c,i)=>label(c,i)?`${classWeekdays[c.day]} #${c.slot} ${label(c,i)}`:'').filter(Boolean).join('\n');
     }
-    const {items:parsed,skips}=parseTimetable(sourceText,timeNumber(fd.get('start')),+fd.get('duration'),+fd.get('rest'),+fd.get('after'),+fd.get('long'));
+    const bells=readBells();
+    if(!bells)return errorForm('Provjeri početak, trajanje sata i odmore. Odaberi drugi sat za svaki veliki odmor.');
+    const {items:parsed,skips}=parseTimetable(sourceText,bells.first,bells.duration,bells.rest,bells.pauses);
     const items=[...new Map(parsed.map(v=>[JSON.stringify([v.day,v.from,v.to,norm(v.name),norm(v.room)]),v])).values()];
     if(!items.length||items.length>150)return errorForm('Provjeri dane i predmete. U jednom uvozu možeš dodati do 150 sati.');
     if(plan&&skips.length)return errorForm('Neki sati ne stanu u dan. Provjeri trajanje i vrijeme početka smjene.');
@@ -10062,12 +10537,16 @@ function importSchedule(){
       for(const [i,l] of items.entries()){
         if(!f.elements['take'+i].checked)continue;
         const v=read(i);
+        v.slot82=v.from===l.from&&v.to===l.to?l.slot82:0;
         if(!v.name||v.from<0||v.to<=v.from||v.to>=1440)return fail(title(l)+' · Provjeri naziv i vrijeme.');
         if([...db.lessons,...add].some(w=>overlaps(w,v)))return fail(title(l)+' · '+v.name+' se preklapa s drugim satom. Promijeni vrijeme ili ukloni oznaku.');
         add.push(v);
       }
       if(!add.length||add.length+db.lessons.length>150)return fail('Odaberi barem jedan sat. Ukupno je moguće imati 150 sati.');
-      snapshot();db.lessons.push(...add);changed('Broj dodanih sati · '+add.length,true);shownWeek=add[0].week==='*'?weekLetter():add[0].week;timetable(add[0].day);
+      snapshot();
+      const old=defaultBells82();
+      for(const l of db.lessons)if(l.slot82===undefined)l.slot82=slotFor82(l,old);
+      db.school.bells82=bells;db.lessons.push(...add);changed('Broj dodanih sati · '+add.length,true);shownWeek=add[0].week==='*'?weekLetter():add[0].week;timetable(add[0].day);
     };
   };
 }
@@ -10241,7 +10720,7 @@ function agendaFile(){
 }
 
 
-const version8='1.8.1';
+const version8='1.8.2';
 const hub8={a:null,socket:null,ok:false,num:1,stamp:0,token:'',retry:0,busy:false,changed:false,pending:false,signal:'',people:null,offset:0,seq:0};
 function resetLive8(){
   const s=hub8.socket;
@@ -11110,10 +11589,11 @@ function maybeWhats8(){
 function news8(auto=false){
  if(auto)noteVisit();
  show('Novo u '+version8,`<div class="form studio8" id="news8">
- <div class="spot8">${I('timetable',32)}<h3>Raspored po razredima</h3><p>Odaberi redak na slici školskog rasporeda. Pregledaj kratice, slobodne sate i izborne predmete prije spremanja.</p></div>
- <div class="card">${menu('scanSchedule','scan','Učitaj raspored','Fotografija, PDF ili tekstualna datoteka')}
- ${menu('schedule','timetable','Moj raspored','Sati i smjene po danima')}</div>
- <p class="hint">Možeš podesiti veliki odmor. Ranije upisani sati ostaju spremljeni. Donja navigacija na mobitelu sada ima vlastiti prostor.</p>
+ <div class="spot8">${I('tune',32)}<h3>Novi Liquid Glass</h3><p>Prozirne kartice, svjetliji rubovi i pomična oznaka u donjoj traci. Svoj izgled možeš promijeniti kad god želiš.</p></div>
+ <div class="card">${menu('custom7','tune','Izgled i personalizacija','Odaberi Liquid Glass ili neki drugi izgled')}
+ ${menu('bells82','timetable','Satnica i odmori','Namjesti trajanje svakog velikog odmora')}
+ ${menu('scanSchedule','scan','Učitaj raspored','Fotografija, PDF ili tekstualna datoteka')}</div>
+ <p class="hint">Satnicu možeš spremiti za buduće unose. Ako želiš prilagoditi postojeće sate, prije spremanja provjeri predložene promjene.</p>
  ${btn('finishNews8','Nastavi','primary full')}</div>`);
 }
 function localAction8(k,a,b){
@@ -11186,6 +11666,7 @@ function validatePersonal(o,ok){
   for(const k of order)if(!p.order.includes(k)){if(k==='team8')p.order.splice(p.order.indexOf('shortcuts')+1,0,k);else p.order.push(k)}
   ok(p.hidden.length<order.length&&typeof p.greet==='boolean'&&typeof p.celebrate==='boolean'&&typeof p.nickname==='string'&&p.nickname.length<=40);
   ok([paperNames,graphNames,transitionNames].every((v,i)=>typeof p[['paper','graph','motion'][i]]==='string'&&Object.hasOwn(v,p[['paper','graph','motion'][i]])));
+  ok(p.glass82===undefined||['clear','regular','frost'].includes(p.glass82));
   ok(Number.isInteger(p.gift)&&p.gift>=-1&&p.gift<gifts.length);
   for(const key of Object.keys(mediaLimits)){
     const data=p[key==='paper'?'wall':key];
@@ -11647,6 +12128,7 @@ function editImages(){
 function applyPersonal(root,settings){
   const p=db.personal,custom=!onboarding&&activeGift();
   root.dataset.motion7=p.motion;
+  root.dataset.glass82=p.glass82||'regular';
   root.dataset.gift7=custom?custom[4]:'';
   root.dataset.wall=p.paper;
   if(p.paper==='own'&&p.wall)root.style.setProperty('--my-photo',`url("${p.wall}")`);else root.style.removeProperty('--my-photo');
@@ -12167,6 +12649,7 @@ function nav() {
     </nav>
     <div class="sidefoot">${webInstall() ? item('install', 'mobilePhone', 'Za mobitel') : ''}${desktop ? '' : item('windows', 'windows', 'Za Windows')}${item('go:upload', 'upload', 'Učitaj podatke')}${item('go:settings', 'settings', 'Postavke')}
     <button class="identity row" data-do="account" title="${esc(accountTitle())}">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><small class="ellipsis" ${account?.cloud ? 'data-sync-text' : ''}>${esc(accountType())}</small></span>${I('chevrons', 16, 'dim')}</button></div>`;
+  $('#dock').style?.setProperty('--spot82',Math.max(0,Object.keys(routes).filter(k=>k!=='upload').indexOf(page)));
   $('#dock').innerHTML = Object.entries(routes)
     .filter(([k]) => k !== 'upload')
     .map(
@@ -12183,7 +12666,7 @@ function render() {
   const st = summarize(),
     home = page === 'home',
     title = page === 'tools' ? toolNames[tool] || 'Alati' : routes[page][0];
-  document.title = title + ' · MojDnevnik 1.8.1';
+  document.title = title + ' · MojDnevnik 1.8.2';
   const date = fmt(today(), 'long');
   const label = db.demo
     ? `<button class="demoTag" data-do="go:upload" title="Otvori uvoz podataka">Primjer ${I('down', 12)}</button>`
@@ -12595,8 +13078,12 @@ function graphInk(xy,bottom,color,fill){
   const path=style==='area'&&fill!=='var(--tint)'?curve(xy):xy.map(([x,y],i)=>i?style==='steps'?`H${x}V${y}`:`L${x} ${y}`:`M${x} ${y}`).join(' ');
   return (style==='area'?`<path fill="${fill}" d="${path} L${last[0]} ${bottom} L${first[0]} ${bottom}Z"/>`:'')+`<path d="${path}" stroke="${color}" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.45" fill="none"/>`;
 }
+function glassSelector82(){
+  return `<div class="glassSelector82"><h3>Prozirnost stakla</h3>${segments([['glass82:clear','Bistro'],['glass82:regular','Srednje'],['glass82:frost','Matirano']],'glass82:'+(db.personal.glass82||'regular'))}</div>`;
+}
 function customization(){
   show('Izgled i personalizacija',`<div class="form v16">
+    <div id="looks82" class="studyBlock"><h3>Stil prikaza</h3>${lookPicker(db)}${glassSelector82()}</div>
     <div class="card">${menu('layout7','board7','Početni zaslon','Vidljivost i redoslijed kartica')}${menu('media7','photo7','Moje slike i pozdrav','Profilna slika, naslovna slika i pozadina')}${menu('subjects7','palette','Izgled predmeta','Ikone i boje predmeta')}${menu('rewards:gifts','medal7','Posebne teme','Otključaj ih učenjem')}</div>
     <div class="studyBlock"><h3>Grafovi prosjeka</h3><div class="graphs7">${graphButtons()}</div></div>
     <div class="studyBlock"><label class="field">Prijelaz među stranicama<select id="transition7">${Object.entries(transitionNames).map(([k,label])=>`<option value="${k}" ${db.personal.motion===k?'selected':''}>${label}</option>`).join('')}</select></label>
@@ -13596,9 +14083,11 @@ function timetable(chosen) {
   if(!['A','B'].includes(shownWeek))shownWeek=chosen===undefined||chosen===''?weekLetter(nextLesson()?.date||today()):weekLetter();
   const items=lessonsFor(day,shownWeek), minute=nowMinutes();
   const current=dow(today())===day&&weekLetter()===shownWeek&&!offDay(today());
-  const rows=items.map(l=>{
+  const rows=items.map((l,i)=>{
     const cur = current && l.from<=minute && minute<l.to;
-    return `<button class="lessonLine${cur?' current':''}" type="button" data-do="lesson:${day}:${l.id}">
+    const prev=items[i-1],rest=largeBreak82(prev,l);
+    const gap=rest?`<div class="recess82"><time>${timeText(prev.to)} – ${timeText(l.from)}</time><span>Veliki odmor · ${rest.minutes} min</span></div>`:'';
+    return `${gap}<button class="lessonLine${cur?' current':''}" type="button" data-do="lesson:${day}:${l.id}">
       <span class="times">${timeText(l.from)}<small>${timeText(l.to)}</small></span>${avatar(l.name)}
       <span class="grow"><strong>${esc(l.name)}</strong><span class="sub">${cur?'U tijeku · ':''}${esc(l.room||'Bez učionice')} · ${l.week==='*'?'Svaki tjedan':l.week}</span></span>${I('right',16,'dim')}</button>`;
   }).join('');
@@ -13606,6 +14095,7 @@ function timetable(chosen) {
     ${db.demo ? '<p class="hint">Uređuješ primjer dnevnika. Za svoj raspored prvo odaberi '+link('clear','Kreni bez primjera')+'.</p>' : ''}
     ${segments([['weekTab:A:'+day,'Tjedan A'],['weekTab:B:'+day,'Tjedan B']],'weekTab:'+shownWeek+':'+day)}
     <div class="between"><span class="hint">Sada je tjedan ${weekLetter()}</span>${link('school','Postavke','tune')}</div>
+    <div class="card bellShortcut82">${menu('bells82:'+day,'bell7','Satnica i odmori',timeText(defaultBells82().first)+' · Sat traje '+defaultBells82().duration+' min'+(defaultBells82().pauses.length?' · '+defaultBells82().pauses.length+' '+word(defaultBells82().pauses.length,'veliki odmor','velika odmora','velikih odmora'):''))}</div>
     <div class="dayTabs">${classWeekdays.map((x,i)=>`<button type="button" title="${x}" aria-label="${x}" class="${lessonsFor(i,shownWeek).length?'hasClass':''}" aria-pressed="${i===day}" data-do="schedule:${i}:${shownWeek}">${['Pon','Uto','Sri','Čet','Pet','Sub','Ned'][i]}</button>`).join('')}</div>
     <div class="between"><h3>${classWeekdays[day]}${current?' · danas':''}</h3>${ic('lesson:'+day,'plus','Dodaj sat','sm pale')}</div>
     ${rows?`<div>${rows}</div>`:`<div class="empty"><div class="avatar">${I('timetable')}</div><h3>Nema upisanih sati</h3><p>Odaberi ponavljanje za oba tjedna ili samo za A ili B.</p></div>`}
@@ -13615,27 +14105,40 @@ function timetable(chosen) {
 function editLesson(day,id) {
   const d=Number(day), old=db.lessons.find(l=>l.id===id);
   if (!Number.isInteger(d)||d<0||d>6||(id&&!old)) return;
-  const list=lessonsFor(d,shownWeek||weekLetter()), start=old?.from ?? Math.min(1380,(list.at(-1)?.to??475)+5);
+  const plan=defaultBells82(),slots=periods82(plan),last=lessonsFor(d,shownWeek||weekLetter()).at(-1);
+  const oldSlot=old&&slots.find(p=>p.from===old.from&&p.to===old.to&&slotFor82(old,plan)===p.number);
+  const suggest=old?oldSlot:last?slots.find(p=>p.from>=last.to):slots[0];
+  const start=old?.from??suggest?.from??Math.min(1439-plan.duration,(last?.to??plan.first)+plan.rest);
   const names=[...new Set([...db.subjects.map(s=>s.name),...db.lessons.map(l=>l.name)])].filter(x=>x.length<=100);
   show(old?'Uredi sat':'Novi sat',`<form class="form" id="lessonForm">
     <label class="field">Dan<select name="day">${classWeekdays.map((n,i)=>`<option value="${i}" ${i===d?'selected':''}>${n}</option>`).join('')}</select></label>
     ${field('Predmet','name',old?.name||'','list="classNames" maxlength="100" required placeholder="Npr. Matematika" autocomplete="off"')}
     <datalist id="classNames">${names.map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist>
-    <div class="grid">${field('Početak','from',timeText(start),'type="time" required')}${field('Završetak','to',timeText(old?.to??(start+45)),'type="time" required')}</div>
+    <label class="field">Sat po rasporedu<select name="slot82"><option value="0">Ručno vrijeme</option>${slots.map(p=>`<option value="${p.number}" ${suggest?.number===p.number?'selected':''}>${p.number}. sat · ${range82(p)}</option>`).join('')}</select></label>
+    <div class="grid">${field('Početak','from',timeText(start),'type="time" required')}${field('Završetak','to',timeText(old?.to??(start+plan.duration)),'type="time" required')}</div>
     ${field('Učionica','room',old?.room||'','maxlength="45" placeholder="Nije obvezno"')}
     ${weekSelect(old?.week||(db.lessons.some(l=>l.week!=='*')?shownWeek:'')||'*')}<div class="err" role="alert"></div>
     <button class="btn primary" type="submit">Spremi sat</button>
     <div class="between">${link('schedule:'+d+':'+shownWeek,'Natrag','back')}${old?btn('dropLesson:'+old.id,'Izbriši sat','quiet danger','trash'):''}</div></form>`);
   const form=$('#lessonForm');
+  const slotSelect=form.elements.slot82;
+  slotSelect.onchange=()=>{
+    const p=slots.find(p=>p.number===+slotSelect.value);
+    if(p){form.elements.from.value=timeText(p.from);form.elements.to.value=timeText(p.to)}
+  };
+  form.elements.from.oninput=form.elements.to.oninput=()=>{slotSelect.value='0'};
   form.elements.from.onchange=()=>{
     const n=timeNumber(form.elements.from.value);
-    if (!old&&n>=0&&n+45<1440)form.elements.to.value=timeText(n+45);
+    if (!old&&n>=0&&n+plan.duration<1440)form.elements.to.value=timeText(n+plan.duration);
   };
   form.onsubmit=e=>{
     e.preventDefault();e.stopPropagation();
     const fd=new FormData(form);
     const item={id:old?.id||uid(),week:fd.get('week'),day:+fd.get('day'),name:clean(fd.get('name')),room:clean(fd.get('room')),
       from:timeNumber(fd.get('from')),to:timeNumber(fd.get('to'))};
+    const p=slots.find(p=>p.number===+fd.get('slot82'));
+    item.slot82=p&&p.from===item.from&&p.to===item.to?p.number:0;
+    if(!oldSlot&&old?.slot82&&old.from===item.from&&old.to===item.to&&!p)item.slot82=old.slot82;
     if (!item.name || item.from<0 || item.to<=item.from) return errorForm('Upiši predmet i vrijeme završetka nakon početka sata.');
     if (!old && db.lessons.length>=150)return errorForm('Raspored može sadržavati do 150 sati.');
     if (db.lessons.some(l=>overlaps(l,item))) return errorForm('U to vrijeme već imaš sat. Provjeri početak i završetak.');
@@ -14381,7 +14884,7 @@ function settingsPage() {
   return `<div class="two"><div class="stack">${accountEntry()}
     ${settings8()}
     <div class="card settingsNew7">${menu('custom7','palette','Izgled i personalizacija','Slike, ikone, grafovi i prijelazi') }${menu('layout7','board7','Početni zaslon','Premjesti ili sakrij kartice')}${menu('noticeSettings','bell7','Obavijesti i podsjetnici','Vrijeme, ispiti i obavijesti na uređaju')}${menu('rewards','medal7','Moj napredak','Izazovi, medalje i teme')}${desktop?menu('pin7','mini7','Mini prozor','Fokus iznad ostalih prozora'):''}</div>
-    <div class="card">${menu('school','cap','Školski kalendar','Praznici, završetak nastave i A/B tjedni')}${menu('calendarSync','calendar','Google kalendar','Poveži i sinkroniziraj obveze')}</div><div class="card">${menu('setup', 'tune', 'Postavi dnevnik', 'Cilj, učenje, izgled i uvoz ocjena')}${menu('guide', 'guide', 'Vodič kroz aplikaciju', 'Upoznaj glavne funkcije u šest koraka')}${menu('daily', 'timer', 'Ritam učenja', sessionMin() + ' min po intervalu · ' + dayCount() * sessionMin() + ' min dnevno')}</div><div class="card">${installEntry()}${downloadEntry()}${updateEntry()}</div><section class="panel">${heading('Izgled')}${segments(
+    <div class="card">${menu('school','cap','Školski kalendar','Praznici, završetak nastave i A/B tjedni')}${menu('bells82','bell7','Satnica i odmori','Početak smjene, trajanje sata i veliki odmori')}${menu('calendarSync','calendar','Google kalendar','Poveži i sinkroniziraj obveze')}</div><div class="card">${menu('setup', 'tune', 'Postavi dnevnik', 'Cilj, učenje, izgled i uvoz ocjena')}${menu('guide', 'guide', 'Vodič kroz aplikaciju', 'Upoznaj glavne funkcije u šest koraka')}${menu('daily', 'timer', 'Ritam učenja', sessionMin() + ' min po intervalu · ' + dayCount() * sessionMin() + ' min dnevno')}</div><div class="card">${installEntry()}${downloadEntry()}${updateEntry()}</div><section class="panel">${heading('Izgled')}${segments(
     [
       ['mode:graphite', 'Grafit'],
       ['mode:white', 'Bijeli'],
@@ -14389,10 +14892,10 @@ function settingsPage() {
       ['mode:system', 'Sustav'],
     ],
     'mode:' + db.mode
-  )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div><h3 class="lookLabel">Stil prikaza</h3>${lookPicker(db)}${motionToggle()}${btn('rewards:gifts',activeGift()?'Posebna tema · '+activeGift()[0]:'Posebne teme','pale full mt','medal7')}</section><div class="panel">${goals()}</div></div>
+  )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div><h3 class="lookLabel">Stil prikaza</h3>${lookPicker(db)}${glassSelector82()}${motionToggle()}${btn('rewards:gifts',activeGift()?'Posebna tema · '+activeGift()[0]:'Posebne teme','pale full mt','medal7')}</section><div class="panel">${goals()}</div></div>
  <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF, Excel, CSV, TSV i tekst') + menu('csvExport', 'table', 'Izvezi ocjene u CSV', 'Ocjene i bilješke za tablični prikaz'))}
  ${undatedExams()}${section('Sigurnosna kopija', menu('export', 'download', 'Izvezi JSON') + menu('restore', 'file', 'Uvezi JSON') + menu('reset', 'reset', 'Vrati početne postavke', 'Briše sve podatke i postavke.'))}
- <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.8.1</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
+ <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.8.2</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
 }
 // Datumi se računaju prema danu zapisa kako stara najava ne bi postala novi ispit.
 
@@ -15740,9 +16243,20 @@ function dispatch(action) {
     case 'prefLook':
       onboarding.prefs.look = +a;
       return refreshChoices(action);
+    case 'glass82':
+      if(!['clear','regular','frost'].includes(a))return;
+      db.personal.glass82=a;
+      appearance();
+      for(const el of $$('.glassSelector82 button')){
+        const chosen=el.dataset.do===action;
+        el.classList.toggle('on',chosen);el.setAttribute('aria-pressed',String(chosen));
+      }
+      save();
+      return;
     case 'look':
       db.look = +a;
       render();
+      if($('#looks82'))$('#looks82 .lookPicker').outerHTML=lookPicker(db);
       save();
       return;
     case 'schedule':shownWeek=b||'';return timetable(a);
@@ -15753,6 +16267,7 @@ function dispatch(action) {
     case 'radar':return analysisTab('subjects',+a);
     case 'wrapped':return wrapped(+a||0);
     case 'dailyPlan':return dayPlanDialog();
+    case 'bells82':return schoolBells82(a);
     case 'school':return schoolDialog();
     case 'schoolException':return toggleSchoolException(a);
     case 'agenda':return agenda(a);
@@ -16223,6 +16738,19 @@ function dispatch(action) {
   }
 }
 // Pokretanje
+// Odraz prati dodir samo dok je pritisnuta kartica.
+document.addEventListener('pointerdown',e=>{
+  const r=document.documentElement;
+  if(r.dataset.look!=='glass'||r.classList.contains('still')||r.dataset.motion7==='none'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const panel=e.target.closest('.workspace .section,.workspace .panel,.module7>.card,.workspace .growth7,.workspace .strip8');
+  if(!panel||typeof panel.animate!=='function')return;
+  const box=panel.getBoundingClientRect();
+  panel.style.setProperty('--px82',(e.clientX-box.left)+'px');
+  panel.style.setProperty('--py82',(e.clientY-box.top)+'px');
+  panel.classList.remove('reflect82');
+  requestAnimationFrame(()=>{if(panel.isConnected)panel.classList.add('reflect82')});
+},{passive:true});
+document.addEventListener('animationend',e=>{if(e.animationName==='glint82')e.target.classList.remove('reflect82')});
 document.addEventListener('click', (e) => {
   let b = e.target.closest('[data-do]');
   if (b && !b.disabled) {

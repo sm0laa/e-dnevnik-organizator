@@ -1,6 +1,6 @@
 # MojDnevnik
 
-**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8.1?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8.1)
+**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8.2?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8.2)
 
 Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi na mobitelu i računalu, bez obvezne registracije.
 
@@ -14,6 +14,14 @@ Pri prvom posjetu dodirni **Da, instaliraj** ili **Možda kasnije**. Ako presko�
 Prvi put otvori MojDnevnik preko nove ikone dok imaš internet. Nakon što se datoteke aplikacije spreme na uređaj, kao gost možeš pregledavati ocjene, uvoziti PDF, rješavati kartice i koristiti tajmer bez interneta. Za prijavu i sinkronizaciju potrebna je internetska veza.
 
 Ako već imaš ocjene kao gost, prije instalacije spremi kopiju u **Postavke → Izvezi JSON**. Ako se aplikacija otvori s praznim dnevnikom, u njoj odaberi **Uvezi JSON** i učitaj spremljenu kopiju. Ako koristiš mrežni račun, pričekaj da se završi sinkronizacija pa se u aplikaciji prijavi istim računom.
+
+## Što je novo u 1.8.2?
+
+U **Vremeniku → Raspored sati → Satnica i odmori** dodirni **Dodaj veliki odmor** za svaki veliki odmor u danu. Odaberi nakon kojeg je sata i upiši koliko ukupno traje. Svaki može trajati drukčije, a veliki odmor zamjenjuje mali. Ista satnica vrijedi za oba tjedna u školskom profilu.
+
+U pregledu odmah vidiš sva vremena. Ako želiš pomaknuti i već spremljene sate, označi **Prilagodi i postojeće sate** i pregledaj promjene prije spremanja.
+
+U **Postavkama → Izgled i personalizacija → Stil prikaza** odaberi **Liquid Glass**. Isprobaj prozirnost **Bistro**, **Srednje** ili **Matirano**. Kartice imaju prozirne rubove i tanke razdjelnike, a odabrana kartica na mobitelu ima pomičnu oznaku u donjoj traci.
 
 ## Što je novo u 1.8.1?
 
