@@ -21,8 +21,8 @@ jobs:
           set -euo pipefail
           xz -dc .github/izdanja/MojDnevnik-1.8.2.exe.xz > "$RUNNER_TEMP/MojDnevnik.exe"
           cd "$RUNNER_TEMP"
-          echo 'd94644a2551ec7a967b18faf8853c79b7a5c66bf3226861e117096e97e88e4be  MojDnevnik.exe' | sha256sum --check
-          test "$(git hash-object MojDnevnik.exe)" = '62eb237c0a32ecdd6e1de65289a3f1d99a636620'
+          echo 'ff6648ed16314f7e5124963bcdd14598990b12e73dac1f64b46fa8f5727c8c40  MojDnevnik.exe' | sha256sum --check
+          test "$(git hash-object MojDnevnik.exe)" = '449945345490b4101b2413d30a45163471d8f590'
       - name: Spremi provjerenu datoteku u isti repozitorij bez promjene grane
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,4 +33,4 @@ jobs:
           base64 -w0 MojDnevnik.exe > program.b64
           jq -n --rawfile content program.b64 '{content:$content,encoding:"base64"}' > program.json
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input program.json --jq .sha | tee provjera.txt
-          grep -Fx '62eb237c0a32ecdd6e1de65289a3f1d99a636620' provjera.txt
+          grep -Fx '449945345490b4101b2413d30a45163471d8f590' provjera.txt
