@@ -1,6 +1,6 @@
 # MojDnevnik
 
-**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.7?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.7)
+**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8)
 
 Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi na mobitelu i računalu, bez obvezne registracije.
 
@@ -15,7 +15,36 @@ Prvi put otvori MojDnevnik preko nove ikone dok imaš internet. Nakon što se da
 
 Ako već imaš ocjene kao gost, prije instalacije spremi kopiju u **Postavke → Izvezi JSON**. Ako se aplikacija otvori s praznim dnevnikom, u njoj odaberi **Uvezi JSON** i učitaj spremljenu kopiju. Ako koristiš mrežni račun, pričekaj da se završi sinkronizacija pa se u aplikaciji prijavi istim računom.
 
-## Što je novo u 1.7?
+## Što je novo u 1.8?
+
+### Kako učiti s prijateljima?
+
+1. Na Pregledu dodirni **Ekipa**. Prijavi se, odaberi nadimak i pošalji svoj kod prijatelju. U odjeljku **Prijatelji** prihvati njegov zahtjev. Za stvaranje novog koda dodirni **Novi kod**.
+2. U **Sobe → Nova soba** upiši naziv, odaberi **Pozovi** i dodaj prijatelja. Voditelj može pokrenuti zajedničko odbrojavanje i objaviti odabrane sate. U raspored se prenose nazivi, dani, vremena i tjedni A/B. Svatko sam bira koje će objavljene rasporede dodati u svoj dnevnik.
+3. Želiš se natjecati? Dovrši osobni fokus pa u sobi objavi svoj zbroj minuta od ponedjeljka. Rezultat možeš osvježiti ili povući. Za dnevnik s oglednim podacima natjecanje je isključeno.
+4. Iz zbirke kartica ili u **Primljeno → Pošalji** odaberi zadatak, kartice ili kviz. Prije slanja provjeri primatelja i sadržaj. Primljene pošiljke dostupne su 30 dana. **Podijeli rezultat** priprema tekst s odabranim brojem bodova, minuta ili točnih odgovora bez osobnih podataka iz dnevnika.
+
+Prijatelji vide nadimak i ono što im pošalješ. Članovi sobe vide nadimke, zajednički raspored i dobrovoljno objavljene rezultate. Ne dijeli ime škole ni osobne podatke. Već preuzete kopije ostaju kod primatelja. Profil za učenje možeš ukloniti zasebno dodirivanjem nadimka.
+
+### Kako voditi više dnevnika?
+
+- **Postavke → Školski profili** otvaraju do osam profila na jednom računu. Aktivni profil, sigurnosne kopije, ekipa i prostor za spremanje zajednički su svim uređajima na tom računu.
+- **Arhiva školskih godina** sprema odvojenu kopiju koja izostavlja fotografije profila. Prije početka nove godine možeš i izvesti cijeli dnevnik kao JSON.
+- **Povijest kopija** prikazuje do pet ručnih i pet automatskih kopija svih profila. Automatski se pri izmjeni sprema prethodno stanje, najviše jednom u 30 minuta. Gostu kopije ostaju na uređaju, a mrežnom korisniku na računu. Provjeri što vraćaš jer ćeš zamijeniti sve profile. Povijest možeš zasebno obrisati.
+- Otvorena aplikacija na mrežnom računu automatski učitava promjene s drugih uređaja. Otvoreni unos ima prednost. Ako dva uređaja istodobno uređuju podatke, prije odluke o zadržavanju kopije izvezi svoj JSON. **Prijavljeni uređaji** prikazuju aktivne prijave i vrijeme zadnje obnove.
+- **Zaključavanje** skriva prikaz aplikacije lokalnim PIN-om nakon ponovnog otvaranja, pet minuta neaktivnosti ili minute u pozadini. Na podržanim uređajima možeš uključiti potvrdu uređajem. PIN ne šifrira spremište. Spremi sigurnosnu kopiju i zapamti svoj PIN.
+
+### Ocjene, grafovi i izvještaji
+
+Pri ponovnom uvozu PDF-a u **Učitaj** pregledaj nove ocjene i moguće promjene. Već spremljeni retci automatski se preskaču. Uvoz je ručan. Lozinku za školu unosi samo na službenoj stranici [e-Dnevnika](https://ocjene.skole.hr/).
+
+Pod **Izgled i personalizacija** možeš izabrati šest prikaza grafova. Za preuzimanje A4 izvještaja odaberi **PDF**, označi predmete i razdoblje te odluči želiš li prikazati pojedinačne ocjene i vrijeme učenja. Potpis je opcionalan.
+
+Za popis novosti otvori **Postavke → Što je novo?**. U **Prijavi problem** pripremi i pregledaj tekst prije otvaranja GitHuba. Prijava je javna kad je objaviš. Izostavi osobne podatke.
+
+[Detalji izdanja 1.8](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8)
+
+## Iz verzije 1.7
 
 **Složi svoj Pregled.** Dodirni **Uredi početni zaslon** i odaberi koje od 17 kartica želiš vidjeti. Povuci ručicu prstom ili mišem, ili pomakni karticu strelicama. Na kraju odaberi **Spremi raspored**. Ako učiš za ispit, pokušaj staviti **Sljedeće ispite**, **Plan za danas** i **Fokus** na vrh.
 

@@ -1,17 +1,24 @@
-# Supabase za MojDnevnik 1.7
+# Supabase za MojDnevnik 1.8
 
-Objavljena aplikacija koristi Supabase Auth i jednu tablicu za mrežne dnevnike. Ako koristiš službeno izdanje, samo otvori **Prijava** u aplikaciji. Ove su upute za postavljanje vlastite instance.
+Za mrežne funkcije koristi se Supabase Auth i baza projekta. Aplikaciju kao gost možeš koristiti i bez postavljanja baze.
 
-Za nadogradnju s 1.4, 1.5 ili 1.6 ne mijenjaš tablice, pravila pristupa ili povratne adrese. Tjedni A i B, zadaće, školski kalendar, identifikator Google kalendara i kartice dio su istog dokumenta.
+## Nadogradnja s 1.7
 
-U 1.7 klijent automatski dopunjava stare zapise zadanim postavkama. Redoslijed kartica, postavke podsjetnika, komprimirane slike i izgled profila dio su dokumenta korisnika. Za mrežni račun slike se prenose nakon spremanja. XP, medalje i niz izračunavaju se iz dnevnika. Dopuštenje uređaja i evidencija prikazanih obavijesti ostaju lokalno. Za podsjetnike se ne registriraju pretplate na poslužitelju.
+Jednom primijeni [SQL za 1.8](20261220211359_mojdnevnik_v18_study_groups.sql) u projektu u kojem već postoji tablica dnevnika iz verzije 1.4. Izvrši migraciju u jednoj transakciji. Ne ponavljaj raniju migraciju. Tek nakon uspješne provjere objavi klijente 1.8. Prijava zadržava postojeći projekt i povratne adrese.
+
+- Stupci dnevnika i provjera vlasnika ostaju isti. Okidač nakon spremanja šalje oznaku izmjene vlasniku u tablicu `public.mojdnevnik_signal`. Publikacija `supabase_realtime` mora uključiti samo tu dodatnu tablicu za ovaj mehanizam. Dnevnike i privatne tablice ne uključuj u publikaciju. Realtime prenosi signal, a klijent provjerava verziju prije čitanja sadržaja. Ako veza nije uspostavljena, klijent povremeno provjerava ima li promjena.
+- Tablice za ekipu, sobe, prijateljstva, pošiljke i povijest ostaju u zatvorenoj shemi `mojdnevnik_private`. Pristup ide putem funkcije `public.mojdnevnik_18` za prijavljene korisnike. Interna funkcija provjerava potvrđenu adresu, aktivnu sesiju, prijateljstvo ili članstvo prema vrsti radnje. Za uređaje se čita samo popis prijava trenutačnog korisnika, bez IP adresa ili tokena.
+- Pri izmjeni dnevnika čuva se do pet prethodnih stanja s razmakom od najmanje 30 minuta. Postoji još pet mjesta za ručne kopije. Brisanje dnevnika briše i mrežne kopije. Društveni profil korisnik uklanja zasebno. Primljene pošiljke vidljive su 30 dana, a starije se čiste pri sljedećem slanju koje pokrene sudionik.
+- Za probu koristi dva potvrđena testna računa i treći bez pozivnice. Potvrdi da treći ne vidi ni sobu ni kopije, da se tuđi zahtjev ne može prihvatiti i da se obveze i raspored ne prenose bez izričitog odabira. Otvori vlastiti račun na dva uređaja, promijeni testni podatak i provjeri da otvoreni unos ostaje netaknut. Pregledaj povijest, spremi kopiju i vrati je.
+
+U 1.8 klijent automatski dopunjava stare zapise zadanim postavkama. Redoslijed kartica, postavke podsjetnika, komprimirane slike i izgled profila dio su dokumenta korisnika. Za mrežni račun slike se prenose nakon spremanja. XP, medalje i niz izračunavaju se iz dnevnika. Dopuštenje uređaja i evidencija prikazanih obavijesti ostaju lokalno. Za podsjetnike se ne registriraju pretplate na poslužitelju.
 
 ## Prijava
 
 1. U **Authentication → Sign In / Providers** uključi **Email** i **Confirm email**. Ostavi u predlošku poruke standardnu Supabase poveznicu za potvrdu. Za slanje poruka korisnicima izvan projektnog tima provjeri [SMTP i ograničenja isporuke](https://supabase.com/docs/guides/auth/auth-smtp).
 2. Uključi **Google**. U Googleovu OAuth klijentu postavi adresu povratnog poziva koju prikazuje Supabase. Završava s `/auth/v1/callback`. Googleovu tajnu postavi samo u Supabase.
 3. U **Authentication → URL Configuration** postavi **Site URL** na adresu web aplikacije sa završnom kosom crtom. Dodaj tu adresu i povratnu adresu za Windows među dopuštene **Redirect URLs**. Za službeno izdanje to su `https://sm0laa.github.io/e-dnevnik-organizator/` i `http://127.0.0.1:53682/finish`. Lokalna adresa služi samo jednokratnom povratku u program.
-4. U novom projektu jednom primijeni [SQL za dnevnike](20261218231158_mojdnevnik_v14_private_diaries.sql). Shema `mojdnevnik_private` mora ostati izvan popisa izloženih shema. Web klijent koristi samo tablicu `public.mojdnevnik_dnevnici` preko Data API-ja.
+4. U novom projektu jednom primijeni [SQL za dnevnike](20261218231158_mojdnevnik_v14_private_diaries.sql). Shema `mojdnevnik_private` mora ostati izvan popisa izloženih shema. Nakon toga primijeni SQL za 1.8 prema uputama iznad.
 5. U `index.html` zamijeni sadržaj metaoznaka `md-project` i `md-public` vlastitom oznakom projekta i javnim ključem koji počinje sa `sb_publishable_`. Ažuriraj i konstantu `published` te adresu GitHub Pagesa u funkciji `authReturn`. Za Windows ponovno izgradi program s istim postavkama. Ne stavljaj administrativne ključeve u program ili GitHub.
 
 ## Dodatna mogućnost za Google kalendar
