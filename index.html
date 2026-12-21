@@ -14,9 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MojDnevnik">
 <meta name="referrer" content="no-referrer">
-<meta name="md-build" content="b61df2869e8284d1">
-<meta name="application-version" content="1.8">
-<title>MojDnevnik 1.8</title>
+<meta name="md-build" content="2cdfc73a083cb12b">
+<meta name="application-version" content="1.8.1">
+<title>MojDnevnik 1.8.1</title>
 <style>
 /* Osnove i palete */
 :root {
@@ -4368,7 +4368,7 @@ dialog:has(#query) {
   }
 }
 
-/* MojDnevnik 1.8 */
+/* MojDnevnik 1.8.1 */
 :root[data-look='horizon'] {
   --card: #fff;
   --bg: #fff;
@@ -5327,7 +5327,7 @@ dialog:has(#query) {
   .installList { margin-top: 14px; gap: 12px; }
   .installList li { font-size: 14px; gap: 11px; }
 }
-/* MojDnevnik 1.8 */
+/* MojDnevnik 1.8.1 */
 .staySigned { align-items:center; min-height:44px; cursor:pointer; padding:2px 0; }
 .staySigned small { display:block; font-size:12px; line-height:1.35; color:var(--dim); }
 .staySigned input[type=checkbox] { align-self:center; accent-color:var(--solid); }
@@ -5420,7 +5420,7 @@ dialog:has(#query) {
   .periodBanner > svg {display:none;}
 }
 
-/* MojDnevnik 1.8 */
+/* MojDnevnik 1.8.1 */
 .v16,.v16 .form,.v16 > *,.studyBlock,.homeworkRow .grow,.coachSheet,.v16 label,.v16 .grid>* {min-width:0}
 .v16 {overflow-wrap:anywhere;line-height:1.45}
 .v16 h3 {line-height:1.35;letter-spacing:-.02em}
@@ -5545,7 +5545,7 @@ dialog:has(#query) {
 
 
 
-/* MojDnevnik 1.8 · početni zaslon i personalizacija */
+/* MojDnevnik 1.8.1 · početni zaslon i personalizacija */
 #paperLayer7{position:fixed;inset:0;pointer-events:none;z-index:-1;background:var(--back7,transparent) center/cover no-repeat}
 body{isolation:isolate}
 :root[data-look=glass][data-wall=none]:not(.hasWall7,.oled){--back7:radial-gradient(ellipse at 2% 12%,color-mix(in srgb,var(--sw) 18%,transparent),transparent 51%),radial-gradient(ellipse at 80% 58%,#42bbbc26,transparent 58%),var(--bg)}
@@ -5804,7 +5804,7 @@ input[type=checkbox].switch7:checked:after{transform:translateX(16px)}
 html,.main{overflow-x:clip}
 
 
-/* MojDnevnik 1.8 */
+/* MojDnevnik 1.8.1 */
 .studio8{gap:14px;min-width:0}
 .studio8 [hidden],#guard8 [hidden],.strip8 [hidden]{display:none!important}
 .studio8 :is(h3,.grow,.sub,.hint,.menuline .grow,.field,.btn,p,b,span){overflow-wrap:anywhere;min-width:0}
@@ -5869,6 +5869,78 @@ html.locked8 body>*:not(#guard8)::backdrop{background:transparent!important}
 
 .graphs7{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #guard8 img{border-radius:11px}
+
+/* Traka je vlastiti redak, izvan sadržaja koji se pomiče. */
+@media(max-width:999px) {
+  html,body {overflow:hidden;overscroll-behavior:none;height:100%}
+  body{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .frame{grid-area:1/1;min-height:0;overflow:auto;overflow-x:hidden;overscroll-behavior-y:contain;scroll-padding:calc(var(--bar) + var(--top) + 10px) 0 20px}
+  body:has(dialog[open])>.frame,html.locked8 .frame{overflow:hidden}
+  #dock{grid-area:2/1;position:relative;inset:auto;min-width:0;align-self:end}
+  [data-look=horizon] #dock{margin:4px auto calc(9px + var(--bottom));max-width:min(525px,calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))))}
+  .frame .workspace{padding-bottom:23px}
+  body:has(#mini:not([hidden])) .frame .workspace{padding-bottom:100px}
+  #app .appbar{padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+  .frame :is(input:not([type=checkbox],[type=radio]),select,textarea):focus{font-size:max(16px,1em)}
+  dialog[open]{scroll-padding-top:68px;scroll-padding-bottom:16px}
+}
+#schedulePhoto :is(input:not([type=checkbox]),select,textarea),#lessonForm :is(input,select) {max-inline-size:100%;min-inline-size:0;width:100%;box-sizing:border-box}
+#schedulePhoto input[type=time],#lessonForm input[type=time] {appearance:none;-webkit-appearance:none;text-align:left;min-width:0;display:block;padding-inline:9px}
+:is(#schedulePhoto,#lessonForm) input::-webkit-date-and-time-value{text-align:left;margin:0;min-width:0}
+#schedulePhoto :is(.grid,.field,.form,details,fieldset),#lessonForm .grid{min-width:0;max-width:100%}
+#schedulePhoto [hidden]{display:none!important}
+#schedulePhoto .err:empty,#scanErr:empty,#lessonReview:empty,#gridPrep:empty{display:none}
+#schedulePhoto :is(.form,details,fieldset){scroll-margin-block:7px}
+#schedulePhoto .file81{align-items:center;display:grid;grid-template-columns:auto 1fr auto;gap:14px;background:var(--tint);border-radius:16px;color:var(--a);padding:16px;border:1px solid color-mix(in srgb,var(--a) 18%,transparent)}
+#schedulePhoto .file81 b{font-size:16px;font-weight:600;display:block}
+#schedulePhoto .file81 small{display:block;color:var(--dim);font-size:13px;margin-top:3px}
+#schedulePhoto .hint{line-height:1.45;font-size:13px}
+#schedulePhoto .link{min-height:35px}
+#schedulePhoto .grid{align-items:end}
+#schedulePhoto :is(.field,.field select){text-overflow:ellipsis}
+#schedulePhoto select{padding-inline:7px}
+#schedulePhoto #bells81{border-top:1px solid var(--line);padding-top:15px;gap:12px}
+#sourceStatus,.aliases81 h3{margin:0}
+#schedulePhoto .count81{background:var(--tint);color:var(--a);font-size:13px;border-radius:20px;font-weight:600;padding:4px 11px}
+#pickRow81{display:grid;gap:7px;max-height:230px;overflow:auto;overscroll-behavior:contain}
+#pickRow81 button{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:64px;color:var(--dim);background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:8px 11px;font-size:13px;font-weight:560}
+#pickRow81 button[aria-pressed=true]{color:var(--a);border-color:var(--a);background:var(--tint)}
+#pickRow81 button[aria-pressed=false] svg{visibility:hidden}
+#pickRow81 canvas{height:52px;max-width:60%;border-radius:5px}
+#rowStrip{display:flex;gap:9px;overflow:auto;scrollbar-width:thin;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:5px}
+#rowStrip div{flex:0 0 min(87%,345px);scroll-snap-align:start}
+#rowStrip b{font-size:12px;color:var(--dim);font-weight:550;display:block;margin-bottom:5px}
+#rowStrip canvas{display:block;width:100%;object-fit:contain;max-height:95px;border-radius:6px}
+#periodMap{display:grid;gap:4px;grid-template-columns:22px repeat(5,minmax(0,1fr));align-items:stretch}
+#periodMap b,#periodMap span{align-self:center;text-align:center;padding:3px 0;color:var(--dim);font-weight:550;font-size:12px}
+#periodMap button{border-radius:9px;background:var(--soft);color:var(--muted);font-weight:600;font-size:clamp(11px,3vw,13px);padding:0 1px;min-height:42px}
+#periodMap button.yes81{background:var(--tint);color:var(--a)}
+#periodMap button.check81{background:color-mix(in srgb,var(--orange) 12%,transparent);color:var(--orange)}
+#periodMap button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--a)}
+.all81{font-size:13px;color:var(--ink2);min-height:34px}
+#cell81{display:grid;grid-template-columns:54px 1fr;gap:10px;background:var(--soft);padding:11px;border:1px solid var(--line);border-radius:14px}
+#cell81 canvas{width:100%;max-height:119px;align-self:center;border-radius:5px}
+#cell81 .btn.small{font-size:13px;min-height:39px;padding:5px}
+#cell81 .form{gap:9px}
+.aliases81{background:var(--soft);border-radius:14px;padding:13px;gap:11px}
+.slotInfo summary{color:var(--a);font-weight:550;cursor:pointer;padding:7px 0}
+.slotInfo .hint{margin:10px 0}
+#lessonReview .ocrReview{background:none;border:none;display:grid;grid-template-columns:22px minmax(0,1fr);align-items:start;gap:10px;border-radius:0;padding:0 12px}
+#lessonReview .ocrReview input[type=checkbox]{margin-top:24px;width:20px;height:20px}
+.lessonStack81{border-radius:15px;border:1px solid var(--line);background:var(--soft)}
+#lessonReview .ocrReview+.ocrReview{border-top:1px solid var(--line)}
+#lessonReview summary{display:grid;align-content:center;gap:2px;list-style:none;padding:11px 22px 11px 0;position:relative;cursor:pointer;min-height:67px;overflow-wrap:anywhere}
+#lessonReview summary::-webkit-details-marker{display:none}
+#lessonReview summary b{font-size:15px;font-weight:590}
+#lessonReview summary span,#lessonReview summary small{font-size:12px;font-weight:480;color:var(--dim)}
+#lessonReview summary svg{position:absolute;right:0;top:calc(50% - 8px);color:var(--dim)}
+#lessonReview details[open] svg{transform:rotate(180deg)}
+#lessonReview details .form{padding-bottom:13px}
+#lessonReview .ocrReview:has(input[type=checkbox]:not(:checked)) summary b{color:var(--dim)}
+#lessonReview .btn{min-height:49px}
+#schedulePhoto :disabled{opacity:.55}
+@media(max-width:368px){#periodMap{gap:3px;grid-template-columns:17px repeat(5,minmax(0,1fr))}#periodMap button{font-size:10px}#lessonReview .ocrReview .grid{grid-template-columns:minmax(0,1fr)}#schedulePhoto select{font-size:16px;padding-inline:4px}}
+@media(prefers-reduced-motion:no-preference){html:not(.still) #gridPrep:not(:empty),html:not(.still) #cell81:not([hidden]),html:not(.still) #lessonReview:not(:empty){animation:appear .18s ease-out}}
 
 </style>
 </head>
@@ -6933,7 +7005,7 @@ async function writeCloud(a) {
 function cloudReady(a, data, rev) {
   if (stagedSession === a) stagedSession = null;
   let existingVisit=false;
-  try{existingVisit=!localStorage.getItem(visitKey)&&!!localStorage.getItem('mojdnevnik.welcome.17')}catch{}
+  try{existingVisit=!localStorage.getItem(visitKey)&&(!!localStorage.getItem('mojdnevnik.welcome.18')||!!localStorage.getItem('mojdnevnik.welcome.17'))}catch{}
   noteVisit();
   a.rev = rev || '';
   a.seq = 0;
@@ -7783,7 +7855,7 @@ function accountType() {
 function accountEntry() {
   return `<button type="button" class="profileEntry row" data-do="account">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><span class="sub ellipsis" ${account?.cloud ? 'data-sync-text' : ''}>${esc(accountType())}</span></span>${I('right', 17, 'dim')}</button>`;
 }
-const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.8';
+const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.8.1';
 const buildLabel = document.querySelector('meta[name=md-build]')?.content || '';
 const windowsPrefKey = 'mojdnevnik.automatski';
 let updateMode = 'idle', remoteVersion = '', lastChecked = 0, updateCount = 0;
@@ -7910,13 +7982,13 @@ async function applyWeb(confirmed=false) {
 
 function downloadEntry() {
   return desktop
-    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.8 · PDF radi i bez interneta</span></span></div>`
-    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.8 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
+    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.8.1 · PDF radi i bez interneta</span></span></div>`
+    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.8.1 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
 }
 function downloadWindows() {
   show(
     'Aplikacija za Windows',
-    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.8</h3><span class="sub">Windows 10 i 11 · x64 · oko 29 MB</span></div></div><p>U verziji 1.5 provjeri ažuriranja u Postavkama. Ako koristiš starije izdanje, zatvori ga i zamijeni program preuzetom datotekom. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.8/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
+    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.8.1</h3><span class="sub">Windows 10 i 11 · x64 · oko 29 MB</span></div></div><p>U verziji 1.5 provjeri ažuriranja u Postavkama. Ako koristiš starije izdanje, zatvori ga i zamijeni program preuzetom datotekom. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.8.1/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
   );
 }
 function accountDialog() {
@@ -8220,7 +8292,7 @@ let onboarding = null,
   firstVisit = false;
 const sessionLengths = [15, 25, 45, 60],
   dayCounts = [1, 2, 3, 4],
-  visitKey = 'mojdnevnik.welcome.18';
+  visitKey = 'mojdnevnik.welcome.181';
 const sessionMin = (o = db) => (sessionLengths.includes(o.sessionMin) ? o.sessionMin : 25);
 const dayCount = (o = db) => (dayCounts.includes(o.dayCount) ? o.dayCount : 2);
 function idleTimer(o = db, sid = '') {
@@ -8278,7 +8350,7 @@ function welcome() {
   try {
     if (localStorage.getItem(visitKey) === 'done') return;
     firstVisit =
-      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14') && !localStorage.getItem('mojdnevnik.welcome.15') && !localStorage.getItem('mojdnevnik.welcome.16') && !localStorage.getItem('mojdnevnik.welcome.17');
+      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14') && !localStorage.getItem('mojdnevnik.welcome.15') && !localStorage.getItem('mojdnevnik.welcome.16') && !localStorage.getItem('mojdnevnik.welcome.17') && !localStorage.getItem('mojdnevnik.welcome.18');
     if (firstVisit) startSetup(true);
     else {
       const status7=alertState();
@@ -8293,7 +8365,7 @@ function welcome() {
 }
 function welcomeRow() {
   if (!upgradeVisible || tour || !db.personal.notices.release) return '';
-  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.8</strong><p class="sub">Uči s prijateljima, odvoji školske profile i izvezi izvještaj u PDF-u.</p></div><div class="row">${btn('news8', 'Pogledaj', 'pale small')}${btn('team8', 'Ekipa', 'outlined small', 'people8')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
+  return `<aside class="whatsNew"><span class="avatar">${I('tune')}</span><div class="grow"><strong>Novo u 1.8.1</strong><p class="sub">Učitaj raspored po razredima i provjeri slobodne sate.</p></div><div class="row">${btn('news8', 'Pogledaj', 'pale small')}${btn('scanSchedule', 'Raspored', 'outlined small', 'timetable')}</div>${ic('dismissIntro', 'close', 'Sakrij obavijest', 'sm quiet')}</aside>`;
 }
 function motionToggle(inside = false) {
   const on = !!(inside ? onboarding.prefs : db).reduceMotion;
@@ -8372,7 +8444,7 @@ function finishSetup(source) {
   simSubject = '';
   close();
   render();
-  window.scrollTo(0, 0);
+  pageScroller81().scrollTo(0, 0);
   if (!save(source === 'import' || source === 'restore')) return;
   startGuide();
 }
@@ -8600,7 +8672,7 @@ function startGuide() {
       chosenDay,
       simSubject,
       simGrades.slice(),
-      scrollY,
+      scrollPos81(),
     ],
     undo: undoData,
   };
@@ -8649,8 +8721,8 @@ function positionGuide() {
   const maxSpot = Math.max(40, bottom - top - (side ? 0 : ch + margin));
   const sh = Math.min(maxSpot, rect.height),
     targetY = top + Math.max(0, (maxSpot - sh) * 0.32);
-  const desiredScroll = Math.max(0, rect.top + window.scrollY - targetY);
-  window.scrollTo({ top: desiredScroll, left: 0, behavior: 'instant' });
+  const desiredScroll = Math.max(0, rect.top + scrollPos81() - targetY);
+  pageScroller81().scrollTo({ top: desiredScroll, left: 0, behavior: 'instant' });
   const r = node.getBoundingClientRect(),
     h = Math.min(sh, Math.max(35, bottom - r.top));
   const x = Math.max(5, r.left - 5),
@@ -8703,7 +8775,7 @@ function endGuide() {
     scroll,
   ] = previous.restore;
   render();
-  window.scrollTo(0, scroll);
+  pageScroller81().scrollTo(0, scroll);
   if (previous.undo && previous.undo === undoData && !account?.failed)
     notify('Uvoz je spremljen.', true, 6500);
 }
@@ -9379,6 +9451,13 @@ async function readLearningFile(file,el,table=false){
           if(++scans>10)throw Error('Skenirani PDF može imati najviše 10 slikovnih stranica.');
           const b=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(3,2150/Math.max(b.width,b.height))}),c=makeCanvas(v.width,v.height);
           await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;
+          if(table==='rows'){
+            const block=sheetPlan(c);
+            if(block){
+              if(doc.numPages>1)throw Error('Pronašao sam razredni raspored. Za točan odabir učitaj samo stranicu sa svojim razredom.');
+              pg.cleanup();return block;
+            }
+          }
           text=await recognize(c);c.width=1;
         }
         parts.push(text);pg.cleanup();
@@ -9391,6 +9470,16 @@ async function readLearningFile(file,el,table=false){
     const url=URL.createObjectURL(file),img=new Image();
     try{
       img.src=url;await img.decode();
+      if(table==='rows'){
+        const ratio=Math.min(1,3400/Math.max(img.naturalWidth,img.naturalHeight),Math.sqrt(6000000/(img.naturalWidth*img.naturalHeight)));
+        const image=makeCanvas(Math.max(1,img.naturalWidth*ratio),Math.max(1,img.naturalHeight*ratio));
+        const brush=image.getContext('2d',{willReadFrequently:true});
+        brush.fillStyle='white';brush.fillRect(0,0,image.width,image.height);brush.drawImage(img,0,0,image.width,image.height);
+        message('Tražim retke i stupce…');
+        const block=sheetPlan(image);
+        if(block)return block;
+        image.width=1;
+      }
       const scale=Math.min(2.6,2400/Math.max(img.naturalWidth,img.naturalHeight));
       const c=makeCanvas(img.naturalWidth*scale,img.naturalHeight*scale),g=c.getContext('2d',{willReadFrequently:true});
       g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
@@ -9449,63 +9538,541 @@ function gridTranscript(data){
   }
   return lines.length?lines.join('\n'):data.text;
 }
-function parseTimetable(text,first=480,duration=45,rest=5){
+
+/* Razredni raspored u jednom retku. Traže se crtice na slici, bez čitanja tuđih redaka. */
+function sheetPlan(canvas) {
+  const {width:w,height:h}=canvas;
+  if(w<420||h<12)return null;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  const pixels=ctx.getImageData(0,0,w,h).data, light=new Uint8Array(w*h);
+  for(let i=0;i<light.length;i++)light[i]=(pixels[i*4]*3+pixels[i*4+1]*6+pixels[i*4+2])/10;
+  const bars=[];
+  function peak(list,x,p){
+    const l=list.at(-1);
+    if(l&&x-l.end<=2){if(l.p<p){l.x=x;l.p=p}l.end=x}
+    else list.push({x,p,end:x});
+  }
+  for(let y=0;y<h;y++){
+    let dark=0,run=0,longest=0;
+    for(let i=y*w;i<(y+1)*w;i++){
+      dark+=Math.max(0,180-light[i]);
+      run=light[i]<150?run+1:0;
+      longest=Math.max(longest,run);
+    }
+    if(dark/w>46&&longest>w*.1)peak(bars,y,dark/w);
+  }
+  function infer(top,bottom) {
+    if(bottom-top<10||bottom-top>w*.21)return;
+    const inset=Math.max(2,Math.round((bottom-top)*.09));
+    const a=top+inset,b=bottom-inset+1,lines=[],edge=new Float32Array(w);
+    const d=Math.max(2,Math.round(w/670));
+    for(let x=d;x<w-d;x++){
+      let weight=0,score=0;
+      for(let y=a;y<b;y++){
+        const i=y*w+x,l=light[i],u=light[i-d],v=light[i+d];
+        if(l<148&&Math.max(u,v)-l>=25)weight+=Math.min(1,(Math.max(u,v)-l)/70);
+        score+=Math.min(1,Math.max(0,(u+v)*.5-l)/24+
+          (Math.abs(pixels[(i-d)*4]-pixels[(i+d)*4])+Math.abs(pixels[(i-d)*4+1]-pixels[(i+d)*4+1])+Math.abs(pixels[(i-d)*4+2]-pixels[(i+d)*4+2]))/150);
+      }
+      edge[x]=score/(b-a);
+      if(weight/(b-a)>.53)peak(lines,x,weight/(b-a));
+    }
+    // Četiri unutarnje granice razdvajaju pet radnih dana.
+    let best;
+    if(lines.length>100)return;
+    for(const l of lines.filter(l=>l.x>w*.155&&l.x<w*.34)){
+      for(const r of lines.filter(l=>l.x>w*.7&&l.x<w*.89)){
+        const len=(r.x-l.x)/3,left=l.x-len,right=r.x+len;
+        if(left<-w*.015||right>w*1.022||len<w*.153)continue;
+        const inner=[1,2].map(n=>lines.find(m=>Math.abs(m.x-l.x-len*n)<Math.max(3,len*.019)));
+        if(inner.some(x=>!x))continue;
+        const quality=l.p+r.p+inner[0].p+inner[1].p+len/w;
+        if(!best||best.quality<quality)best={top,bottom,left,right,len,quality};
+      }
+    }
+    if(!best)return;
+    let topScore=0;
+    for(let n=5;n<=14;n++){
+      const delta=Math.max(1,Math.floor(best.len/n*.055));
+      let found=0,strong=0;
+      for(let i=1;i<5*n;i++){
+        if(!(i%n))continue;
+        const x=Math.round(best.left+i*best.len/n);
+        let v=0;
+        for(let off=-delta;off<=delta;off++)v=Math.max(v,edge[x+off]||0);
+        if(v>.55)strong++;
+        found+=Math.min(.8,Math.max(0,v-.12));
+      }
+      const q=found/Math.pow(n-1,.64);
+      // Običan raspored s danima u zaglavlju nema ponavljajuće granice sati unutar dana.
+      if(strong>=Math.max(5,n-1)&&q>topScore){topScore=q;best.slots=n}
+    }
+    if(topScore>.42&&best.slots)return best;
+  }
+  const divs=[...new Set([0,...bars.map(b=>b.x),h-1])],rows=[];
+  for(let i=1;i<divs.length;i++){
+    const row=infer(divs[i-1],divs[i]);
+    if(row)rows.push(row);
+  }
+  if(!rows.length&&w/h>5){
+    // Ako je dio slike precrtan, traži ponavljajuće razmake po visini.
+    for(let y=0;y<h&&rows.length<60;y+=Math.max(10,Math.floor(w/80))){
+      const half=Math.max(6,Math.round(w/68)),hit=infer(Math.max(0,y-half),Math.min(h-1,y+half));
+      if(hit&&!rows.some(r=>y<r.bottom))rows.push(hit);
+    }
+  }
+  if(!rows.length)return null;
+  return {canvas,rows};
+}
+const classCodes={
+  HJ:'Hrvatski jezik',HRV:'Hrvatski jezik',HR:'Hrvatski jezik',MAT:'Matematika',MATEM:'Matematika',M:'Matematika',
+  BIO:'Biologija',BIOL:'Biologija',FIZ:'Fizika',KEM:'Kemija',GEO:'Geografija',GEOG:'Geografija',POV:'Povijest',POVI:'Povijest',
+  LIK:'Likovna umjetnost',LU:'Likovna umjetnost',LK:'Likovna kultura',GLAZ:'Glazbena umjetnost',GU:'Glazbena umjetnost',GK:'Glazbena kultura',
+  TZK:'Tjelesna i zdravstvena kultura',TJ:'Tjelesna i zdravstvena kultura',TZ:'Tjelesna i zdravstvena kultura',SR:'Sat razrednika',SRO:'Sat razrednika',SRZ:'Sat razrednika',
+  PSH:'Psihologija',PSI:'Psihologija',PSIH:'Psihologija',LOG:'Logika',FIL:'Filozofija',SOC:'Sociologija',PIG:'Politika i gospodarstvo',
+  EJ:'Engleski jezik',ENG:'Engleski jezik',NJ:'Njemački jezik',NJEM:'Njemački jezik',TAL:'Talijanski jezik',FRA:'Francuski jezik',ŠPA:'Španjolski jezik',
+  LAT:'Latinski jezik',LJ:'Latinski jezik',GRČ:'Grčki jezik',INF:'Informatika',TK:'Tehnička kultura',PR:'Priroda',PID:'Priroda i društvo',
+  VJ:'Vjeronauk',VJER:'Vjeronauk',ET:'Etika',ETI:'Etika','1.STR.J.':'Prvi strani jezik','2.STR.J.':'Drugi strani jezik',X:'',x:'','×':''
+};
+function rasterShape(mask,w,h) {
+  let x0=w,x1=-1,y0=h,y1=-1,ink=0;
+  for(let i=0;i<w*h;i++)if(mask[i]>.33){
+    const x=i%w,y=Math.floor(i/w);
+    x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);ink++;
+  }
+  if(ink<3||x1-x0<1||y1-y0<1)return;
+  const width=x1-x0+1,height=y1-y0+1;
+  const cols=24,rows=12,m=new Float32Array(cols*rows);
+  let mag=0;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    let n=0;
+    for(const dx of [.22,.78])for(const dy of [.22,.78]){
+      const x=x0+(i+dx)*width/cols-.5,y=y0+(j+dy)*height/rows-.5,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;
+      const at=(a,b)=>a<0||b<0||a>=w||b>=h?0:mask[b*w+a];
+      n+=((at(ix,iy)*(1-fx)+at(ix+1,iy)*fx)*(1-fy)+(at(ix,iy+1)*(1-fx)+at(ix+1,iy+1)*fx)*fy)*.25;
+    }
+    m[j*cols+i]=n;mag+=n*n;
+  }
+  if(!mag)return;
+  for(let i=0;i<m.length;i++)m[i]/=Math.sqrt(mag);
+  return {m,ratio:width/height,width,height,ink};
+}
+let schoolAlphabet;
+function glyphs() {
+  if(schoolAlphabet)return schoolAlphabet;
+  const alphabet=[];
+  const cv=document.createElement('canvas');cv.width=128;cv.height=62;
+  const g=cv.getContext('2d',{willReadFrequently:true});
+  const patterns=[];
+  for(const key in classCodes){
+    patterns.push([key,key]);
+    if(key.length===4)patterns.push([key,key.slice(0,3)+'\n'+key[3]]);
+  }
+  for(const n of [1,2])for(const suffix of ['.ST\nR.J.','.STR\n.J.','.STR\nJ.','.ST\nR.J','. ST\nR. J.','.STR.\nJ.','.SJ','.SJ.'])patterns.push([n+'.STR.J.',n+suffix]);
+  for(const size of [11,15,20])for(const weight of [400,700]){
+    g.font=weight+' '+size+'px Arial, sans-serif';
+    for(const [code,t] of patterns){
+      g.clearRect(0,0,cv.width,cv.height);
+      const lines=t.split('\n');
+      lines.forEach((s,i)=>g.fillText(s,3,22+i*Math.round(size*1.06)));
+      const w=Math.min(cv.width,Math.ceil(Math.max(...lines.map(s=>g.measureText(s).width)))+6),h=lines.length===1?26:50;
+      const raw=g.getImageData(0,0,w,h).data,mask=new Float32Array(w*h);
+      for(let i=0;i<w*h;i++)mask[i]=raw[i*4+3]/255;
+      const shape=rasterShape(mask,w,h);
+      if(shape)alphabet.push({code,...shape});
+    }
+  }
+  cv.width=1;
+  return schoolAlphabet=alphabet;
+}
+function glyphMatch(shape){
+  const best={};
+  for(const t of glyphs()){
+    const pen=Math.abs(Math.log(t.ratio/shape.ratio));
+    if(pen>.57)continue;
+    let s=0;
+    for(let i=0;i<t.m.length;i++)s+=t.m[i]*shape.m[i];
+    s-=pen*.18;
+    const code=t.code.toUpperCase();
+    if(s>(best[code]||0))best[code]=s;
+  }
+  return Object.entries(best).sort((a,b)=>b[1]-a[1]);
+}
+function schoolCell(raw,w,h) {
+  // Svaki red piksela ima vlastitu boju pozadine, uključujući podijeljene ćelije.
+  const mask=new Float32Array(w*h),rowInk=[];
+  for(let y=0;y<h;y++){
+    const arr=[];
+    for(let x=0;x<w;x++){
+      const i=(y*w+x)*4;
+      arr.push(.3*raw[i]+.6*raw[i+1]+.1*raw[i+2]);
+    }
+    const l=arr.slice().sort((a,b)=>a-b)[Math.floor(w*.82)];
+    let count=0;
+    for(let x=0;x<w;x++){
+      const v=Math.max(0,Math.min(1,((l-arr[x])/Math.max(85,l)-.105)*1.95));
+      mask[y*w+x]=v;
+      if(v>.33)count++;
+    }
+    rowInk.push(count);
+  }
+  // Ukloni ostatak okvira koji ulazi u rub ćelije.
+  for(let x=0;x<w;x++){
+    if(x>=w*.09&&x<w*.91)continue;
+    let rows=0;
+    for(let y=0;y<h;y++)if(mask[y*w+x]>.33)rows++;
+    if(rows>.53*h)for(let y=0;y<h;y++){
+      if(mask[y*w+x]>.33)rowInk[y]--;
+      mask[y*w+x]=0;
+    }
+  }
+  function part(y1,y2){
+    const area=mask.slice(y1*w,y2*w);
+    const shape=rasterShape(area,w,y2-y1);
+    if(!shape||shape.ink<Math.max(3,w*(y2-y1)*.003))return null;
+    let choices=glyphMatch(shape);
+    // Pri promjeni veličine slike rubovi ponekad ostave tamnu crticu uz predmet.
+    if((choices[0]?.[1]||0)<.69&&w>12){
+      const inset=Math.max(1,Math.floor(w*.075));
+      for(let y=0;y<y2-y1;y++){
+        area.fill(0,y*w,y*w+inset);
+        area.fill(0,(y+1)*w-inset,(y+1)*w);
+      }
+      const inner=rasterShape(area,w,y2-y1);
+      if(inner&&inner.ink>=.7*shape.ink){
+        const other=glyphMatch(inner);
+        if(other[0]?.[1]>.75)return {shape:inner,choices:other,code:other[0][0],score:other[0][1]};
+      }
+    }
+    return {shape,choices,code:choices[0]?.[0],score:choices[0]?.[1]||0};
+  }
+  const half=Math.floor(h/2);
+  const gap=Math.max(2,Math.round(h*.095)),pad=Math.max(1,Math.floor(h*.09));
+  if(rowInk.slice(0,Math.round(h*.31)).some(Boolean)&&rowInk.slice(Math.round(h*.69)).some(Boolean)){
+    const a=part(pad,half-gap),b=part(half+gap,h-pad);
+    if(a&&b&&a.score>.72&&b.score>.72&&a.shape.height<.37*h&&b.shape.height<.37*h)return [a,b];
+  }
+  const all=part(Math.floor(pad/2),h-Math.floor(pad/2))||part(0,h);
+  // Redni broj u kratkom zapisu stranog jezika često je jedina razlika između dva predmeta.
+  if(all&&all.shape.height>.32*h&&all.choices.slice(0,3).some(([s,v])=>s.includes('STR.')&&v>Math.max(.63,all.score-.06))){
+    const y0=rowInk.findIndex(n=>n>1);
+    let y1=y0;
+    while(y1<half&&rowInk[y1]>0)y1++;
+    if(y0>=0&&y1-y0>=4){
+      let start=-1,end=-1;
+      for(let x=0;x<w*.42;x++){
+        let run=0;
+        for(let y=y0;y<y1;y++)run+=mask[y*w+x];
+        if(run>(y1-y0)*.26){if(start<0)start=x;end=x}
+        else if(start>=0)break;
+      }
+      if(start>=0){
+        const digit=(end-start+1)/(y1-y0)<.35?1:2;
+        all.code=digit+'.STR.J.';
+        all.score=Math.max(all.score,.76);
+      }
+    }
+  }
+  return all?[all]:[];
+}
+function schoolCells(plan,box){
+  const {canvas}=plan,ctx=canvas.getContext('2d',{willReadFrequently:true}),cells=[];
+  const cw=(box.right-box.left)/(box.slots*5),cy=box.bottom-box.top;
+  for(let i=0;i<box.slots*5;i++){
+    const x0=Math.max(0,Math.round(box.left+i*cw)),x1=Math.min(canvas.width,Math.round(box.left+(i+1)*cw));
+    const inset=Math.max(1,Math.round(cw*.053)),border=Math.max(2,Math.round(cy*.055));
+    const w=x1-x0-2*inset,h=cy-2*border;
+    if(w<3||h<4)continue;
+    const img=ctx.getImageData(x0+inset,box.top+border,w,h);
+    cells.push({day:Math.floor(i/box.slots),slot:i%box.slots+1,x0,x1,parts:schoolCell(img.data,w,h)});
+  }
+  const codes=cells.flatMap(c=>c.parts.map(v=>v.code));
+  const high=codes.some(s=>['LAT','GLAZ','PSIH','PSH','LOG','PIG','SOC'].includes(s));
+  const clear=new Set(cells.flatMap(c=>c.parts.filter(v=>v.score>=.82).map(v=>classCodes[v.code])));
+  for(const c of cells)for(const r of c.parts){
+    if(high&&r.code==='LK'&&r.choices.some(([key,v])=>key==='LIK'&&v>r.score-.075))r.code='LIK';
+    if(r.score<.82&&r.code&&!r.code.includes('STR.')&&classCodes[r.code]&&!clear.has(classCodes[r.code])&&
+       r.choices.some(([key,v])=>v>r.score-.05&&classCodes[key]!==classCodes[r.code]))r.uncertain=true;
+  }
+  return cells;
+}
+
+
+
+function parseTimetable(text,first=480,duration=45,rest=5,after=0,longRest=15){
   const items=[],skips=[],counts=Array(7).fill(0);
   let current=-1;
-  for(const row of text.split(/\n/).map(x=>clean(x)).filter(Boolean)){
+  for(const row of text.split(/\r?\n/).map(x=>clean(x)).filter(Boolean)){
     const match=row.match(/^(pon(?:edjeljak)?|uto(?:rak)?|sri(?:jeda)?|[čc]et(?:vrtak)?|pet(?:ak)?|sub(?:ota)?|ned(?:jelja)?)\b[.:, -]*/iu);
     if(match)current=dayIndex(match[1]);
     let raw=match?row.slice(match[0].length):row;
     if(!raw)continue;
     if(current<0){skips.push(row);continue}
-    const slot=raw.match(/^#?(\d{1,2})(?:\.\s+|\s+)(?![-–])/);
+    const slot=raw.match(/^#?(\d{1,2})\.?(?:\s+|$)(?![-–])/);
     if(slot)raw=raw.slice(slot[0].length);
+    const number=slot?+slot[1]:counts[current]+1;
+    if(/^(?:[-–—×x✕.]+|slobodno|slobodan(?: sat)?|prazno|rupa)$/i.test(raw)||(!raw&&slot)){
+      counts[current]=Math.max(counts[current],number);continue;
+    }
     const spans=[...raw.matchAll(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/g)].slice(0,2);
     const minute=m=>Number(m[1])*60+Number(m[2]);
-    const from=spans.length?minute(spans[0]):first+(slot?Math.max(0,+slot[1]-1):counts[current])*(duration+rest);
+    const from=spans.length?minute(spans[0]):first+(number-1)*(duration+rest)+(after>0&&number>after?longRest-rest:0);
     const to=spans.length>1?minute(spans[1]):from+duration;
     raw=clean(raw.replace(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/g,'').replace(/^[ |,.;:–—-]+|[ |,.;:–—-]+$/g,''));
     const [name,room='']=raw.split(/\s*(?:\||;)\s*/);
-    if(!name||!/\p{L}/u.test(name)||name.length>100||room.length>45||to<=from||to>=1440||from<0){skips.push(row);continue}
-    items.push({name,room,day:current,from,to,guess:spans.length<2});
-    counts[current]++;
+    if(!name||!/\p{L}/u.test(name)||name.length>100||room.length>45||to<=from||to>=1440||from<0||!Number.isInteger(from)||!Number.isInteger(to)){
+      skips.push(row);continue;
+    }
+    items.push({name,room,day:current,from,to,guess:spans.length<2,number:spans.length&&!slot?null:number});
+    counts[current]=Math.max(counts[current],number);
   }
   return {items,skips}
 }
+function displaySubject(code){
+  const title=classCodes[code]||'';
+  return db.subjects.find(s=>norm(s.name)===norm(title))?.name||title;
+}
+function lessonChoices(key){
+  const languages=db.subjects.map(s=>s.name).filter(n=>/jezik/i.test(n)&&!/(hrvatsk|latinsk|grčki)/i.test(n));
+  const common=['Engleski jezik','Njemački jezik','Talijanski jezik','Francuski jezik','Španjolski jezik'];
+  const second=n=>/(?:^|\s)(?:ii|2)\.?\s*$/i.test(n);
+  const title=key.includes('STR.')?classCodes[key]:key.split('/').map(displaySubject).join(' / ');
+  const names=key.includes('STR.')?[...new Set([title,...languages,...common])]:[title,...key.split('/').map(displaySubject).filter(Boolean)];
+  const candidates=key.includes('STR.')?languages.filter(n=>second(n)===key.startsWith('2')):
+    db.subjects.map(s=>s.name).filter(n=>names.includes(n));
+  const current=candidates.length===1?candidates[0]:title;
+  return {title,names,current};
+}
 function importSchedule(){
-  show('Učitaj raspored',`<form class="form v16" id="schedulePhoto">${picker('Odaberi fotografiju ili PDF')}
-    <label class="field">Prepoznati ili zalijepljeni tekst<textarea name="source" rows="6" maxlength="16000" placeholder="Pon 08:00 – 08:45 Matematika | 12&#10;Uto 09:00 – 09:45 Povijest"></textarea></label>
-    <p class="hint">Upiši predmet po retku, s danom ili ispod naziva dana. Bez vremena računamo po sljedećim postavkama.</p>
-    <div class="grid">${field('Prvi sat','start','08:00','type="time" required')}${weekSelect(shownWeek||'*')}</div>
-    <div class="grid">${field('Trajanje (min)','duration',45,'type="number" min="10" max="120" required')}${field('Odmor (min)','rest',5,'type="number" min="0" max="60" required')}</div>
+  show('Učitaj raspored',`<form class="form v16" id="schedulePhoto">
+    <label class="pickLocal file81">${I('scan',24)}<span><b>Odaberi datoteku</b><small>Fotografija, PDF ili TXT</small></span>${I('right',17,'dim')}
+    <input type="file" id="sourceFile" accept="image/*,application/pdf,.pdf,text/plain,.txt,.webp" aria-label="Odaberi fotografiju, PDF ili TXT"></label>
+    <div id="sourceStatus" role="status" class="hint">Slika ostaje na uređaju. Za razredni raspored uključi cijeli tjedan i oznaku razreda lijevo.</div>
+    <div id="rowArea" class="form" hidden></div>
+    <div id="plainArea" class="form">
+    <label class="field">Ili zalijepi raspored<textarea name="source" rows="4" maxlength="16000" spellcheck="false" placeholder="Pon 08:00 – 08:45 Hrvatski | 12&#10;Uto #2 Matematika&#10;Uto #3 Matematika"></textarea></label>
+    <p class="hint">Svaki sat upiši u novi redak. Ako je prvi slobodan, počni s #2. Broj sata čuva praznine.</p></div>
+    <div id="bells81" class="form"><h3>Satnica</h3>
+    <div class="grid">${field('Prvi sat','start','08:00','type="time" required')}${weekSelect('*')}</div>
+    <div class="grid">${field('Trajanje (min)','duration',45,'type="number" inputmode="numeric" min="10" max="120" required')}${field('Odmor (min)','rest',5,'type="number" inputmode="numeric" min="0" max="60" required')}</div>
+    <div class="grid"><label class="field">Veliki odmor<select name="after"><option value="0">Bez velikog</option>${Array.from({length:10},(_,i)=>`<option value="${i+1}">Nakon ${i+1}. sata</option>`).join('')}</select></label>${field('Traje (min)','long',15,'type="number" inputmode="numeric" min="1" max="90" disabled required')}</div>
+    <p class="hint">Za sate bez upisanog vremena koristimo ove postavke. Provjeri početak smjene i odmore.</p></div>
     <div class="err" role="alert"></div><button class="btn primary" type="submit">Provjeri raspored</button><div id="lessonReview" class="form"></div></form>`);
-  const f=$('#schedulePhoto'), out=$('#lessonReview');
-  connectReader($('#sourceFile'),f.elements.source,$('#sourceStatus'),true);
-  f.oninput=e=>{if(!out.contains(e.target))out.innerHTML=''};
+  const f=$('#schedulePhoto'),out=$('#lessonReview'),area=$('#rowArea'),plain=$('#plainArea'),input=$('#sourceFile'),status=$('#sourceStatus'),source=f.elements.source;
+  let plan=null,active=-1,box=null,cells=[],selected=-1,aliases={},edits={},backupText='';
+  const submit=f.querySelector('button[type=submit]');
+  const dirty=()=>{out.replaceChildren();f.querySelector('.err').textContent=''};
+  const assigned=c=>c.parts.filter(v=>v.code&&v.score>=.74&&classCodes[v.code]).map(v=>v.code).join('/');
+  const label=(c,i)=>edits[i]??aliases[assigned(c)]??displaySubject(assigned(c));
+  const unresolved=(c,i)=>!(i in edits)&&c.parts.some(p=>!p.code||p.score<.74||p.uncertain);
+  function paintStrip(cv,x0,x1,row){
+    cv.width=Math.max(1,x1-x0);cv.height=Math.max(1,row.bottom-row.top);
+    cv.getContext('2d').drawImage(plan.canvas,x0,row.top,cv.width,cv.height,0,0,cv.width,cv.height);
+  }
+  function showStrip(){
+    const row=plan.rows[active],start=Math.max(0,Math.round(box.left)),width=Math.max(1,Math.round((box.right-box.left)/5));
+    const host=$('#rowStrip');host.replaceChildren();
+    for(let i=0;i<5;i++){
+      const side=document.createElement('div'),day=document.createElement('b'),cv=document.createElement('canvas');
+      day.textContent=classWeekdays[i];
+      const x=start+width*i;
+      paintStrip(cv,x,Math.min(x+width,plan.canvas.width),row);
+      side.append(day,cv);host.append(side);
+    }
+    host.scrollLeft=0;
+  }
+  function drawTable(){
+    const maxSlot=Math.max(1,...cells.filter((c,i)=>label(c,i)||unresolved(c,i)).map(c=>c.slot));
+    const total=cells.filter((c,i)=>label(c,i)).length,unclear=cells.filter(unresolved).length;
+    $('#resultCount').textContent=`${total} ${total%10===1&&total%100!==11?'sat':total%10>=2&&total%10<=4&&!(total%100>=12&&total%100<=14)?'sata':'sati'}`;
+    $('#ask81').textContent=unclear?`Provjeri polja s upitnikom (${unclear}). Dodirni polje za ispravak.`:'Dodirni polje za usporedbu s izvornikom ili promjenu predmeta. Crtica označava slobodan sat.';
+    const all=$('#allSlots').checked;
+    const h=['Sat','Pon','Uto','Sri','Čet','Pet'].map(t=>`<b>${t}</b>`).join('');
+    let table=h;
+    for(let slot=1;slot<=(all?box.slots:maxSlot);slot++){
+      table+=`<b>${slot}.</b>`;
+      for(let d=0;d<5;d++){
+        const i=cells.findIndex(c=>c.day===d&&c.slot===slot);
+        if(i<0){table+='<span>–</span>';continue}
+        const c=cells[i],name=label(c,i),ask=unresolved(c,i);
+        const short=!name?'–':i in edits?name.slice(0,3).toLocaleUpperCase('hr'):assigned(c).replace(/([12])\.STR\.J\./,'$1. SJ');
+        const blurb=classWeekdays[d]+', '+slot+'. sat · '+(ask?'Provjeri predmet':name||'Slobodno');
+        table+=`<button type="button" class="${ask?'check81':name?'yes81':''}" data-cell="${i}" aria-label="${esc(blurb)}" title="${esc(blurb)}" aria-pressed="${selected===i}">${ask?'?':esc(short)}</button>`;
+      }
+    }
+    $('#periodMap').innerHTML=table;
+    $('#allSlots').parentElement.hidden=maxSlot===box.slots;
+  }
+  function editCell(i){
+    const c=cells[i],editor=$('#cell81');
+    if(selected>=0&&$('#cellName81')&&$('#cellName81').value!==label(cells[selected],selected)){
+      edits[selected]=clean($('#cellName81').value);dirty();
+    }
+    selected=i;drawTable();
+    editor.hidden=false;
+    editor.innerHTML=`<canvas aria-label="Izvorno polje"></canvas><div class="form"><label class="field">${classWeekdays[c.day]} · ${c.slot}. sat
+    <input id="cellName81" maxlength="100" list="schoolSubjects81" placeholder="Upiši predmet" value="${esc(label(c,i))}"></label>
+    <div class="grid"><button type="button" class="btn small outlined" id="none81">Slobodno</button><button type="button" class="btn small primary" id="set81">U redu</button></div></div>`;
+    paintStrip(editor.querySelector('canvas'),c.x0,c.x1,box);
+    const apply=value=>{
+      edits[i]=clean(value);selected=-1;editor.hidden=true;editor.replaceChildren();drawTable();dirty();
+    };
+    $('#none81').onclick=()=>apply('');
+    $('#set81').onclick=()=>apply($('#cellName81').value);
+    $('#cellName81').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();apply(e.target.value)}};
+    editor.scrollIntoView({block:'nearest'});
+  }
+  function readRow(n,slots){
+    active=n;box={...plan.rows[n]};if(slots)box.slots=slots;
+    selected=-1;edits={};aliases={};dirty();
+    for(const b of area.querySelectorAll('[data-choose]'))b.setAttribute('aria-pressed',String(+b.dataset.choose===n));
+    cells=schoolCells(plan,box);
+    const groups=[...new Set(cells.map(assigned).filter(k=>k.includes('STR.')||k.includes('/')))];
+    const section=$('#gridPrep');
+    section.innerHTML=`<div id="rowStrip" tabindex="0" aria-label="Izvorni raspored po danima"></div>
+      <div class="between"><h3>Pregled tjedna</h3><span id="resultCount" class="count81"></span></div>
+      <div id="periodMap"></div><div id="cell81" hidden></div><p class="hint" id="ask81" role="status"></p>
+      <label class="row all81"><input type="checkbox" id="allSlots">Prikaži sve sate u tablici</label>
+      <datalist id="schoolSubjects81">${[...new Set([...db.subjects.map(s=>s.name),...Object.values(classCodes)])].map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist>
+      ${groups.length?`<div class="form aliases81"><h3>Moji predmeti</h3>${groups.map((k,i)=>{
+        const {names,title,current}=lessonChoices(k);aliases[k]=current;
+        return `<label class="field">${esc(title)}<select data-name81="${i}">${names.map(s=>`<option ${s===current?'selected':''} value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label>`;
+      }).join('')}</div>`:''}
+      <details class="slotInfo"><summary>Postavke tablice</summary>
+      <label class="field">Stupci po danu, uključujući prazne<select id="cols81">${Array.from({length:10},(_,i)=>`<option ${box.slots===i+5?'selected':''}>${i+5}</option>`).join('')}</select></label>
+      <p class="hint">Danima su redom dodijeljeni ponedjeljak do petka. Promjenom broja stupaca ponovit ćeš čitanje i poništiti ručne ispravke u ovom pregledu.</p>
+      <button type="button" class="btn pale full" id="rerun81">Ponovi čitanje retka</button></details>`;
+    showStrip();drawTable();
+    $('#allSlots').onchange=drawTable;
+    section.querySelectorAll('select[data-name81]').forEach((el,i)=>el.onchange=()=>{
+      const current=selected>=0&&assigned(cells[selected])===groups[i]&&$('#cellName81').value===label(cells[selected],selected);
+      aliases[groups[i]]=el.value;
+      if(current)$('#cellName81').value=label(cells[selected],selected);
+      drawTable();dirty();
+    });
+    $('#periodMap').onclick=e=>{const b=e.target.closest('[data-cell]');if(b)editCell(Number(b.dataset.cell))};
+    $('#rerun81').onclick=()=>readRow(active,+$('#cols81').value);
+    status.textContent='Provjeri oznaku razreda na početku retka. Predmeti i vremena spremit će se tek nakon potvrde.';
+    if(plan.rows.length>1)section.scrollIntoView({block:'start'});
+  }
+  function setPlan(data){
+    plan=data;active=-1;cells=[];area.hidden=false;plain.hidden=true;dirty();
+    area.innerHTML=`<div class="between"><h3>${data.rows.length===1?'Prepoznati redak':'Odaberi svoj redak'}</h3>
+      <button type="button" class="link" id="plain81">Upiši tekst</button></div>
+      <div id="pickRow81">${data.rows.map((r,i)=>`<button type="button" data-choose="${i}" aria-pressed="false">
+        <canvas aria-label="Početak retka ${i+1}"></canvas><span>${i+1}. redak</span>${I('check',18)}</button>`).join('')}</div>
+      <div id="gridPrep" class="form"></div>`;
+    area.querySelectorAll('button[data-choose]').forEach((b,i)=>{
+      const r=plan.rows[i];
+      paintStrip(b.querySelector('canvas'),0,Math.round(Math.max(0,r.left)+r.len*.41),r);
+      b.onclick=()=>{if(i!==active)readRow(i)};
+    });
+    $('#plain81').onclick=()=>{
+      plan=null;area.hidden=true;plain.hidden=false;area.replaceChildren();source.value=backupText;status.textContent='Upiši raspored ili odaberi drugu datoteku.';dirty();
+    };
+    status.textContent='Dodirni redak u kojem prepoznaješ svoj razred.';
+    if(data.rows.length===1)readRow(0);
+  }
+  input.onchange=async()=>{
+    const file=input.files[0];if(!file)return;
+    input.disabled=submit.disabled=true;
+    dirty();status.textContent='Čitam raspored…';
+    try{
+      if(file.size>26*1024*1024)throw Error('Odaberi datoteku do 26 MB.');
+      const txt=/\.txt$/i.test(file.name)||file.type==='text/plain';
+      const data=txt?await file.text():await readLearningFile(file,status,'rows');
+      if(!status.isConnected)return;
+      if(data?.rows){
+        backupText=source.value;
+        setPlan(data);return;
+      }
+      const text=data.trim();
+      if(text.length>source.maxLength)throw Error('Odaberi kraći raspored.');
+      const {items,skips}=parseTimetable(text);
+      if(!items.length||(!txt&&skips.length>Math.max(3,items.length))){
+        throw Error('Nisam pouzdano prepoznao dane i sate. Izreži sliku na cijeli redak svojeg razreda s rubovima tablice ili zalijepi tekst.');
+      }
+      const prev=source.value.trim();
+      const next=prev===text?text:[prev,text].filter(Boolean).join('\n\n');
+      if(next.length>source.maxLength)throw Error('Odaberi kraći raspored.');
+      plan=null;plain.hidden=false;area.hidden=true;area.replaceChildren();
+      source.value=next;
+      status.textContent=prev===text?'Ovaj je tekst već učitan.':prev?'Raspored je dodan ispod prethodnog teksta. Provjeri sve retke.':'Raspored je pročitan. Provjeri predmete i satnicu prije spremanja.';
+    }catch(e){
+      if(status.isConnected){
+        const reason=/^(Odaberi|PDF je|Skenirani|Nisam|Sadržaj|Pronašao)/.test(e.message)?e.message:'Čitanje nije uspjelo. Provjeri datoteku ili zalijepi tekst.';
+        status.textContent=reason+(plan||source.value.trim()?' Ispod je još prethodni raspored.':'');
+      }
+    }finally{input.disabled=submit.disabled=false;input.value=''}
+  };
+  f.oninput=e=>{
+    if(e.target===f.elements.after)f.elements.long.disabled=!+f.elements.after.value;
+    if(!out.contains(e.target)&&e.target.id!=='allSlots')dirty();
+  };
   f.onsubmit=e=>{
-    e.preventDefault();e.stopPropagation();f.querySelector('.err').textContent='';
-    if($('#sourceFile').disabled)return errorForm('Pričekaj da završimo čitanje.');
-    const fd=new FormData(f),{items,skips}=parseTimetable(fd.get('source'),timeNumber(fd.get('start')),+fd.get('duration'),+fd.get('rest'));
+    e.preventDefault();e.stopPropagation();
+    if(input.disabled)return;
+    dirty();
+    const fd=new FormData(f);
+    let sourceText=source.value;
+    if(plan){
+      if(active<0)return errorForm('Prvo odaberi svoj razred.');
+      if(selected>=0)return errorForm('Dovrši ispravak odabranog polja.');
+      const first=cells.findIndex(unresolved);
+      if(first>=0){
+        editCell(first);$('#ask81').textContent='Nisam siguran što piše. Upiši predmet ili označi da je sat slobodan.';return;
+      }
+      sourceText=cells.map((c,i)=>label(c,i)?`${classWeekdays[c.day]} #${c.slot} ${label(c,i)}`:'').filter(Boolean).join('\n');
+    }
+    const {items:parsed,skips}=parseTimetable(sourceText,timeNumber(fd.get('start')),+fd.get('duration'),+fd.get('rest'),+fd.get('after'),+fd.get('long'));
+    const items=[...new Map(parsed.map(v=>[JSON.stringify([v.day,v.from,v.to,norm(v.name),norm(v.room)]),v])).values()];
     if(!items.length||items.length>150)return errorForm('Provjeri dane i predmete. U jednom uvozu možeš dodati do 150 sati.');
-    out.innerHTML=`<h3>Provjeri svaki sat</h3>${skips.length?`<p class="hint">${skips.length} neprepoznatih redaka · ${esc(skips.slice(0,3).join(' · '))}</p>`:''}${items.map((l,i)=>`<fieldset class="ocrReview"><label class="row"><input type="checkbox" checked name="take${i}"> ${classWeekdays[l.day]}${l.guess?' · procijenjeno vrijeme':''}</label>
-    <div class="grid">${field('Početak','from'+i,timeText(l.from),'type="time"')}${field('Kraj','to'+i,timeText(l.to),'type="time"')}</div>
-    ${field('Predmet','nm'+i,l.name,'maxlength="100"')}${field('Učionica','rm'+i,l.room,'maxlength="45"')}</fieldset>`).join('')}
-    <p class="hint" id="scanErr" role="alert"></p><button class="btn primary" id="addScanned" type="button">Dodaj odabrane sate</button>`;
+    if(plan&&skips.length)return errorForm('Neki sati ne stanu u dan. Provjeri trajanje i vrijeme početka smjene.');
+    const week=fd.get('week'),title=v=>classWeekdays[v.day]+(v.number?' · '+v.number+'. sat':'');
+    const exact=v=>db.lessons.some(w=>w.day===v.day&&(w.week==='*'||w.week===week)&&norm(w.name)===norm(v.name)&&w.from===v.from&&w.to===v.to&&norm(w.room)===norm(v.room));
+    const clashes=v=>db.lessons.some(w=>overlaps(w,{...v,week,id:''}));
+    const conflicts=items.filter(clashes).length;
+    out.innerHTML=`<div class="between"><h3>Provjeri sate</h3><span class="count81">${items.length}</span></div>
+      <p class="hint">${items.some(l=>l.guess)?'Vremena su izračunata prema tvojoj satnici. ':''}Dodirni predmet za izmjenu vremena ili učionice.</p>
+      ${parsed.length>items.length?`<p class="hint">Preskočeni duplikati u datoteci · ${parsed.length-items.length}</p>`:''}
+      ${skips.length?`<p class="hint">Nepročitani retci (${skips.length}) · ${esc(skips.slice(0,3).join(' · '))}</p>`:''}
+      ${conflicts?`<p class="blueNote">Već upisani sati i preklapanja nisu označeni (${conflicts}). Postojeći raspored ostaje sačuvan.</p>`:''}
+      <div class="lessonStack81">${items.map((l,i)=>`<fieldset class="ocrReview"><input type="checkbox" ${clashes(l)?'':'checked'} name="take${i}" aria-label="Uključi ${esc(title(l))}">
+       <details><summary><span>${title(l)}${clashes(l)?` · ${exact(l)?'Već upisano':'Preklapanje'}`:''}</span><b>${esc(l.name)}</b><small>${timeText(l.from)} – ${timeText(l.to)}${l.room?' · '+esc(l.room):''}</small>${I('down',16)}</summary>
+       <div class="form"><div class="grid">${field('Početak','from'+i,timeText(l.from),'type="time"')}${field('Kraj','to'+i,timeText(l.to),'type="time"')}</div>
+       ${field('Predmet','nm'+i,l.name,'maxlength="100"')}${field('Učionica','rm'+i,l.room,'maxlength="45"')}</div></details></fieldset>`).join('')}</div>
+       <p id="scanErr" class="hint red" role="alert"></p><button id="addScanned" type="button" class="btn primary">Dodaj odabrane sate</button>`;
+    function read(i){
+      return {day:items[i].day,name:clean(f.elements['nm'+i].value),room:clean(f.elements['rm'+i].value),from:timeNumber(f.elements['from'+i].value),to:timeNumber(f.elements['to'+i].value),week,id:uid()};
+    }
+    const count=()=>{$('#addScanned').textContent='Dodaj odabrane sate ('+out.querySelectorAll(':checked').length+')'};
+    count();
+    out.querySelectorAll('fieldset').forEach((node,i)=>{
+      node.oninput=event=>{
+        count();
+        const l=read(i),s=node.querySelector('summary');
+        s.querySelector('b').textContent=l.name||'Nedostaje naziv predmeta';
+        s.querySelector('span').textContent=title(items[i])+(clashes(l)?exact(l)?' · Već upisano':' · Preklapanje':'');
+        s.querySelector('small').textContent=l.from<0||l.to<=l.from?'Provjeri vrijeme':timeText(l.from)+' – '+timeText(l.to)+(l.room?' · '+l.room:'');
+      };
+    });
     out.scrollIntoView({block:'start'});
     $('#addScanned').onclick=()=>{
-      const values=new FormData(f),add=[],fail=t=>$('#scanErr').textContent=t;
+      const add=[],fail=t=>{$('#scanErr').textContent=t;$('#scanErr').scrollIntoView({block:'nearest'})};
       for(const [i,l] of items.entries()){
-        if(!values.has('take'+i))continue;
-        const v={day:l.day,name:clean(values.get('nm'+i)),room:clean(values.get('rm'+i)),from:timeNumber(values.get('from'+i)),to:timeNumber(values.get('to'+i)),week:fd.get('week'),id:uid()};
-        if(!v.name||v.from<0||v.to<=v.from)return fail('Provjeri sat u retku '+(i+1)+'.');
-        if([...db.lessons,...add].some(w=>overlaps(w,v)))return fail('Preklapanje u retku '+(i+1)+' · '+v.name+'. Ispravi vrijeme ili ukloni oznaku.');
+        if(!f.elements['take'+i].checked)continue;
+        const v=read(i);
+        if(!v.name||v.from<0||v.to<=v.from||v.to>=1440)return fail(title(l)+' · Provjeri naziv i vrijeme.');
+        if([...db.lessons,...add].some(w=>overlaps(w,v)))return fail(title(l)+' · '+v.name+' se preklapa s drugim satom. Promijeni vrijeme ili ukloni oznaku.');
         add.push(v);
       }
       if(!add.length||add.length+db.lessons.length>150)return fail('Odaberi barem jedan sat. Ukupno je moguće imati 150 sati.');
       snapshot();db.lessons.push(...add);changed('Broj dodanih sati · '+add.length,true);shownWeek=add[0].week==='*'?weekLetter():add[0].week;timetable(add[0].day);
     };
-  }
+  };
 }
+
+
 function weekSelect(w='*'){
   return `<label class="field">Ponavljanje<select name="week">${[['*','Svaki tjedan'],['A','Tjedan A'],['B','Tjedan B']].map(([v,n])=>`<option value="${v}" ${v===w?'selected':''}>${n}</option>`).join('')}</select></label>`;
 }
@@ -9674,7 +10241,7 @@ function agendaFile(){
 }
 
 
-const version8='1.8';
+const version8='1.8.1';
 const hub8={a:null,socket:null,ok:false,num:1,stamp:0,token:'',retry:0,busy:false,changed:false,pending:false,signal:'',people:null,offset:0,seq:0};
 function resetLive8(){
   const s=hub8.socket;
@@ -10108,7 +10675,7 @@ function replace8(next,msg,leave=false){
   const old=db;
   snapshot();db=next;
   if(!save(true)){if(!account?.cloud){db=old;undoData=null;return}notify('Provjeri mrežnu vezu i spremanje računa.')}
-  if(leave){invalidate8();page='home';draft=null;scrollTo(0,0)}
+  if(leave){invalidate8();page='home';draft=null;pageScroller81().scrollTo(0,0)}
   close();render();notify(msg,true,5000);
 }
 function profile8(){
@@ -10543,11 +11110,10 @@ function maybeWhats8(){
 function news8(auto=false){
  if(auto)noteVisit();
  show('Novo u '+version8,`<div class="form studio8" id="news8">
- <div class="spot8">${I('people8',32)}<h3>Učenje s ekipom</h3><p>Pozovi prijatelje, pokreni fokus u sobi i razmijeni kvizove. Tvoj dnevnik ostaje privatan.</p></div>
- <div class="card">${menu('team8','people8','Moja ekipa','Prijatelji, sobe i zadaci')}${menu('profiles8','archive8','Školski profili i godine','Odvoji dnevnike i pregledaj arhivu')}
- ${menu('pin8','shield8','Zaključavanje','Zaštiti prikaz PIN-om')}${menu('backups8','rewind8','Povijest kopija','Vrati dnevnik na ranije stanje')}
- ${menu('report8','pdf8','Osobni izvještaj','Izvezi predmete i razdoblje po izboru')}</div>
- <p class="hint">Pri ponovnom uvozu PDF-a označavamo nove ocjene. Za pregled ovih novosti otvori Postavke → Što je novo?</p>
+ <div class="spot8">${I('timetable',32)}<h3>Raspored po razredima</h3><p>Odaberi redak na slici školskog rasporeda. Pregledaj kratice, slobodne sate i izborne predmete prije spremanja.</p></div>
+ <div class="card">${menu('scanSchedule','scan','Učitaj raspored','Fotografija, PDF ili tekstualna datoteka')}
+ ${menu('schedule','timetable','Moj raspored','Sati i smjene po danima')}</div>
+ <p class="hint">Možeš podesiti veliki odmor. Ranije upisani sati ostaju spremljeni. Donja navigacija na mobitelu sada ima vlastiti prostor.</p>
  ${btn('finishNews8','Nastavi','primary full')}</div>`);
 }
 function localAction8(k,a,b){
@@ -11092,7 +11658,7 @@ function applyPersonal(root,settings){
 let miniMode=false,miniPending=0,beforeMini=0;
 function miniRequest(enable){
   if(!desktop||miniPending)return;
-  if(enable)beforeMini=window.scrollY;
+  if(enable)beforeMini=scrollPos81();
   window.chrome.webview.postMessage(enable?'mini-on':'mini-off');
   miniPending=setTimeout(()=>{miniPending=0;notify('Windows nije odgovorio. Provjeri verziju programa.')},3500);
 }
@@ -11116,7 +11682,7 @@ function launchExtras(){
       if(typeof e.detail!=='boolean')return notify('Nije moguće promijeniti veličinu prozora.');
       miniMode=e.detail;
       document.documentElement.classList.toggle('pinned7',miniMode);
-      close();render();window.scrollTo(0,miniMode?0:beforeMini);
+      close();render();pageScroller81().scrollTo(0,miniMode?0:beforeMini);
       if(miniMode)$('[data-do="unpin7"]')?.focus({preventScroll:true});
     });
     window.addEventListener('md-open-reminders',openReminderLink);
@@ -11617,7 +12183,7 @@ function render() {
   const st = summarize(),
     home = page === 'home',
     title = page === 'tools' ? toolNames[tool] || 'Alati' : routes[page][0];
-  document.title = title + ' · MojDnevnik 1.8';
+  document.title = title + ' · MojDnevnik 1.8.1';
   const date = fmt(today(), 'long');
   const label = db.demo
     ? `<button class="demoTag" data-do="go:upload" title="Otvori uvoz podataka">Primjer ${I('down', 12)}</button>`
@@ -11667,6 +12233,8 @@ function render() {
   tick();
 }
 
+function pageScroller81(){return matchMedia('(max-width:999px)').matches ? $('.frame') : window}
+function scrollPos81(){const scroller=pageScroller81();return scroller===window?window.scrollY:scroller.scrollTop}
 function go(k) {
   close();
   if (k === 'tools' && tool === 'todos') taskFilter = 'all';
@@ -11680,7 +12248,7 @@ function go(k) {
   }
   page = k;
   render();
-  window.scrollTo(0, 0);
+  pageScroller81().scrollTo(0, 0);
 }
 function openSub(id) {
   close();
@@ -11689,7 +12257,7 @@ function openSub(id) {
   pane = 'detail';
   element = '';
   render();
-  window.scrollTo(0, 0);
+  pageScroller81().scrollTo(0, 0);
 }
 function historySeries(st) {
   let from = period
@@ -12518,7 +13086,7 @@ function addStudyTasks(plan) {
   tool = 'todos';
   taskFilter = 'all';
   changed('Plan je spremljen u zadatke.', true);
-  window.scrollTo(0, 0);
+  pageScroller81().scrollTo(0, 0);
 }
 function openCoach(mode = 'plan', sid = '') {
   const st = summarize();
@@ -12759,7 +13327,7 @@ function gradesPage(st) {
           ? (b.rows[0]?.date || '').localeCompare(a.rows[0]?.date || '')
           : a.name.localeCompare(b.name, 'hr')
     );
-  let list = `<div class="master">${section('Predmeti', sorted.map((v) => `<button data-do="subject:${v.id}" class="menuline ${wide.matches && v.id === selected ? 'selected' : ''}">${avatar(v.name)}<span class="grow"><strong>${esc(v.name)}</strong><span class="sub ${v.critical ? 'red' : v.border ? 'orange' : ''}">${nGr(v.grades.length)}${v.critical ? ' · Kritično' : v.border ? ' · Na granici' : ''}</span></span>${spark(v)}<b class="mono">${num(v.avg)}</b>${I('right', 16, 'chev')}</button>`).join(''), 'withpic', link('sort', { name: 'Abecedno', avg: 'Po prosjeku', last: 'Po datumu' }[sortBy], 'down'))}${btn('editSub', 'Dodaj predmet', 'pale full mt', 'plus')}</div>`;
+  let list = `<div class="master">${section('Predmeti', sorted.map((v) => `<button data-do="subject:${v.id}" class="menuline ${wide.matches && v.id === selected ? 'selected' : ''}">${avatar(v.name)}<span class="grow"><strong>${esc(v.name)}</strong><span class="sub ${v.final===1||(v.avg!=null&&v.avg<2)?'red':v.ones||v.border?'orange':''}">${nGr(v.grades.length)}${v.final===1?' · Zaključena jedinica':v.avg!=null&&v.avg<2?' · Prosjek ispod 2':v.ones?' · '+v.ones+' '+word(v.ones,'jedinica','jedinice','jedinica'):v.border?' · Na granici':''}</span></span>${spark(v)}<b class="mono">${num(v.avg)}</b>${I('right', 16, 'chev')}</button>`).join(''), 'withpic', link('sort', { name: 'Abecedno', avg: 'Po prosjeku', last: 'Po datumu' }[sortBy], 'down'))}${btn('editSub', 'Dodaj predmet', 'pale full mt', 'plus')}</div>`;
   if (!wide.matches && pane === 'list') return list;
   let groups = new Map();
   for (let r of s.rows) {
@@ -13824,7 +14392,7 @@ function settingsPage() {
   )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div><h3 class="lookLabel">Stil prikaza</h3>${lookPicker(db)}${motionToggle()}${btn('rewards:gifts',activeGift()?'Posebna tema · '+activeGift()[0]:'Posebne teme','pale full mt','medal7')}</section><div class="panel">${goals()}</div></div>
  <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF, Excel, CSV, TSV i tekst') + menu('csvExport', 'table', 'Izvezi ocjene u CSV', 'Ocjene i bilješke za tablični prikaz'))}
  ${undatedExams()}${section('Sigurnosna kopija', menu('export', 'download', 'Izvezi JSON') + menu('restore', 'file', 'Uvezi JSON') + menu('reset', 'reset', 'Vrati početne postavke', 'Briše sve podatke i postavke.'))}
- <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.8</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
+ <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.8.1</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
 }
 // Datumi se računaju prema danu zapisa kako stara najava ne bi postala novi ispit.
 
@@ -14686,7 +15254,7 @@ function commitImport(fd) {
       numAdded ? 'Spremljeno novih zapisa: ' + numAdded + '.' : 'Nema novih zapisa. Preskočeni su duplikati.',
       true
     );
-    window.scrollTo(0, 0);
+    pageScroller81().scrollTo(0, 0);
   };
   if (replace && !db.demo)
     confirmBox(
@@ -15139,7 +15707,7 @@ function resetData(k) {
           finally{historyDisabled8=false;lastBackup8=''}
         })();
       }
-      window.scrollTo(0, 0);
+      pageScroller81().scrollTo(0, 0);
     },
     true
   );
@@ -15342,7 +15910,7 @@ function dispatch(action) {
       chosenDay = monthCursor = a;
       archive = false;
       render();
-      window.scrollTo(0, 0);
+      pageScroller81().scrollTo(0, 0);
       return;
     case 'day':
       chosenDay = a === 'clear' || chosenDay === a ? '' : a;
@@ -15751,7 +16319,7 @@ async function loadBackup(file) {
         page = 'home';
         if (onboarding) return finishSetup('restore');
         changed('Kopija je učitana.', true);
-        scrollTo(0, 0);
+        pageScroller81().scrollTo(0, 0);
       }
     );
   } catch {

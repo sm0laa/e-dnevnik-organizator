@@ -1,6 +1,6 @@
 # MojDnevnik
 
-**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8)
+**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8.1?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8.1)
 
 Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi na mobitelu i računalu, bez obvezne registracije.
 
@@ -14,6 +14,21 @@ Pri prvom posjetu dodirni **Da, instaliraj** ili **Možda kasnije**. Ako presko�
 Prvi put otvori MojDnevnik preko nove ikone dok imaš internet. Nakon što se datoteke aplikacije spreme na uređaj, kao gost možeš pregledavati ocjene, uvoziti PDF, rješavati kartice i koristiti tajmer bez interneta. Za prijavu i sinkronizaciju potrebna je internetska veza.
 
 Ako već imaš ocjene kao gost, prije instalacije spremi kopiju u **Postavke → Izvezi JSON**. Ako se aplikacija otvori s praznim dnevnikom, u njoj odaberi **Uvezi JSON** i učitaj spremljenu kopiju. Ako koristiš mrežni račun, pričekaj da se završi sinkronizacija pa se u aplikaciji prijavi istim računom.
+
+## Što je novo u 1.8.1?
+
+Donja traka na mobitelu više ne prekriva predmete. U **Ocjenama** možeš razlikovati zaključenu jedinicu, prosjek ispod 2 i pojedinačne jedinice.
+
+### Kako učitati razredni raspored?
+
+1. Otvori **Vremenik → Raspored sati → Učitaj raspored**. Odaberi jasnu fotografiju ili jednu stranicu PDF-a s vidljivim razredom i svih pet dana.
+2. Odaberi redak s oznakom svojeg razreda. Usporedi ga s pregledom tjedna. Dodirni polje za ispravak ili označi **Slobodno**. Provjeri upitnike, jezike i izborne predmete.
+3. Namjesti početak smjene, trajanje sata i odmore. Početni odabir je **Svaki tjedan**. Po potrebi odaberi A ili B.
+4. Odaberi **Provjeri raspored**, provjeri vremena i učionice pa pritisni **Dodaj odabrane sate**. Već upisani sati ostaju spremljeni.
+
+Ako je razred jedan redak u tablici, čitač očekuje 5 do 14 mjesta po danu. Broj uključuje i prazne stupce, a možeš ga promijeniti u **Postavkama tablice**. Za drukčije rasporede možeš zalijepiti tekst ili odabrati TXT. Svaki sat ide u svoj redak. Zapis `Sri #3 Fizika` čuva prva dva sata slobodna.
+
+[Detalji izdanja 1.8.1](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8.1)
 
 ## Što je novo u 1.8?
 
