@@ -1,6 +1,6 @@
 # MojDnevnik
 
-**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8.3?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8.3)
+**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8.4?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8.4)
 
 Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi na mobitelu i računalu, bez obvezne registracije.
 
@@ -14,6 +14,32 @@ Pri prvom posjetu dodirni **Da, instaliraj** ili **Možda kasnije**. Ako presko�
 Prvi put otvori MojDnevnik preko nove ikone dok imaš internet. Nakon što se datoteke aplikacije spreme na uređaj, kao gost možeš pregledavati ocjene, uvoziti PDF, rješavati kartice i koristiti tajmer bez interneta. Za prijavu i sinkronizaciju potrebna je internetska veza.
 
 Ako već imaš ocjene kao gost, prije instalacije spremi kopiju u **Postavke → Izvezi JSON**. Ako se aplikacija otvori s praznim dnevnikom, u njoj odaberi **Uvezi JSON** i učitaj spremljenu kopiju. Ako koristiš mrežni račun, pričekaj da se završi sinkronizacija pa se u aplikaciji prijavi istim računom.
+
+## Što je novo u 1.8.4?
+
+### Prijava nakon ažuriranja
+
+Na vlastitom uređaju ostavi uključeno **Ostani prijavljen na ovom uređaju**. Opciju možeš promijeniti u izborniku **Moj račun**. MojDnevnik pri ponovnom otvaranju provjerava postojeću prijavu, a otvorene kartice koriste istu obnovljenu prijavu.
+
+Ako veza pukne ili dnevnik privremeno nije dostupan, aplikacija čuva prijavu i pokušava ponovno. Ako je stara prijava istekla ili ju je prethodna verzija već obrisala, prijavi se još jednom. Na zajedničkom računalu isključi spremanje prijave i odjavi se kad završiš.
+
+### Pouzdanije spremanje ocjena
+
+Ako kao gost otvoriš dnevnik u dvije kartice istog preglednika, slobodna kartica učitava promjene iz druge. Dok nešto upisuješ, obrazac ostaje otvoren. Aplikacija može spojiti neovisne nove unose poput dvije različite ocjene. Ako u obje kartice izmijeniš istu ocjenu, prva spremljena verzija ostaje u dnevniku. U drugoj možeš preuzeti svoje izmjene kao JSON prije nego što učitaš spremljene podatke.
+
+### Raspored i ispiti
+
+- Ako su u jednoj bilješci najavljena dva ispita, uređivanje ili brisanje prvog više ne uklanja drugi kad promijeniš bilješku.
+- Najava iz jesenskog dijela školske godine sada prepoznaje i datume od travnja do lipnja bez navedene godine.
+- Oznaka **U tijeku** u otvorenom rasporedu mijenja se kad zazvoni. Odbrojavanje na Pregledu odmah pokazuje preostalo vrijeme.
+- Pri uvozu rasporeda aplikacija izdvaja nevažeće brojeve sati izvan raspona 1–14. Ako se sat održava izvan uobičajene satnice, upiši vrijeme početka i završetka.
+
+### Profili, uvoz i izvještaji
+
+- Kad se vratiš na školski profil, na zaustavljenom tajmeru ostaje isto vrijeme. Pauza ostaje pauza. Novi profil poštuje odabrano trajanje fokusa.
+- Čitanje jutarnjeg podsjetnika na jednom profilu više ga ne označava pročitanim na drugom.
+- Preimenovanje predmeta tijekom uvoza zadržava tvoj odabir redaka. Pri spajanju se već spremljeni zapisi preskaču.
+- Ispravljen je odabir početnog i završnog datuma za izradu PDF izvještaja.
 
 ## Što je novo u 1.8.3?
 
@@ -229,7 +255,7 @@ Prije zatvaranja pričekaj oznaku **Sinkronizirano**. Ako spremanje ne uspije, p
 
 ### Kako radi spremljena prijava?
 
-Na vlastitom uređaju pri prijavi e-poštom ili Googleom ostavi uključeno **Ostani prijavljen na ovom uređaju**. Postavku poslije možeš promijeniti u **Moj račun**. MojDnevnik sprema šifrirani podatak za obnovu prijave odvojeno od dnevnika. Aplikacija ne sprema lozinku u dnevnik, preglednik ni JSON kopiju.
+Na vlastitom uređaju pri prijavi e-poštom ili Googleom ostavi uključeno **Ostani prijavljen na ovom uređaju**. Postavku poslije možeš promijeniti u **Moj račun**. MojDnevnik čuva pristupni token i token za obnovu u šifriranom zapisu na uređaju, odvojeno od dnevnika. Aplikacija ne sprema lozinku u dnevnik, preglednik ni JSON kopiju.
 
 Na školskom ili tuđem računalu isključi ovu opciju prije prijave i odjavi se kad završiš. Svatko tko ima pristup otključanom profilu s uključenom opcijom može otvoriti dnevnik. Odjava uklanja spremljenu prijavu na tom uređaju i vrijedi i za ostale povezane kartice u istom profilu preglednika.
 
