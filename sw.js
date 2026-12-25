@@ -2,7 +2,7 @@
 // Predmemorija sadrži samo datoteke aplikacije iz ove mape.
 const scope = self.registration.scope;
 const prefix = 'mojdnevnik-web:' + scope + ':';
-const cacheName = prefix + '3011fa9753c6a0de';
+const cacheName = prefix + '1c70bfe7ed868a72';
 const local = file => new URL(file, scope).href;
 const shell = local('index.html');
 const resources = new Set([

@@ -14,9 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MojDnevnik">
 <meta name="referrer" content="no-referrer">
-<meta name="md-build" content="3011fa9753c6a0de">
-<meta name="application-version" content="1.8.4">
-<title>MojDnevnik 1.8.4</title>
+<meta name="md-build" content="1c70bfe7ed868a72">
+<meta name="application-version" content="1.8.5">
+<title>MojDnevnik 1.8.5</title>
 <style>
 /* Osnove i palete */
 :root {
@@ -4368,7 +4368,7 @@ dialog:has(#query) {
   }
 }
 
-/* MojDnevnik 1.8.4 */
+/* MojDnevnik 1.8.5 */
 :root[data-look='horizon'] {
   --card: #fff;
   --bg: #fff;
@@ -5327,7 +5327,7 @@ dialog:has(#query) {
   .installList { margin-top: 14px; gap: 12px; }
   .installList li { font-size: 14px; gap: 11px; }
 }
-/* MojDnevnik 1.8.4 */
+/* MojDnevnik 1.8.5 */
 .staySigned { align-items:center; min-height:44px; cursor:pointer; padding:2px 0; }
 .staySigned small { display:block; font-size:12px; line-height:1.35; color:var(--dim); }
 .staySigned input[type=checkbox] { align-self:center; accent-color:var(--solid); }
@@ -5420,7 +5420,7 @@ dialog:has(#query) {
   .periodBanner > svg {display:none;}
 }
 
-/* MojDnevnik 1.8.4 */
+/* MojDnevnik 1.8.5 */
 .v16,.v16 .form,.v16 > *,.studyBlock,.homeworkRow .grow,.coachSheet,.v16 label,.v16 .grid>* {min-width:0}
 .v16 {overflow-wrap:anywhere;line-height:1.45}
 .v16 h3 {line-height:1.35;letter-spacing:-.02em}
@@ -5545,7 +5545,7 @@ dialog:has(#query) {
 
 
 
-/* MojDnevnik 1.8.4 · početni zaslon i personalizacija */
+/* MojDnevnik 1.8.5 · početni zaslon i personalizacija */
 #paperLayer7{position:fixed;inset:0;pointer-events:none;z-index:-1;background:var(--back7,transparent) center/cover no-repeat}
 body{isolation:isolate}
 .lookPicker,.styleChoices .lookPicker{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -5787,7 +5787,7 @@ input[type=checkbox].switch7:checked:after{transform:translateX(16px)}
 html,.main{overflow-x:clip}
 
 
-/* MojDnevnik 1.8.4 */
+/* MojDnevnik 1.8.5 */
 .studio8{gap:14px;min-width:0}
 .studio8 [hidden],#guard8 [hidden],.strip8 [hidden]{display:none!important}
 .studio8 :is(h3,.grow,.sub,.hint,.menuline .grow,.field,.btn,p,b,span){overflow-wrap:anywhere;min-width:0}
@@ -6309,6 +6309,36 @@ html.locked8 body>*:not(#guard8)::backdrop{background:transparent!important}
 #boardEdit7:has(#customBoard83[hidden]) .sticky7{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:0}
 .profile83{display:flex;align-items:center;gap:4px;max-width:100%;font-size:13px;font-weight:550;min-height:30px}
 .profile83 span{min-width:0}
+/* Ocjene dostupne na uređaju */
+#modal:has(#offline85){width:min(560px,100%);font-variant-numeric:tabular-nums}
+#offline85{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#offline85 :is(.top85,.total85,.actions85,.line85,summary){display:flex;align-items:center;gap:12px}
+#offline85 :is(.top85,.total85){justify-content:space-between}
+#offline85 .status85{display:inline-flex;align-items:center;gap:6px;border-radius:20px;font-size:13px;font-weight:600;background:var(--soft);padding:6px 11px}
+#offline85 .total85{background:color-mix(in srgb,var(--sw) 8%,var(--card));border:1px solid color-mix(in srgb,var(--sw) 20%,var(--split));padding:16px 18px;border-radius:16px}
+#offline85 .total85 strong{display:block;color:var(--sw);font-size:34px;letter-spacing:-.04em;line-height:1.13;margin-top:3px}
+#offline85 .total85 div:last-child{text-align:right;font-size:16px}
+#offline85 :is(.total85 span,small,time){font-size:13px;color:var(--dim);line-height:1.35}
+#offline85 small{display:block;margin-top:3px}
+#offline85 .saved85{padding:9px 2px 14px}
+#offline85 .subjects85{border:1px solid var(--split);border-radius:16px;overflow:hidden}
+#offline85 details+details{border-top:1px solid var(--split)}
+#offline85 summary{cursor:pointer;list-style:none;padding:13px;gap:10px}
+#offline85 summary::-webkit-details-marker{display:none}
+#offline85 summary:focus-visible{outline-offset:-3px}
+#offline85 summary:hover,#offline85 details[open] summary{background:var(--soft)}
+#offline85 .arrow85{color:var(--dim);flex-shrink:0}
+#offline85 details[open] .arrow85{transform:rotate(90deg)}
+#offline85 .name85,#offline85 .line85>span:nth-child(2){min-width:0;flex:1;overflow-wrap:anywhere}
+#offline85 .name85 b{font-size:15px;font-weight:600}
+#offline85 .line85,#offline85 details>p{padding:11px 14px;font-size:14px}
+#offline85 .line85+.line85{border-top:1px solid var(--split)}
+#offline85 .actions85{flex-wrap:wrap;gap:6px}
+#offline85 .actions85 .btn{flex:1 0 auto;min-height:44px}
+#offline85 #feedback85{text-align:center}
+#offline85 select{min-width:0;width:100%;text-overflow:ellipsis}
+#offline85 .field{min-width:0}
+@media(max-width:365px){#offline85 summary{gap:7px;padding:12px 9px}#offline85 .actions85 .btn{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -6360,6 +6390,7 @@ html.locked8 body>*:not(#guard8)::backdrop{background:transparent!important}
 const $ = (s) => document.querySelector(s),
   $$ = (s) => Array.from(document.querySelectorAll(s));
 const icons = {
+  cloudOff85:'M3 3l18 18M6 6a7 7 0 0 0-3 6 5 5 0 0 0 5 5h9M10 4a7 7 0 0 1 9 5 5 5 0 0 1 2 7',
   circle:'<circle cx="12" cy="12" r="9"/>',
   mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/>',
   sound:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8m3-11q7 7 0 14',
@@ -6709,9 +6740,9 @@ function installCacheStatus() {
   if (!box) return;
   box.classList.toggle('ready', offlineReady);
   const firstRun = !homeMode() ? 'Prvi put otvori aplikaciju s početnog zaslona dok imaš internet. ' : '';
-  const local = offlineReady ? 'Kao gost možeš učiti i uvoziti PDF bez interneta. ' : '';
+  const local = offlineReady ? 'Uz spremljenu prijavu možeš pregledati ocjene i bez interneta. ' : '';
   box.innerHTML = I(offlineReady ? 'checkCircle' : 'info', 16) +
-    `<span>${firstRun}${local}Za prijavu i sinkronizaciju trebaš internet.</span>`;
+    `<span>${firstRun}${local}Za prvu prijavu i sinkronizaciju trebaš internet.</span>`;
 }
 function installControls() {
   const panel = $('#installPanel');
@@ -6938,7 +6969,7 @@ async function requestApi(config, url, method, body, token, additional = {}) {
     redirect: 'error',
     cache: 'no-store',
     signal: AbortSignal.timeout(18000),
-  });
+  }).catch(cause=>{throw Object.assign(Error('NETWORK85'),{name:cause.name,cause})});
   const result = await r.json().catch(() => null);
   if (!r.ok) {
     const code = result?.error_code || result?.error || result?.code || 'SERVER';
@@ -7106,7 +7137,10 @@ async function forgetHere(mark) {
   try {
     if (deviceMarker() === mark) localStorage.removeItem(deviceStore);
   } catch {}
-  try {await useStore('readwrite', s => s.delete(mark))} catch {}
+  try {await useStore('readwrite', s => {
+    s.delete(gradeSlot85(mark));
+    return s.delete(mark);
+  })} catch {}
 }
 async function rememberHere(a, enabled) {
   const previous = deviceMarker();
@@ -7134,7 +7168,7 @@ async function rememberHere(a, enabled) {
 }
 function rememberField(checked) {
   return `<label class="cloudConsent staySigned"><input type="checkbox" id="keepLogin" ${checked?'checked':''}>
-   <span><strong>Ostani prijavljen na ovom uređaju</strong><small>Vrijedi i nakon ažuriranja. Isključi na zajedničkom računalu.</small></span></label>`;
+   <span><strong>Ostani prijavljen na ovom uređaju</strong><small>Ocjene se čuvaju i za pregled bez interneta. Isključi na zajedničkom uređaju.</small></span></label>`;
 }
 function noteStorage(a) {
   if (a.noStorage) {
@@ -7198,20 +7232,134 @@ function afterStartup() {
   welcome();
   openInstallationLink();
 }
+// Ista lokalna prijava, odvojena kopija za čitanje. Ne koristimo je za slanje na mrežu.
+const gradeSlot85 = mark => 'grades.v1.' + mark;
+const gradeContext85 = (mark,id) => bytes(deviceStore + '|' + gradeSlot85(mark) + '|' + id);
+function gradeCopy85(doc) {
+  const c=shelf8(doc);
+  return [{name:c.name,doc}, ...c.others].map(({name,doc})=>({
+    name,
+    subjects:doc.subjects.map(({id,name,final})=>({id,name,final})),
+    rows:doc.rows.filter(r=>r.val).map(({sid,date,val,el})=>({sid,date,val,el}))
+  }));
+}
+function offlineStatus85(a) {
+  return !a.device ? 'Ocjene se neće čuvati za pregled bez interneta.' :
+    a.copyError85 ? 'Nije uspjelo spremanje ocjena na uređaj. Provjeri slobodan prostor.' :
+    a.copyAt85 ? 'Ocjene dostupne bez interneta · ' + gradeTime85(a.copyAt85) :
+    'Ocjene će biti dostupne nakon sinkronizacije.';
+}
+function gradeTime85(at) {
+  return new Date(at).toLocaleString('hr-HR',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+async function clearGrades85(mark) {
+  if (mark) try {await useStore('readwrite',s=>s.delete(gradeSlot85(mark)))} catch {}
+}
+async function saveGrades85(a,doc,rev) {
+  const mark=a.device, at=Date.now();
+  if (!mark || mark!==deviceMarker() || !authUuid.test(rev)) return;
+  const attached=()=>a.device===mark && deviceMarker()===mark;
+  try {
+    const payload=bytes(JSON.stringify({at,profiles:gradeCopy85(doc)}));
+    const saved=await readRemembered(mark);
+    if (!attached() || saved.id!==a.id || saved.provider!==a.provider) return;
+    const iv=randomBytes(12);
+    const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:gradeContext85(mark,a.id)},saved.key,payload);
+    if (!attached()) return;
+    // Prednost ima novija potvrđena kopija. Provjera i upis su u istoj transakciji.
+    const slot=gradeSlot85(mark);
+    await useStore('readwrite',s=>{
+      const prior=s.get(slot);
+      prior.onsuccess=()=>{
+        if (attached() && !(prior.result?.at>at)) s.put({iv,data,at},slot);
+      };
+      return prior;
+    });
+    if (!attached()) return;
+    a.copyAt85=at;
+    a.copyError85=false;
+  } catch {
+    // Nedostatak lokalnog prostora ne mijenja rezultat mrežne sinkronizacije.
+    if (!attached()) return;
+    a.copyError85=true;
+  }
+  if (account===a && $('#copyStatus85')) $('#copyStatus85').textContent=offlineStatus85(a);
+}
+async function readGrades85(mark,saved) {
+  if (!saved || !mark || mark!==deviceMarker()) return null;
+  try {
+    const box=await useStore('readonly',s=>s.get(gradeSlot85(mark)));
+    if (!box) return null;
+    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:box.iv,additionalData:gradeContext85(mark,saved.id)},saved.key,box.data);
+    const data=JSON.parse(new TextDecoder().decode(raw));
+    if (deviceMarker()!==mark || !Number.isFinite(data.at) || !Array.isArray(data.profiles) || !data.profiles.length) return null;
+    return data;
+  } catch {return null}
+}
+
+function showGrades85(copy) {
+  const options=copy.profiles.map((o,i)=>`<option value="${i}">${esc(o.name)}</option>`).join('');
+  show('Ocjene',`<div id="retryLogin"><div id="offline85">
+    <div class="top85"><span class="status85">${I('cloudOff85',16)} Bez veze</span>
+      <span class="hint">Samo za pregled</span></div>
+    ${copy.profiles.length>1?`<label class="field">Školski profil<select id="profile85">${options}</select></label>`:''}
+    <div id="results85"></div>
+    <div class="actions85">
+      <button type="button" class="btn pale" id="connect85">${I('reset',16)}Pokušaj ponovno</button>
+      ${btn('noLogin','Odjavi se','quiet','signout')}
+    </div>
+    <p class="hint" id="feedback85" role="status">Kad se veza vrati, dnevnik će se automatski otvoriti.</p>
+  </div></div>`);
+  const draw=()=>{
+    const profile=copy.profiles[Number($('#profile85')?.value||0)];
+    const items=summarize(profile).sort((a,b)=>a.name.localeCompare(b.name,'hr'));
+    const subjects=items.map(s=>{
+      const [icon,color]=subjectStyle(null,s.name);
+      const grades=s.grades.map(r=>`<div class="line85">${badge(r.val)}<span>${esc(r.el||'Ocjena')}</span><time>${fmt(r.date)}</time></div>`).join('');
+      return `<details><summary>
+        <span class="avatar" style="--c:${color}">${I(icon,20)}</span>
+        <span class="name85"><b>${esc(s.name)}</b><small>${nGr(s.grades.length)}${s.final?' · Zaključeno '+s.final:''}</small></span>
+        <strong aria-label="Prosjek ${num(s.avg)}">${num(s.avg)}</strong>${I('right',16,'arrow85')}
+      </summary>${grades||'<p class="hint">Još nema pojedinačnih ocjena.</p>'}</details>`;
+    }).join('');
+    $('#results85').innerHTML=`<div class="total85">
+      <div><span>Opći prosjek</span><strong>${num(overall(items))}</strong></div>
+      <div><b>${nGr(profile.rows.length)}</b><small>${nSub(items.length)}</small></div>
+    </div><p class="hint saved85">Spremljeno ${esc(gradeTime85(copy.at))}</p>
+    ${subjects?`<div class="subjects85">${subjects}</div>`:empty('Nema ocjena','U ovom profilu još nema predmeta.')}`;
+  };
+  if ($('#profile85')) $('#profile85').onchange=draw;
+  draw();
+  $('#connect85').onclick=()=>{
+    if (!navigator.onLine) {$('#feedback85').textContent='Još nema interneta. Ocjene su dostupne na ovom uređaju.';return}
+    restoreLogin();
+  };
+}
+
+
 let retryDevice = '', retryTimer, retryDelay = 3000;
 async function restoreLogin() {
+  const c=authConfig(), mark=deviceMarker(), viewing=$('#offline85');
+  if (viewing && (viewing.dataset.busy || retryDevice!==mark)) return;
+  if (!mark || !c || (modal.open && !viewing) || account || onboarding) return afterStartup();
   clearTimeout(retryTimer);
-  const c = authConfig(), mark = deviceMarker();
-  if (!mark || !c || modal.open || account || onboarding) return afterStartup();
-  retryDevice = '';
-  show('Otvaram dnevnik', `<div class="form" id="restoring">
-    <div class="row"><span class="spin"></span><span>Provjeravam spremljenu prijavu…</span></div>
-    ${btn('guestNow','Nastavi kao gost','quiet')}</div>`);
-  const guard = $('#restoring'), epoch = accountEpoch;
-  const active = () => guard.isConnected && accountEpoch === epoch && !account;
+  if (viewing) {
+    viewing.dataset.busy='1';
+    $('#connect85').disabled=true;
+    $('#feedback85').textContent='Provjeravam vezu…';
+  } else {
+    retryDevice='';
+    show('Otvaram dnevnik', `<div class="form" id="restoring">
+      <div class="row"><span class="spin"></span><span>Provjeravam spremljenu prijavu…</span></div>
+      ${btn('guestNow','Nastavi kao gost','quiet')}</div>`);
+  }
+  const guard=viewing||$('#restoring'), epoch=accountEpoch;
+  const active=()=>guard.isConnected && accountEpoch===epoch && !account;
+  let saved;
   try {
-    const saved = await readRemembered(mark);
+    saved=await readRemembered(mark);
     if (!active()) return;
+    if (!navigator.onLine) throw Error('OFFLINE');
     const a = {cloud:true, remember:true, device:mark, config:c, id:saved.id, provider:saved.provider,
       token:saved.token, expires:saved.expires, refresh:saved.refresh};
     const reuse = freshToken(a);
@@ -7223,7 +7371,6 @@ async function restoreLogin() {
     } catch (e) {
       if (!active()) return;
       if (!reuse || (e.status !== 401 && e.code !== 'bad_jwt')) throw e;
-      // Poslužitelj može odbiti pristup prije isteka prema lokalnom satu.
       user = await checkIdentity(c,await useToken(a,true));
     }
     if (user.id !== a.id) throw Error('MISMATCH');
@@ -7234,29 +7381,55 @@ async function restoreLogin() {
     if (mark !== deviceMarker()) throw Error('DETACHED');
     if (!doc) throw Error('MISSING_DOC');
     const data = unpackDoc(doc);
-    retryDelay = 3000;
+    await saveGrades85(a,data,doc.updateTime);
+    if (!active() || mark!==deviceMarker()) return;
+    retryDelay=3000;
+    retryDevice='';
     cloudReady(a,data,doc.updateTime);
+    if (viewing) go('grades');
     openInstallationLink();
   } catch (e) {
     if (!active()) return;
     if (expiredSession(e) || e.name === 'OperationError' || e.code === 'email_not_confirmed' || e.code === 'user_banned') {
       await forgetHere(mark);
       if (!active()) return;
+      retryDevice='';
       close();
       mailForm();
       errorForm('Spremljena prijava više ne vrijedi. Prijavi se ponovno.');
       return;
     }
-    retryDevice = mark;
-    show('Dnevnik trenutačno nije dostupan', `<div id="retryLogin" class="form">
-      <p class="hint">Prijava je sačuvana. Pokušat ću ponovno čim veza bude dostupna. Kao gost koristiš zaseban dnevnik.</p>
-      ${btn('restoreLogin','Pokušaj ponovno','primary','reset')}${btn('guestNow','Nastavi kao gost','outlined')}
-      ${btn('noLogin','Zaboravi prijavu na ovom uređaju','quiet','signout')}</div>`);
-    retryTimer = setTimeout(maintainLogin, e.status === 429 ? 60000 : retryDelay);
-    retryDelay = Math.min(60000, retryDelay * 2);
+    const unavailable=e.message==='OFFLINE' || e.message==='NETWORK85' || e.status>=500 || e.status===408;
+    const copy=unavailable && !viewing ? await readGrades85(mark,saved) : null;
+    if (e.message==='MISSING_DOC' || [401,403].includes(e.status)) await clearGrades85(mark);
+    if (!active()) return;
+    if (mark!==deviceMarker()) {close();return afterStartup()}
+    retryDevice=mark;
+    if (viewing && unavailable) {
+      delete viewing.dataset.busy;
+      $('#connect85').disabled=false;
+      $('#feedback85').textContent='Veza još nije dostupna. Pokušat ću ponovno.';
+    } else if (copy) {
+      showGrades85(copy);
+    } else {
+      show('Dnevnik trenutačno nije dostupan', `<div id="retryLogin" class="form">
+        <p class="hint">${unavailable?'Za ovaj račun još nema dostupne kopije ocjena na uređaju. Otvori dnevnik jednom dok imaš internet.':'Prijava je sačuvana. Pokušat ću ponovno čim veza bude dostupna.'} Kao gost koristiš zaseban dnevnik.</p>
+        ${btn('restoreLogin','Pokušaj ponovno','primary','reset')}${btn('guestNow','Nastavi kao gost','outlined')}
+        ${btn('noLogin','Zaboravi prijavu na ovom uređaju','quiet','signout')}</div>`);
+    }
+    retryTimer=setTimeout(maintainLogin, e.status===429?60000:retryDelay);
+    retryDelay=Math.min(60000,retryDelay*2);
   }
 }
+
 function crossTabLogin() {
+  if (!account && retryDevice && retryDevice!==deviceMarker() && $('#retryLogin')) {
+    clearTimeout(retryTimer);
+    retryDevice='';
+    close();
+    if (deviceMarker()) return restoreLogin();
+    return afterStartup();
+  }
   const a = account;
   if (a?.device && deviceMarker() !== a.device) {
     a.device = '';
@@ -7276,9 +7449,10 @@ function crossTabLogin() {
   }
 }
 function maintainLogin() {
-  if (document.hidden || !navigator.onLine) return;
   crossTabLogin();
+  if (document.hidden || !navigator.onLine) return;
   if (retryDevice && deviceMarker() === retryDevice && $('#retryLogin')) {
+    if ($('#offline85')) return restoreLogin();
     close();
     restoreLogin();
     return;
@@ -7416,6 +7590,7 @@ async function writeCloud(a) {
         const result = await cloudDoc(a, 'PATCH', text);
         if (!result?.updateTime) throw Error('FORMAT');
         a.rev = result.updateTime;
+        if (a.device) await saveGrades85(a,JSON.parse(text),a.rev);
         if (a.seq === seq) a.dirty = false;
         a.failed = false;
         a.reason = '';
@@ -7438,7 +7613,7 @@ async function writeCloud(a) {
 function cloudReady(a, data, rev) {
   if (stagedSession === a) stagedSession = null;
   let existingVisit=false;
-  try{existingVisit=!localStorage.getItem(visitKey)&&(!!localStorage.getItem('mojdnevnik.welcome.183')||!!localStorage.getItem('mojdnevnik.welcome.182')||!!localStorage.getItem('mojdnevnik.welcome.181')||!!localStorage.getItem('mojdnevnik.welcome.18')||!!localStorage.getItem('mojdnevnik.welcome.17'))}catch{}
+  try{existingVisit=!localStorage.getItem(visitKey)&&(!!localStorage.getItem('mojdnevnik.welcome.184')||!!localStorage.getItem('mojdnevnik.welcome.183')||!!localStorage.getItem('mojdnevnik.welcome.182')||!!localStorage.getItem('mojdnevnik.welcome.181')||!!localStorage.getItem('mojdnevnik.welcome.18')||!!localStorage.getItem('mojdnevnik.welcome.17'))}catch{}
   noteVisit();
   a.rev = rev || '';
   a.seq = 0;
@@ -7472,7 +7647,9 @@ async function manualSync() {
         syncError(a, Error('NOT_FOUND'));
         return mailAccount();
       }
-      cloudReady(a, unpackDoc(d), d.updateTime);
+      const next = unpackDoc(d);
+      cloudReady(a, next, d.updateTime);
+      saveGrades85(a,next,d.updateTime);
       notify('Učitane su promjene s drugog uređaja.');
     } else {
       a.failed = false;
@@ -7516,6 +7693,7 @@ async function chooseVersion(a) {
           'Učitaj',
           () => {
             cloudReady(a, other, d.updateTime);
+            saveGrades85(a,other,d.updateTime);
             notify('Učitana je kopija s mreže.');
           }
         );
@@ -7707,6 +7885,7 @@ async function finishLogin(c, data, provider, guard, action = '', remember = wan
       if (!ok()) return;
       setSession(previous, data);
       await rememberHere(previous, previous.remember ?? !!previous.device);
+      if (!previous.dirty && !previous.conflict && ok()) await saveGrades85(previous,db,previous.rev);
       active = true;
       if (previous.token !== old) revokeToken(previous.config, old);
       previous.reason = '';
@@ -7727,6 +7906,7 @@ async function finishLogin(c, data, provider, guard, action = '', remember = wan
     if (remote) {
       const content = unpackDoc(remote);
       await rememberHere(a, a.remember);
+      if (ok()) await saveGrades85(a,content,remote.updateTime);
       if (!ok()) {await forgetHere(a.device); return}
       cloudReady(a, content, remote.updateTime);
       active = true;
@@ -7837,6 +8017,7 @@ function firstOnline(a) {
       if (!start.isConnected) return;
       if (!stored?.updateTime) throw Error('FORMAT');
       await rememberHere(a, a.remember);
+      if (start.isConnected) await saveGrades85(a,data,stored.updateTime);
       if (!start.isConnected) {await forgetHere(a.device); return}
       cloudReady(a, data, stored.updateTime);
       if (!copy) startSetup();
@@ -7866,6 +8047,7 @@ function mailAccount() {
  ${a.failed ? btn('reauth', 'Ponovno potvrdi prijavu', 'outlined', 'lock') : ''}
  <div>${menu('profile', 'cap', 'Profil učenika', 'Ime, razred i škola')}${menu('export', 'download', 'Izvezi kopiju', 'JSON kopija nije šifrirana.')}${menu('restore', 'file', 'Uvezi kopiju', 'Zamjenjuje podatke i postavke računa')}</div>
  ${rememberField(!!a.device)}
+ <p class="hint" role="status" id="copyStatus85">${esc(offlineStatus85(a))}</p>
  ${btn('logout', 'Odjavi se', 'outlined', 'signout')}
  ${a.dirty && a.failed ? btn('discardExit', 'Odjavi se bez spremanja', 'danger') : ''}
  ${btn('removeOnline', 'Izbriši mrežni dnevnik', 'quiet danger', 'trash')}</div>`
@@ -7878,6 +8060,10 @@ function mailAccount() {
     if (a.renewing) await a.renewing.catch(() => {});
     if (a !== account) return;
     await rememberHere(a,input.checked);
+    a.copyAt85=0;
+    a.copyError85=false;
+    if (a===account && a.device && !a.dirty && !a.conflict) await saveGrades85(a,db,a.rev);
+    if ($('#copyStatus85') && a===account) $('#copyStatus85').textContent=offlineStatus85(a);
     if (a !== account) {await forgetHere(a.device);return}
     input.checked=!!a.device;
     input.disabled=false;
@@ -8372,7 +8558,7 @@ function accountType() {
 function accountEntry() {
   return `<button type="button" class="profileEntry row" data-do="account">${accountMark()}<span class="grow"><strong class="ellipsis">${esc(accountTitle())}</strong><span class="sub ellipsis" ${account?.cloud ? 'data-sync-text' : ''}>${esc(accountType())}</span></span>${I('right', 17, 'dim')}</button>`;
 }
-const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.8.4';
+const versionLabel = document.querySelector('meta[name=application-version]')?.content || '1.8.5';
 const buildLabel = document.querySelector('meta[name=md-build]')?.content || '';
 const windowsPrefKey = 'mojdnevnik.automatski';
 let updateMode = 'idle', remoteVersion = '', lastChecked = 0, updateCount = 0;
@@ -8504,16 +8690,17 @@ async function applyWeb(confirmed=false) {
 
 function downloadEntry() {
   return desktop
-    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.8.4 · PDF radi i bez interneta</span></span></div>`
-    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.8.4 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
+    ? `<div class="row desktopInfo">${I('windows', 21, 'accent')}<span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Izdanje 1.8.5 · PDF radi i bez interneta</span></span></div>`
+    : `<button type="button" class="menuline" data-do="windows"><span class="avatar">${I('windows', 21)}</span><span class="grow"><strong>MojDnevnik za Windows</strong><span class="sub">Preuzmi verziju 1.8.5 za računalo</span></span>${I('download', 19, 'accent')}</button>`;
 }
 function downloadWindows() {
   show(
     'Aplikacija za Windows',
-    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.8.4</h3><span class="sub">Windows 10 i 11 · x64 · oko 29 MB</span></div></div><p>U verziji 1.5 provjeri ažuriranja u Postavkama. Ako koristiš starije izdanje, zatvori ga i zamijeni program preuzetom datotekom. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.8.4/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
+    `<div class="form"><div class="row"><span class="logo">${logo}</span><div><h3>MojDnevnik 1.8.5</h3><span class="sub">Windows 10 i 11 · x64 · oko 29 MB</span></div></div><p>U verziji 1.5 provjeri ažuriranja u Postavkama. Ako koristiš starije izdanje, zatvori ga i zamijeni program preuzetom datotekom. Kao gost možeš raditi i bez interneta.</p><div class="calc"><b style="font-size:15px;margin-top:0">Kako prenijeti ocjene?</b>U Postavkama odaberi <strong>Izvezi JSON</strong>. U Windows aplikaciji odaberi <strong>Uvezi JSON</strong>. Možeš se i prijaviti istim mrežnim računom na oba uređaja.</div><p class="hint">Aplikacija koristi Microsoft Edge WebView2 Runtime. Program nema Windowsov potpis izdavača. Automatska ažuriranja provjeravaju potvrdu podrijetla s GitHuba.</p><a class="btn primary" download="MojDnevnik.exe" href="${location.protocol === 'file:' ? 'https://github.com/sm0laa/e-dnevnik-organizator/releases/download/v1.8.5/MojDnevnik.exe' : './MojDnevnik.exe'}">${I('download', 19)} Preuzmi MojDnevnik.exe</a>${btn('export', 'Izvezi moje podatke', 'pale', 'file')}</div>`
   );
 }
 function accountDialog() {
+  if (!account && !navigator.onLine && deviceMarker()) {close();return restoreLogin()}
   if (account?.cloud) return mailAccount();
   if (account) {
     show(
@@ -8813,7 +9000,7 @@ let onboarding = null,
   firstVisit = false;
 const sessionLengths = [15, 25, 45, 60],
   dayCounts = [1, 2, 3, 4],
-  visitKey = 'mojdnevnik.welcome.184';
+  visitKey = 'mojdnevnik.welcome.185';
 const sessionMin = (o = db) => (sessionLengths.includes(o.sessionMin) ? o.sessionMin : 25);
 const dayCount = (o = db) => (dayCounts.includes(o.dayCount) ? o.dayCount : 2);
 function idleTimer(o = db, sid = '') {
@@ -8871,7 +9058,7 @@ function welcome() {
   try {
     if (localStorage.getItem(visitKey) === 'done') return;
     firstVisit =
-      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14') && !localStorage.getItem('mojdnevnik.welcome.15') && !localStorage.getItem('mojdnevnik.welcome.16') && !localStorage.getItem('mojdnevnik.welcome.17') && !localStorage.getItem('mojdnevnik.welcome.18') && !localStorage.getItem('mojdnevnik.welcome.181') && !localStorage.getItem('mojdnevnik.welcome.182') && !localStorage.getItem('mojdnevnik.welcome.183');
+      !localStorage.getItem(KEY) && !localAccounts().length && !localStorage.getItem('mojdnevnik.welcome.13') && !localStorage.getItem('mojdnevnik.welcome.14') && !localStorage.getItem('mojdnevnik.welcome.15') && !localStorage.getItem('mojdnevnik.welcome.16') && !localStorage.getItem('mojdnevnik.welcome.17') && !localStorage.getItem('mojdnevnik.welcome.18') && !localStorage.getItem('mojdnevnik.welcome.181') && !localStorage.getItem('mojdnevnik.welcome.182') && !localStorage.getItem('mojdnevnik.welcome.183') && !localStorage.getItem('mojdnevnik.welcome.184');
     if (firstVisit) startSetup(true);
     else {
       const status7=alertState();
@@ -10927,7 +11114,7 @@ function agendaFile(){
 }
 
 
-const version8='1.8.4';
+const version8='1.8.5';
 const hub8={a:null,socket:null,ok:false,num:1,stamp:0,token:'',retry:0,busy:false,changed:false,pending:false,signal:'',people:null,offset:0,seq:0};
 function resetLive8(){
   const s=hub8.socket;
@@ -11046,6 +11233,7 @@ async function pulse8(force=false){
     if(doc.updateTime===rev)return;
     const next=unpackDoc(doc);
     if(!idle8()||a!==account)return;
+    saveGrades85(a,next,doc.updateTime);
     db=next;a.rev=doc.updateTime;a.failed=false;a.reason='';undoData=null;draft=null;
     if(!subject(selected)){selected='';pane='list'}
     simGrades=[];simSubject='';invalidate8();render();notify('Promjene s drugog uređaja su učitane.',false,2200);
@@ -11797,9 +11985,8 @@ function issue8(){
 }
 function news8(){
  show('Novo u '+version8,`<div class="form studio8" id="news8">
- <div class="spot8">${I('book',32)}<h3>Ostani prijavljen</h3><p>Uz uključenu opciju u izborniku Moj račun, dnevnik se nakon ponovnog otvaranja ili ažuriranja otvara bez upisivanja lozinke.</p></div>
- <p class="hint">Otvorene kartice preglednika usklađuju dnevnik gosta. Ako se izmjene ne mogu spojiti, možeš preuzeti svoju kopiju.</p>
- <p class="hint">Promjena školskog profila čuva zaustavljeni tajmer i odvaja pročitane podsjetnike. Ispravili smo i uvoz ocjena, prikaz sati, odabir datuma u PDF izvještaju i obradu više ispita iz jedne bilješke.</p>
+ <div class="spot8">${I('book',32)}<h3>Ocjene bez interneta</h3><p>Otvori dnevnik jednom dok imaš internet. Uz uključenu opciju „Ostani prijavljen na ovom uređaju” vidjet ćeš ocjene i prosjeke i kad nema veze.</p></div>
+ <p class="hint">Dodirni predmet za datume i pojedinačne ocjene. Kad se veza vrati, otvara se ažurirani dnevnik. Odjava uklanja kopiju s uređaja.</p>
  ${btn('finishNews8','Nastavi','primary full')}</div>`);
 }
 function localAction8(k,a,b){
@@ -12699,10 +12886,10 @@ const measures = () =>
       )
     )
     .sort(desc);
-function summarize() {
-  let by = new Map(db.subjects.map((s) => [s.id, []]));
-  for (let r of db.rows) by.get(r.sid)?.push(r);
-  return db.subjects.map((s) => {
+function summarize(doc=db) {
+  let by = new Map(doc.subjects.map((s) => [s.id, []]));
+  for (let r of doc.rows) by.get(r.sid)?.push(r);
+  return doc.subjects.map((s) => {
     let rows = by.get(s.id).slice().reverse().sort(desc),
       grades = rows.filter((x) => x.val),
       avg = mean(grades.map((x) => x.val)),
@@ -12877,7 +13064,7 @@ function render() {
   const st = summarize(),
     home = page === 'home',
     title = page === 'tools' ? toolNames[tool] || 'Alati' : routes[page][0];
-  document.title = title + ' · MojDnevnik 1.8.4';
+  document.title = title + ' · MojDnevnik 1.8.5';
   const date = fmt(today(), 'long');
   const label = db.demo
     ? `<button class="demoTag" data-do="go:upload" title="Otvori uvoz podataka">Primjer ${I('down', 12)}</button>`
@@ -15224,7 +15411,7 @@ function settingsPage() {
   )}<h3 style="margin:24px 0 20px">Boja sučelja</h3><div class="swatches">${themes.map(([t, c], i) => `<button class="swatch ${i === db.theme ? 'on' : ''}" aria-pressed="${i === db.theme}" data-do="theme:${i}"><span style="--sw:${c}">${i === db.theme ? I('check', 24) : ''}</span>${t}</button>`).join('')}</div><h3 class="lookLabel">Stil prikaza</h3>${lookPicker(db)}${glassSelector82()}${motionToggle()}${btn('rewards:gifts',activeGift()?'Posebna tema · '+activeGift()[0]:'Posebne teme','pale full mt','medal7')}</section><div class="panel">${goals()}</div></div>
  <div class="stack">${section('Moji podaci', menu('profile', 'cap', db.demo ? 'Primjer podataka' : db.meta.name || 'Profil učenika', [db.meta.className, db.meta.school, db.meta.year, db.meta.printed ? 'Ispis ' + fmt(db.meta.printed) : ''].filter(Boolean).join(' · ') || 'Uredi podatke učenika') + menu('go:upload', 'cloud', 'Učitaj ocjene', 'PDF, Excel, CSV, TSV i tekst') + menu('csvExport', 'table', 'Izvezi ocjene u CSV', 'Ocjene i bilješke za tablični prikaz'))}
  ${undatedExams()}${section('Sigurnosna kopija', menu('export', 'download', 'Izvezi JSON') + menu('restore', 'file', 'Uvezi JSON') + menu('reset', 'reset', 'Vrati početne postavke', 'Briše sve podatke i postavke.'))}
- <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.8.4</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
+ <div class="panel"><div class="versionInfo"><span class="logo">${logo}</span><div class="grow"><h3>MojDnevnik</h3><small>Verzija 1.8.5</small></div>${desktop ? '' : `<a href="https://github.com/sm0laa/e-dnevnik-organizator/releases" target="_blank" rel="noopener noreferrer">Izdanja ${I('right', 15)}</a>`}</div><p class="hint">${account?.cloud ? 'Dnevnik je povezan s mrežnim računom. Sve spremljene promjene vrijede na drugim uređajima.' : 'Podaci gosta i starih računa ostaju na uređaju. Prije promjene uređaja izvezi kopiju.'} JSON datoteka sadrži podatke u čitljivom obliku pa je čuvaj na sigurnom.</p><details class="mt appHelp"><summary>Kako dodati na početni zaslon?</summary><p class="hint">Otvori objavljenu stranicu na mobitelu. Na iPhoneu u Safariju odaberi Dijeli pa Dodaj na početni zaslon. Na Androidu tu opciju potraži u izborniku preglednika. Ako aplikacija otvori zasebnu pohranu, prenesi JSON kopiju.</p></details><p class="sub mt">Neslužbeni alat za osobnu upotrebu. Procjene su informativne.</p></div></div></div>`;
 }
 // Datumi se računaju prema danu zapisa kako stara najava ne bi postala novi ispit.
 
@@ -17354,6 +17541,12 @@ window.addEventListener('storage', e => {
   if (!account && (e.key===KEY || e.key===null)){
     guestPending84=true;
     refreshGuest84();
+  }
+});
+window.addEventListener('offline',()=>{
+  if(account?.cloud) {
+    paint8();
+    if (!lock8.locked) notify('Nema veze. Za spremanje promjena ostavi aplikaciju otvorenu do povratka interneta.',false,6200);
   }
 });
 window.addEventListener('online', maintainLogin);

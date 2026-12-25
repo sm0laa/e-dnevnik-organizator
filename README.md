@@ -1,6 +1,6 @@
 # MojDnevnik
 
-**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8.4?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8.4)
+**[Otvori aplikaciju](https://sm0laa.github.io/e-dnevnik-organizator/)** · [Instaliraj na mobitel](https://sm0laa.github.io/e-dnevnik-organizator/?instaliraj) · [Preuzmi za Windows x64](https://github.com/sm0laa/e-dnevnik-organizator/releases/latest/download/MojDnevnik.exe) · [Što je novo u 1.8.5?](https://github.com/sm0laa/e-dnevnik-organizator/releases/tag/v1.8.5)
 
 Koliko ti petica treba za višu ocjenu? Što prvo učiti ovaj tjedan? MojDnevnik ti na jednom mjestu prikazuje ocjene, nadolazeće ispite i zadatke. Radi na mobitelu i računalu, bez obvezne registracije.
 
@@ -14,6 +14,18 @@ Pri prvom posjetu dodirni **Da, instaliraj** ili **Možda kasnije**. Ako presko�
 Prvi put otvori MojDnevnik preko nove ikone dok imaš internet. Nakon što se datoteke aplikacije spreme na uređaj, kao gost možeš pregledavati ocjene, uvoziti PDF, rješavati kartice i koristiti tajmer bez interneta. Za prijavu i sinkronizaciju potrebna je internetska veza.
 
 Ako već imaš ocjene kao gost, prije instalacije spremi kopiju u **Postavke → Izvezi JSON**. Ako se aplikacija otvori s praznim dnevnikom, u njoj odaberi **Uvezi JSON** i učitaj spremljenu kopiju. Ako koristiš mrežni račun, pričekaj da se završi sinkronizacija pa se u aplikaciji prijavi istim računom.
+
+## Što je novo u 1.8.5?
+
+### Ocjene bez interneta
+
+Nakon ažuriranja otvori MojDnevnik jednom dok imaš internet. U izborniku **Moj račun** ostavi uključeno **Ostani prijavljen na ovom uređaju**. Kad vidiš **Ocjene dostupne bez interneta** i vrijeme spremanja, možeš zatvoriti aplikaciju.
+
+- Sljedeći put kad otvoriš aplikaciju bez veze, vidjet ćeš zadnje sinkronizirane ocjene, zaključne ocjene i prosjeke. Dodirni predmet za pojedinačne ocjene i datume.
+- Ako imaš više školskih profila, odaberi profil iznad prosjeka. Na uređaju s uključenim PIN-om prvo otključaj prikaz.
+- Bez interneta možeš pregledavati spremljene ocjene. Za uređivanje pričekaj da se veza vrati i dnevnik automatski učita novije podatke.
+
+Na mobitelu prvi put otvori aplikaciju putem ikone s početnog zaslona dok imaš internet. Svaki uređaj i profil preglednika čuva svoju šifriranu kopiju ocjena. Odjava ili isključivanje spremanja prijave uklanja kopiju s tog uređaja. Na zajedničkom uređaju isključi spremanje prijave.
 
 ## Što je novo u 1.8.4?
 
@@ -257,9 +269,9 @@ Prije zatvaranja pričekaj oznaku **Sinkronizirano**. Ako spremanje ne uspije, p
 
 Na vlastitom uređaju pri prijavi e-poštom ili Googleom ostavi uključeno **Ostani prijavljen na ovom uređaju**. Postavku poslije možeš promijeniti u **Moj račun**. MojDnevnik čuva pristupni token i token za obnovu u šifriranom zapisu na uređaju, odvojeno od dnevnika. Aplikacija ne sprema lozinku u dnevnik, preglednik ni JSON kopiju.
 
-Na školskom ili tuđem računalu isključi ovu opciju prije prijave i odjavi se kad završiš. Svatko tko ima pristup otključanom profilu s uključenom opcijom može otvoriti dnevnik. Odjava uklanja spremljenu prijavu na tom uređaju i vrijedi i za ostale povezane kartice u istom profilu preglednika.
+Na školskom ili tuđem računalu isključi ovu opciju prije prijave i odjavi se kad završiš. Svatko tko ima pristup otključanom profilu s uključenom opcijom može otvoriti dnevnik. Odjava uklanja spremljenu prijavu i šifriranu kopiju ocjena na tom uređaju i vrijedi i za ostale povezane kartice u istom profilu preglednika.
 
-Svaki uređaj i profil imaju svoju prijavu. Preglednik i aplikacija dodana na početni zaslon mogu imati različite profile. Za obnovu prijave trebaš internet. Ako nema veze, pričekaj da se vrati ili privremeno nastavi kao gost. Ako obrišeš podatke aplikacije, koristiš privatni prozor ili prijava više ne vrijedi, prijavi se ponovno.
+Svaki uređaj i profil imaju svoju prijavu. Preglednik i aplikacija dodana na početni zaslon mogu imati različite profile. Bez veze možeš otvoriti spremljene ocjene. Za obnovu prijave i sinkronizaciju trebaš internet. Ako opozoveš prijavu s drugog uređaja, uređaj bez veze može saznati za opoziv tek kad se ponovno poveže. Ako obrišeš podatke aplikacije, koristiš privatni prozor ili prijava više ne vrijedi, prijavi se ponovno.
 
 **Izbriši mrežni dnevnik** nakon ponovne potvrde prijave uklanja sadržaj dnevnika iz oblaka. I dalje se možeš prijaviti i početi ispočetka. Lokalni podaci ostaju na uređaju.
 

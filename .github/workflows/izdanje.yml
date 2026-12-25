@@ -1,9 +1,9 @@
-name: Objavi MojDnevnik 1.8.4
+name: Objavi MojDnevnik 1.8.5
 on:
   push:
     branches: [main]
     paths:
-      - '.github/izdanja/v1.8.4.md'
+      - '.github/izdanja/v1.8.5.md'
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,7 +12,7 @@ permissions:
 concurrency: izdanja-mojdnevnik
 jobs:
   release:
-    if: github.repository == 'sm0laa/e-dnevnik-organizator' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Objavi MojDnevnik 1.8.4')
+    if: github.repository == 'sm0laa/e-dnevnik-organizator' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Objavi MojDnevnik 1.8.5')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,13 +23,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cp .github/izdanja/MojDnevnik-1.8.4-Web.zip .
+          cp .github/izdanja/MojDnevnik-1.8.5-Web.zip .
           export LC_ALL=C
           { printf '%s\n' index.html manifest.webmanifest sw.js verzija.json; find md-app -type f; } | sort > web-files.txt
-          unzip -Z1 MojDnevnik-1.8.4-Web.zip | sort | diff -u web-files.txt -
-          while IFS= read -r asset; do unzip -p MojDnevnik-1.8.4-Web.zip "$asset" | cmp - "$asset"; done < web-files.txt
+          unzip -Z1 MojDnevnik-1.8.5-Web.zip | sort | diff -u web-files.txt -
+          while IFS= read -r asset; do unzip -p MojDnevnik-1.8.5-Web.zip "$asset" | cmp - "$asset"; done < web-files.txt
           sha256sum -c .github/izdanja/SHA256SUMS.txt
-          test "$(jq -r '.version' verzija.json)" = "1.8.4"
+          test "$(jq -r '.version' verzija.json)" = "1.8.5"
           test "$(jq -r '.windowsSha256' verzija.json)" = "$(sha256sum MojDnevnik.exe | cut -d' ' -f1)"
       - name: Potvrdi podrijetlo programa i podataka o izdanju
         id: dokaz
@@ -52,4 +52,4 @@ jobs:
           for name in MojDnevnik.exe verzija.json; do
             test "$(jq -er --arg name "$name" '.subject[] | select(.name == $name) | .digest.sha256' "$RUNNER_TEMP/potvrda.json")" = "$(sha256sum "$name" | cut -d' ' -f1)"
           done
-          gh release create v1.8.4 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "MojDnevnik 1.8.4" --notes-file .github/izdanja/v1.8.4.md MojDnevnik.exe index.html verzija.json MojDnevnik.sigstore.json MojDnevnik-1.8.4-Web.zip .github/izdanja/SHA256SUMS.txt
+          gh release create v1.8.5 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "MojDnevnik 1.8.5" --notes-file .github/izdanja/v1.8.5.md MojDnevnik.exe index.html verzija.json MojDnevnik.sigstore.json MojDnevnik-1.8.5-Web.zip .github/izdanja/SHA256SUMS.txt
